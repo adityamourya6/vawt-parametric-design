@@ -1,5 +1,7 @@
 # Native helical VAWT geometry extraction
 
+Correction, 2 November 2026: direct reinspection confirms helix diameter 255 mm (radius 127.5 mm), not the previously transcribed 250 mm. All three sharp-corner anchors independently confirm this. Surface coefficients and geometric reproduction checks are unchanged. See `output/profile_placement/README.md` from the project root for recovered placement equations.
+
 Source: the verified SOLIDWORKS rotor, base and assembly in `output/verified_assembly/`.
 Date: 1 November 2026. Lengths below are millimetres; angles are degrees unless stated otherwise.
 
@@ -17,7 +19,7 @@ The blade baseline is now numerically represented by its actual CAD spline surfa
 | Blade axial span | 410.000 | All three blade surfaces run from Y=0 to Y=410 |
 | Number of blades | 3 | Three matching pairs of long-span side surfaces |
 | Blade angular spacing | 120 | Matching geometry rotated about the shaft |
-| Construction helix diameter | 250.000 | Native Helix/Spiral1 UI callout |
+| Construction helix diameter | 255.000 | Native Helix/Spiral1 UI callout, rechecked 2 November |
 | Construction helix height | 410.000 | Native feature UI |
 | Construction helix pitch | 1200.000 per revolution | Native feature UI, constant pitch |
 | Construction helix start angle | 15.000 | Native feature UI |

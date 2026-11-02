@@ -1,0 +1,127 @@
+{
+  "baseline_profile_checks": [
+    {
+      "profile": "Sketch9",
+      "height_mm": 0.0,
+      "global_angle_deg": 198.0,
+      "source_anchor_mm": [
+        -121.25970582760496,
+        0.0,
+        -39.39966678276566
+      ],
+      "guide_anchor_error_mm": 4.8434698435654805e-11,
+      "profile_transform_roundtrip_max_error_mm": 4.850948319469261e-11
+    },
+    {
+      "profile": "Sketch7",
+      "height_mm": 205.0,
+      "global_angle_deg": 136.5,
+      "source_anchor_mm": [
+        -92.48523230409796,
+        205.0,
+        87.76520840090586
+      ],
+      "guide_anchor_error_mm": 5.7100630715746347e-11,
+      "profile_transform_roundtrip_max_error_mm": 5.7245804963654606e-11
+    },
+    {
+      "profile": "Sketch4",
+      "height_mm": 410.0,
+      "global_angle_deg": 75.0,
+      "source_anchor_mm": [
+        32.999428250503534,
+        410.0,
+        123.15554285185542
+      ],
+      "guide_anchor_error_mm": 6.78614976219603e-11,
+      "profile_transform_roundtrip_max_error_mm": 6.802411709756343e-11
+    }
+  ],
+  "variant_checks": [
+    {
+      "variant": "baseline_123deg",
+      "profile": "Sketch9",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "baseline_123deg",
+      "profile": "Sketch7",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "baseline_123deg",
+      "profile": "Sketch4",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "example_90deg",
+      "profile": "Sketch9",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "example_90deg",
+      "profile": "Sketch7",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "example_90deg",
+      "profile": "Sketch4",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "example_150deg",
+      "profile": "Sketch9",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "example_150deg",
+      "profile": "Sketch7",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    },
+    {
+      "variant": "example_150deg",
+      "profile": "Sketch4",
+      "anchor_error_mm": 0.0,
+      "rigid_shape_distance_error_mm": 2.842170943040401e-14
+    }
+  ],
+  "native_sharp_edge_to_ideal_helix_max_sample_error_mm": 0.006908450948229538,
+  "source_dxf_to_finished_loft_section_screen": [
+    {
+      "profile": "Sketch9",
+      "source_points_checked": 1503,
+      "max_source_point_to_sampled_native_section_mm": 0.2606239657044527,
+      "rms_source_point_to_sampled_native_section_mm": 0.09320469320311735
+    },
+    {
+      "profile": "Sketch7",
+      "source_points_checked": 1503,
+      "max_source_point_to_sampled_native_section_mm": 0.22488497852984446,
+      "rms_source_point_to_sampled_native_section_mm": 0.07530827675431086
+    },
+    {
+      "profile": "Sketch4",
+      "source_points_checked": 1503,
+      "max_source_point_to_sampled_native_section_mm": 0.4102987439731802,
+      "rms_source_point_to_sampled_native_section_mm": 0.12540973537454614
+    }
+  ],
+  "source_contour_warning": "DXF profile curves differ from sampled final loft sections. This step verifies placement, not exact curve equivalence. Resolve before claiming an exact three-profile solid reconstruction.",
+  "guide_radius_correction": {
+    "old_incorrect_radius_mm": 125.0,
+    "verified_radius_mm": 127.5,
+    "verified_diameter_mm": 255.0,
+    "evidence": "Native Helix/Spiral1 Edit Feature callout Dia 255 mm; all three DXF sharp endpoints have radius 127.5 mm."
+  },
+  "dimension_98_status": "Native Dimension PropertyManager confirms D2@Sketch4 = 98 mm. Exact attachment references are not decoded; do not use 98 as aerodynamic chord.",
+  "scope": "Three analytic source profiles and dependent placement rules; no loft or blade solid generated.",
+  "checks_pass": true
+}

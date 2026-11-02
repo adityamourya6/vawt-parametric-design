@@ -4,6 +4,7 @@ From the project root: python tools/finish_git_setup.py
 No force pushes, history rewriting, credential creation or global config changes.
 """
 from pathlib import Path
+import argparse
 import subprocess
 import sys
 
@@ -18,6 +19,13 @@ def git(*args, check=True, capture=False):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--message',default='Checkpoint verified project step')
+    parser.add_argument('--tag',default=TAG)
+    args=parser.parse_args()
+    if not args.message.strip():
+        raise ValueError('Commit message must not be empty')
+    git('check-ref-format',f'refs/tags/{args.tag}')
     if not (ROOT/'.git').exists():
         git('init','-b','main')
     branch=git('symbolic-ref','--short','HEAD',capture=True).stdout.strip()
@@ -35,23 +43,28 @@ def main():
         git('remote','add','origin',REMOTE)
 
     subprocess.run([sys.executable,'reproduce_blade.py'],cwd=ROOT,check=True)
+    if (ROOT/'build_helical_baseline.py').exists():
+        subprocess.run([sys.executable,'tools/verify_section_reconstruction.py'],cwd=ROOT,check=True)
+        subprocess.run([sys.executable,'build_helical_baseline.py','build'],cwd=ROOT,check=True)
+    if (ROOT/'profile_placement.py').exists():
+        subprocess.run([sys.executable,'profile_placement.py'],cwd=ROOT,check=True)
     git('add','--all')
     changes=git('diff','--cached','--quiet',check=False)
     if changes.returncode==1:
-        git('commit','-m','Checkpoint verified mathematical blade baseline and project history')
+        git('commit','-m',args.message)
     elif changes.returncode!=0:
         raise RuntimeError('Unable to inspect staged files')
     git('rev-parse','--verify','HEAD')
-    if git('rev-parse','--verify',f'refs/tags/{TAG}',check=False,capture=True).returncode!=0:
-        git('tag','-a',TAG,'-m','Verified mathematical reproduction of the original helical blade')
+    if git('rev-parse','--verify',f'refs/tags/{args.tag}',check=False,capture=True).returncode!=0:
+        git('tag','-a',args.tag,'-m',args.message)
     git('push','-u','origin','main')
-    git('push','origin',f'refs/tags/{TAG}')
+    git('push','origin',f'refs/tags/{args.tag}')
     local=git('rev-parse','HEAD',capture=True).stdout.strip()
     remote_tip=git('ls-remote','origin','refs/heads/main',capture=True).stdout.split()[0]
     if local!=remote_tip:
         raise RuntimeError('Remote main does not match local HEAD; inspect before proceeding')
     git('status','--short','--branch')
-    print(f'Verified remote backup: {REMOTE}\nCommit: {local}\nMilestone: {TAG}')
+    print(f'Verified remote backup: {REMOTE}\nCommit: {local}\nMilestone: {args.tag}')
 
 
 if __name__=='__main__':

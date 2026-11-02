@@ -102,20 +102,21 @@ def mesh_checks(v,f):
             'note':'Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity.'}
 
 
-def write_mesh(v,f):
-    with (DEST/'blade.stl').open('wb') as out:
+def write_mesh(v,f,destination=None):
+    destination=DEST if destination is None else Path(destination)
+    with (destination/'blade.stl').open('wb') as out:
         out.write(b'NURBS blade reproduction; coordinates in mm'.ljust(80,b' '));out.write(struct.pack('<I',len(f)))
         t=v[f];normal=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);normal/=np.linalg.norm(normal,axis=1)[:,None]
         dtype=np.dtype([('normal','<f4',(3,)),('vertices','<f4',(3,3)),('attribute','<u2')])
         records=np.zeros(len(f),dtype=dtype);records['normal']=normal;records['vertices']=t
         out.write(records.tobytes())
-    with (DEST/'blade.obj').open('w') as out:
+    with (destination/'blade.obj').open('w') as out:
         out.write('# Mathematical reproduction of native blade; units mm\n')
         for p in v:out.write('v '+' '.join(f'{x:.12g}' for x in p)+'\n')
         for tri in f:out.write('f '+' '.join(str(x+1) for x in tri)+'\n')
 
 
-def write_iges(blade):
+def write_iges(blade,destination=None):
     """Four exact trimmed faces: regenerate side surfaces from JSON equations.
 
     Native end-cap surfaces and trim curves are retained. Entity IDs 1..137
@@ -123,6 +124,7 @@ def write_iges(blade):
     """
     sys.path.insert(0,str(ROOT/'tools'))
     from analyze_iges_baseline import IGES
+    destination=DEST if destination is None else Path(destination)
     source=SOURCE/'rotor_exact.igs';g=IGES(source)
     lines=source.read_text().splitlines()
     directories=[x for x in lines if x[72:73]=='D' and int(x[73:80])<=138]
@@ -148,7 +150,7 @@ def write_iges(blade):
     header=[x for x in lines if x[72:73] in ['S','G']]
     ns=sum(x[72:73]=='S' for x in header);ng=len(header)-ns
     terminal=f'S{ns:7d}G{ng:7d}D{len(ds):7d}P{len(ps):7d}'.ljust(72)+'T      1'
-    path=DEST/'blade_exact.igs';path.write_text('\n'.join(header+ds+ps+[terminal])+'\n')
+    path=destination/'blade_exact.igs';path.write_text('\n'.join(header+ds+ps+[terminal])+'\n')
     reread=IGES(path)
     assert set(reread.e)==set(range(1,138,2))
     assert [k for k,e in reread.e.items() if e['type']==144]==[31,61,99,137]
@@ -196,7 +198,8 @@ def main():
     if not passed:raise RuntimeError('Blade reproduction failed checks')
 
 
-def preview(blade):
+def preview(blade,destination=None):
+    destination=DEST if destination is None else Path(destination)
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -213,7 +216,7 @@ def preview(blade):
     sec.set(xlabel='X (mm)',ylabel='Z (mm)',title='End and middle parameter sections')
     sec.set_aspect('equal');sec.grid(alpha=.2);sec.legend()
     fig.suptitle('Original helical blade — evaluated from NURBS equations')
-    fig.tight_layout();fig.savefig(DEST/'blade_preview.png',dpi=170);plt.close(fig)
+    fig.tight_layout();fig.savefig(destination/'blade_preview.png',dpi=170);plt.close(fig)
 
 
 if __name__=='__main__':main()

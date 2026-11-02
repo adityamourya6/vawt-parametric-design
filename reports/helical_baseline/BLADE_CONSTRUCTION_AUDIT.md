@@ -1,5 +1,17 @@
 # Blade construction audit before parametric generation
 
+## Native curve cross-check, 2 November 2026
+
+The read-only native sketch API audit captured 201 evaluations per underlying curve and three spline fit points per profile. `tools/verify_native_profile_samples.py` compares the joining spline samples with the fresh IGES end boundaries and DXF outlines. At Sketch4 the maximum sampled native-to-IGES nearest distance is 0.00006377 mm, versus 0.41015314 mm to the DXF spline. At Sketch9 these are 0.00006555 mm and 0.26053746 mm. IGES reference curves were sampled at 100001 points; these values are sampled checks, not continuous global error bounds.
+
+This localizes the significant export discrepancy to the DXF representation of the joining spline. Use the native/IGES geometry as the baseline. Existing DXF-derived placement outputs are provisional for the rounded connector and must not be used as an exact blade reconstruction. Earlier DXF tangent screening also must not be interpreted as native tangent discontinuities.
+
+The native arc API exposes complete underlying circles through GetEndParams, so this comparison deliberately excludes them. The middle profile has no end cap and is not covered by this end-boundary test. Expanded macro attempts did not produce a new audit file; native spline coefficients and dimension attachment references remain unresolved. The 98 mm value is a driving dimension D2@Sketch4, with no text override observed; its exact attached entities have not been established. No source CAD geometry was changed or saved during this inspection.
+
+Machine-readable evidence: `source_sketches/native_profile_api_audit.txt` and `source_sketches/native_profile_sample_validation.json`.
+
+Update, 2 November 2026: helix diameter was rechecked as **255 mm**, correcting an earlier 250 mm transcription. Its radius is 127.5 mm. The shared sharp profile corner is on that guide at all three source stations. Dependent placement equations and validation are now in `output/profile_placement/README.md` and `validation.json` from the project root. The 98 mm dimension was selected and identified as D2@Sketch4; its native attachment references remain undecoded.
+
 Date: 2 November 2026. Native feature inspection was performed on `source_sketches/current_rotor_before_verification.SLDPRT`, a separate working copy. Feature dialogs were cancelled. This records verified construction details and explicitly identifies relationships still requiring reconstruction; it is not a complete dump of every native sketch relation.
 
 ## Construction order and evidence
@@ -7,7 +19,7 @@ Date: 2 November 2026. Native feature inspection was performed on `source_sketch
 | Stage | Existing construction | Consequence for a generator |
 |---|---|---|
 | Shaft reference | Boss-Extrude1 precedes the helix and profiles. Earlier analytic extraction establishes the main 30 mm outside diameter and 410 mm blade-height reference. | Keep a stable shaft axis and datum planes; avoid references that depend on changing face numbering. |
-| Helical guide | Helix/Spiral1: diameter 250 mm, height 410 mm, constant pitch 1200 mm, start angle 15 degrees, clockwise and reverse direction enabled, taper off. These settings were recorded in the preceding native inspection. | Guide radius is 125 mm, not the blade's outer envelope radius. Preserve the measured handedness and coordinate convention. |
+| Helical guide | Helix/Spiral1: diameter 255 mm, height 410 mm, constant pitch 1200 mm, start angle 15 degrees, clockwise and reverse direction enabled, taper off. Diameter was rechecked directly after finding the old transcription error. | Guide radius is 127.5 mm, not the blade's outer envelope radius. Preserve the measured handedness and coordinate convention. |
 | Auxiliary Plane1 | Native Edit Feature shows a first reference `Edge<1>` with Perpendicular, a second reference `Point<1>` with Coincident; Set origin on curve is unchecked. | This is a curve-normal construction plane, but it is NOT the support of any of the three Loft2 profiles checked below. Do not infer profile orientation from its presence in the tree. Exact edge/point identity and any other dependants remain unaudited. |
 | Middle Plane2 | Native Edit Feature shows `Face<1>`, a 205 mm offset, Flip offset checked, Flip normal unchecked. | For a midpoint-based replacement construction, use a datum at H/2. This is a proposed robust relationship; the current UI displays a number, not a verified equation linking it to height. |
 | Additional sketches | Sketch8 and underdefined Sketch10 appear before Loft2. Neither appears in its profile or guide selection lists. | Their complete dependency roles have not been established. Do not delete them on the assumption they are unused. |
@@ -32,7 +44,7 @@ Numerical checks of the exported profile joins found maximum endpoint separation
 
 ### Guide, profile reference and envelope are different
 
-The guide radius is 125 mm. The measured rotating blade envelope is approximately 137.95373 mm. A profile midpoint or sharp corner must not be placed at radius 125 merely because that is the helix radius. The specific intersection between the guide and each contour, including its native Pierce/Coincident relation, has not yet been fully decoded. The loft's displayed connector points provide visual evidence of correspondence but not a complete numerical connector specification.
+The corrected guide radius is 127.5 mm. The measured rotating blade envelope is approximately 137.95373 mm. The shared sharp corner lies on the guide at the three source profiles; do not place the profile midpoint there. The original native Pierce/Coincident relation record and complete numerical loft connector specification have not been decoded.
 
 ### The actual profile frame is recoverable
 

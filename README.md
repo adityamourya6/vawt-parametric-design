@@ -2,6 +2,10 @@
 
 The original helical CAD blade can now be reproduced mathematically with `python reproduce_blade.py`. See [the helical blade deliverables and verification](output/mathematical_blade/README.md). This is separate from the straight NACA generator described below.
 
+Stage 1 of the new helical generator reconstructs that baseline from section samples with `python build_helical_baseline.py build`. See [the section-based reconstruction and its limits](output/section_reconstruction_baseline/README.md). Low-dimensional design controls are not implemented yet.
+
+Three-profile placement rules are now available through `python profile_placement.py`; see [anchor recovery and twist examples](output/profile_placement/README.md). This controls the section curves, not a complete blade solid. Reinspection corrected the helix diameter to 255 mm (radius 127.5 mm).
+
 Parameter-driven reconstruction of the published three-blade Raciti Castelli H-Darrieus wind turbine. The first milestone is a repeatable SolidWorks blade-geometry build from a parameter file. Shaft, hub, and struts are listed in the parameter specification but are not yet generated.
 
 ## Quick start

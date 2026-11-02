@@ -4,7 +4,7 @@ Every successful project step is committed and pushed to `origin`. Failed experi
 
 GitHub repository: https://github.com/adityamourya6/vawt-parametric-design (private).
 
-Setup status: the remote repository is created, but the initial local commit and push are pending because the agent session cannot write `.git/index.lock` or `.git/config`. To complete setup from a local terminal outside that restricted session, run:
+Initial setup completed: the user pushed commit `d9b5ae41164bd6491513c07b00fff82cb289fce7` and tag `blade-math-baseline-v1`, with remote verification. The agent session still needs permission to write `.git` and access GitHub for subsequent checkpoints. The setup/checkpoint helper can also run from a local terminal outside that restricted session:
 
 ```powershell
 python tools/finish_git_setup.py
@@ -12,7 +12,15 @@ python tools/finish_git_setup.py
 
 This rechecks the mathematical blade, commits the prepared project files, creates the milestone tag, pushes main and the tag, and verifies the remote commit matches local HEAD. Git may request normal sign-in. Future agent commit/push operations also require write access to the project's `.git` directory.
 
-The initial milestone tag will be `blade-math-baseline-v1` once setup completes.
+To checkpoint the completed section-reconstruction step, including its validation:
+
+```powershell
+python tools/finish_git_setup.py --message "Add verified section-based blade reconstruction" --tag section-reconstruction-v1
+```
+
+The helper reruns both available blade reconstruction checks before committing. Existing tags are preserved; they are never moved.
+
+The initial milestone tag is `blade-math-baseline-v1`.
 
 Inspect history:
 

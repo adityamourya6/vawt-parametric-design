@@ -1,0 +1,180 @@
+' Read-only native CAD inspection. Writes only the audit text file below.
+' Does not modify, rebuild, save or close the CAD document.
+Dim swApp As Object
+Dim model As Object
+Dim auditFile As Integer
+
+Sub main()
+    Set swApp = Application.SldWorks
+    Set model = swApp.ActiveDoc
+    If model Is Nothing Then Exit Sub
+    auditFile = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\reports\helical_baseline\source_sketches\native_profile_api_audit.txt" For Output As #auditFile
+    Print #auditFile, "MODEL|" & model.GetTitle
+    Print #auditFile, "PATH|" & model.GetPathName
+    DumpSelection
+    DumpFeatureOrder
+    DumpSketch "Sketch4"
+    DumpSketch "Sketch7"
+    DumpSketch "Sketch9"
+    Print #auditFile, "DONE"
+    Close #auditFile
+End Sub
+
+Sub DumpFeatureOrder()
+    On Error Resume Next
+    Dim f As Object
+    Set f = model.FirstFeature
+    Do While Not f Is Nothing
+        Print #auditFile, "FEATURE_ORDER|" & f.Name & "|" & f.GetTypeName2
+        Set f = f.GetNextFeature
+    Loop
+    Err.Clear
+End Sub
+
+Sub DumpDimension(display As Object)
+    On Error Resume Next
+    Dim dimension As Object
+    Dim annotation As Object
+    Dim attached As Variant
+    Dim ent As Object
+    Dim point As Object
+    Dim i As Long
+    Set dimension = display.GetDimension2(0)
+    Print #auditFile, "DIMENSION|" & dimension.FullName & "|" & Str(dimension.SystemValue) & "|" & Str(dimension.GetType)
+    Set annotation = display.GetAnnotation
+    attached = annotation.GetAttachedEntities3
+    Print #auditFile, "DIM_ATTACHMENT_STATUS|" & Str(Err.Number) & "|" & Err.Description
+    Err.Clear
+    If IsArray(attached) Then
+        For i = LBound(attached) To UBound(attached)
+            Set ent = attached(i)
+            Print #auditFile, "DIM_ENTITY|" & Str(i) & "|" & TypeName(ent)
+            Print #auditFile, "DIM_POINT|" & Str(ent.X) & "|" & Str(ent.Y) & "|" & Str(ent.Z)
+            Err.Clear
+            Print #auditFile, "DIM_SEGMENT_TYPE|" & Str(ent.GetType)
+            Set point = ent.GetStartPoint2
+            Print #auditFile, "DIM_SEGMENT_START|" & Str(point.X) & "|" & Str(point.Y) & "|" & Str(point.Z)
+            Set point = ent.GetEndPoint2
+            Print #auditFile, "DIM_SEGMENT_END|" & Str(point.X) & "|" & Str(point.Y) & "|" & Str(point.Z)
+            Err.Clear
+        Next i
+    End If
+End Sub
+
+Sub DumpSplineData(cv As Object)
+    On Error Resume Next
+    Dim data As Object
+    Dim array As Variant
+    Dim i As Long
+    Set data = cv.GetBCurveParams5(False, False, True, False)
+    Print #auditFile, "BSPLINE_META|" & Str(data.Dimension) & "|" & Str(data.Order) & "|" & Str(data.ControlPointsCount) & "|" & Str(data.KnotPointsCount)
+    array = data.GetControlPoints
+    If IsArray(array) Then
+        For i = LBound(array) To UBound(array)
+            Print #auditFile, "BSPLINE_CP|" & Str(i) & "|" & Str(array(i))
+        Next i
+    End If
+    Print #auditFile, "BSPLINE_CP_STATUS|" & Str(Err.Number) & "|" & Err.Description
+    Err.Clear
+    array = data.GetKnotPoints
+    If IsArray(array) Then
+        For i = LBound(array) To UBound(array)
+            Print #auditFile, "BSPLINE_KNOT|" & Str(i) & "|" & Str(array(i))
+        Next i
+    End If
+    Print #auditFile, "BSPLINE_KNOT_STATUS|" & Str(Err.Number) & "|" & Err.Description
+    Err.Clear
+End Sub
+
+Sub DumpSelection()
+    On Error Resume Next
+    Dim display As Object
+    Dim dimension As Object
+    Dim annotation As Object
+    Dim ent As Object
+    Dim attached As Variant
+    Dim types As Variant
+    Dim i As Long
+    Set display = model.SelectionManager.GetSelectedObject6(1, -1)
+    Print #auditFile, "SELECTED|" & TypeName(display)
+    Set dimension = display.GetDimension2(0)
+    Print #auditFile, "DIMENSION|" & dimension.FullName & "|" & Str(dimension.SystemValue) & "|" & Str(dimension.GetType)
+    Set annotation = display.GetAnnotation
+    attached = annotation.GetAttachedEntities3
+    types = annotation.GetAttachedEntityTypes
+    Print #auditFile, "ATTACHMENT_ERROR|" & Str(Err.Number) & "|" & Err.Description
+    Err.Clear
+    If IsArray(attached) Then
+        For i = LBound(attached) To UBound(attached)
+            Set ent = attached(i)
+            Print #auditFile, "ATTACHED|" & Str(i) & "|" & TypeName(ent)
+            Print #auditFile, "ATTACHED_POINT|" & Str(ent.X) & "|" & Str(ent.Y) & "|" & Str(ent.Z)
+            Print #auditFile, "ATTACHED_ERROR|" & Str(Err.Number) & "|" & Err.Description
+            Err.Clear
+        Next i
+    End If
+End Sub
+
+Sub DumpSketch(sketchName As String)
+    On Error Resume Next
+    Dim feature As Object
+    Dim sketch As Object
+    Dim seg As Object
+    Dim cv As Object
+    Dim pt As Object
+    Dim segs As Variant
+    Dim transform As Variant
+    Dim xyz As Variant
+    Dim splinePoints As Variant
+    Dim i As Long
+    Dim j As Long
+    Dim lo As Double
+    Dim hi As Double
+    Dim closed As Boolean
+    Dim periodic As Boolean
+    Dim display As Object
+    Dim dimCount As Long
+    Set feature = model.FeatureByName(sketchName)
+    Set sketch = feature.GetSpecificFeature2
+    Print #auditFile, "SKETCH|" & sketchName
+    Set display = feature.GetFirstDisplayDimension
+    dimCount = 0
+    Do While Not display Is Nothing And dimCount < 20
+        DumpDimension display
+        Set display = feature.GetNextDisplayDimension(display)
+        dimCount = dimCount + 1
+    Loop
+    transform = sketch.ModelToSketchTransform.ArrayData
+    If IsArray(transform) Then
+        For i = LBound(transform) To UBound(transform)
+            Print #auditFile, "TRANSFORM|" & Str(i) & "|" & Str(transform(i))
+        Next i
+    End If
+    segs = sketch.GetSketchSegments
+    If IsArray(segs) Then
+        For i = LBound(segs) To UBound(segs)
+            Set seg = segs(i)
+            Print #auditFile, "SEGMENT|" & Str(i) & "|" & Str(seg.GetType) & "|" & Str(seg.ConstructionGeometry)
+            Set cv = seg.GetCurve
+            cv.GetEndParams lo, hi, closed, periodic
+            Print #auditFile, "CURVE_RANGE|" & Str(lo) & "|" & Str(hi)
+            For j = 0 To 200
+                xyz = cv.Evaluate2(lo + (hi - lo) * j / 200, 0)
+                If IsArray(xyz) Then Print #auditFile, "CURVE_POINT|" & Str(j) & "|" & Str(xyz(0)) & "|" & Str(xyz(1)) & "|" & Str(xyz(2))
+            Next j
+            If seg.GetType = 3 Then
+                DumpSplineData cv
+                splinePoints = seg.GetPoints2
+                If IsArray(splinePoints) Then
+                    For j = LBound(splinePoints) To UBound(splinePoints)
+                        Set pt = splinePoints(j)
+                        Print #auditFile, "SPLINE_FIT_POINT|" & Str(j) & "|" & Str(pt.X) & "|" & Str(pt.Y) & "|" & Str(pt.Z)
+                    Next j
+                End If
+            End If
+            Print #auditFile, "SEGMENT_ERROR|" & Str(Err.Number) & "|" & Err.Description
+            Err.Clear
+        Next i
+    End If
+End Sub

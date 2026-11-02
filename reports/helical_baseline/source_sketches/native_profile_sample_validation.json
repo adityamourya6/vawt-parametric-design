@@ -1,0 +1,25 @@
+{
+  "units": "mm",
+  "method": "201 native API samples per segment; nearest distances to 100001 samples per exported curve",
+  "profiles": {
+    "Sketch4": [
+      {
+        "type": "SPLINE",
+        "native_to_iges_sampled_max_mm": 6.376924342907715e-05,
+        "native_to_dxf_sampled_max_mm": 0.4101531396053543
+      }
+    ],
+    "Sketch9": [
+      {
+        "type": "SPLINE",
+        "native_to_iges_sampled_max_mm": 6.554656522397891e-05,
+        "native_to_dxf_sampled_max_mm": 0.26053746438133174
+      }
+    ]
+  },
+  "limits": [
+    "Middle profile is not an end cap and is excluded from this boundary check.",
+    "This verifies sampled native curves; it does not decode dimension references or loft connector constraints.",
+    "No CAD document is modified."
+  ]
+}

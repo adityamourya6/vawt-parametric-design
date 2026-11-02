@@ -1,0 +1,68 @@
+{
+  "stage": "Section-based baseline reconstruction",
+  "checks_pass": true,
+  "input_path": "designs\\helical_blade_baseline.json",
+  "input_sha256": "10b033c07123102001cec914eaaed06628358590f4d8acc369a87f567cdd6ee4",
+  "reference_sha256": "6591f3fafd718ae97eb673623f1d3a5562ad1b279eeeb670f5bb1bdf55ad089c",
+  "reconstruction": {
+    "101": {
+      "section_count": 13,
+      "samples_per_section": 135,
+      "u_basis_condition_number": 3.880932331534096,
+      "v_basis_condition_number": 3.587942518943051,
+      "input_sample_residual_mm": 1.2058310082691391e-13
+    },
+    "63": {
+      "section_count": 13,
+      "samples_per_section": 37,
+      "u_basis_condition_number": 3.4203850166517182,
+      "v_basis_condition_number": 3.587942518943051,
+      "input_sample_residual_mm": 1.180442248897588e-13
+    }
+  },
+  "holdout_surface_checks": {
+    "101": {
+      "holdout_grid_points": 1927,
+      "max_error_mm": 2.967366749169528e-13,
+      "rms_error_mm": 6.856499427156145e-14
+    },
+    "63": {
+      "holdout_grid_points": 1927,
+      "max_error_mm": 3.06440862414772e-13,
+      "rms_error_mm": 7.468083756175442e-14
+    }
+  },
+  "max_surface_error_mm": 3.06440862414772e-13,
+  "maximum_allowed_baseline_error_mm": 1e-07,
+  "regenerated_iges_max_sample_error_mm": 2.8565673812473154e-13,
+  "mesh": {
+    "vertices": 80400,
+    "triangles": 160796,
+    "all_edges_have_two_faces": true,
+    "consistent_edge_orientation": true,
+    "euler_characteristic": 2,
+    "minimum_triangle_area_mm2": 5.268699761362683e-05,
+    "area_mm2": 87028.15487837003,
+    "volume_mm3": 399157.6746222575,
+    "bounds_mm": [
+      [
+        -133.23146268709746,
+        0.0,
+        -39.39966678300001
+      ],
+      [
+        114.8341252737145,
+        410.00000000000017,
+        132.0916031742586
+      ]
+    ],
+    "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+  },
+  "relative_mesh_volume_difference_from_baseline": 2.056149915335093e-14,
+  "limitations": [
+    "Uses 13 derived sections and the original spline basis to preserve native interpolation; does not recreate the native three-sketch loft algorithm.",
+    "Helix settings describe source construction; changing those metadata fields does not regenerate geometry in this stage.",
+    "Native CAD solid import/sewing, native volume comparison and rigorous global surface-deviation checks remain unperformed.",
+    "Not yet an optimiser-ready low-dimensional generator."
+  ]
+}
