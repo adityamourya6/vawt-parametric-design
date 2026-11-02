@@ -1,0 +1,1 @@
+These primary references document the aerodynamic models, Morris screening and Bayesian algorithms. Parameter ranges, sampling counts, operating scenarios and stopping thresholds are our proposed study choices. The conclusions remain the main discussion slide during questions.

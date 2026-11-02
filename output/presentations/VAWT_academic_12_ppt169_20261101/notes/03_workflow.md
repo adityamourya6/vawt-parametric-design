@@ -1,0 +1,1 @@
+The baseline assembly is available, while the helical generator and automated pipeline remain to be developed. We first resolve CAD contacts and clearances. Every candidate then passes geometry checks and performance evaluation. Bayesian search proposes new inputs using the growing dataset. Only the shortlisted geometries reach the final CFD comparison.

@@ -1,0 +1,30 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Temporary work, CAD lock files and editor state
+/tmp/
+# Rebuildable intermediate slide render directories
+output/presentations/**/svg_final/
+~$*
+*.sldbak
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+
+# CAD reference data, reports and successful output artifacts are intentionally tracked.

@@ -1,0 +1,1 @@
+Our research question is whether changing a helical rotor can increase aerodynamic energy while reducing torque fluctuation within an allowed envelope. Interacting geometric inputs make exhaustive CFD expensive. We therefore propose inexpensive evaluation, Bayesian search and targeted CFD. This is a proposal; no performance results are claimed.

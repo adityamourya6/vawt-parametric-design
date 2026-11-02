@@ -1,0 +1,1 @@
+We will sample sections in the blade’s local frames and fit cubic B-splines for radius, chord and angles along normalized height. Six inputs modify shape and blade count while height and outer radius stay fixed. We rebuild blades and supporting interfaces, regenerate the baseline, and compare profiles, dimensions, surface distances and part contacts before accepting any variants.

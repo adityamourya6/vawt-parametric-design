@@ -1,0 +1,315 @@
+
+=== 2026-11-01T23:30:14.553Z NOTE id=6d11dc509b0e ===
+Project initialized: profile=default; canvas=ppt169; path=C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101
+
+=== 2026-11-01T23:32:48.172Z PYTHON run=c264b59f894a ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\analyze_images.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\images"]
+stdout:
+  [REPORT] Image analysis CSV: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\analysis\image_analysis.csv
+=== 2026-11-01T23:32:48.247Z END run=c264b59f894a elapsed_ms=63 output_lines=14 retained=1 omitted=13 ===
+
+=== 2026-11-01T23:37:26.191Z PYTHON run=49c45c04ce8b ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\project_manager.py", "validate", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101"]
+stdout:
+  [WARN]
+  [OK] Project structure is valid, with warnings.
+=== 2026-11-01T23:37:27.513Z END run=49c45c04ce8b elapsed_ms=1312 output_lines=5 retained=2 omitted=3 ===
+
+=== 2026-11-01T23:37:37.261Z PYTHON run=ecf4ab167e44 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\text_measure.py", "calibrate", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--outline"]
+=== 2026-11-01T23:37:37.813Z END run=ecf4ab167e44 elapsed_ms=562 output_lines=19 retained=0 omitted=19 ===
+
+=== 2026-11-01T23:41:35.612Z PYTHON run=9027116a153b ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\stamp_native_fallbacks.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--write"]
+=== 2026-11-01T23:41:35.694Z END run=9027116a153b elapsed_ms=77 output_lines=6 retained=0 omitted=6 ===
+
+=== 2026-11-01T23:41:39.735Z PYTHON run=11d4b8207e65 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [ERROR] 01_research_question.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <svg> invalid imported crop wrapper: nested crop <svg> preserveAspectRatio must be exactly "none"
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (7 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): opening-argument:text-anchor None -> 'start'; text[7]:text-anchor 'start' -> None; text[8]:text-anchor 'start' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 02_design_inputs.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=56, y=604; text='7 continuous + 1 dis…') exceeds <g id="encoding-relationships"> data-pptx-bounds on the vertical axis: content (56.0, 580.2)-(886.7, 613.8), container (56.0, 586.0)-(1224.0, 662.0), overflow horizontal 0.0%, vertical 7.6% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (34 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] <text> (x=370, y=182.1; text='Proposed pilotrange') exceeds <g id="design-inputs"> data-pptx-bounds on the vertical axis: content (370.0, 160.0)-(563.8, 227.2), container (56.0, 169.0)-(1224.0, 565.0), overflow horizontal 0.0%, vertical 2.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] data-pptx-replace-with marker design-inputs: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'Proposed pilotrange' (blocks --native-charts-and-tables export)
+  [WARN] 03_workflow.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (15 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [WARN] 04_aerodynamic_models.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (18 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] <text> (x=56, y=604; text='Mean models screen; …') exceeds <g id="evaluator-boundary"> data-pptx-bounds on the vertical axis: content (56.0, 578.5)-(937.1, 614.5), container (56.0, 580.0)-(1224.0, 664.0), overflow horizontal 0.0%, vertical 1.8% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 3 (60%)
+    [ERROR] With errors: 2 (40%)
+  Provenance categories:
+    blocking: 2          hard findings; gate also requires exit 0
+    introduced: 9        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 99 | images: 1 | icons: 0
+    Geometry: SVG elements 110 | native presets 0 | page-frame elements 5 | marker uses 10
+  [OK] spec_lock anchor comparison: no additional contextual colors/fonts or out-of-band font sizes
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_early_report.json
+=== 2026-11-01T23:41:42.742Z END run=11d4b8207e65 elapsed_ms=3000 output_lines=52 retained=30 omitted=22 ===
+
+=== 2026-11-01T23:42:36.139Z PYTHON run=8155a38ba831 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\stamp_native_fallbacks.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--write"]
+=== 2026-11-01T23:42:36.222Z END run=8155a38ba831 elapsed_ms=93 output_lines=6 retained=0 omitted=6 ===
+
+=== 2026-11-01T23:42:41.122Z PYTHON run=b7113f1b6578 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [ERROR] 01_research_question.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <svg> invalid imported crop wrapper: nested crop <image> must use x="0", y="0", width="1", height="1", and preserveAspectRatio="none"; got width='1024', height='768'
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (7 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): opening-argument:text-anchor None -> 'start'; text[7]:text-anchor 'start' -> None; text[8]:text-anchor 'start' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [WARN] 02_design_inputs.svg - Passed (with warnings)
+     viewBox: 0 0 1280 720
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (34 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [WARN] 03_workflow.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (15 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [WARN] 04_aerodynamic_models.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (18 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 4 (80%)
+    [ERROR] With errors: 1 (20%)
+  Provenance categories:
+    blocking: 1          hard findings; gate also requires exit 0
+    introduced: 5        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 99 | images: 1 | icons: 0
+    Geometry: SVG elements 110 | native presets 0 | page-frame elements 5 | marker uses 10
+  [OK] spec_lock anchor comparison: no additional contextual colors/fonts or out-of-band font sizes
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_early_report.json
+=== 2026-11-01T23:42:44.121Z END run=b7113f1b6578 elapsed_ms=3000 output_lines=47 retained=26 omitted=21 ===
+
+=== 2026-11-01T23:43:00.821Z PYTHON run=53386e94fd5d ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [WARN] 01_research_question.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (7 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): opening-argument:text-anchor None -> 'start'; text[7]:text-anchor 'start' -> None; text[8]:text-anchor 'start' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [WARN] 02_design_inputs.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (34 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): page-title:font-weight None -> 'bold'; page-title:text-anchor None -> 'start'; text[7]:font-weight 'bold' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 5 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 5        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 99 | images: 1 | icons: 0
+    Geometry: SVG elements 110 | native presets 0 | page-frame elements 5 | marker uses 10
+  [OK] spec_lock anchor comparison: no additional contextual colors/fonts or out-of-band font sizes
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_early_report.json
+=== 2026-11-01T23:43:03.627Z END run=53386e94fd5d elapsed_ms=2812 output_lines=44 retained=19 omitted=25 ===
+
+=== 2026-11-01T23:43:24.923Z PYTHON run=e3792284c512 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\compact_svg_styles.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--inplace"]
+=== 2026-11-01T23:43:25.037Z END run=e3792284c512 elapsed_ms=110 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-11-01T23:43:29.390Z PYTHON run=dd32bc8f2717 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\stamp_native_fallbacks.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--write"]
+=== 2026-11-01T23:43:29.590Z END run=dd32bc8f2717 elapsed_ms=187 output_lines=13 retained=0 omitted=13 ===
+
+=== 2026-11-01T23:43:33.558Z PYTHON run=309d1a7bc6e5 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [OK] 01_research_question.svg - Passed
+  [WARN] 06_bayesian_components.svg - Passed (with warnings)
+     [WARN] <text> (x=70, y=193.1; text='Algorithm / componen…') exceeds <g id="optimizer-responsibilities"> data-pptx-bounds on the vertical axis: content (70.0, 171.0)-(218.5, 238.2), container (56.0, 178.0)-(1224.0, 594.0), overflow horizontal 0.0%, vertical 1.7% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+  [ERROR] 08_cfd_cases.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <g id="cfd-outputs"> data-pptx-bounds overlaps <g id="cfd-total"> data-pptx-bounds by 484.0px x 56.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [WARN] <text> (x=56, y=118; text='Ten CFD cases compar…') exceeds <g id="page-title"> data-pptx-bounds on the horizontal axis: content (56.0, 82.3)-(1225.0, 132.7), container (56.0, 35.0)-(1224.0, 148.0), overflow horizontal 0.1%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈27.2 px per Latin char at 42px incl. headroom; ≈42 chars fit in 1168 px
+  [OK] 09_performance_metrics.svg - Passed
+     viewBox: 0 0 1280 720
+  [OK] 10_data_budget.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 10 (83%)
+    [WARN] With warnings: 1 (8%)
+    [ERROR] With errors: 1 (8%)
+  Provenance categories:
+    blocking: 1          hard findings; gate also requires exit 0
+    introduced: 2        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 242 | images: 1 | icons: 0
+    Geometry: SVG elements 227 | native presets 0 | page-frame elements 12 | marker uses 16
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_report.json
+=== 2026-11-01T23:43:36.873Z END run=309d1a7bc6e5 elapsed_ms=3313 output_lines=58 retained=24 omitted=34 ===
+
+=== 2026-11-01T23:44:06.232Z PYTHON run=832020a70e12 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\compact_svg_styles.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--inplace"]
+=== 2026-11-01T23:44:06.289Z END run=832020a70e12 elapsed_ms=62 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-11-01T23:44:10.802Z PYTHON run=887e9f5b63b3 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\stamp_native_fallbacks.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--write"]
+=== 2026-11-01T23:44:10.856Z END run=887e9f5b63b3 elapsed_ms=47 output_lines=13 retained=0 omitted=13 ===
+
+=== 2026-11-01T23:44:14.437Z PYTHON run=8d14855b9e89 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [OK] 01_research_question.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 12 (100%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 0        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 242 | images: 1 | icons: 0
+    Geometry: SVG elements 227 | native presets 0 | page-frame elements 12 | marker uses 16
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_report.json
+=== 2026-11-01T23:44:17.625Z END run=8d14855b9e89 elapsed_ms=3187 output_lines=47 retained=15 omitted=32 ===
+
+=== 2026-11-01T23:46:11.029Z PYTHON run=edea95bc5762 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\total_md_split.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 12/12 file(s)
+  [Done] Notes splitting complete
+=== 2026-11-01T23:46:11.058Z END run=edea95bc5762 elapsed_ms=30 output_lines=21 retained=3 omitted=18 ===
+
+=== 2026-11-01T23:46:15.295Z PYTHON run=74740809706f ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\finalize_svg.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101"]
+stdout:
+  [OK] Done!
+=== 2026-11-01T23:46:16.292Z END run=74740809706f elapsed_ms=1000 output_lines=12 retained=1 omitted=11 ===
+
+=== 2026-11-01T23:46:21.145Z PYTHON run=dccd937c6718 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--native-charts-and-tables", "--no-animations"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\exports\VAWT_academic_12_20261101_184623_native_charts_tables.pptx
+    [POSTFLIGHT] status=passed quality_gate=passed slides=12 warning_categories=0
+    [PPTX] C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\exports\VAWT_academic_12_20261101_184623_native_charts_tables.pptx
+    [REPORT] C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\VAWT_academic_12_20261101_184623_native_charts_tables.report.json
+=== 2026-11-01T23:46:25.793Z END run=dccd937c6718 elapsed_ms=4640 output_lines=55 retained=5 omitted=50 ===
+
+=== 2026-11-01T23:51:40.325Z PYTHON run=dec38208ab6c ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\compact_svg_styles.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--inplace"]
+=== 2026-11-01T23:51:40.392Z END run=dec38208ab6c elapsed_ms=78 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-11-01T23:51:46.537Z PYTHON run=ddcaee1ff24a ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [OK] 01_research_question.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 12 (100%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 0        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 243 | images: 1 | icons: 0
+    Geometry: SVG elements 227 | native presets 0 | page-frame elements 12 | marker uses 16
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_report.json
+=== 2026-11-01T23:51:49.742Z END run=ddcaee1ff24a elapsed_ms=3203 output_lines=47 retained=15 omitted=32 ===
+
+=== 2026-11-01T23:51:59.067Z PYTHON run=703f3468b503 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\finalize_svg.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101"]
+stdout:
+  [OK] Done!
+=== 2026-11-01T23:52:00.151Z END run=703f3468b503 elapsed_ms=1078 output_lines=12 retained=1 omitted=11 ===
+
+=== 2026-11-01T23:52:04.650Z PYTHON run=fc2d7319973c ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--native-charts-and-tables", "--no-animations"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\exports\VAWT_academic_12_20261101_185207_native_charts_tables.pptx
+    [POSTFLIGHT] status=passed quality_gate=passed slides=12 warning_categories=0
+    [PPTX] C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\exports\VAWT_academic_12_20261101_185207_native_charts_tables.pptx
+    [REPORT] C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\VAWT_academic_12_20261101_185207_native_charts_tables.report.json
+=== 2026-11-01T23:52:09.022Z END run=fc2d7319973c elapsed_ms=4375 output_lines=53 retained=5 omitted=48 ===
+
+=== 2026-11-01T23:53:22.553Z PYTHON run=ff307efa8672 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\compact_svg_styles.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101\\svg_output", "--inplace"]
+=== 2026-11-01T23:53:22.600Z END run=ff307efa8672 elapsed_ms=47 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-11-01T23:53:26.320Z PYTHON run=eea5e57a8636 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [OK] 01_research_question.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 12 (100%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 0        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 243 | images: 1 | icons: 0
+    Geometry: SVG elements 227 | native presets 0 | page-frame elements 12 | marker uses 16
+  [REPORT] JSON quality report exported: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\svg_quality_report.json
+=== 2026-11-01T23:53:29.576Z END run=eea5e57a8636 elapsed_ms=3250 output_lines=47 retained=15 omitted=32 ===
+
+=== 2026-11-01T23:53:35.071Z PYTHON run=cf83e1896337 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\finalize_svg.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101"]
+stdout:
+  [OK] Done!
+=== 2026-11-01T23:53:36.152Z END run=cf83e1896337 elapsed_ms=1078 output_lines=12 retained=1 omitted=11 ===
+
+=== 2026-11-01T23:53:40.797Z PYTHON run=09626ff3a1f4 ===
+cwd: C:\Projects\vertical axis windmill cad generator
+argv: ["C:\\Users\\adity\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "C:\\Users\\adity\\.codex\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "C:\\Projects\\vertical axis windmill cad generator\\output\\presentations\\VAWT_academic_12_ppt169_20261101", "--native-charts-and-tables", "--no-animations"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\exports\VAWT_academic_12_20261101_185343_native_charts_tables.pptx
+    [POSTFLIGHT] status=passed quality_gate=passed slides=12 warning_categories=0
+    [PPTX] C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\exports\VAWT_academic_12_20261101_185343_native_charts_tables.pptx
+    [REPORT] C:\Projects\vertical axis windmill cad generator\output\presentations\VAWT_academic_12_ppt169_20261101\validation\VAWT_academic_12_20261101_185343_native_charts_tables.report.json
+=== 2026-11-01T23:53:44.879Z END run=09626ff3a1f4 elapsed_ms=4078 output_lines=53 retained=5 omitted=48 ===

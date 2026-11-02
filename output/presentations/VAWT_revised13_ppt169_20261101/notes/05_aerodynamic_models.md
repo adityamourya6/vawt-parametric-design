@@ -1,0 +1,1 @@
+The aerodynamic methods have distinct jobs. Double multiple streamtube and actuator-cylinder models provide inexpensive mean-performance estimates. An unsteady lifting-line free-vortex-wake model provides changing torque and ripple. Evaluator identity is retained, and the helical setup must pass benchmark and capability checks.

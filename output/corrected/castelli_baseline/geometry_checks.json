@@ -1,0 +1,46 @@
+{
+  "profile_representation": "single spline with flat trailing-edge closure",
+  "profile_checks": [
+    {
+      "blade": 1,
+      "sample_count": 1001,
+      "max_sampled_ordinate_error_mm": 0.00019976529434242996,
+      "tolerance_mm": 0.005
+    },
+    {
+      "blade": 2,
+      "sample_count": 1001,
+      "max_sampled_ordinate_error_mm": 0.00019976529489088013,
+      "tolerance_mm": 0.005
+    },
+    {
+      "blade": 3,
+      "sample_count": 1001,
+      "max_sampled_ordinate_error_mm": 0.00019976529255638642,
+      "tolerance_mm": 0.005
+    }
+  ],
+  "body_checks": [
+    {
+      "name": "Blade_02",
+      "volume_m3": 0.0015424952254431837,
+      "expected_volume_m3": 0.0015424948649476078,
+      "relative_volume_error": 2.3370941715228355e-07,
+      "face_count": 4
+    },
+    {
+      "name": "Blade_03",
+      "volume_m3": 0.00154249522733662,
+      "expected_volume_m3": 0.0015424948649476078,
+      "relative_volume_error": 2.349369325749251e-07,
+      "face_count": 4
+    },
+    {
+      "name": "Blade_01",
+      "volume_m3": 0.0015424952272821441,
+      "expected_volume_m3": 0.0015424948649476078,
+      "relative_volume_error": 2.3490161593642256e-07,
+      "face_count": 4
+    }
+  ]
+}

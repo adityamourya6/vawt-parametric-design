@@ -1,0 +1,114 @@
+{
+  "boundary_surface_consistency": [
+    {
+      "surface_id": 63,
+      "boundary_points_checked": 13,
+      "max_boundary_to_surface_error_mm": 8.694730471844878e-05
+    },
+    {
+      "surface_id": 101,
+      "boundary_points_checked": 13,
+      "max_boundary_to_surface_error_mm": 0.0005852200824477132
+    },
+    {
+      "surface_id": 751,
+      "boundary_points_checked": 13,
+      "max_boundary_to_surface_error_mm": 8.694740046688911e-05
+    },
+    {
+      "surface_id": 789,
+      "boundary_points_checked": 13,
+      "max_boundary_to_surface_error_mm": 0.0005852202332014077
+    },
+    {
+      "surface_id": 887,
+      "boundary_points_checked": 13,
+      "max_boundary_to_surface_error_mm": 8.694738744815717e-05
+    },
+    {
+      "surface_id": 925,
+      "boundary_points_checked": 13,
+      "max_boundary_to_surface_error_mm": 0.000585220185032105
+    }
+  ],
+  "max_error_mm": 0.0005852202332014077,
+  "blade_copy_symmetry": [
+    {
+      "reference_surface": 63,
+      "copy_surface": 751,
+      "rotation_in_XZ_deg": 120,
+      "max_point_error_mm": 8.325190076298468e-10
+    },
+    {
+      "reference_surface": 101,
+      "copy_surface": 789,
+      "rotation_in_XZ_deg": 120,
+      "max_point_error_mm": 8.325190076298468e-10
+    },
+    {
+      "reference_surface": 63,
+      "copy_surface": 887,
+      "rotation_in_XZ_deg": -120,
+      "max_point_error_mm": 9.57575883656652e-10
+    },
+    {
+      "reference_surface": 101,
+      "copy_surface": 925,
+      "rotation_in_XZ_deg": -120,
+      "max_point_error_mm": 7.895697125397217e-10
+    }
+  ],
+  "checks_pass": true,
+  "envelope_optimization": [
+    {
+      "surface_id": 63,
+      "max_radius_mm": 137.9537299236175,
+      "at_uv": [
+        0.6313370456211249,
+        0.7679293623829836
+      ]
+    },
+    {
+      "surface_id": 101,
+      "max_radius_mm": 132.15044994457114,
+      "at_uv": [
+        0.499565477388317,
+        0.4796202515925767
+      ]
+    },
+    {
+      "surface_id": 751,
+      "max_radius_mm": 137.95372992371696,
+      "at_uv": [
+        0.6313370458461468,
+        0.7679293750160038
+      ]
+    },
+    {
+      "surface_id": 789,
+      "max_radius_mm": 132.15044994444133,
+      "at_uv": [
+        0.499565477388317,
+        0.47962025656531637
+      ]
+    },
+    {
+      "surface_id": 887,
+      "max_radius_mm": 137.95372992365964,
+      "at_uv": [
+        0.6313370548737254,
+        0.7679293654898687
+      ]
+    },
+    {
+      "surface_id": 925,
+      "max_radius_mm": 132.15044994453808,
+      "at_uv": [
+        0.499565477388317,
+        0.47962025759741655
+      ]
+    }
+  ],
+  "rotating_envelope_radius_mm": 137.95372992371696,
+  "note": "Numerical consistency checks against independent IGES boundary curves; not an independent physical measurement or proof of kernel-equivalence."
+}
