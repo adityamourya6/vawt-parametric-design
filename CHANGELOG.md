@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-04 - Native three-profile construction verified
+
+- Added a native COM reconstruction runner, bypassing the failing SWB spline dispatch.
+- Created and saved three fresh sketches with two arcs and one native cubic B-spline each.
+- Compared 303 native spline evaluations with recovered inputs: maximum sampled difference 6.21e-14 mm; datum-plane residuals zero.
+- Inspected the native sketch tree and curves; save reported zero errors/warnings. Loft and solid validation remain outstanding.
+
 ## 2026-11-04 - Native loft spline failure isolated
 
 - Opened the exact reference part read only without saving it.
