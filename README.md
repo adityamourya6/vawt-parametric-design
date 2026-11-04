@@ -1,5 +1,7 @@
 # Vertical Axis Windmill CAD Generator
 
+The helical blade has now also been rebuilt as a fresh native SolidWorks guided loft from three recovered profiles. [Run14 verification](output/native_loft_reconstruction/run14/VERIFICATION.md) documents one solid with zero reported body faults and a sampled maximum surface difference of approximately 1e-9 mm against the preserved fresh-CAD export. Create a new baseline run with `python tools/run_native_loft.py --build-loft run15` while SolidWorks is running, then compare it with `python tools/compare_native_loft.py run15`. Use a new run name each time. Optimiser-ready parameter changes and support reconstruction remain outstanding.
+
 The original helical CAD blade can now be reproduced mathematically with `python reproduce_blade.py`. See [the helical blade deliverables and verification](output/mathematical_blade/README.md). This is separate from the straight NACA generator described below.
 
 Stage 1 of the new helical generator reconstructs that baseline from section samples with `python build_helical_baseline.py build`. See [the section-based reconstruction and its limits](output/section_reconstruction_baseline/README.md). Low-dimensional design controls are not implemented yet.

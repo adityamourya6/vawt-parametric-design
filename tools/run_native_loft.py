@@ -18,7 +18,7 @@ def get0(obj, name):
     return value() if callable(value) and not hasattr(value, '_oleobj_') else value
 
 
-def build_profiles(app, run):
+def build_profiles(app, run, build_loft=False):
     """Create exact native arcs/B-splines in a fresh part; never edit the source."""
     out = ROOT / 'output/native_loft_reconstruction' / run
     out.mkdir(parents=True, exist_ok=False)
@@ -108,16 +108,87 @@ def build_profiles(app, run):
             manager.InsertSketch(True)
             doc.FeatureByPositionReverse(0).Name = f'Profile_{name}'
             record('PROFILE_VERIFIED', checks[-1])
-        stage = 'save_profiles'
+        loft_checks = None
+        if build_loft:
+            stage = 'guide_circle'
+            select('TopDatum')
+            manager.InsertSketch(True)
+            if manager.CreateCircleByRadius(0., 0., 0., .1275) is None:
+                raise RuntimeError('Guide circle creation failed')
+            manager.InsertSketch(True)
+            doc.FeatureByPositionReverse(0).Name = 'GuideCircle'
+            select('GuideCircle', 'SKETCH')
+            stage = 'helix'
+            doc.InsertHelix(True, True, False, False, 2, .410, 1.2, 410/1200, 0., float(np.radians(15)))
+            helix = doc.FeatureByName('Helix/Spiral1')
+            if helix is None:
+                raise RuntimeError('Helix creation failed')
+            definition = get0(helix, 'GetDefinition')
+            record('HELIX', {key: get0(definition, key) for key in ['Height', 'Pitch', 'Revolution', 'StartingAngle', 'Clockwise', 'ReverseDirection']})
+            stage = 'guide_anchor_validation'
+            edge = get0(get0(helix, 'GetSpecificFeature2'), 'GetSegments')[0]
+            guide = get0(edge, 'GetCurve')
+            lo = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
+            hi = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
+            closed = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
+            periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
+            guide.GetEndParams(lo, hi, closed, periodic)
+            actual_guide = np.array([guide.Evaluate2(float(t), 0)[:3] for t in np.linspace(lo.value, hi.value, 3)]) * 1000.
+            expected_guide = np.array([place([[0., 0.]], s, BASELINE)[0] for s in [1., .5, 0.]])
+            guide_error = float(np.linalg.norm(actual_guide - expected_guide, axis=1).max())
+            record('GUIDE_POINTS_MM', actual_guide.tolist())
+            record('GUIDE_ANCHOR_MAX_ERROR_MM', guide_error)
+            if guide_error > 1e-5:
+                raise RuntimeError('Guide does not pass recovered sharp anchors')
+            stage = 'loft_selection'
+            doc.ClearSelection2(True)
+            for profile in reversed(profiles):
+                s = profile['height_fraction']
+                anchor = place([[0., 0.]], s, BASELINE)[0] / 1000.
+                if not doc.Extension.SelectByID2(f'Profile_{profile["name"]}', 'SKETCH', *anchor.tolist(), True, 1, null, 0):
+                    raise RuntimeError('Loft profile selection failed')
+            if not doc.Extension.SelectByID2('Helix/Spiral1', 'REFERENCECURVES', 0., 0., 0., True, 2, null, 0):
+                raise RuntimeError('Guide selection failed')
+            stage = 'create_loft'
+            loft = doc.FeatureManager.InsertProtrusionBlend2(False, True, False, 1, 0, 0, 1., 1., True, True, False, 0., 0., 0, False, False, True, 0)
+            if loft is None:
+                raise RuntimeError('Guided loft failed')
+            loft.Name = 'ReconstructedBlade'
+            stage = 'loft_connectors'
+            picks = get0(loft, 'GetDefinition').PickPoints
+            summary = json.loads((ROOT / 'reports/helical_baseline/native_anomaly_summary.json').read_text())
+            connector_errors = []
+            for chain in summary['native_loft_connectors']:
+                actual = np.array([get0(win32.Dispatch(point), 'ArrayData') for point in picks[chain['chain_index']]]) * 1000.
+                error = float(np.linalg.norm(actual - np.array(chain['world_points_mm']), axis=1).max())
+                connector_errors.append(error)
+                record('CONNECTOR_MAX_ERROR_MM', f'{chain["landmark"]}|{error}')
+                if error > 1e-5:
+                    raise RuntimeError('Loft connectors differ from reference')
+            stage = 'solid_validation'
+            rebuild = doc.ForceRebuild3(False)
+            bodies = doc.GetBodies2(0, False) or []
+            if len(bodies) != 1:
+                raise RuntimeError(f'Expected one solid, got {len(bodies)}')
+            fault_count = get0(bodies[0], 'Check3').Count
+            if fault_count:
+                raise RuntimeError(f'Native body faults: {fault_count}')
+            loft_checks = {'rebuild_result': rebuild, 'body_count': len(bodies), 'fault_count': fault_count, 'volume_m3': bodies[0].GetMassProperties(1.)[3], 'box_m': list(get0(bodies[0], 'GetBodyBox')), 'connector_max_errors_mm': connector_errors}
+            record('SOLID', loft_checks)
+        stage = 'save_result'
         doc.ClearSelection2(True)
         get0(doc, 'ViewZoomtofit2')
         errors = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
         warnings = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
-        if not doc.Extension.SaveAs(str(out / 'reconstructed_profiles.SLDPRT'), 0, 1, null, errors, warnings):
-            raise RuntimeError(f'Save failed: {errors.value}, {warnings.value}')
+        stem = 'reconstructed_blade' if build_loft else 'reconstructed_profiles'
+        for extension in (['SLDPRT', 'igs'] if build_loft else ['SLDPRT']):
+            if not doc.Extension.SaveAs(str(out / f'{stem}.{extension}'), 0, 1, null, errors, warnings):
+                raise RuntimeError(f'Save failed: {errors.value}, {warnings.value}')
         report = {'status': 'profiles_verified', 'checks': checks, 'scope': 'Three native sketches only; loft, solid, CFD and physical validation outstanding', 'save_errors': errors.value, 'save_warnings': warnings.value}
+        if build_loft:
+            report.update(status='native_solid_created', solid=loft_checks, scope='Native solid and connectors checked; blade surface comparison, CFD and physical validation outstanding')
         (out / 'validation.json').write_text(json.dumps(report, indent=2))
-        record('DONE', 'profiles_verified')
+        record('DONE', report['status'])
     except Exception as exc:
         record('FAILED', f'{stage}|{exc}')
         raise
@@ -130,9 +201,26 @@ def main():
     parser.add_argument('--probe', action='store_true')
     parser.add_argument('--run')
     parser.add_argument('--build-profiles')
+    parser.add_argument('--build-loft')
+    parser.add_argument('--inspect-active', action='store_true')
     args = parser.parse_args()
     app = win32.GetActiveObject('SldWorks.Application')
-    if args.probe:
+    if args.inspect_active:
+        doc = app.ActiveDoc
+        print('active_document', get0(doc, 'GetTitle'))
+        helix = doc.FeatureByName('Helix/Spiral1')
+        refcurve = get0(helix, 'GetSpecificFeature2')
+        segments = get0(refcurve, 'GetSegments')
+        print('guide_segments', len(segments))
+        for edge in segments:
+            native = get0(edge, 'GetCurve')
+            lo = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
+            hi = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
+            closed = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
+            periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
+            native.GetEndParams(lo, hi, closed, periodic)
+            print('guide_points_mm', [list(np.array(native.Evaluate2(float(t), 0)[:3])*1000.) for t in np.linspace(lo.value, hi.value, 3)])
+    elif args.probe:
         model = app.ActiveDoc
         manager = model.SketchManager
         data = manager.CreateSplineParamData
@@ -144,6 +232,8 @@ def main():
             for name in names:
                 print(name, obj._oleobj_.GetIDsOfNames(name))
         print('active_document', model.GetTitle)
+    elif args.build_loft and args.build_loft.isalnum():
+        build_profiles(app, args.build_loft, build_loft=True)
     elif args.build_profiles and args.build_profiles.isalnum():
         build_profiles(app, args.build_profiles)
     elif args.run and args.run.isalnum():

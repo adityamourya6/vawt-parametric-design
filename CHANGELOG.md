@@ -1,5 +1,14 @@
 # Project checkpoints
 
+## 2026-11-04 - Native guided loft baseline reproduced
+
+- Corrected native helix direction and phase using evaluated guide points; the guide meets all three recovered sharp anchors within 6.61e-13 mm.
+- Created a fresh three-profile guided loft and checked all nine connector landmarks (maximum error 2.28e-10 mm).
+- Rebuilt one native solid with zero reported body faults; saved SLDPRT and IGES under run14 and visually inspected the feature tree/body.
+- Compared 21,594 corresponding side-surface samples against the preserved fresh-CAD export: maximum difference 1.0e-9 mm, RMS 1.65e-10 mm. Sampled trim boundaries also pass the 1e-6 mm tolerance.
+- Checked closed oriented meshes at two resolutions. At 401 points per patch direction the volume difference is -2.31e-7 mm3; this is a mesh-to-mesh comparison, not an independent native-kernel volume comparison.
+- Preserved the tracked reference CAD unchanged. No global Hausdorff bound, CFD, physical validation or parameter-variation feasibility is claimed. Milestone: native-loft-baseline-v1.
+
 ## 2026-11-04 - Native three-profile construction verified
 
 - Added a native COM reconstruction runner, bypassing the failing SWB spline dispatch.
