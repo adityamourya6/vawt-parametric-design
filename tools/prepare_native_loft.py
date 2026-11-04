@@ -37,6 +37,7 @@ def main():
            'Dim cp() As Double, knots() As Double, pts(8) As Double, pointData(2) As Double',
            'Dim i As Long, j As Long, f As Integer, errors As Long, warnings As Long',
            'Dim ok As Boolean, coords As Variant, chains(2) As Variant, chain(2) As Object',
+           'Dim stage As String',
            'Set app = Application.SldWorks',
            f'Open "{out / "build.log"}" For Output As #1', 'f = 1',
            r'Set doc = app.NewDocument("C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2024\templates\Part.PRTDOT", 0, 0, 0)',
@@ -83,8 +84,14 @@ def main():
             for j in range(3):add(f'cp({i*3+j}) = vals({j})')
         add(f'ReDim knots({len(sp["knots"])-1})')
         for i,x in enumerate(sp['knots']):add(f'knots({i}) = {num(x)}')
+        add(f'stage = "{name}|CreateSplineParamData"')
+        add('Print #f, "BEGIN|" & stage')
         add('Set sd = sm.CreateSplineParamData')
-        for prop,val in [('Dimension',3),('Order',4),('ControlPointsCount',len(world))]:add(f'sd.{prop} = {val}')
+        for prop,val in [('Dimension',3),('Order',4),('ControlPointsCount',len(world))]:
+            add(f'stage = "{name}|Set{prop}"')
+            add('Print #f, "BEGIN|" & stage')
+            add(f'sd.{prop} = {val}')
+            add('Print #f, "OK|" & stage')
         add('sd.Periodic = False');add('coords = cp');add('ok = sd.SetControlPoints(coords)');add('If Not ok Then Err.Raise 1006, , "Spline control data rejected"')
         add('coords = knots');add('ok = sd.SetKnotPoints(coords)');add('If Not ok Then Err.Raise 1007, , "Spline knot data rejected"')
         add('created = sm.CreateSplinesByEqnParams2(sd)');add('If Not IsArray(created) Then Err.Raise 1008, , "Spline creation failed"')
@@ -155,7 +162,17 @@ def main():
         elif line=='vals = mp.ArrayData' and expanded and expanded[-1].startswith('coords(2) = pointData'):
             expanded.append('vals = coords')
         else: expanded.append(line)
-    macro.write_text('\r\n'.join(expanded)+'\r\n',encoding='ascii')
+    # Record the last attempted spline operation even if SWB rejects a setter.
+    instrumented=[]
+    for line in expanded:
+        for token,label in [('sd.Periodic =', 'SetPeriodic'), ('ok = sd.SetControlPoints', 'SetControlPoints'), ('ok = sd.SetKnotPoints', 'SetKnotPoints'), ('created = sm.CreateSplinesByEqnParams2', 'CreateSplinesByEqnParams2')]:
+            if line.startswith(token):
+                instrumented.extend([f'stage = "{label}"', 'Print #f, "BEGIN|" & stage'])
+                break
+        if line.startswith('Print #1, "FAILED|"'):
+            line += ' & "|STAGE|" & stage'
+        instrumented.append(line)
+    macro.write_text('\r\n'.join(instrumented)+'\r\n',encoding='ascii')
     (out/'inputs.json').write_text(json.dumps({'settings':BASELINE,'profile_inputs':inputs,'loft_connectors':summary['native_loft_connectors'],'scope':'Fresh sketches and guided native loft; no source solid/surface copied'},indent=2))
     print(macro)
 

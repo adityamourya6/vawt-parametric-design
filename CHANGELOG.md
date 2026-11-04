@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-04 - Native loft spline failure isolated
+
+- Opened the exact reference part read only without saving it.
+- Added spline operation logging and failure-stage reporting to the separate-part macro generator.
+- Generated and ran run08: spline data setters pass, but CreateSplinesByEqnParams2 raises error 438.
+- Preserved diagnostic inputs, macro and log. Python compilation and generation passed; no loft or solid validation is claimed.
+
 ## 2026-11-02 â€” Dependent three-profile placement rules
 
 - Corrected the guide diameter transcription from 250 to 255 mm after direct native UI reinspection and independent sharp-corner checks. Updated metadata and regenerated reconstruction inputs/outputs without changing blade surface coefficients.
