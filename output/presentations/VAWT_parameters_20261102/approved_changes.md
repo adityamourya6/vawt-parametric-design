@@ -1,0 +1,1 @@
+Approved by user: retain 13 slides and design; update six inputs, maximum envelope, equations, names and dependent metrics. Slides 5, 8, 11–13 retained. No narration or animation changes. Thickness deformation and native loft remain planned validation.

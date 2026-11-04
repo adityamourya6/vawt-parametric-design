@@ -1,0 +1,1 @@
+Each candidate starts as parameter values. We generate its CAD geometry, check its validity and envelope, evaluate aerodynamic performance, and store the results. The Bayesian optimiser then proposes new candidates from the accumulated evidence.

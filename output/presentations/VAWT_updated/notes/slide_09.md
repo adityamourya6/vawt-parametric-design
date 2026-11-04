@@ -1,0 +1,1 @@
+We reserve ten CFD cases: the baseline and four finalists, each at four and eight metres per second. Comparisons use matched wind and tip-speed ratio, with rotational speed calculated for each rotor’s swept radius.

@@ -1,0 +1,1 @@
+Height remains 410 millimetres. The six variables control guide radius, total twist, twist distribution, chord scale, thickness ratio and blade count. Guide radius differs from the outer limit: the entire blade surface must fit inside it.

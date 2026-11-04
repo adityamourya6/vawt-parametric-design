@@ -1,0 +1,712 @@
+Sub main()
+On Error GoTo Failed
+Dim app As Object, doc As Object, sm As Object, sk As Object, ft As Object
+Dim seg As Object, sd As Object, math As Object, mp As Object, tr As Object
+Dim loft As Object, ld As Object, fault As Object, bd As Object
+Dim vals As Variant, created As Variant, bodies As Variant, props As Variant
+Dim cp() As Double, knots() As Double, pts(8) As Double, pointData(2) As Double
+Dim i As Long, j As Long, f As Integer, errors As Long, warnings As Long
+Dim ok As Boolean, coords As Variant, chains(2) As Variant, chain(2) As Object
+Set app = Application.SldWorks
+Open "C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\run06\build.log" For Output As #1
+f = 1
+Set doc = app.NewDocument("C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2024\templates\Part.PRTDOT", 0, 0, 0)
+If doc Is Nothing Then Err.Raise 1001, , "New part failed"
+Set sm = doc.SketchManager
+Set math = app.GetMathUtility
+Print #f, "NEW_PART|" & doc.GetTitle
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("Top Plane", "PLANE", 0, 0, 0, False, 0, Nothing, 0)
+Set ft = doc.FeatureManager.InsertRefPlane(8, 0.205, 0, 0, 0, 0)
+If ft Is Nothing Then Err.Raise 1002, , "Datum plane failed"
+ft.Name = "MidDatum"
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("Top Plane", "PLANE", 0, 0, 0, False, 0, Nothing, 0)
+Set ft = doc.FeatureManager.InsertRefPlane(8, 0.41, 0, 0, 0, 0)
+If ft Is Nothing Then Err.Raise 1002, , "Datum plane failed"
+ft.Name = "TopDatum"
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("TopDatum", "PLANE", 0, 0, 0, False, 0, Nothing, 0)
+If Not ok Then Err.Raise 1003, , "Profile plane selection failed"
+sm.InsertSketch True
+Set sk = sm.ActiveSketch
+Set tr = sk.ModelToSketchTransform
+vals = tr.ArrayData
+For i = 0 To 15: Print #f, "TRANSFORM|" & Str(i) & "|" & Str(vals(i)): Next i
+pointData(0) = 0#
+pointData(1) = 0.40999999999999998
+pointData(2) = 0#
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+Print #f, "PLANE_RESIDUAL|Sketch4|" & Str(vals(2))
+If Abs(vals(2)) > 0.00000001 Then Err.Raise 1004, , "Datum plane sign mismatch"
+sm.AddToDB = True
+pointData(0) = 0.03299942825055957
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.12315554285185897
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(0) = vals(0)
+pts(1) = vals(1)
+pts(2) = vals(2)
+pointData(0) = 0.099401676168332495
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.063332270574695801
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(3) = vals(0)
+pts(4) = vals(1)
+pts(5) = vals(2)
+pointData(0) = 0.070202369995828171
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.097685818475341579
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(6) = vals(0)
+pts(7) = vals(1)
+pts(8) = vals(2)
+Set seg = sm.Create3PointArc(pts(0),pts(1),pts(2),pts(3),pts(4),pts(5),pts(6),pts(7),pts(8))
+If seg Is Nothing Then Err.Raise 1005, , "Arc creation failed"
+pointData(0) = 0.032999428250583211
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.12315554285185344
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(0) = vals(0)
+pts(1) = vals(1)
+pts(2) = vals(2)
+pointData(0) = 0.11416558634716364
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.067905496207540814
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(3) = vals(0)
+pts(4) = vals(1)
+pts(5) = vals(2)
+pointData(0) = 0.080830250874284082
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.10617795852051674
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(6) = vals(0)
+pts(7) = vals(1)
+pts(8) = vals(2)
+Set seg = sm.Create3PointArc(pts(0),pts(1),pts(2),pts(3),pts(4),pts(5),pts(6),pts(7),pts(8))
+If seg Is Nothing Then Err.Raise 1005, , "Arc creation failed"
+ReDim cp(14)
+pointData(0) = 0.11416558634722986
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.067905496207494198
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(0) = vals(0)
+cp(1) = vals(1)
+cp(2) = vals(2)
+pointData(0) = 0.11670569812109385
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.062778367372099589
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(3) = vals(0)
+cp(4) = vals(1)
+cp(5) = vals(2)
+pointData(0) = 0.10732367633474683
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.056932385908485698
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(6) = vals(0)
+cp(7) = vals(1)
+cp(8) = vals(2)
+pointData(0) = 0.10114411653475788
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.060622629427954891
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(9) = vals(0)
+cp(10) = vals(1)
+cp(11) = vals(2)
+pointData(0) = 0.099401676168239528
+pointData(1) = 0.40999999999999998
+pointData(2) = 0.063332270574856797
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(12) = vals(0)
+cp(13) = vals(1)
+cp(14) = vals(2)
+ReDim knots(8)
+knots(0) = 0
+knots(1) = 0
+knots(2) = 0
+knots(3) = 0
+knots(4) = 0.55510097100588296
+knots(5) = 1
+knots(6) = 1
+knots(7) = 1
+knots(8) = 1
+Set sd = sm.CreateSplineParamData
+sd.Dimension = 3
+sd.Order = 4
+sd.ControlPointsCount = 5
+sd.KnotPointsCount = 9
+sd.Periodic = False
+coords = cp
+ok = sd.SetControlPoints(coords)
+If Not ok Then Err.Raise 1006, , "Spline control data rejected"
+coords = knots
+ok = sd.SetKnotPoints(coords)
+If Not ok Then Err.Raise 1007, , "Spline knot data rejected"
+created = sm.CreateSplinesByEqnParams2(sd)
+If Not IsArray(created) Then Err.Raise 1008, , "Spline creation failed"
+sm.AddToDB = False
+Set ft = sk.GetFeature
+ft.Name = "Profile_Sketch4"
+sm.InsertSketch True
+Print #f, "PROFILE_CREATED|Sketch4"
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("MidDatum", "PLANE", 0, 0, 0, False, 0, Nothing, 0)
+If Not ok Then Err.Raise 1003, , "Profile plane selection failed"
+sm.InsertSketch True
+Set sk = sm.ActiveSketch
+Set tr = sk.ModelToSketchTransform
+vals = tr.ArrayData
+For i = 0 To 15: Print #f, "TRANSFORM|" & Str(i) & "|" & Str(vals(i)): Next i
+pointData(0) = 0#
+pointData(1) = 0.20499999999999999
+pointData(2) = 0#
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+Print #f, "PLANE_RESIDUAL|Sketch7|" & Str(vals(2))
+If Abs(vals(2)) > 0.00000001 Then Err.Raise 1004, , "Datum plane sign mismatch"
+sm.AddToDB = True
+pointData(0) = -0.092485232304130943
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.087765208400960637
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(0) = vals(0)
+pts(1) = vals(1)
+pts(2) = vals(2)
+pointData(0) = -0.010809846271682083
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.11985882507323424
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(3) = vals(0)
+pts(4) = vals(1)
+pts(5) = vals(2)
+pointData(0) = -0.053754081140475279
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.10917297747763947
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(6) = vals(0)
+pts(7) = vals(1)
+pts(8) = vals(2)
+Set seg = sm.Create3PointArc(pts(0),pts(1),pts(2),pts(3),pts(4),pts(5),pts(6),pts(7),pts(8))
+If seg Is Nothing Then Err.Raise 1005, , "Arc creation failed"
+pointData(0) = -0.092485232304002379
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.087765208400946607
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(0) = vals(0)
+pts(1) = vals(1)
+pts(2) = vals(2)
+pointData(0) = -0.03525089912609234
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.12928021546547058
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(3) = vals(0)
+pts(4) = vals(1)
+pts(5) = vals(2)
+pointData(0) = -0.067659661487620371
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.11374996518613747
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(6) = vals(0)
+pts(7) = vals(1)
+pts(8) = vals(2)
+Set seg = sm.Create3PointArc(pts(0),pts(1),pts(2),pts(3),pts(4),pts(5),pts(6),pts(7),pts(8))
+If seg Is Nothing Then Err.Raise 1005, , "Arc creation failed"
+ReDim cp(17)
+pointData(0) = -0.010809846271687028
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.11985882507321975
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(0) = vals(0)
+cp(1) = vals(1)
+cp(2) = vals(2)
+pointData(0) = 0.0016122994227711017
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.12127293033935475
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(3) = vals(0)
+cp(4) = vals(1)
+cp(5) = vals(2)
+pointData(0) = -0.0041255137284415969
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.12898869089462978
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(6) = vals(0)
+cp(7) = vals(1)
+cp(8) = vals(2)
+pointData(0) = -0.003277649788851548
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.12976329090770775
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(9) = vals(0)
+cp(10) = vals(1)
+cp(11) = vals(2)
+pointData(0) = -0.021447598873578316
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.1330439680479118
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(12) = vals(0)
+cp(13) = vals(1)
+cp(14) = vals(2)
+pointData(0) = -0.03525089912615622
+pointData(1) = 0.20499999999999999
+pointData(2) = 0.12928021546550575
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(15) = vals(0)
+cp(16) = vals(1)
+cp(17) = vals(2)
+ReDim knots(9)
+knots(0) = 0
+knots(1) = 0
+knots(2) = 0
+knots(3) = 0
+knots(4) = 0.45485469247562599
+knots(5) = 0.55485469247562602
+knots(6) = 1
+knots(7) = 1
+knots(8) = 1
+knots(9) = 1
+Set sd = sm.CreateSplineParamData
+sd.Dimension = 3
+sd.Order = 4
+sd.ControlPointsCount = 6
+sd.KnotPointsCount = 10
+sd.Periodic = False
+coords = cp
+ok = sd.SetControlPoints(coords)
+If Not ok Then Err.Raise 1006, , "Spline control data rejected"
+coords = knots
+ok = sd.SetKnotPoints(coords)
+If Not ok Then Err.Raise 1007, , "Spline knot data rejected"
+created = sm.CreateSplinesByEqnParams2(sd)
+If Not IsArray(created) Then Err.Raise 1008, , "Spline creation failed"
+sm.AddToDB = False
+Set ft = sk.GetFeature
+ft.Name = "Profile_Sketch7"
+sm.InsertSketch True
+Print #f, "PROFILE_CREATED|Sketch7"
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("Top Plane", "PLANE", 0, 0, 0, False, 0, Nothing, 0)
+If Not ok Then Err.Raise 1003, , "Profile plane selection failed"
+sm.InsertSketch True
+Set sk = sm.ActiveSketch
+Set tr = sk.ModelToSketchTransform
+vals = tr.ArrayData
+For i = 0 To 15: Print #f, "TRANSFORM|" & Str(i) & "|" & Str(vals(i)): Next i
+pointData(0) = 0#
+pointData(1) = 0
+pointData(2) = 0#
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+Print #f, "PLANE_RESIDUAL|Sketch9|" & Str(vals(2))
+If Abs(vals(2)) > 0.00000001 Then Err.Raise 1004, , "Datum plane sign mismatch"
+sm.AddToDB = True
+pointData(0) = -0.12125970582762138
+pointData(1) = 0
+pointData(2) = -0.039399666782749691
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(0) = vals(0)
+pts(1) = vals(1)
+pts(2) = vals(2)
+pointData(0) = -0.10484847346042181
+pointData(1) = 0
+pointData(2) = 0.051037841340888283
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(3) = vals(0)
+pts(4) = vals(1)
+pts(5) = vals(2)
+pointData(0) = -0.11928218298101734
+pointData(1) = 0
+pointData(2) = 0.0069492675447430374
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(6) = vals(0)
+pts(7) = vals(1)
+pts(8) = vals(2)
+Set seg = sm.Create3PointArc(pts(0),pts(1),pts(2),pts(3),pts(4),pts(5),pts(6),pts(7),pts(8))
+If seg Is Nothing Then Err.Raise 1005, , "Arc creation failed"
+pointData(0) = -0.12125970582764274
+pointData(1) = 0
+pointData(2) = -0.039399666782861859
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(0) = vals(0)
+pts(1) = vals(1)
+pts(2) = vals(2)
+pointData(0) = -0.11732875672220618
+pointData(1) = 0
+pointData(2) = 0.061686915504079891
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(3) = vals(0)
+pts(4) = vals(1)
+pts(5) = vals(2)
+pointData(0) = -0.1330196549524979
+pointData(1) = 0
+pointData(2) = 0.011677364256710589
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+pts(6) = vals(0)
+pts(7) = vals(1)
+pts(8) = vals(2)
+Set seg = sm.Create3PointArc(pts(0),pts(1),pts(2),pts(3),pts(4),pts(5),pts(6),pts(7),pts(8))
+If seg Is Nothing Then Err.Raise 1005, , "Arc creation failed"
+ReDim cp(14)
+pointData(0) = -0.10484847346041212
+pointData(1) = 0
+pointData(2) = 0.051037841340961364
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(0) = vals(0)
+cp(1) = vals(1)
+cp(2) = vals(2)
+pointData(0) = -0.10372377677980014
+pointData(1) = 0
+pointData(2) = 0.053346924608070674
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(3) = vals(0)
+cp(4) = vals(1)
+cp(5) = vals(2)
+pointData(0) = -0.10385696470507412
+pointData(1) = 0
+pointData(2) = 0.059386130515837174
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(6) = vals(0)
+cp(7) = vals(1)
+cp(8) = vals(2)
+pointData(0) = -0.11478956356752613
+pointData(1) = 0
+pointData(2) = 0.065655448674634381
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(9) = vals(0)
+cp(10) = vals(1)
+cp(11) = vals(2)
+pointData(0) = -0.11732875672225415
+pointData(1) = 0
+pointData(2) = 0.061686915504020882
+vals = tr.ArrayData
+coords = Array(0#, 0#, 0#)
+coords(0) = pointData(0)*vals(0) + pointData(1)*vals(3) + pointData(2)*vals(6) + vals(9)
+coords(1) = pointData(0)*vals(1) + pointData(1)*vals(4) + pointData(2)*vals(7) + vals(10)
+coords(2) = pointData(0)*vals(2) + pointData(1)*vals(5) + pointData(2)*vals(8) + vals(11)
+vals = coords
+cp(12) = vals(0)
+cp(13) = vals(1)
+cp(14) = vals(2)
+ReDim knots(8)
+knots(0) = 0
+knots(1) = 0
+knots(2) = 0
+knots(3) = 0
+knots(4) = 0.31928377567298399
+knots(5) = 1
+knots(6) = 1
+knots(7) = 1
+knots(8) = 1
+Set sd = sm.CreateSplineParamData
+sd.Dimension = 3
+sd.Order = 4
+sd.ControlPointsCount = 5
+sd.KnotPointsCount = 9
+sd.Periodic = False
+coords = cp
+ok = sd.SetControlPoints(coords)
+If Not ok Then Err.Raise 1006, , "Spline control data rejected"
+coords = knots
+ok = sd.SetKnotPoints(coords)
+If Not ok Then Err.Raise 1007, , "Spline knot data rejected"
+created = sm.CreateSplinesByEqnParams2(sd)
+If Not IsArray(created) Then Err.Raise 1008, , "Spline creation failed"
+sm.AddToDB = False
+Set ft = sk.GetFeature
+ft.Name = "Profile_Sketch9"
+sm.InsertSketch True
+Print #f, "PROFILE_CREATED|Sketch9"
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("TopDatum", "PLANE", 0, 0, 0, False, 0, Nothing, 0)
+sm.InsertSketch True
+Set sk = sm.ActiveSketch
+Set seg = sm.CreateCircleByRadius(0, 0, 0, 0.1275)
+Set ft = sk.GetFeature
+ft.Name = "GuideCircle"
+sm.InsertSketch True
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("GuideCircle", "SKETCH", 0, 0, 0, False, 0, Nothing, 0)
+doc.InsertHelix False, True, False, False, 2, 0.41, 1.2, 0.34166666666666667, 0, 4.9741883681838388
+Set ft = doc.FeatureByName("Helix/Spiral1")
+If ft Is Nothing Then Err.Raise 1009, , "Helix creation failed"
+Print #f, "HELIX_CREATED"
+doc.ClearSelection2 True
+ok = doc.Extension.SelectByID2("Profile_Sketch4", "SKETCH", 0.032999428250571394, 0.40999999999999998, 0.12315554285185622, True, 1, Nothing, 0)
+If Not ok Then Err.Raise 1010, , "Loft profile selection failed"
+ok = doc.Extension.SelectByID2("Profile_Sketch7", "SKETCH", -0.092485232304066675, 0.20499999999999999, 0.087765208400953629, True, 1, Nothing, 0)
+If Not ok Then Err.Raise 1010, , "Loft profile selection failed"
+ok = doc.Extension.SelectByID2("Profile_Sketch9", "SKETCH", -0.12125970582763208, 0, -0.039399666782805778, True, 1, Nothing, 0)
+If Not ok Then Err.Raise 1010, , "Loft profile selection failed"
+ok = doc.Extension.SelectByID2("Helix/Spiral1", "REFERENCECURVES", 0, 0, 0, True, 2, Nothing, 0)
+If Not ok Then Err.Raise 1011, , "Guide selection failed"
+Set loft = doc.FeatureManager.InsertProtrusionBlend2(False, True, False, 1, 0, 0, 1, 1, True, True, False, 0, 0, 0, False, False, True, 0)
+If loft Is Nothing Then Err.Raise 1012, , "Guided solid loft failed"
+loft.Name = "ReconstructedBlade"
+Set ld = loft.GetDefinition
+coords = ld.PickPoints
+created = coords(0)
+Set mp = created(0)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|0|0|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (0.032999428250571498)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0.40999999999999998)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.123155542851856)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+Set mp = created(1)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|0|1|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (-0.0924852323040668)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0.20499999999999999)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.087765208400953504)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+Set mp = created(2)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|0|2|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (-0.121259705827632)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (-0.039399666782806403)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+created = coords(1)
+Set mp = created(0)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|1|0|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (0.099401676168171693)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0.40999999999999998)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.063332270574856006)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+Set mp = created(1)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|1|1|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (-0.0108098462717183)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0.20499999999999999)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.119858825073172)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+Set mp = created(2)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|1|2|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (-0.10484847346038501)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.051037841341001498)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+created = coords(2)
+Set mp = created(0)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|2|0|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (0.11416558634716201)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0.40999999999999998)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.067905496207493393)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+Set mp = created(1)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|2|1|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (-0.0352508991261875)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0.20499999999999999)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.12928021546545801)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+Set mp = created(2)
+vals = mp.ArrayData
+Print #f, "CONNECTOR|2|2|" & Str(vals(0)) & "|" & Str(vals(1)) & "|" & Str(vals(2))
+If Abs(vals(0) - (-0.11732875672222701)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(1) - (0)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+If Abs(vals(2) - (0.061686915504061003)) > 0.00000001 Then Err.Raise 1013, , "Loft connector differs from native reference"
+ok = doc.ForceRebuild3(False)
+Print #f, "REBUILD|" & Str(ok)
+bodies = doc.GetBodies2(0, False)
+If Not IsArray(bodies) Then Err.Raise 1014, , "No solid body"
+Print #f, "BODY_COUNT|" & Str(UBound(bodies)+1)
+If UBound(bodies) <> 0 Then Err.Raise 1015, , "Expected one blade solid"
+Set bd = bodies(0)
+Set fault = bd.Check3
+Print #f, "FAULT_COUNT|" & Str(fault.Count)
+If fault.Count <> 0 Then Err.Raise 1016, , "Body faults reported"
+props = bd.GetMassProperties(1)
+Print #f, "VOLUME_M3|" & Str(props(3))
+doc.ClearSelection2 True
+doc.ViewZoomtofit2
+ok = doc.Extension.SaveAs("C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\run06\reconstructed_blade.SLDPRT", 0, 1, Nothing, errors, warnings)
+Print #f, "SAVE_SLDPRT|" & Str(ok) & "|" & Str(errors) & "|" & Str(warnings)
+If Not ok Then Err.Raise 1017, , "Save/export failed"
+ok = doc.Extension.SaveAs("C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\run06\reconstructed_blade.igs", 0, 1, Nothing, errors, warnings)
+Print #f, "SAVE_igs|" & Str(ok) & "|" & Str(errors) & "|" & Str(warnings)
+If Not ok Then Err.Raise 1017, , "Save/export failed"
+Print #f, "DONE"
+Close #f
+MsgBox "Separate native blade reconstructed; comparison still required."
+Exit Sub
+Failed:
+Print #1, "FAILED|" & Str(Err.Number) & "|" & Err.Description
+Close #1
+MsgBox "Reconstruction stopped: " & Err.Description
+End Sub

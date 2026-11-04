@@ -1,0 +1,75 @@
+
+[SCAN] Checking 14 round-trip output SVG page(s) for edited-text horizontal capacity (single-line width per positioned line; vertical wrapping is not modeled)...
+
+[OK] slide_01.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 5.6% (2/10 unchanged source texts)
+
+[OK] slide_02.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/25 unchanged source texts)
+
+[OK] slide_03.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/18 unchanged source texts)
+
+[OK] slide_04.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/29 unchanged source texts)
+
+[OK] slide_05.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/20 unchanged source texts)
+
+[OK] slide_06.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/20 unchanged source texts)
+
+[OK] slide_07.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/20 unchanged source texts)
+
+[OK] slide_08.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/47 unchanged source texts)
+
+[OK] slide_09.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/26 unchanged source texts)
+
+[OK] slide_10.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/21 unchanged source texts)
+
+[WARN] slide_11.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/0 unchanged source texts)
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-1">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-2">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-4">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-5">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-6">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-8">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+   [WARN] Cannot verify owning frame for edited <text id="flowchart11-9">; set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames
+
+[OK] slide_12.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/17 unchanged source texts)
+
+[OK] slide_13.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/29 unchanged source texts)
+
+[OK] slide_14.svg - Passed
+   viewBox: 0 0 1280 720 | text calibration: 0.0% (0/16 unchanged source texts)
+
+================================================================================
+[SUMMARY] Check Summary
+================================================================================
+
+Total files: 14
+  [OK] Fully passed: 13 (92%)
+  [WARN] With warnings: 1 (7%)
+  [ERROR] With errors: 0 (0%)
+
+Provenance categories:
+  blocking: 0          hard findings; gate also requires exit 0
+  introduced: 7        advisory; new or changed
+  inherited: 0         informational; prototype-identical
+  source-import: 0     informational; source-conversion loss
+
+[TIP] Common fixes:
+  1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+  2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+  3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+  4. foreignObject: Use <text> + <tspan> for manual line breaks
+  5. Font issues: use PPT-safe exported typefaces (e.g. Arial / Consolas, with the CJK face of the deck language)
+
+[REPORT] JSON quality report exported: output\presentations\VAWT_slide11_flowchart\validation\svg_quality_report.json

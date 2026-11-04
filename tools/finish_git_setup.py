@@ -47,7 +47,11 @@ def main():
         subprocess.run([sys.executable,'tools/verify_section_reconstruction.py'],cwd=ROOT,check=True)
         subprocess.run([sys.executable,'build_helical_baseline.py','build'],cwd=ROOT,check=True)
     if (ROOT/'profile_placement.py').exists():
+        if (ROOT/'reports/helical_baseline/source_sketches/native_detail.txt').exists():
+            subprocess.run([sys.executable,'tools/process_native_detail.py'],cwd=ROOT,check=True)
         subprocess.run([sys.executable,'profile_placement.py'],cwd=ROOT,check=True)
+    if (ROOT/'reports/helical_baseline/source_sketches/native_loft_pickpoints.txt').exists():
+        subprocess.run([sys.executable,'tools/summarize_native_anomalies.py'],cwd=ROOT,check=True)
     git('add','--all')
     changes=git('diff','--cached','--quiet',check=False)
     if changes.returncode==1:

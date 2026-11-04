@@ -1,0 +1,1 @@
+Compare energy and torque fluctuation with the baseline at matched wind and tip speed ratio. The fixed envelope reference area is twice the maximum radius times the maximum height. This coefficient measures power relative to the allowed footprint. Conventional power coefficient can also be recorded using each design’s actual swept area.

@@ -1,0 +1,1 @@
+The references document the evaluators, Morris screening, Bayesian search and B-spline fitting. Our ranges, sampling counts and operating scenarios are proposed choices. The conclusions slide remains the discussion reference during questions.

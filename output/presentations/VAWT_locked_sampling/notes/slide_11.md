@@ -1,0 +1,1 @@
+The initial 480 designs combine 252 Morris and 228 space-filling designs. Including additions and sealed tests gives 720 total. Full two-objective screening needs 492 unsteady designs. Finalists target energy, low ripple, a normalised compromise, or gains that survive small input changes. Robustness checks need extra evaluations.

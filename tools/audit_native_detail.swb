@@ -1,0 +1,90 @@
+' Read-only API extraction; releases loft selection access without modification.
+Sub main()
+    On Error Resume Next
+    Dim app As Object
+    Dim doc As Object
+    Dim ft As Object
+    Dim sk As Object
+    Dim sg As Object
+    Dim cv As Object
+    Dim data As Object
+    Dim pt As Object
+    Dim loft As Object
+    Dim arr As Variant
+    Dim segs As Variant
+    Dim names As Variant
+    Dim xyz As Variant
+    Dim i As Long
+    Dim j As Long
+    Dim k As Long
+    Dim f As Integer
+    Set app = Application.SldWorks
+    Set doc = app.ActiveDoc
+    f = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\reports\helical_baseline\source_sketches\native_detail.txt" For Output As #f
+    names = Array("Sketch4", "Sketch7", "Sketch9")
+    For k = 0 To 2
+        Set ft = doc.FeatureByName(names(k))
+        Set sk = ft.GetSpecificFeature2
+        Print #f, "SKETCH|" & names(k)
+        segs = sk.GetSketchSegments
+        For i = LBound(segs) To UBound(segs)
+            Set sg = segs(i)
+            Print #f, "SEGMENT|" & Str(i) & "|" & Str(sg.GetType)
+            Set pt = sg.GetStartPoint2
+            Print #f, "START|" & Str(pt.X) & "|" & Str(pt.Y) & "|" & Str(pt.Z)
+            Set pt = sg.GetEndPoint2
+            Print #f, "END|" & Str(pt.X) & "|" & Str(pt.Y) & "|" & Str(pt.Z)
+            Err.Clear
+            If sg.GetType = 3 Then
+                Set cv = sg.GetCurve
+                Set data = cv.GetBCurveParams5(False, False, True, False)
+                Print #f, "META|" & Str(data.Dimension) & "|" & Str(data.Order) & "|" & Str(data.ControlPointsCount) & "|" & Str(data.KnotPointsCount)
+                data.GetControlPoints arr
+                If IsArray(arr) Then
+                    For j = LBound(arr) To UBound(arr)
+                        Print #f, "CP|" & Str(j) & "|" & Str(arr(j))
+                    Next j
+                End If
+                Print #f, "CP_ERROR|" & Str(Err.Number) & "|" & Err.Description
+                Err.Clear
+                data.GetKnotPoints arr
+                If IsArray(arr) Then
+                    For j = LBound(arr) To UBound(arr)
+                        Print #f, "KNOT|" & Str(j) & "|" & Str(arr(j))
+                    Next j
+                End If
+                Print #f, "KNOT_ERROR|" & Str(Err.Number) & "|" & Err.Description
+                Err.Clear
+            End If
+        Next i
+    Next k
+    Set ft = doc.FeatureByName("Loft2")
+    Set loft = ft.GetDefinition
+    Print #f, "LOFT_ACCESS|" & Str(loft.AccessSelections(doc, Nothing))
+    Print #f, "LOFT_PROFILE_COUNT|" & Str(loft.GetProfileCount)
+    arr = loft.Profiles
+    If IsArray(arr) Then
+        For i = LBound(arr) To UBound(arr)
+            Set ft = arr(i)
+            Print #f, "LOFT_PROFILE|" & ft.Name
+        Next i
+    End If
+    Print #f, "LOFT_GUIDE_COUNT|" & Str(loft.GetGuideCurvesCount)
+    arr = loft.GuideCurves
+    If IsArray(arr) Then
+        For i = LBound(arr) To UBound(arr)
+            Set ft = arr(i)
+            Print #f, "LOFT_GUIDE|" & ft.Name
+        Next i
+    End If
+    For i = 1 To doc.SelectionManager.GetSelectedObjectCount2(-1)
+        Print #f, "SELECTION|" & Str(i) & "|" & Str(doc.SelectionManager.GetSelectedObjectType3(i, -1)) & "|" & Str(doc.SelectionManager.GetSelectedObjectMark(i))
+        xyz = doc.SelectionManager.GetSelectionPoint2(i, -1)
+        If IsArray(xyz) Then Print #f, "PICK|" & Str(xyz(0)) & "|" & Str(xyz(1)) & "|" & Str(xyz(2))
+    Next i
+    loft.ReleaseSelectionAccess
+    Print #f, "DONE|" & Str(Err.Number) & "|" & Err.Description
+    Close #f
+    MsgBox "Read-only native detail audit finished."
+End Sub

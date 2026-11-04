@@ -1,0 +1,1 @@
+User asked to insert the attached six-stage Bayesian flowchart on slide 11. Replace the old central flowchart with the exact supplied image, preserving readable budget and stopping criteria. Other visible slides unchanged.

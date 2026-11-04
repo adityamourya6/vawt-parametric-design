@@ -94,34 +94,34 @@
     }
   ],
   "native_sharp_edge_to_ideal_helix_max_sample_error_mm": 0.006908450948229538,
-  "source_dxf_to_finished_loft_section_screen": [
+  "source_profiles_to_finished_loft_section_screen": [
     {
       "profile": "Sketch9",
       "source_points_checked": 1503,
-      "max_source_point_to_sampled_native_section_mm": 0.2606239657044527,
-      "rms_source_point_to_sampled_native_section_mm": 0.09320469320311735
+      "max_source_point_to_sampled_native_section_mm": 0.00632912822705569,
+      "rms_source_point_to_sampled_native_section_mm": 0.0029891925991353515
     },
     {
       "profile": "Sketch7",
       "source_points_checked": 1503,
-      "max_source_point_to_sampled_native_section_mm": 0.22488497852984446,
-      "rms_source_point_to_sampled_native_section_mm": 0.07530827675431086
+      "max_source_point_to_sampled_native_section_mm": 0.01141941181248769,
+      "rms_source_point_to_sampled_native_section_mm": 0.006600104766231717
     },
     {
       "profile": "Sketch4",
       "source_points_checked": 1503,
-      "max_source_point_to_sampled_native_section_mm": 0.4102987439731802,
-      "rms_source_point_to_sampled_native_section_mm": 0.12540973537454614
+      "max_source_point_to_sampled_native_section_mm": 0.006098384777335529,
+      "rms_source_point_to_sampled_native_section_mm": 0.002982557602875675
     }
   ],
-  "source_contour_warning": "DXF profile curves differ from sampled final loft sections. This step verifies placement, not exact curve equivalence. Resolve before claiming an exact three-profile solid reconstruction.",
+  "source_contour_warning": "Arcs use DXF analytic definitions; joining splines use verified native coefficients. Nearest sampled section distances include sampling and loft approximation effects. This is profile placement, not a new solid loft.",
   "guide_radius_correction": {
     "old_incorrect_radius_mm": 125.0,
     "verified_radius_mm": 127.5,
     "verified_diameter_mm": 255.0,
     "evidence": "Native Helix/Spiral1 Edit Feature callout Dia 255 mm; all three DXF sharp endpoints have radius 127.5 mm."
   },
-  "dimension_98_status": "Native Dimension PropertyManager confirms D2@Sketch4 = 98 mm. Exact attachment references are not decoded; do not use 98 as aerodynamic chord.",
+  "dimension_98_status": "All three native 98 mm dimensions attach to the sharp guide corner and the middle fit point of the joining spline. Point-to-point distances verified; this is not a complete profile definition.",
   "scope": "Three analytic source profiles and dependent placement rules; no loft or blade solid generated.",
   "checks_pass": true
 }

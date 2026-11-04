@@ -1,0 +1,1 @@
+We propose twelve designs per batch, evaluate them, and update the dataset. The budget allows fifteen batches. Small improvement over three batches can trigger stopping, provided validation is acceptable. Sixty test designs remain sealed. Aditya Mourya will explain how we compare the finalists.

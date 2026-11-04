@@ -1,0 +1,1 @@
+We will select an energy leader, a low-fluctuation design, a balanced compromise and a robust alternative. Deliverables include the CAD generator, traceable dataset, sensitivity and surrogate models, and CFD comparison. These are planned outcomes, not completed optimisation results. Thank you.

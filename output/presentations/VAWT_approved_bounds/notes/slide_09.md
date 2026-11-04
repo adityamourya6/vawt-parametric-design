@@ -1,0 +1,1 @@
+If thickness is consistently weak, check fixing it at its CAD default. The old Morris rows keep their tested thicknesses. New space-filling and Bayesian designs use the fixed value. Replace duplicate proposals and retain full historical inputs in the surrogate.

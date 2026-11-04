@@ -1,0 +1,1 @@
+We ask whether a helical rotor can produce more aerodynamic energy with smoother torque within fixed height and radius. Interacting inputs make exhaustive CFD expensive, so we combine inexpensive evaluation, Bayesian search and targeted CFD.

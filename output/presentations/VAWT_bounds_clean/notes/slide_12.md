@@ -1,0 +1,1 @@
+CFD compares baseline and four finalists at two winds, giving ten cases. Use matched tip-speed ratio and each rotor’s swept radius. Evaluate mean power, scenario energy and torque fluctuation. The two final conditions are selected checks, not validation of the full scenario.

@@ -1,5 +1,9 @@
 # Blade construction audit before parametric generation
 
+Newest native audit: **ANOMALY_RECHECK.md** resolves the exact loft connector chains, profile tangency and internal overlap identities. Earlier unresolved and DXF-based smoothness statements below are historical and superseded.
+
+Latest status: see **NATIVE_DEPENDENCY_FINDINGS.md** in this directory. Subsequent native API extraction resolved the 98 mm attachment points, recovered all three native spline coefficient sets, and established the two-direction Up To Surface arm construction. The earlier unresolved-status paragraphs below are retained as inspection history and are superseded by that report. Profile placement now uses native joining splines. Exact numerical loft connectors remain unresolved.
+
 ## Native curve cross-check, 2 November 2026
 
 The read-only native sketch API audit captured 201 evaluations per underlying curve and three spline fit points per profile. `tools/verify_native_profile_samples.py` compares the joining spline samples with the fresh IGES end boundaries and DXF outlines. At Sketch4 the maximum sampled native-to-IGES nearest distance is 0.00006377 mm, versus 0.41015314 mm to the DXF spline. At Sketch9 these are 0.00006555 mm and 0.26053746 mm. IGES reference curves were sampled at 100001 points; these values are sampled checks, not continuous global error bounds.

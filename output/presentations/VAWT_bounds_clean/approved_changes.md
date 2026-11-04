@@ -1,0 +1,1 @@
+User annotation changes: remove source shape 36 (preliminary-range note) and source shape 35 (thickness equation note) from slide 2. Add t/c beside the thickness parameter. Preserve the multiplier k_t and its approved bounds. All other slides unchanged.

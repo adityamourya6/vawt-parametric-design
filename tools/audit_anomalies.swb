@@ -1,0 +1,113 @@
+' Read-only document audit. Boolean tests operate only on temporary body copies.
+Sub main()
+    On Error Resume Next
+    Dim app As Object
+    Dim doc As Object
+    Dim ft As Object
+    Dim sk As Object
+    Dim mgr As Object
+    Dim rel As Object
+    Dim ent As Object
+    Dim body As Object
+    Dim other As Object
+    Dim a As Object
+    Dim b As Object
+    Dim resultBody As Object
+    Dim eq As Object
+    Dim bodies As Variant
+    Dim intersections As Variant
+    Dim arr As Variant
+    Dim ents As Variant
+    Dim types As Variant
+    Dim props As Variant
+    Dim box As Variant
+    Dim names As Variant
+    Dim i As Long
+    Dim j As Long
+    Dim k As Long
+    Dim q As Long
+    Dim code As Long
+    Dim f As Integer
+    Set app = Application.SldWorks
+    Set doc = app.ActiveDoc
+    f = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\reports\helical_baseline\source_sketches\native_anomaly_audit.txt" For Output As #f
+    Print #f, "MODEL|" & doc.GetPathName
+    Set eq = doc.GetEquationMgr
+    Print #f, "EQUATION_COUNT|" & Str(eq.GetCount)
+    For i = 0 To eq.GetCount - 1
+        Print #f, "EQUATION|" & eq.Equation(i)
+    Next i
+    names = Array("Sketch4", "Sketch7", "Sketch9", "Sketch10", "Sketch18")
+    For k = 0 To 4
+        Set ft = doc.FeatureByName(names(k))
+        Set sk = ft.GetSpecificFeature2
+        Set mgr = sk.RelationManager
+        Print #f, "SKETCH|" & names(k)
+        For q = 0 To 6
+            Print #f, "REL_FILTER_COUNT|" & Str(q) & "|" & Str(mgr.GetRelationsCount(q))
+        Next q
+        arr = ft.GetChildren
+        If IsArray(arr) Then
+            For i = LBound(arr) To UBound(arr)
+                Set ent = arr(i)
+                Print #f, "CHILD|" & ent.Name
+            Next i
+        End If
+        arr = mgr.GetRelations(0)
+        If IsArray(arr) Then
+            For i = LBound(arr) To UBound(arr)
+                Set rel = arr(i)
+                Print #f, "RELATION|" & Str(i) & "|" & Str(rel.GetRelationType) & "|" & Str(rel.Suppressed)
+                ents = rel.GetEntities
+                types = rel.GetEntitiesType
+                If IsArray(ents) Then
+                    For j = LBound(ents) To UBound(ents)
+                        Set ent = ents(j)
+                        Print #f, "REL_ENTITY|" & Str(j) & "|" & Str(types(j))
+                        Print #f, "REL_XYZ|" & Str(ent.X) & "|" & Str(ent.Y) & "|" & Str(ent.Z)
+                        Err.Clear
+                    Next j
+                End If
+            Next i
+        End If
+        Print #f, "SKETCH_STATUS|" & Str(Err.Number) & "|" & Err.Description
+        Err.Clear
+    Next k
+    bodies = doc.GetBodies2(0, False)
+    If IsArray(bodies) Then
+        Print #f, "BODY_COUNT|" & Str(UBound(bodies) - LBound(bodies) + 1)
+        For i = LBound(bodies) To UBound(bodies)
+            Set body = bodies(i)
+            Print #f, "BODY|" & Str(i) & "|" & body.Name
+            props = body.GetMassProperties(1)
+            If IsArray(props) Then Print #f, "BODY_VOLUME_M3|" & Str(props(3))
+            box = body.GetBodyBox
+            If IsArray(box) Then
+                For q = 0 To 5
+                    Print #f, "BODY_BOX|" & Str(q) & "|" & Str(box(q))
+                Next q
+            End If
+            For j = i + 1 To UBound(bodies)
+                Set other = bodies(j)
+                Set a = body.Copy
+                Set b = other.Copy
+                Err.Clear
+                code = 0
+                intersections = a.Operations2(15901, b, code)
+                Print #f, "PAIR|" & Str(i) & "|" & Str(j) & "|" & Str(code) & "|" & Str(Err.Number) & "|" & Err.Description
+                If IsArray(intersections) Then
+                    For q = LBound(intersections) To UBound(intersections)
+                        Set resultBody = intersections(q)
+                        props = resultBody.GetMassProperties(1)
+                        If IsArray(props) Then Print #f, "INTERSECTION_M3|" & Str(props(3))
+                    Next q
+                End If
+                Err.Clear
+            Next j
+        Next i
+    End If
+    Print #f, "DONE|" & Str(Err.Number) & "|" & Err.Description
+    Close #f
+    MsgBox "Read-only anomaly audit finished."
+End Sub

@@ -1,0 +1,1 @@
+Our planned dataset contains 480 initial designs, up to 180 Bayesian additions, and sixty sealed test designs. Initial sampling combines 252 Morris designs and 228 space-filling designs. Fast models provide broad coverage, while unsteady models evaluate a subset. Runtime estimates are provisional and need pilot measurements.

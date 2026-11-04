@@ -1,0 +1,1 @@
+The workflow begins with CAD and fitted shape fields. Every generated design passes geometry checks, aerodynamic evaluation and data recording. Bayesian search proposes new batches, which repeat those steps. Once stopping criteria are met, four finalists join the baseline for ten CFD cases.

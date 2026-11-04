@@ -1,0 +1,1 @@
+Propose twelve designs, check geometry, evaluate and update. Fifteen batches allow 180 additions. Small hypervolume gain over three batches can trigger stopping with acceptable validation. Keep sixty tests sealed. A plateau alone does not prove the global optimum.

@@ -1,0 +1,1 @@
+User requested removal of all small explanatory bottom footer lines throughout the deck. Preserve page numbers and substantive slide content. Add full forms of L-BFGS-B and qLogNEHVI on slide 11.

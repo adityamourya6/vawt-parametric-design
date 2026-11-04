@@ -1,0 +1,1 @@
+Gaussian processes learn objective responses and uncertainty from evaluated designs. The acquisition function chooses batches expected to improve the energy–ripple trade-off. Future proposals obey fixed inputs before searching; we do not overwrite suggestions afterwards. Evaluators provide the actual labels.

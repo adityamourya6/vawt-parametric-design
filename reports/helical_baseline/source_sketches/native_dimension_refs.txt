@@ -1,0 +1,284 @@
+START|current_rotor_before_verification
+FEATURE|Comments|CommentsFolder
+ERROR| 0|
+FEATURE|Favorites|FavoriteFolder
+ERROR| 0|
+FEATURE|Folder |HistoryFolder
+ERROR| 0|
+FEATURE|Selection Sets|SelectionSetFolder
+ERROR| 0|
+FEATURE|Sensors|SensorFolder
+ERROR| 0|
+FEATURE|Design Binder|DocsFolder
+ERROR| 0|
+FEATURE|Annotations|DetailCabinet
+ERROR| 0|
+FEATURE|Surface Bodies|SurfaceBodyFolder
+ERROR| 0|
+FEATURE|Solid Bodies|SolidBodyFolder
+ERROR| 0|
+FEATURE|Lights and Cameras|EnvFolder
+ERROR| 0|
+FEATURE|Markups|InkMarkupFolder
+ERROR| 0|
+FEATURE|Equations|EqnFolder
+ERROR| 0|
+FEATURE|Material <not specified>|MaterialFolder
+ERROR| 0|
+FEATURE|Front Plane|RefPlane
+ERROR| 0|
+FEATURE|Top Plane|RefPlane
+ERROR| 0|
+FEATURE|Right Plane|RefPlane
+ERROR| 0|
+FEATURE|Origin|OriginProfileFeature
+PARENT|Front Plane
+ERROR| 0|
+FEATURE|Sketch1|ProfileFeature
+PARENT|Top Plane
+PARENT|Origin
+DIM|D1@Sketch1@current_rotor_before_verification.Part| .015
+ENTITY|Object
+DIM|D2@Sketch1@current_rotor_before_verification.Part| .03
+ENTITY|Object
+ERROR| 0|
+FEATURE|Boss-Extrude1|Extrusion
+PARENT|Sketch1
+PARENT|Top Plane
+PARENT|Origin
+DIM|D1@Boss-Extrude1@current_rotor_before_verification.Part| .41
+DIM|D1@Sketch1@current_rotor_before_verification.Part| .015
+ENTITY|Object
+DIM|D2@Sketch1@current_rotor_before_verification.Part| .03
+ENTITY|Object
+ERROR| 0|
+FEATURE|Sketch2|ProfileFeature
+PARENT|Boss-Extrude1
+PARENT|Origin
+DIM|D1@Sketch2@current_rotor_before_verification.Part| .255
+ENTITY|Object
+ERROR| 0|
+FEATURE|Helix/Spiral1|Helix
+PARENT|Sketch2
+PARENT|Boss-Extrude1
+DIM|D7@Helix/Spiral1@current_rotor_before_verification.Part| .26179938779915
+DIM|D5@Helix/Spiral1@current_rotor_before_verification.Part| .341666666666667
+DIM|D4@Helix/Spiral1@current_rotor_before_verification.Part| 1.2
+DIM|D3@Helix/Spiral1@current_rotor_before_verification.Part| .41
+ERROR| 0|
+FEATURE|Sketch4|ProfileFeature
+PARENT|Boss-Extrude1
+PARENT|Helix/Spiral1
+PARENT|Origin
+DIM|D1@Sketch4@current_rotor_before_verification.Part| .268
+ENTITY|Object
+DIM|D3@Sketch4@current_rotor_before_verification.Part| .17
+ENTITY|Object
+DIM|D2@Sketch4@current_rotor_before_verification.Part| .098
+ENTITY|Object
+XYZ| 3.29994282505715E-02|-.123155542851856| 0
+ENTITY|Object
+XYZ| .107276556624771|-5.92266119951413E-02| 0
+DIM|D4@Sketch4@current_rotor_before_verification.Part| .1
+ENTITY|Object
+ERROR| 0|
+FEATURE|Plane1|RefPlane
+PARENT|Helix/Spiral1
+ERROR| 0|
+FEATURE|Plane2|RefPlane
+PARENT|Boss-Extrude1
+DIM|D1@Plane2@current_rotor_before_verification.Part| .205
+ERROR| 0|
+FEATURE|Sketch7|ProfileFeature
+PARENT|Plane2
+PARENT|Boss-Extrude1
+PARENT|Helix/Spiral1
+DIM|D1@Plane2@current_rotor_before_verification.Part| .205
+DIM|D1@Sketch7@current_rotor_before_verification.Part| .268
+ENTITY|Object
+DIM|D2@Sketch7@current_rotor_before_verification.Part| .17
+ENTITY|Object
+DIM|D3@Sketch7@current_rotor_before_verification.Part| .1
+ENTITY|Object
+DIM|D4@Sketch7@current_rotor_before_verification.Part| .098
+ENTITY|Object
+XYZ|-9.24852323040668E-02|-8.77652084009535E-02| 0
+ENTITY|Object
+XYZ|-3.75262730299294E-03|-.129364785438748| 0
+ERROR| 0|
+FEATURE|Sketch8|ProfileFeature
+PARENT|Top Plane
+PARENT|Origin
+DIM|D1@Sketch8@current_rotor_before_verification.Part| .268
+ENTITY|Object
+ERROR| 0|
+FEATURE|Sketch9|ProfileFeature
+PARENT|Top Plane
+PARENT|Sketch8
+PARENT|Helix/Spiral1
+DIM|D2@Sketch9@current_rotor_before_verification.Part| .1
+ENTITY|Object
+DIM|D3@Sketch9@current_rotor_before_verification.Part| .17
+ENTITY|Object
+DIM|D1@Sketch9@current_rotor_before_verification.Part| .098
+ENTITY|Object
+XYZ|-.121259705827632| 3.93996667828063E-02| 0
+ENTITY|Object
+XYZ|-.104909741214372|-5.72268236695803E-02| 0
+ERROR| 0|
+FEATURE|Sketch10|ProfileFeature
+PARENT|Plane1
+ERROR| 0|
+FEATURE|Loft2|Blend
+PARENT|Sketch4
+PARENT|Boss-Extrude1
+PARENT|Sketch7
+PARENT|Plane2
+PARENT|Sketch9
+PARENT|Top Plane
+PARENT|Helix/Spiral1
+PARENT|Origin
+PARENT|Sketch8
+DIM|D1@Plane2@current_rotor_before_verification.Part| .205
+DIM|D1@Sketch4@current_rotor_before_verification.Part| .268
+ENTITY|Object
+DIM|D3@Sketch4@current_rotor_before_verification.Part| .17
+ENTITY|Object
+DIM|D2@Sketch4@current_rotor_before_verification.Part| .098
+ENTITY|Object
+XYZ| 3.29994282505715E-02|-.123155542851856| 0
+ENTITY|Object
+XYZ| .107276556624771|-5.92266119951413E-02| 0
+DIM|D4@Sketch4@current_rotor_before_verification.Part| .1
+ENTITY|Object
+DIM|D1@Sketch7@current_rotor_before_verification.Part| .268
+ENTITY|Object
+DIM|D2@Sketch7@current_rotor_before_verification.Part| .17
+ENTITY|Object
+DIM|D3@Sketch7@current_rotor_before_verification.Part| .1
+ENTITY|Object
+DIM|D4@Sketch7@current_rotor_before_verification.Part| .098
+ENTITY|Object
+XYZ|-9.24852323040668E-02|-8.77652084009535E-02| 0
+ENTITY|Object
+XYZ|-3.75262730299294E-03|-.129364785438748| 0
+DIM|D2@Sketch9@current_rotor_before_verification.Part| .1
+ENTITY|Object
+DIM|D3@Sketch9@current_rotor_before_verification.Part| .17
+ENTITY|Object
+DIM|D1@Sketch9@current_rotor_before_verification.Part| .098
+ENTITY|Object
+XYZ|-.121259705827632| 3.93996667828063E-02| 0
+ENTITY|Object
+XYZ|-.104909741214372|-5.72268236695803E-02| 0
+ERROR| 0|
+FEATURE|Plane3|RefPlane
+PARENT|Boss-Extrude1
+DIM|D1@Plane3@current_rotor_before_verification.Part| .063
+ERROR| 0|
+FEATURE|Sketch11|ProfileFeature
+PARENT|Plane3
+PARENT|Origin
+DIM|D1@Plane3@current_rotor_before_verification.Part| .063
+DIM|D1@Sketch11@current_rotor_before_verification.Part| .0065
+ENTITY|Object
+DIM|D2@Sketch11@current_rotor_before_verification.Part| .045
+ENTITY|Object
+ERROR| 0|
+FEATURE|Boss-Extrude2|ICE
+PARENT|Sketch11
+PARENT|Plane3
+PARENT|Boss-Extrude1
+PARENT|Origin
+DIM|D1@Plane3@current_rotor_before_verification.Part| .063
+DIM|D1@Boss-Extrude2@current_rotor_before_verification.Part| .018
+DIM|D1@Sketch11@current_rotor_before_verification.Part| .0065
+ENTITY|Object
+DIM|D2@Sketch11@current_rotor_before_verification.Part| .045
+ENTITY|Object
+ERROR| 0|
+FEATURE|Axis1|RefAxis
+PARENT|Right Plane
+PARENT|Front Plane
+ERROR| 0|
+FEATURE|LPattern1|LPattern
+PARENT|Boss-Extrude2
+PARENT|Axis1
+DIM|D3@LPattern1@current_rotor_before_verification.Part| .3
+DIM|D1@LPattern1@current_rotor_before_verification.Part| 2
+ERROR| 0|
+FEATURE|Plane4|RefPlane
+PARENT|Axis1
+PARENT|Right Plane
+DIM|D1@Plane4@current_rotor_before_verification.Part| 1.22173047639603
+ERROR| 0|
+FEATURE|Plane5|RefPlane
+PARENT|Plane4
+DIM|D1@Plane5@current_rotor_before_verification.Part| .063
+ERROR| 0|
+FEATURE|Sketch18|ProfileFeature
+PARENT|Plane5
+DIM|D1@Plane5@current_rotor_before_verification.Part| .063
+DIM|D1@Sketch18@current_rotor_before_verification.Part| .03
+ENTITY|Object
+XYZ|-.359861230846217| 1.16504905176485E-02| 0
+ENTITY|Object
+XYZ|-.359861230846217|-1.83495094823515E-02| 0
+DIM|D2@Sketch18@current_rotor_before_verification.Part| .008
+ENTITY|Object
+XYZ|-.363861230846217|-3.34950948235146E-03| 0
+ENTITY|Object
+XYZ|-.355861230846217|-3.34950948235147E-03| 0
+ERROR| 0|
+FEATURE|Boss-Extrude3|ICE
+PARENT|Sketch18
+PARENT|Plane5
+PARENT|Loft2
+PARENT|Boss-Extrude2
+DIM|D1@Plane5@current_rotor_before_verification.Part| .063
+DIM|D1@Sketch18@current_rotor_before_verification.Part| .03
+ENTITY|Object
+XYZ|-.359861230846217| 1.16504905176485E-02| 0
+ENTITY|Object
+XYZ|-.359861230846217|-1.83495094823515E-02| 0
+DIM|D2@Sketch18@current_rotor_before_verification.Part| .008
+ENTITY|Object
+XYZ|-.363861230846217|-3.34950948235146E-03| 0
+ENTITY|Object
+XYZ|-.355861230846217|-3.34950948235147E-03| 0
+ERROR| 0|
+FEATURE|Body-Move/Copy1|MoveCopyBody
+PARENT|Boss-Extrude3
+DIM|D1@Body-Move/Copy1@current_rotor_before_verification.Part| 0
+DIM|D2@Body-Move/Copy1@current_rotor_before_verification.Part| .3
+DIM|D3@Body-Move/Copy1@current_rotor_before_verification.Part| 0
+ERROR| 0|
+FEATURE|Body-Move/Copy2|MoveCopyBody
+PARENT|Axis1
+PARENT|Body-Move/Copy1
+ERROR| 0|
+FEATURE|CirPattern1|CirPattern
+PARENT|Axis1
+PARENT|Body-Move/Copy2
+PARENT|Boss-Extrude3
+PARENT|LPattern1
+PARENT|Loft2
+DIM|D3@CirPattern1@current_rotor_before_verification.Part| 6.2831853071796
+DIM|D1@CirPattern1@current_rotor_before_verification.Part| 3
+ERROR| 0|
+FEATURE|Sketch19|ProfileFeature
+PARENT|CirPattern1
+PARENT|Origin
+DIM|D1@Sketch19@current_rotor_before_verification.Part| .02
+ENTITY|Object
+ERROR| 0|
+FEATURE|Boss-Extrude4|ICE
+PARENT|Sketch19
+PARENT|CirPattern1
+PARENT|Boss-Extrude1
+PARENT|Origin
+DIM|D1@Boss-Extrude4@current_rotor_before_verification.Part| .15
+DIM|D1@Sketch19@current_rotor_before_verification.Part| .02
+ENTITY|Object
+ERROR| 0|
+DONE

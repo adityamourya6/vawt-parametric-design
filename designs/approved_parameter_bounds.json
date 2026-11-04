@@ -1,0 +1,52 @@
+{
+  "status": "user-approved preliminary exploration bounds; geometry validity not certified",
+  "approved_on": "2026-11-03",
+  "fixed_height_mm": 410,
+  "outer_radius_limit": "fixed working-space envelope; enforce using full blade geometry",
+  "parameters": {
+    "guide_radius_mm": {
+      "baseline": 127.5,
+      "bounds": [
+        110,
+        130
+      ]
+    },
+    "total_twist_deg": {
+      "baseline": 123,
+      "bounds": [
+        90,
+        150
+      ]
+    },
+    "twist_distribution": {
+      "baseline": 0,
+      "bounds": [
+        -0.4,
+        0.4
+      ]
+    },
+    "chord_scale": {
+      "baseline": 1,
+      "bounds": [
+        0.8,
+        1.2
+      ]
+    },
+    "thickness_ratio_multiplier": {
+      "baseline": 1,
+      "bounds": [
+        0.8,
+        1.2
+      ],
+      "definition": "(t/c)_new,i = multiplier * (t/c)_baseline,i"
+    },
+    "blade_count": {
+      "baseline": 3,
+      "allowed": [
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

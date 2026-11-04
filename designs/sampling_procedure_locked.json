@@ -1,0 +1,66 @@
+{
+  "status": "agreed_procedure",
+  "date": "2026-11-02",
+  "parameters": [
+    "guide_radius",
+    "total_twist",
+    "twist_distribution",
+    "chord_scale",
+    "thickness_ratio_multiplier",
+    "blade_count"
+  ],
+  "morris": {
+    "continuous_dimensions": 5,
+    "blade_counts": [
+      2,
+      3,
+      4
+    ],
+    "paths_per_blade_count": 14,
+    "designs": 252,
+    "required_labels": [
+      "scenario_energy",
+      "torque_ripple"
+    ]
+  },
+  "fixing": {
+    "automatic": false,
+    "require_consistently_weak_effects_on_both_objectives": true,
+    "require_follow_up_checks": true,
+    "candidate_fixed_value": "original CAD default",
+    "historical_inputs_and_outputs": "preserve unchanged"
+  },
+  "space_filling": {
+    "new_distinct_designs": 228,
+    "stage": "after sensitivity and accepted fixing decisions",
+    "active_dimensions": "retained variables",
+    "frozen_inputs": "chosen CAD defaults",
+    "duplicates": "compare full parameter vector with declared numerical tolerance; reuse compatible evaluated cases and replace duplicate design proposals"
+  },
+  "bayesian": {
+    "max_batches": 15,
+    "batch_size": 12,
+    "frozen_inputs": "restrict before acquisition search",
+    "surrogate": "retain actual full historical inputs; never erase frozen-variable values"
+  },
+  "test_designs": 60,
+  "max_total_designs": 720,
+  "unsteady_allocation": {
+    "morris": 252,
+    "bayesian": 180,
+    "sealed": 60,
+    "total": 492,
+    "operating_cases_per_design": 6,
+    "extra_benchmark_and_robustness_cases": "budget separately"
+  },
+  "final_cfd_cases": 10,
+  "open_decisions": [
+    "sensitivity acceptance tolerances",
+    "polar coverage",
+    "operating scenario durations",
+    "robustness perturbation sizes and performance tolerances",
+    "validate accepted parameter bounds and thickness deformation in CAD",
+    "validate accepted parameter bounds and thickness deformation in CAD"
+  ],
+  "parameter_bounds_file": "approved_parameter_bounds.json"
+}

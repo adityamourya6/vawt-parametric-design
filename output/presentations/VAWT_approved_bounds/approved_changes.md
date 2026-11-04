@@ -1,0 +1,1 @@
+User-approved bounds added on slide 2 alongside the original illustration. Thickness variable is a baseline-section multiplier, with the equation updated on slide 4. Removed caption remains absent. No other visible slide edits planned. Geometry and full-domain feasibility remain unverified.

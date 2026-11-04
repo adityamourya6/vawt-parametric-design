@@ -1,0 +1,1 @@
+The actuator-cylinder implementation uses a cylindrical loading surface and one mean induction estimate. It gives a second mean-performance prediction under different assumptions. Keep both model outputs and inspect disagreement; combining them requires suitable development calibration data.

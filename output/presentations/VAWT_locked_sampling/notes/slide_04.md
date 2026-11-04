@@ -1,0 +1,1 @@
+We recovered the section arcs, joining splines, blade surfaces and baseline helix from CAD. The proposed equations vary section dimensions and guide shape, then place the profiles for lofting. Parametric modelling is ongoing: native loft reconstruction and parameter changes still need validation.

@@ -1,0 +1,1 @@
+Blade height stays at 410 millimetres. We vary guide radius, total twist, twist distribution, chord scale, thickness ratio and blade count. Guide radius locates the blade’s reference path; the outermost blade surface must still fit inside the fixed radius limit. Total twist sets the end-to-end rotation, while distribution controls where that rotation occurs along the height.

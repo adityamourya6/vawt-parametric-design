@@ -1,0 +1,40 @@
+' Read-only loft synchronization chain extraction.
+Sub main()
+    On Error Resume Next
+    Dim app As Object
+    Dim doc As Object
+    Dim feat As Object
+    Dim data As Object
+    Dim point As Object
+    Dim chains As Variant
+    Dim chain As Variant
+    Dim xyz As Variant
+    Dim i As Long
+    Dim j As Long
+    Dim f As Integer
+    Set app = Application.SldWorks
+    Set doc = app.ActiveDoc
+    Set feat = doc.FeatureByName("Loft2")
+    Set data = feat.GetDefinition
+    f = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\reports\helical_baseline\source_sketches\native_loft_pickpoints.txt" For Output As #f
+    Print #f, "MODEL|" & doc.GetPathName
+    chains = data.PickPoints
+    Print #f, "READ_STATUS|" & Str(Err.Number) & "|" & Err.Description
+    If IsArray(chains) Then
+        For i = LBound(chains) To UBound(chains)
+            chain = chains(i)
+            Print #f, "CHAIN|" & Str(i)
+            If IsArray(chain) Then
+                For j = LBound(chain) To UBound(chain)
+                    Set point = chain(j)
+                    xyz = point.ArrayData
+                    Print #f, "POINT|" & Str(j) & "|" & Str(xyz(0)) & "|" & Str(xyz(1)) & "|" & Str(xyz(2))
+                Next j
+            End If
+        Next i
+    End If
+    Print #f, "DONE|" & Str(Err.Number) & "|" & Err.Description
+    Close #f
+    MsgBox "Read-only loft connector audit finished."
+End Sub

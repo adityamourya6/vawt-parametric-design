@@ -1,0 +1,1 @@
+DMS divides flow into upwind and downwind streamtubes. It iterates flow reduction until momentum and blade forces agree, then integrates mean torque and power. This gives fast screening labels. Our adapter must verify geometry support, section polars, units and convergence.

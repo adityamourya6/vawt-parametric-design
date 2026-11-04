@@ -52,6 +52,7 @@ def curve(segment,n=501):
 
 
 def extract_profiles():
+    native=json.loads((SOURCES/'native_construction_details.json').read_text())['splines']
     result=[];checks=[]
     for name,s in [('Sketch9',0.),('Sketch7',.5),('Sketch4',1.)]:
         path=SOURCES/f'{name}.dxf'
@@ -77,9 +78,12 @@ def extract_profiles():
                      'start_angle_deg':float(np.degrees(np.arctan2(offset[1],offset[0]))),
                      'signed_sweep_deg':-((values(e,51)[0]-values(e,50)[0])%360)}
             else:
-                cp=local(np.column_stack([values(e,10),values(e,20)]))
-                seg={'type':'bspline','degree':int(values(e,71)[0]),'knots':values(e,40),
-                     'weights':values(e,41) or [1.]*len(cp),'control_points_mm':cp.tolist()}
+                source=native[name]
+                original=BSpline(source['knots'],np.array(source['control_points_mm']),source['degree'])(np.linspace(0,1,501))[:,:2]
+                target=np.column_stack([original[:,0],np.full(len(original),410*s),-original[:,1]])
+                cp=local(np.array(source['control_points_mm'])[:,:2])
+                seg={'type':'bspline','degree':source['degree'],'knots':source['knots'],
+                     'weights':[1.]*len(cp),'control_points_mm':cp.tolist(),'source':'Native SolidWorks ICurve B-spline coefficients'}
             segments.append(seg)
             roundtrip.append(float(np.linalg.norm(place(curve(seg),s,BASELINE)-target,axis=1).max()))
         anchor_error=float(np.linalg.norm(expected-observed))
@@ -110,6 +114,7 @@ def main():
            'profile_equation':'P=G+q_r*e_r+q_t*e_t, after optional rotation of local q about its anchor',
            'frame':'Horizontal planes normal to shaft Y; positive theta=atan2(Z,X)',
            'profiles':profiles,
+           'source_native_detail_sha256':hashlib.sha256((SOURCES/'native_construction_details.json').read_bytes()).hexdigest(),
            'source_dxf_sha256':{p['name']:hashlib.sha256((SOURCES/(p['name']+'.dxf')).read_bytes()).hexdigest() for p in profiles}}
     (OUT/'profiles_local.json').write_text(json.dumps(model,indent=2))
     variants={name:dict(BASELINE,total_twist_deg=twist) for name,twist in [('baseline_123deg',123.),('example_90deg',90.),('example_150deg',150.)]}
@@ -146,11 +151,11 @@ def main():
                                'rms_source_point_to_sampled_native_section_mm':float(np.sqrt(np.mean(distances**2)))})
     results={'baseline_profile_checks':checks,'variant_checks':variant_checks,
              'native_sharp_edge_to_ideal_helix_max_sample_error_mm':float(seam_error.max()),
-             'source_dxf_to_finished_loft_section_screen':contour_screen,
-             'source_contour_warning':'DXF profile curves differ from sampled final loft sections. This step verifies placement, not exact curve equivalence. Resolve before claiming an exact three-profile solid reconstruction.',
+             'source_profiles_to_finished_loft_section_screen':contour_screen,
+             'source_contour_warning':'Arcs use DXF analytic definitions; joining splines use verified native coefficients. Nearest sampled section distances include sampling and loft approximation effects. This is profile placement, not a new solid loft.',
              'guide_radius_correction':{'old_incorrect_radius_mm':125.,'verified_radius_mm':127.5,'verified_diameter_mm':255.,
                                         'evidence':'Native Helix/Spiral1 Edit Feature callout Dia 255 mm; all three DXF sharp endpoints have radius 127.5 mm.'},
-             'dimension_98_status':'Native Dimension PropertyManager confirms D2@Sketch4 = 98 mm. Exact attachment references are not decoded; do not use 98 as aerodynamic chord.',
+             'dimension_98_status':'All three native 98 mm dimensions attach to the sharp guide corner and the middle fit point of the joining spline. Point-to-point distances verified; this is not a complete profile definition.',
              'scope':'Three analytic source profiles and dependent placement rules; no loft or blade solid generated.',
              'checks_pass':max(r['guide_anchor_error_mm'] for r in checks)<1e-7 and max(r['profile_transform_roundtrip_max_error_mm'] for r in checks)<1e-7 and max(r['rigid_shape_distance_error_mm'] for r in variant_checks)<1e-9}
     (OUT/'placed_profiles.json').write_text(json.dumps(placed,indent=2))

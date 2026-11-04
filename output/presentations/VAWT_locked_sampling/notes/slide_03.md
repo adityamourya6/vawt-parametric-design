@@ -1,0 +1,1 @@
+First evaluate the Morris designs and analyse sensitivity. Fix only consistently weak inputs after checks, then sample the remaining variables. Keep all original observations unchanged. Bayesian optimisation proposes further designs before we select finalists for CFD.

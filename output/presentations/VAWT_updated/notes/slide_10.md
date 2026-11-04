@@ -1,0 +1,1 @@
+We assess aerodynamic energy and torque fluctuation. Mean power comes from torque and rotational speed. Torque RMS measures variation about mean torque. A common envelope reference area supports footprint-based power comparisons. The search uses more operating conditions than the final two-condition CFD check.

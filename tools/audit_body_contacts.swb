@@ -1,0 +1,40 @@
+' Read-only minimum distances between native solid bodies.
+Sub main()
+    On Error Resume Next
+    Dim app As Object
+    Dim doc As Object
+    Dim a As Object
+    Dim b As Object
+    Dim fault As Object
+    Dim bodies As Variant
+    Dim p As Variant
+    Dim q As Variant
+    Dim d As Double
+    Dim i As Long
+    Dim j As Long
+    Dim f As Integer
+    Set app = Application.SldWorks
+    Set doc = app.ActiveDoc
+    f = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\reports\helical_baseline\source_sketches\native_body_contacts.txt" For Output As #f
+    Print #f, "MODEL|" & doc.GetPathName
+    bodies = doc.GetBodies2(0, False)
+    For i = LBound(bodies) To UBound(bodies)
+        Set a = bodies(i)
+        Print #f, "BODY|" & Str(i) & "|" & a.Name
+        Err.Clear
+        Set fault = a.Check3
+        Print #f, "FAULT_OBJECT|" & TypeName(fault) & "|" & Str(Err.Number) & "|" & Err.Description
+        If Not fault Is Nothing Then Print #f, "FAULT_COUNT|" & Str(fault.Count)
+        For j = i + 1 To UBound(bodies)
+            Set b = bodies(j)
+            Err.Clear
+            d = doc.ClosestDistance(a, b, p, q)
+            Print #f, "DISTANCE|" & Str(i) & "|" & Str(j) & "|" & Str(d) & "|" & Str(Err.Number) & "|" & Err.Description
+            If IsArray(p) Then Print #f, "POINT_A|" & Str(p(0)) & "|" & Str(p(1)) & "|" & Str(p(2))
+            If IsArray(q) Then Print #f, "POINT_B|" & Str(q(0)) & "|" & Str(q(1)) & "|" & Str(q(2))
+        Next j
+    Next i
+    Close #f
+    MsgBox "Read-only contact audit finished."
+End Sub

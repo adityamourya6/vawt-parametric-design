@@ -1,0 +1,1 @@
+The unsteady model evolves the wake and returns torque over time. After discarding startup, we calculate mean torque and torque RMS over complete late revolutions. This supplies ripple labels for sensitivity and optimisation. Duration and time resolution need convergence checks.

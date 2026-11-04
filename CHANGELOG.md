@@ -1,15 +1,15 @@
 # Project checkpoints
 
-## 2026-11-02 — Dependent three-profile placement rules
+## 2026-11-02 â€” Dependent three-profile placement rules
 
 - Corrected the guide diameter transcription from 250 to 255 mm after direct native UI reinspection and independent sharp-corner checks. Updated metadata and regenerated reconstruction inputs/outputs without changing blade surface coefficients.
 - Identified the shared R100/R170 sharp corner as the guide anchor at heights 0/205/410 mm and global angles 198/136.5/75 degrees.
 - Added analytic local profile definitions and placement rules with height, radius, total twist, upper phase and additional profile rotation inputs.
 - Verified source DXF round-trips, anchors and rigid shape preservation; generated curve-only twist examples. This does not yet build a new lofted blade solid.
 - Identified the 98 mm dimension as D2@Sketch4 but have not decoded its exact native attachment references.
-- Recorded a separate DXF-to-finished-loft-section screening discrepancy of approximately 0.23–0.41 mm. Its cause remains unresolved; profile-placement validation must not be represented as exact reconstruction of the final CAD contours.
+- Recorded a separate DXF-to-finished-loft-section screening discrepancy of approximately 0.23â€“0.41 mm. Its cause remains unresolved; profile-placement validation must not be represented as exact reconstruction of the final CAD contours.
 
-## 2026-11-02 — Section-based baseline reconstruction (step 1)
+## 2026-11-02 â€” Section-based baseline reconstruction (step 1)
 
 - Added a high-dimensional blade input file containing 13 derived profile stations and the original spline basis, without the original surface control-point arrays.
 - Added `build_helical_baseline.py` to recover the control grids by two linear solves and export the isolated baseline blade.
@@ -18,7 +18,7 @@
 - Added independent cubic-polynomial recovery and rejection checks for invalid coordinates, translated baseline geometry and unsupported pitch metadata changes.
 - This does not recreate the native three-sketch loft algorithm or implement optimiser-ready design controls. Native CAD solid validation remains outstanding.
 
-## 2026-11-02 — Mathematical blade baseline
+## 2026-11-02 â€” Mathematical blade baseline
 
 - Preserved the existing project code, reference CAD, presentations, extraction records and reports in commit d9b5ae4, pushed to GitHub by the user and tagged blade-math-baseline-v1. Earlier artifacts are historical work; they were not all revalidated during repository setup.
 - Reproduced one original helical blade using its two extracted bicubic NURBS side surfaces.
@@ -28,3 +28,38 @@
 - Established a commit-and-push checkpoint workflow for each successful subsequent step.
 
 Native sketch audit: verified sampled top/bottom joining splines against fresh IGES boundaries (maximum 0.000066 mm sampled distance); isolated 0.26-0.41 mm DXF spline discrepancy. DXF placement connector remains provisional; 98 mm attachment and native loft connectors unresolved. See BLADE_CONSTRUCTION_AUDIT.md.
+# Native construction dependencies, 2 November 2026
+
+- Resolved all three 98 mm dimensions as sharp-corner to middle spline fit-point distances.
+- Extracted native cubic spline coefficients and verified them against independent API curve samples (maximum 8.3e-13 mm).
+- Updated profile placement to use native joining splines instead of the discrepant DXF splines.
+- Confirmed two-direction Up To Surface arm extrusion, feature parents and auxiliary sketch dependencies.
+- Recorded the remaining numerical loft-connector limitation in `reports/helical_baseline/NATIVE_DEPENDENCY_FINDINGS.md`.
+# Native anomaly recheck, 2 November 2026
+
+- Recovered all3 native loft connector chains and verified all9 profile landmarks.
+- Located the3 internal overlaps at lower arm/blade joints, approximately3.297 mm3 each.
+- Confirmed10 native bodies with zero reported faults and12 touching arm interfaces.
+- Verified rounded native spline/arc tangency and withdrew the earlier DXF-based smoothness concern.
+- Recorded missing equation coupling and arm-sketch placement constraints as remaining parameterisation risks.
+`n## 2026-11-02 — Proposal parameter update`nUpdated the 13-slide proposal with six design inputs, maximum-envelope constraints, recovered geometry equations and team names. Updated speaker notes, retained 10 CFD cases, checked text capacity and rendered all slides. Git checkpoint pending: session has read-only .git access.
+2026-11-02: Corrected height to fixed 410 mm; clarified five-variable design space and fixed outer envelope; updated Morris allocation to 240 + 240 initial designs. Git checkpoint pending.
+2026-11-02: Added guide-shape coefficient a to six-variable proposal, corrected varying-pitch explanation and restored 252 Morris + 228 space-filling allocation. Render and package checks completed; Git checkpoint pending due to read-only .git.
+2026-11-02: Generated six-panel parameter illustration using native CAD thumbnail as visual reference and added it to slide 2. Text-fit, rendered-slide and package checks completed. Git checkpoint pending due to read-only .git.
+2026-11-02: Reworked slide 4 into recovered CAD equations and proposed parametric equations, with explicit ongoing modelling status. Visually checked slide 4 and passed text-capacity and package checks. Git checkpoint pending: read-only .git.
+2026-11-02: Prepared three timed speaker scripts, slide cues, handovers and topic-assigned Q&A preparation. Embedded scripts into PPT speaker notes and checked package and notes readback. Git checkpoint pending due to read-only .git.
+2026-11-02: Combined the three presentation speeches into a three-page PDF without names or IDs. Preserved slide cues and timing; checked extracted text and page renderings. Git checkpoint pending: read-only .git.
+2026-11-02: Created a 25-page workflow learning report covering CAD equations, parametric generation, geometry gates, polars, DMS/AC/LLFVW, objectives, data, Morris, GP/qLogNEHVI, stopping and ten-case CFD. Included an illustrative worked example and explicit unresolved budget/thickness issues. Rendered all pages, checked text boundaries and chapter coverage. Git checkpoint pending due to read-only .git.
+2026-11-02: Locked sequential Morris evaluation and sensitivity -> conditional checked CAD defaults -> deduplicated space filling -> restricted Bayesian proposals, preserving historical inputs. Expanded DMS, AC and wake implementations; added Morris example; compressed former slides 9-12 into two pages and defined finalist roles. Delivered 14-slide revision with 506-word notes and 4:50 rehearsal plan. Full two-objective unsteady allocation corrected to 492; final CFD stays 10 cases. Package, text and rendered-slide checks passed. Git checkpoint pending due to read-only .git.
+2026-11-02: Added Morris sample-standard-deviation equation to slide 8 with elementary-effect and signed-mean definitions. Visually checked formula, text capacity and package. Git checkpoint pending due to read-only .git.
+2026-11-03: Removed annotated TextBox 12 from slide 2, preserving the parameter illustration and fixed-dimension statement. Rendered and checked output; parameter bounds remain under planning. Git checkpoint pending due to read-only .git.
+2026-11-03: Added user-approved initial parameter bounds to slide 2 beside the parameter illustration; updated thickness mapping on slide 4 to a baseline-section multiplier k_t. Saved approved bounds and linked them to the locked sampling procedure. Rendered and checked the deck; native geometry feasibility remains unverified. Git checkpoint pending due to read-only .git.
+2026-11-03: Removed both annotated bottom notes from slide 2 and added t/c beside thickness k_t. Preserved approved bounds and all other slide content. Rendered and checked output. Git checkpoint pending due to read-only .git.
+2026-11-03: Created 21-page Bayesian optimisation learning guide with component input/output contracts, equations, four flowcharts, Pareto illustration, worked example, pseudocode and explicit label-budget gap. Rendered all pages and checked text bounds and chapter coverage. Git checkpoint pending due to read-only .git.
+2026-11-03: Inserted the user-provided Bayesian workflow image on slide 11, retaining the batch budget and stopping criteria and updating speaker notes. Rendered and checked delivery; thirteen other slides passed through unchanged. Git checkpoint pending due to read-only .git.
+
+## 2026-11-03 - Presentation footer cleanup and optimiser full forms
+- Removed small explanatory bottom footer text across the deck; retained slide numbers, main content and references slide.
+- Added L-BFGS-B and qLogNEHVI expansions beneath the slide 11 flowchart.
+- Exported 14 slides and rendered all pages; delivery checked. Git checkpoint pending: session has read-only access to .git.
+

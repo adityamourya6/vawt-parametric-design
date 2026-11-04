@@ -1,0 +1,1 @@
+Remove only the annotated TextBox 12 on DESIGN ENCODING: Check the full blade surface against R_max. Illustrations are schematic, not dimensional. Parameter bounds remain a proposal for user review; not inserted yet.

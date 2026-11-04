@@ -1,0 +1,1 @@
+Height and outer working radius stay fixed at their baseline values. Five continuous inputs control solidity and blade shape; blade count takes two, three or four. Diameter and mean chord are derived. Every candidate must fit the same working cylinder, and comparisons use its fixed reference area. The search bounds still require feasibility checks.

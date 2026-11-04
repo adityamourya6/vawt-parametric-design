@@ -1,0 +1,1 @@
+Morris screening measures how changing each input affects energy and torque fluctuation. We repeat screening for each blade count. Only inputs with consistently weak effects across objectives and operating conditions may be fixed, reducing the search dimension.

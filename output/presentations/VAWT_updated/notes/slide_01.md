@@ -1,0 +1,1 @@
+Our project asks whether we can improve a helical vertical-axis wind turbine’s energy output while reducing torque fluctuations within a fixed working space. We use data-driven design because evaluating every combination through CFD would be expensive.
