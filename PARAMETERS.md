@@ -169,3 +169,15 @@ The 2/3/4-blade combined nonlinear trials pass, with minimum blade separations
 bound; a further 1e-6 mm numerical guard leaves 0.807055 mm conservative radial
 clearance. These are blades-only parts with no supports or shaft. Evidence:
 `output/helical_rotors/VERIFICATION.md`.
+
+
+## Dependent support experiment
+
+`python tools/build_helical_supports.py count3final mySupportedRun` creates a
+fresh part from the accepted blades, preserved central shaft/hubs and six
+newly trimmed elliptical arms. Its reference inputs and limited verification
+are in `output/helical_supports/VERIFICATION.md`. Each arm uses the twist angle
+at its own recovered Y station plus the native angular offset; it is trimmed
+against the actual blade and central solids. The current three-blade example
+passes contacts, temporary unions, nonpenetration and radial checks. Supported
+two/four-blade outputs and structural/CFD validation remain pending.

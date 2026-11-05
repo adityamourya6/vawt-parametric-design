@@ -1,5 +1,14 @@
 # Project checkpoints
 
+## 2026-11-04 - Dependent native supports for the nonlinear three-blade candidate
+
+- Recovered native Sketch18 ellipse placement and its 3.349509482 mm tangential offset from a separate rolled-forward inspection copy; preserved original CAD fingerprints.
+- Derived both support headings from their own nonlinear twist stations: 87.596663521 degrees separation replaces the baseline fixed 90-degree copy.
+- Generated six elliptical arms trimmed independently against the actual target blade and preserved central shaft/hubs. Kept hub-connected pieces, excluding bore and outboard remnants.
+- The saved supported model rebuilds as ten zero-fault solids; all 45 pairs have no positive-volume intersection. All twelve intended contacts have gaps below 2.2e-11 mm and each forms one zero-fault temporary union solid.
+- Native extreme-point enclosures keep supports inside the accepted blade envelope; conservative radial clearance remains 0.807054618 mm. Thirty-three automated tests pass. Closed six idle CAD documents without saving; only the supported three-blade candidate remains open.
+- This is a changed-support experiment for one three-blade candidate, not full original-support reproduction or structural/CFD validation. Supported two/four-blade trials and interface coverage remain pending.
+
 ## 2026-11-04 - Native blade-count control
 
 - Enabled approved integer blade counts 2/3/4 and added a separate blades-only rotor builder from fingerprint-verified accepted source blades. Rejects mismatched shape inputs.
