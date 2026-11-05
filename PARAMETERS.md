@@ -1,5 +1,7 @@
 # Parameter specification
 
+See [the mathematical model and generation workflow](MATHEMATICAL_MODEL.md) for the complete equations, coordinate conventions, dependencies and a worked current candidate.
+
 ## Native helical blade controls (experimental branch)
 
 This section concerns the reproduced 410 mm helical blade, separate from the

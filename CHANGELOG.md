@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-04 - Mathematical model and generation documentation
+
+- Added MATHEMATICAL_MODEL.md covering all six independent controls, fixed/reference inputs, coordinate units, nonlinear twist and pitch, recovered spline/arc equations, chord-normal deformation, section placement, native loft and replicated rotor construction.
+- Documented dependent support headings, elliptical blanks and native trim selection, conservative radius constraints, sampled joint coverage, numerical tolerances, workflow commands and the current worked candidate.
+- Distinguished analytic intent from native representation and finite validation, preserved the guide-switch precision limitation, and explained static downstream CAD dependencies and copied central geometry. Linked the document from README.md and PARAMETERS.md.
+- Cross-checked equations and example values against implementation and recorded inputs, checked local links and Markdown delimiters, and passed all 37 existing helical tests. Documentation only; no CAD geometry or CFD work changed.
+
 ## 2026-11-04 - Sampled joint coverage across all supported blade counts
 
 - Added read-only native mesh/contact extraction and a coverage assessment for the existing two-, three- and four-blade supported candidates. Saved native CAD is unchanged.
