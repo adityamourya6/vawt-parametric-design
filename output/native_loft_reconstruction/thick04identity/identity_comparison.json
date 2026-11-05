@@ -1,0 +1,111 @@
+{
+  "sample_count": 21594,
+  "sampled_max_distance_mm": 2.2563075059747843e-05,
+  "sampled_rms_distance_mm": 7.3017883776679835e-06,
+  "sampled_tolerance_mm": 0.0001,
+  "passed": true,
+  "meshes": [
+    {
+      "resolution": 201,
+      "candidate": {
+        "vertices": 80400,
+        "triangles": 160796,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 5.261919461885256e-05,
+        "area_mm2": 87028.15526647311,
+        "volume_mm3": 399157.6786425288,
+        "bounds_mm": [
+          [
+            -133.23146303504936,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412543533936,
+            410.0000000000001,
+            132.0916032570784
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "reference": {
+        "vertices": 80400,
+        "triangles": 160796,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 5.2686997632722665e-05,
+        "area_mm2": 87028.15487837,
+        "volume_mm3": 399157.67462224927,
+        "bounds_mm": [
+          [
+            -133.23146268709746,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412527371449,
+            410.0000000000001,
+            132.09160317425864
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "volume_difference_mm3": 0.004020279506221414
+    },
+    {
+      "resolution": 401,
+      "candidate": {
+        "vertices": 320800,
+        "triangles": 641596,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 4.870731639905479e-06,
+        "area_mm2": 87045.506074104,
+        "volume_mm3": 399183.281638174,
+        "bounds_mm": [
+          [
+            -133.23157927104344,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412543533936,
+            410.0000000000001,
+            132.0920651239871
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "reference": {
+        "vertices": 320800,
+        "triangles": 641596,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 4.883834192392911e-06,
+        "area_mm2": 87045.50612913833,
+        "volume_mm3": 399183.2778378025,
+        "bounds_mm": [
+          [
+            -133.23157895940372,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412527371449,
+            410.0000000000001,
+            132.09206513916456
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "volume_difference_mm3": 0.003800371545366943
+    }
+  ],
+  "method": "Corresponding normalized side-patch parameters, no best-fit alignment; 101x97 grid plus 1000 seeded random samples per side. The rational path changes native parameter domains slightly.",
+  "scope": "Numerical representation-control experiment only. Ordinary k_t=1 retains original arcs and passes the stricter 1e-6 mm baseline comparison. No global Hausdorff bound or full-domain thickness feasibility is claimed."
+}

@@ -19,9 +19,9 @@ from reproduce_blade import Blade, mesh_checks
 from analyze_iges_baseline import IGES
 
 
-def equations(iges):
+def equations(iges, surface_ids=(63, 101)):
     result = {'surfaces': {}}
-    for sid in [63, 101]:
+    for sid in surface_ids:
         entity = iges.e[sid]
         if entity['type'] != 128 or entity['transform'] != 0:
             raise ValueError('Expected world-coordinate NURBS side patches')

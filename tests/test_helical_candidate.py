@@ -39,6 +39,24 @@ class CandidateGateTests(unittest.TestCase):
         self.assertFalse(result['accepted_native_blade_and_radius'])
         self.assertIn('envelope_limit_mismatch', result['failures'])
 
+    def test_changed_thickness_requires_independent_profile_evidence(self):
+        self.design['parameters']['thickness_ratio_multiplier'] = 1.02
+        result = evaluate_candidate(self.design, self.native, self.envelope)
+        self.assertFalse(result['accepted_native_blade_and_radius'])
+        self.assertIn('thickness_control_check_failed', result['failures'])
+
+    def test_native_rational_thickness_evidence_and_changed_ratio_rejection(self):
+        out = ROOT/'output/native_loft_reconstruction/thick04thin'
+        design = json.loads((out/'inputs.json').read_text())['design']
+        native = json.loads((out/'validation.json').read_text())
+        envelope = json.loads((out/'envelope.json').read_text())
+        thickness = json.loads((out/'thickness_checks.json').read_text())
+        self.assertTrue(evaluate_candidate(design, native, envelope, thickness)['accepted_native_blade_and_radius'])
+        thickness[0]['deformed']['sampled_t_over_c'] += .001
+        result = evaluate_candidate(design, native, envelope, thickness)
+        self.assertFalse(result['accepted_native_blade_and_radius'])
+        self.assertIn('thickness_control_check_failed', result['failures'])
+
 
 if __name__ == '__main__':
     unittest.main()

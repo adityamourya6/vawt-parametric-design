@@ -1,6 +1,6 @@
 """Validated inputs for the first native helical-blade parameter experiments.
 
-Only radius, total twist and uniform section scale vary in this stage. The
+Radius, total twist, section scale and chord-normal thickness vary in this stage. The
 approved six-variable exploration bounds remain separate from CAD feasibility.
 """
 import copy
@@ -57,7 +57,7 @@ def validate_design(data, require_current_envelope=False):
                 raise ValueError(f'{key} must be one of {spec["allowed"]}')
         elif not spec['bounds'][0] <= value <= spec['bounds'][1]:
             raise ValueError(f'{key} is outside approved preliminary bounds')
-    for key in ['twist_distribution', 'thickness_ratio_multiplier', 'blade_count']:
+    for key in ['twist_distribution', 'blade_count']:
         if params[key] != approved[key]['baseline']:
             raise ValueError(f'{key} variation is not implemented in this native-blade stage')
     return data
@@ -75,7 +75,8 @@ def derived(data):
         'section_angles_deg': [settings['top_global_angle_deg']+settings['total_twist_deg']*(1-s) for s in [0., .5, 1.]],
         'blade_spacing_deg': 360/params['blade_count'],
         'chord_scale': float(params['chord_scale']),
-        'thickness_mapping': 'Uniform similarity about sharp anchor scales both chord and thickness; t/c unchanged',
+        'thickness_ratio_multiplier': float(params['thickness_ratio_multiplier']),
+        'thickness_mapping': 'q_new = chord_scale * (q_chord + k_t*q_normal), about each fixed baseline chord through the sharp anchor. Scales camber relative to that chord line; k_t acts on input-sketch t/c, not every finished-loft slice.',
         'scope': 'One isolated blade; no replicated rotor or regenerated supports'}
 
 
@@ -91,12 +92,19 @@ def scale_profiles(profiles, scale):
     return result
 
 
-def connector_targets(chain, settings, scale):
+def connector_targets(chain, settings, scale, thickness_multiplier=1.):
     """Transform recovered baseline landmarks with the same section mapping."""
     result = []
     for point, s in zip(chain['world_points_mm'], [1., .5, 0.]):
         anchor, radial, tangent = frame(s, BASELINE)
         delta = np.array(point)-anchor
-        local = np.array([delta@radial, delta@tangent])*scale
+        local = np.array([delta@radial, delta@tangent])
+        if thickness_multiplier != 1:
+            from helical_thickness import chord_frame, map_points
+            from profile_placement import extract_profiles
+            profile = next(p for p in extract_profiles()[0] if p['height_fraction'] == s)
+            local = map_points(local, chord_frame(profile)['axis'], scale, thickness_multiplier)
+        else:
+            local *= scale
         result.append(place([local], s, settings)[0].tolist())
     return result

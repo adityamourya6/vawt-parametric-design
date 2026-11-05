@@ -1,5 +1,15 @@
 # Project checkpoints
 
+## 2026-11-04 - Independent input-profile thickness control
+
+- Added a fixed-chord affine thickness map that preserves chordwise coordinates and the sharp guide anchor, scales input-sketch t/c by k_t, and explicitly also scales camber relative to the chord line.
+- Converted deformed circular arcs to exact rational quadratic splines; generalized native spline creation and validated all nine native curves at 909 sampled parameters per changed-thickness blade.
+- Native/radial gates pass for k_t 0.98 and 1.02 at guide radius 126.5 mm. Preserved the k_t 0.8 native-loft failure and k_t 1.2 outside-envelope rejection; full ranges are not certified.
+- The ordinary baseline still matches 21,594 preserved CAD surface samples within approximately 1e-9 mm. A separate rational identity control passes its declared 1e-4 mm representation tolerance (sampled maximum 2.26e-5 mm).
+- Generalized radial surface identification and added adaptive knot refinement for inconclusive cases without changing R_max. Retained both initial and refined identity records.
+- Required thickness evidence in the candidate gate; 18 automated tests, compilation, native output checks and final-model visual inspection passed. Recorded native mass-query accuracy differences rather than claiming exact volume agreement.
+- Closed six idle CAD documents, leaving only the accepted 1.02-thickness model open. Original CAD and main baseline remain preserved. Nonlinear twist, rotor/support checks and CFD remain outstanding.
+
 ## 2026-11-04 - Coupled native candidate fits the default envelope
 
 - Built guide radius 126.5 mm, twist 120 degrees and section scale 1.02 together, with dependent pitch 1230 mm and fixed height 410 mm.

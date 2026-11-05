@@ -1,0 +1,784 @@
+{
+  "rows": [
+    {
+      "case": "base",
+      "run": "thick04base",
+      "parameters": {
+        "guide_radius_mm": 127.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "max_chord_error_mm": 0.0,
+      "max_t_over_c_error": 0.0,
+      "input_profile_metrics": [
+        {
+          "profile": "Sketch9",
+          "chord_frame": {
+            "axis": [
+              -0.37667105314271676,
+              -0.9263470827526563
+            ],
+            "normal": [
+              0.9263470827526563,
+              -0.37667105314271676
+            ],
+            "chord_mm": 102.91852900090794,
+            "nose_mm": [
+              -38.76643070667123,
+              -95.33827910118572
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "deformed": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.0,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch7",
+          "chord_frame": {
+            "axis": [
+              -0.36525285031231647,
+              -0.9309083495912627
+            ],
+            "normal": [
+              0.9309083495912627,
+              -0.36525285031231647
+            ],
+            "chord_mm": 98.00753390642502,
+            "nose_mm": [
+              -35.79753111140274,
+              -91.23603163633983
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "deformed": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.0,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch4",
+          "chord_frame": {
+            "axis": [
+              -0.37308332726862503,
+              -0.9277978394640569
+            ],
+            "normal": [
+              0.9277978394640569,
+              -0.37308332726862503
+            ],
+            "chord_mm": 101.11335090817435,
+            "nose_mm": [
+              -37.723705388101735,
+              -93.8127485135752
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "deformed": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.0,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        }
+      ],
+      "status": "accepted_native_blade_and_radius",
+      "candidate_result": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.9674914715258,
+        "conservative_clearance_mm": 0.0,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0,
+      "native_curve_samples": 303,
+      "max_native_curve_error_mm": 6.206335383118183e-14
+    },
+    {
+      "case": "thin",
+      "run": "thick04thin",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 0.98,
+        "blade_count": 3
+      },
+      "max_chord_error_mm": 1.4210854715202004e-14,
+      "max_t_over_c_error": 5.551115123125783e-17,
+      "input_profile_metrics": [
+        {
+          "profile": "Sketch9",
+          "chord_frame": {
+            "axis": [
+              -0.37667105314271676,
+              -0.9263470827526563
+            ],
+            "normal": [
+              0.9263470827526563,
+              -0.37667105314271676
+            ],
+            "chord_mm": 102.91852900090794,
+            "nose_mm": [
+              -38.76643070667123,
+              -95.33827910118572
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "deformed": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.483318161917502,
+            "sampled_t_over_c": 0.16987536707489864
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 5.551115123125783e-17,
+          "normal_multiplier": 0.98,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch7",
+          "chord_frame": {
+            "axis": [
+              -0.36525285031231647,
+              -0.9309083495912627
+            ],
+            "normal": [
+              0.9309083495912627,
+              -0.36525285031231647
+            ],
+            "chord_mm": 98.00753390642502,
+            "nose_mm": [
+              -35.79753111140274,
+              -91.23603163633983
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "deformed": {
+            "sampled_chord_mm": 98.00752092071774,
+            "sampled_max_thickness_mm": 13.67474931384746,
+            "sampled_t_over_c": 0.13952755038982692
+          },
+          "chord_error_mm": 1.4210854715202004e-14,
+          "t_over_c_error": 5.551115123125783e-17,
+          "normal_multiplier": 0.98,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch4",
+          "chord_frame": {
+            "axis": [
+              -0.37308332726862503,
+              -0.9277978394640569
+            ],
+            "normal": [
+              0.9277978394640569,
+              -0.37308332726862503
+            ],
+            "chord_mm": 101.11335090817435,
+            "nose_mm": [
+              -37.723705388101735,
+              -93.8127485135752
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "deformed": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.225540942592204,
+            "sampled_t_over_c": 0.160468833440284
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 0.98,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        }
+      ],
+      "status": "accepted_native_blade_and_radius",
+      "candidate_result": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 136.86377295615284,
+        "conservative_clearance_mm": 1.1037185153729467,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0,
+      "native_curve_samples": 909,
+      "max_native_curve_error_mm": 5.991705756259507e-14
+    },
+    {
+      "case": "thick",
+      "run": "thick04thick",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.02,
+        "blade_count": 3
+      },
+      "max_chord_error_mm": 1.4210854715202004e-14,
+      "max_t_over_c_error": 2.7755575615628914e-17,
+      "input_profile_metrics": [
+        {
+          "profile": "Sketch9",
+          "chord_frame": {
+            "axis": [
+              -0.37667105314271676,
+              -0.9263470827526563
+            ],
+            "normal": [
+              0.9263470827526563,
+              -0.37667105314271676
+            ],
+            "chord_mm": 102.91852900090794,
+            "nose_mm": [
+              -38.76643070667123,
+              -95.33827910118572
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "deformed": {
+            "sampled_chord_mm": 102.91850115154747,
+            "sampled_max_thickness_mm": 18.19692298485291,
+            "sampled_t_over_c": 0.1768090555269353
+          },
+          "chord_error_mm": 1.4210854715202004e-14,
+          "t_over_c_error": 2.7755575615628914e-17,
+          "normal_multiplier": 1.02,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch7",
+          "chord_frame": {
+            "axis": [
+              -0.36525285031231647,
+              -0.9309083495912627
+            ],
+            "normal": [
+              0.9309083495912627,
+              -0.36525285031231647
+            ],
+            "chord_mm": 98.00753390642502,
+            "nose_mm": [
+              -35.79753111140274,
+              -91.23603163633983
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "deformed": {
+            "sampled_chord_mm": 98.00752092071774,
+            "sampled_max_thickness_mm": 14.232902347065728,
+            "sampled_t_over_c": 0.1452225524465546
+          },
+          "chord_error_mm": 1.4210854715202004e-14,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.02,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch4",
+          "chord_frame": {
+            "axis": [
+              -0.37308332726862503,
+              -0.9277978394640569
+            ],
+            "normal": [
+              0.9277978394640569,
+              -0.37308332726862503
+            ],
+            "chord_mm": 101.11335090817435,
+            "nose_mm": [
+              -37.723705388101735,
+              -93.8127485135752
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "deformed": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.887807919840867,
+            "sampled_t_over_c": 0.16701858174396908
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 2.7755575615628914e-17,
+          "normal_multiplier": 1.02,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        }
+      ],
+      "status": "accepted_native_blade_and_radius",
+      "candidate_result": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.3553855200416,
+        "conservative_clearance_mm": 0.6121059514841818,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0,
+      "native_curve_samples": 909,
+      "max_native_curve_error_mm": 5.928593550334434e-14
+    },
+    {
+      "case": "low",
+      "run": "thick04low",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 0.8,
+        "blade_count": 3
+      },
+      "max_chord_error_mm": 0.0,
+      "max_t_over_c_error": 5.551115123125783e-17,
+      "input_profile_metrics": [
+        {
+          "profile": "Sketch9",
+          "chord_frame": {
+            "axis": [
+              -0.37667105314271676,
+              -0.9263470827526563
+            ],
+            "normal": [
+              0.9263470827526563,
+              -0.37667105314271676
+            ],
+            "chord_mm": 102.91852900090794,
+            "nose_mm": [
+              -38.76643070667123,
+              -95.33827910118572
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "deformed": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 14.27209645870817,
+            "sampled_t_over_c": 0.1386737690407336
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 5.551115123125783e-17,
+          "normal_multiplier": 0.8,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch7",
+          "chord_frame": {
+            "axis": [
+              -0.36525285031231647,
+              -0.9309083495912627
+            ],
+            "normal": [
+              0.9309083495912627,
+              -0.36525285031231647
+            ],
+            "chord_mm": 98.00753390642502,
+            "nose_mm": [
+              -35.79753111140274,
+              -91.23603163633983
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "deformed": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 11.163060664365283,
+            "sampled_t_over_c": 0.11390004113455267
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 2.7755575615628914e-17,
+          "normal_multiplier": 0.8,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch4",
+          "chord_frame": {
+            "axis": [
+              -0.37308332726862503,
+              -0.9277978394640569
+            ],
+            "normal": [
+              0.9277978394640569,
+              -0.37308332726862503
+            ],
+            "chord_mm": 101.11335090817435,
+            "nose_mm": [
+              -37.723705388101735,
+              -93.8127485135752
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "deformed": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 13.245339544973234,
+            "sampled_t_over_c": 0.13099496607370129
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 5.551115123125783e-17,
+          "normal_multiplier": 0.8,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        }
+      ],
+      "status": "rejected_native_loft",
+      "failure": {
+        "status": "rejected",
+        "stage": "create_loft",
+        "error_type": "RuntimeError",
+        "error": "Guided loft failed",
+        "design_name": "thick04low",
+        "scope": "Recovered from retained build log; sketches and 909 native curve samples passed, but no solid or radial acceptance was obtained."
+      }
+    },
+    {
+      "case": "high",
+      "run": "thick04high",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.2,
+        "blade_count": 3
+      },
+      "max_chord_error_mm": 0.0,
+      "max_t_over_c_error": 2.498001805406602e-16,
+      "input_profile_metrics": [
+        {
+          "profile": "Sketch9",
+          "chord_frame": {
+            "axis": [
+              -0.37667105314271676,
+              -0.9263470827526563
+            ],
+            "normal": [
+              0.9263470827526563,
+              -0.37667105314271676
+            ],
+            "chord_mm": 102.91852900090794,
+            "nose_mm": [
+              -38.76643070667123,
+              -95.33827910118572
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "deformed": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 21.40814468806223,
+            "sampled_t_over_c": 0.20801065356110018
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 1.1102230246251565e-16,
+          "normal_multiplier": 1.2,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch7",
+          "chord_frame": {
+            "axis": [
+              -0.36525285031231647,
+              -0.9309083495912627
+            ],
+            "normal": [
+              0.9309083495912627,
+              -0.36525285031231647
+            ],
+            "chord_mm": 98.00753390642502,
+            "nose_mm": [
+              -35.79753111140274,
+              -91.23603163633983
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "deformed": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 16.744590996547895,
+            "sampled_t_over_c": 0.1708500617018287
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 2.498001805406602e-16,
+          "normal_multiplier": 1.2,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch4",
+          "chord_frame": {
+            "axis": [
+              -0.37308332726862503,
+              -0.9277978394640569
+            ],
+            "normal": [
+              0.9277978394640569,
+              -0.37308332726862503
+            ],
+            "chord_mm": 101.11335090817435,
+            "nose_mm": [
+              -37.723705388101735,
+              -93.8127485135752
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "deformed": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 19.868009317459858,
+            "sampled_t_over_c": 0.196492449110552
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 1.6653345369377348e-16,
+          "normal_multiplier": 1.2,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        }
+      ],
+      "status": "rejected_outside",
+      "candidate_result": {
+        "accepted_native_blade_and_radius": false,
+        "failures": [
+          "envelope_outside"
+        ],
+        "input_profile_thickness_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "outside",
+        "conservative_radius_upper_mm": 139.67637992070897,
+        "conservative_clearance_mm": -1.7088884491831777,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0,
+      "native_curve_samples": 909,
+      "max_native_curve_error_mm": 5.815852873680767e-14
+    },
+    {
+      "case": "identity",
+      "run": "thick04identity",
+      "parameters": {
+        "guide_radius_mm": 127.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "max_chord_error_mm": 0.0,
+      "max_t_over_c_error": 0.0,
+      "input_profile_metrics": [
+        {
+          "profile": "Sketch9",
+          "chord_frame": {
+            "axis": [
+              -0.37667105314271676,
+              -0.9263470827526563
+            ],
+            "normal": [
+              0.9263470827526563,
+              -0.37667105314271676
+            ],
+            "chord_mm": 102.91852900090794,
+            "nose_mm": [
+              -38.76643070667123,
+              -95.33827910118572
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "deformed": {
+            "sampled_chord_mm": 102.91850115154746,
+            "sampled_max_thickness_mm": 17.840120573385203,
+            "sampled_t_over_c": 0.17334221130091693
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.0,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch7",
+          "chord_frame": {
+            "axis": [
+              -0.36525285031231647,
+              -0.9309083495912627
+            ],
+            "normal": [
+              0.9309083495912627,
+              -0.36525285031231647
+            ],
+            "chord_mm": 98.00753390642502,
+            "nose_mm": [
+              -35.79753111140274,
+              -91.23603163633983
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "deformed": {
+            "sampled_chord_mm": 98.00752092071775,
+            "sampled_max_thickness_mm": 13.9538258304566,
+            "sampled_t_over_c": 0.1423750514181908
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.0,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        },
+        {
+          "profile": "Sketch4",
+          "chord_frame": {
+            "axis": [
+              -0.37308332726862503,
+              -0.9277978394640569
+            ],
+            "normal": [
+              0.9277978394640569,
+              -0.37308332726862503
+            ],
+            "chord_mm": 101.11335090817435,
+            "nose_mm": [
+              -37.723705388101735,
+              -93.8127485135752
+            ]
+          },
+          "baseline": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "deformed": {
+            "sampled_chord_mm": 101.11334764971846,
+            "sampled_max_thickness_mm": 16.556674431216535,
+            "sampled_t_over_c": 0.16374370759212653
+          },
+          "chord_error_mm": 0.0,
+          "t_over_c_error": 0.0,
+          "normal_multiplier": 1.0,
+          "sampling_points_per_segment": 501,
+          "chordwise_stations": 501
+        }
+      ],
+      "status": "accepted_native_blade_and_radius",
+      "candidate_result": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.95740638813078,
+        "conservative_clearance_mm": 0.010085083395011907,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0,
+      "native_curve_samples": 909,
+      "max_native_curve_error_mm": 6.206335383118183e-14
+    }
+  ],
+  "baseline_comparison_max_mm": 9.999965300266922e-10,
+  "rational_identity_sampled_max_mm": 2.2563075059747843e-05,
+  "rational_identity_sampled_tolerance_mm": 0.0001,
+  "scope": "Input-sketch thickness control, two small accepted thickness perturbations, two rejected endpoint trials, and a representation control. Does not certify all approved bounds or combinations, finished-loft t/c at every height, camber preservation, rotor/support geometry, CFD or physical performance."
+}

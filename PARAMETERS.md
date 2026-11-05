@@ -14,7 +14,7 @@ establish native CAD feasibility or performance.
 | `total_twist_deg` | Sets angular progression from fixed upper phase; pitch is derived | 123 degrees |
 | `chord_scale` | Uniformly scales each original outline about its sharp corner, preserving its t/c | 1 |
 | `twist_distribution` | Fixed at baseline; nonlinear guide variation is rejected | 0 |
-| `thickness_ratio_multiplier` | Fixed at baseline; thickness deformation is rejected | 1 |
+| `thickness_ratio_multiplier` | Stretches each input outline normal to its fixed recovered baseline chord; native/radial gates still apply | 1 |
 | `blade_count` | Fixed at 3 as design metadata; output is one isolated blade | 3 |
 
 Height stays fixed at 410 mm and upper global phase at 75 degrees. The middle
@@ -24,9 +24,22 @@ Neither pitch nor dependent section heights can be supplied independently.
 
 Uniform section scaling multiplies both arc radii, arc centres and spline
 control points in the local radial/tangential frame. It preserves circular arcs
-and the existing thickness-to-chord ratio. It does not implement the separate
-approved thickness-ratio multiplier. Connector targets follow the same placement
-and scaling map rather than remaining pinned to old world coordinates.
+and the existing thickness-to-chord ratio. Independent thickness uses
+`q_new = chord_scale * (q_chord + k_t*q_normal)` about the line from the sharp
+anchor to the farthest baseline boundary point. Chordwise coordinates and the
+anchor stay fixed, while input-sketch t/c is multiplied by k_t. Camber relative
+to that chord line also scales; this is not a camber-preserving map. Circular
+arcs are represented as exact rational quadratic splines when k_t differs from
+1. The ordinary k_t=1 path retains native circular arcs and its original
+baseline comparison. Connector targets follow the same affine map.
+
+The 0.98/1.02 thickness trials at guide radius 126.5 mm passed native and radial
+checks. At that radius, k_t=0.8 failed native loft creation and k_t=1.2 exceeded
+the fixed envelope. The preliminary input range remains a proposal domain,
+not a certified feasible interval. Input-sketch t/c scaling does not imply the
+same multiplier on every interior slice of the finished loft. See
+`output/helical_control_trials/step04/VERIFICATION.md` for the representation
+control, source measurements and retained rejections.
 
 `outer_radius_limit_mm` is now fixed at **137.9674914715258 mm**, adopting the
 recorded conservative enclosure of the reproduced default blade at the user's

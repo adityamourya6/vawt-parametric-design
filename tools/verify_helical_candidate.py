@@ -21,7 +21,7 @@ def artifact_sha256(path):
     return hashlib.sha256(data).hexdigest()
 
 
-def evaluate_candidate(design, native, envelope):
+def evaluate_candidate(design, native, envelope, thickness_checks=None):
     validate_design(design, require_current_envelope=True)
     failures = []
     solid = native['solid']
@@ -49,7 +49,23 @@ def evaluate_candidate(design, native, envelope):
         failures.append('envelope_'+status)
     if status != envelope['status']:
         failures.append('inconsistent_envelope_report')
+    multiplier = design['parameters']['thickness_ratio_multiplier']
+    thickness_verified = None
+    if multiplier != 1 or thickness_checks is not None:
+        thickness_verified = bool(thickness_checks is not None and len(thickness_checks) == 3)
+        if thickness_verified:
+            for row in thickness_checks:
+                before, after = row['baseline'], row['deformed']
+                values = [before['sampled_chord_mm'], before['sampled_t_over_c'], after['sampled_chord_mm'], after['sampled_t_over_c']]
+                thickness_verified = thickness_verified and bool(np.all(np.isfinite(values)))
+                thickness_verified = thickness_verified and abs(after['sampled_chord_mm']-design['parameters']['chord_scale']*before['sampled_chord_mm']) <= 1e-7
+                thickness_verified = thickness_verified and abs(after['sampled_t_over_c']-multiplier*before['sampled_t_over_c']) <= 1e-8
+        if multiplier != 1 and any(row['sample_count'] != 303 for row in native['checks']):
+            thickness_verified = False
+        if not thickness_verified:
+            failures.append('thickness_control_check_failed')
     return {'accepted_native_blade_and_radius': not failures, 'failures': failures,
+        'input_profile_thickness_verified': thickness_verified,
         'outer_radius_limit_mm': limit, 'envelope_status': status,
         'conservative_radius_upper_mm': envelope['conservative_radius_upper_mm'],
         'conservative_clearance_mm': limit-envelope['conservative_radius_upper_mm'],
@@ -59,20 +75,31 @@ def evaluate_candidate(design, native, envelope):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run')
+    parser.add_argument('--report-name', default='candidate_verification.json')
+    parser.add_argument('--envelope-name', default='envelope.json')
     args = parser.parse_args()
     if not args.run.isalnum():
         parser.error('Run must be alphanumeric')
     out = ROOT/'output/native_loft_reconstruction'/args.run
-    target = out/'candidate_verification.json'
+    if Path(args.report_name).name != args.report_name or Path(args.report_name).suffix != '.json':
+        parser.error('Report name must be a JSON filename without directories')
+    if Path(args.envelope_name).name != args.envelope_name or Path(args.envelope_name).suffix != '.json':
+        parser.error('Envelope name must be a JSON filename without directories')
+    target = out/args.report_name
     if target.exists():
         raise FileExistsError('Preserve the existing candidate verification')
     inputs = json.loads((out/'inputs.json').read_text())
     native = json.loads((out/'validation.json').read_text())
-    envelope = json.loads((out/'envelope.json').read_text())
-    report = evaluate_candidate(inputs['design'], native, envelope)
+    envelope = json.loads((out/args.envelope_name).read_text())
+    thickness_path = out/'thickness_checks.json'
+    thickness = json.loads(thickness_path.read_text()) if thickness_path.exists() else None
+    report = evaluate_candidate(inputs['design'], native, envelope, thickness)
     report['hash_convention'] = 'JSON/IGES text uses LF-normalized bytes; native CAD uses original binary bytes'
     report['sha256'] = {}
-    for name in ['inputs.json', 'validation.json', 'envelope.json', 'reconstructed_blade.SLDPRT', 'reconstructed_blade.igs']:
+    names = ['inputs.json', 'validation.json', args.envelope_name, 'reconstructed_blade.SLDPRT', 'reconstructed_blade.igs']
+    if thickness is not None:
+        names.append('thickness_checks.json')
+    for name in names:
         path = out/name
         if not path.is_file():
             raise FileNotFoundError(path)

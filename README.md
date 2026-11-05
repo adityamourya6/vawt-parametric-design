@@ -1,6 +1,8 @@
 # Vertical Axis Windmill CAD Generator
 
-On `experiment/helical-design-controls`, the native builder accepts validated guide-radius, total-twist and uniform-section-scale inputs. The baseline and six small perturbations rebuild as valid isolated blade solids; [trial results and limits](output/helical_control_trials/step01/VERIFICATION.md) include conservative radial bounds. R_max is fixed to the default blade's recorded enclosure, 137.9674914715258 mm; [the envelope assessment](output/helical_control_trials/step02/VERIFICATION.md) accepts four existing cases radially and rejects three. Thickness/nonlinear-twist controls, rotor replication and support validation remain outstanding.
+On `experiment/helical-design-controls`, the native builder accepts validated guide-radius, total-twist, section-scale and chord-normal thickness inputs. The baseline and six small perturbations rebuild as valid isolated blade solids; [trial results and limits](output/helical_control_trials/step01/VERIFICATION.md) include conservative radial bounds. R_max is fixed to the default blade's recorded enclosure, 137.9674914715258 mm; [the envelope assessment](output/helical_control_trials/step02/VERIFICATION.md) accepts four existing cases radially and rejects three. Nonlinear twist, rotor replication and support validation remain outstanding.
+
+[Independent thickness trials](output/helical_control_trials/step04/VERIFICATION.md) verify 0.98/1.02 input-sketch t/c multipliers while preserving chord and the guide anchor. The 0.8 loft failure and 1.2 radius rejection are retained. The affine map also scales camber relative to the fixed chord line; the full preliminary range is not certified.
 
 A [combined radius/twist/scale trial](output/helical_control_trials/step03/VERIFICATION.md) now also passes native and radial gates with 0.151427 mm conservative clearance. Its saved model is [param03coupled](output/native_loft_reconstruction/param03coupled/reconstructed_blade.SLDPRT).
 

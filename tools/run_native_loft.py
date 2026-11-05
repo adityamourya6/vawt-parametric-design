@@ -10,8 +10,9 @@ import win32com.client as win32
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from profile_placement import BASELINE, curve, extract_profiles, place
-from helical_design import connector_targets, derived, load_design, scale_profiles
+from profile_placement import curve, extract_profiles, place
+from helical_design import connector_targets, derived, load_design
+from helical_thickness import deform_profiles, deformation_checks
 
 # The native helix's curve representation is an approximation. Parameter trials
 # measured 2.55e-5 mm residual even with exact analytic section anchors.
@@ -23,7 +24,7 @@ def get0(obj, name):
     return value() if callable(value) and not hasattr(value, '_oleobj_') else value
 
 
-def build_profiles(app, run, build_loft=False, design_path=None):
+def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False):
     """Create exact native arcs/B-splines in a fresh part; never edit the source."""
     design = load_design(design_path)
     controls = derived(design)
@@ -56,8 +57,12 @@ def build_profiles(app, run, build_loft=False, design_path=None):
                 raise RuntimeError(f'Plane creation failed: {name}')
             feature.Name = name
         profiles, _ = extract_profiles()
-        profiles = scale_profiles(profiles, controls['chord_scale'])
-        (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles}, indent=2))
+        originals = profiles
+        multiplier = controls['thickness_ratio_multiplier']
+        profiles = deform_profiles(originals, controls['chord_scale'], multiplier, force_rational)
+        thickness_checks = deformation_checks(originals, profiles, controls['chord_scale'], multiplier)
+        (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles, 'force_rational_arcs': force_rational}, indent=2))
+        (out / 'thickness_checks.json').write_text(json.dumps(thickness_checks, indent=2))
         checks = []
         for profile in reversed(profiles):
             name, s = profile['name'], profile['height_fraction']
@@ -79,39 +84,43 @@ def build_profiles(app, run, build_loft=False, design_path=None):
                 segment = manager.Create3PointArc(*points[[0, 2, 1]].ravel().tolist())
                 if segment is None:
                     raise RuntimeError('Arc creation failed')
-            spline = next(a for a in profile['segments'] if a['type'] == 'bspline')
-            cp = to_sketch(place(spline['control_points_mm'], s, settings) / 1000.)
-            data = get0(manager, 'CreateSplineParamData')
-            data._FlagAsMethod('SetControlPoints', 'SetKnotPoints')
-            for prop, value in [('Dimension', 3), ('Order', 4), ('ControlPointsCount', len(cp)), ('Periodic', False)]:
-                stage = f'{name}|set_{prop}'
-                setattr(data, prop, value)
-            stage = f'{name}|set_control_points'
-            if not data.SetControlPoints(win32.VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, cp.ravel().tolist())):
-                raise RuntimeError('Control points rejected')
-            stage = f'{name}|set_knots'
-            if not data.SetKnotPoints(win32.VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, spline['knots'])):
-                raise RuntimeError('Knots rejected')
-            stage = f'{name}|create_spline'
-            created = manager.CreateSplinesByEqnParams2(data)
-            if not created or len(created) != 1:
-                raise RuntimeError('Expected one native spline segment')
-            native_curve = get0(created[0], 'GetCurve')
-            lower = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
-            upper = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
-            closed = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
-            periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
-            native_curve.GetEndParams(lower, upper, closed, periodic)
-            observed = np.array([native_curve.Evaluate2(float(t), 0)[:3] for t in np.linspace(lower.value, upper.value, 101)])
-            expected = to_sketch(place(curve(spline, 101), s, settings) / 1000.)
-            distance = np.linalg.norm(observed - expected, axis=1) * 1000.
-            error = float(distance.max())
-            if error > 1e-7:
-                raise RuntimeError(f'Native spline comparison failed: {error} mm')
+            spline_errors = []
+            for index, spline in enumerate(a for a in profile['segments'] if a['type'] == 'bspline'):
+                cp = to_sketch(place(spline['control_points_mm'], s, settings) / 1000.)
+                weights = np.array(spline['weights'])
+                rational = bool(np.any(weights != 1.))
+                coordinates = np.column_stack([cp, weights]) if rational else cp
+                data = get0(manager, 'CreateSplineParamData')
+                data._FlagAsMethod('SetControlPoints', 'SetKnotPoints')
+                for prop, value in [('Dimension', 4 if rational else 3), ('Order', spline['degree']+1), ('ControlPointsCount', len(cp)), ('Periodic', False)]:
+                    stage = f'{name}|spline{index}|set_{prop}'
+                    setattr(data, prop, value)
+                stage = f'{name}|spline{index}|set_control_points'
+                if not data.SetControlPoints(win32.VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, coordinates.ravel().tolist())):
+                    raise RuntimeError('Control points rejected')
+                stage = f'{name}|spline{index}|set_knots'
+                if not data.SetKnotPoints(win32.VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, spline['knots'])):
+                    raise RuntimeError('Knots rejected')
+                stage = f'{name}|spline{index}|create_spline'
+                created = manager.CreateSplinesByEqnParams2(data)
+                if not created or len(created) != 1:
+                    raise RuntimeError('Expected one native spline segment')
+                native_curve = get0(created[0], 'GetCurve')
+                lower = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
+                upper = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
+                closed = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
+                periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
+                native_curve.GetEndParams(lower, upper, closed, periodic)
+                observed = np.array([native_curve.Evaluate2(float(t), 0)[:3] for t in np.linspace(lower.value, upper.value, 101)])
+                expected = to_sketch(place(curve(spline, 101), s, settings) / 1000.)
+                error = float((np.linalg.norm(observed - expected, axis=1)*1000.).max())
+                if error > 1e-7:
+                    raise RuntimeError(f'Native spline comparison failed: {error} mm')
+                spline_errors.append(error)
             segments = get0(sketch, 'GetSketchSegments')
             if len(segments) != 3:
                 raise RuntimeError(f'Expected three profile segments, got {len(segments)}')
-            checks.append({'profile': name, 'segment_count': len(segments), 'sample_count': 101, 'spline_max_error_mm': error})
+            checks.append({'profile': name, 'segment_count': len(segments), 'sample_count': 101*len(spline_errors), 'spline_max_error_mm': max(spline_errors), 'spline_errors_mm': spline_errors})
             manager.AddToDB = False
             stage = f'{name}|close_and_name_sketch'
             manager.InsertSketch(True)
@@ -169,7 +178,7 @@ def build_profiles(app, run, build_loft=False, design_path=None):
             connector_errors = []
             for chain in summary['native_loft_connectors']:
                 actual = np.array([get0(win32.Dispatch(point), 'ArrayData') for point in picks[chain['chain_index']]]) * 1000.
-                expected = np.array(connector_targets(chain, settings, controls['chord_scale']))
+                expected = np.array(connector_targets(chain, settings, controls['chord_scale'], multiplier))
                 error = float(np.linalg.norm(actual - expected, axis=1).max())
                 connector_errors.append(error)
                 record('CONNECTOR_MAX_ERROR_MM', f'{chain["landmark"]}|{error}')
@@ -205,6 +214,9 @@ def build_profiles(app, run, build_loft=False, design_path=None):
         record('DONE', report['status'])
     except Exception as exc:
         record('FAILED', f'{stage}|{exc}')
+        (out/'failure.json').write_text(json.dumps({'status': 'rejected', 'stage': stage,
+            'error_type': type(exc).__name__, 'error': str(exc), 'design_name': design['name'],
+            'scope': 'Fresh trial failed before complete native/radial acceptance; no reference CAD was saved.'}, indent=2))
         raise
     finally:
         log.close()
@@ -217,6 +229,7 @@ def main():
     parser.add_argument('--build-profiles')
     parser.add_argument('--build-loft')
     parser.add_argument('--design', type=Path, help='Validated helical design JSON; baseline by default')
+    parser.add_argument('--rational-arcs', action='store_true', help='Identity/control experiment: use exact rational arcs even at k_t=1')
     parser.add_argument('--inspect-active', action='store_true')
     args = parser.parse_args()
     app = win32.GetActiveObject('SldWorks.Application')
@@ -254,9 +267,9 @@ def main():
                 print(name, obj._oleobj_.GetIDsOfNames(name))
         print('active_document', model.GetTitle)
     elif args.build_loft and args.build_loft.isalnum():
-        build_profiles(app, args.build_loft, build_loft=True, design_path=args.design)
+        build_profiles(app, args.build_loft, build_loft=True, design_path=args.design, force_rational=args.rational_arcs)
     elif args.build_profiles and args.build_profiles.isalnum():
-        build_profiles(app, args.build_profiles, design_path=args.design)
+        build_profiles(app, args.build_profiles, design_path=args.design, force_rational=args.rational_arcs)
     elif args.run and args.run.isalnum():
         macro = ROOT / 'output/native_loft_reconstruction' / args.run / 'build_native_loft.swb'
         if not macro.is_file():

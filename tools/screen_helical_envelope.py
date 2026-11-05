@@ -1,4 +1,4 @@
-"""Bound the radius of a validated four-face native blade, including its caps."""
+"""Bound the radius of a validated native blade with horizontal planar caps."""
 import argparse
 import json
 from pathlib import Path
@@ -70,9 +70,11 @@ def classify_radius(lower, upper, limit, guard=1e-7):
             'inside_conservative_bound' if upper <= limit else 'inconclusive')
 
 
-def screen(run):
+def screen(run, report_name='envelope.json'):
     out = ROOT/'output/native_loft_reconstruction'/run
-    target = out/'envelope.json'
+    if Path(report_name).name != report_name or Path(report_name).suffix != '.json':
+        raise ValueError('Envelope report must be a JSON filename without directories')
+    target = out/report_name
     if target.exists():
         raise FileExistsError('Preserve the existing envelope record')
     validation = json.loads((out/'validation.json').read_text())
@@ -80,17 +82,24 @@ def screen(run):
         raise ValueError('Envelope bound requires a rebuilt, valid single native solid')
     iges = IGES(out/'reconstructed_blade.igs')
     faces = [e for e in iges.e.values() if e['type'] == 144]
-    if len(faces) != 4 or set(int(e['values'][1]) for e in faces) != {3, 33, 63, 101}:
-        raise ValueError('Expected two side faces and two horizontal planar caps')
-    cap_heights = []
-    for sid in [3, 33]:
+    if len(faces) < 3:
+        raise ValueError('Expected side faces and two horizontal planar caps')
+    cap_heights, side_ids = [], []
+    for sid in [int(e['values'][1]) for e in faces]:
+        if iges.e[sid]['type'] != 128:
+            raise ValueError('Unsupported exported surface type for radial bound')
         points, meta = iges.nurbs_surface(sid, n=3)
-        if meta['degree_u'] != 1 or meta['degree_v'] != 1 or np.ptp(points[..., 1]) > 1e-7:
-            raise ValueError('Cap supporting surface is not a horizontal plane')
-        cap_heights.append(float(points[0, 0, 1]))
-    if not np.allclose(sorted(cap_heights), [0., 410.], atol=1e-7, rtol=0):
+        if np.ptp(points[..., 1]) <= 1e-7:
+            if meta['degree_u'] != 1 or meta['degree_v'] != 1:
+                raise ValueError('Cap supporting surface is not a supported horizontal plane')
+            cap_heights.append(float(points[0, 0, 1]))
+        else:
+            if abs(points[..., 1].min()) > 1e-5 or abs(points[..., 1].max()-410.) > 1e-5:
+                raise ValueError('Side patch does not span the fixed height')
+            side_ids.append(sid)
+    if len(cap_heights) != 2 or not side_ids or not np.allclose(sorted(cap_heights), [0., 410.], atol=1e-7, rtol=0):
         raise ValueError('Cap heights do not match fixed height')
-    specs = equations(iges)['surfaces']
+    specs = equations(iges, side_ids)['surfaces']
     samples, hulls = {}, {}
     for sid, spec in specs.items():
         samples[sid] = [sampled_radius(spec, n) for n in [61, 121, 241]]
@@ -100,12 +109,18 @@ def screen(run):
     upper = max(values[-1] for values in hulls.values())+guard
     limit = validation.get('outer_radius_limit_mm')
     state = classify_radius(lower, upper, limit, guard)
+    refinement_rounds = 3
+    while state == 'inconclusive' and refinement_rounds < 5:
+        refinement_rounds += 1
+        hulls = {sid: radial_upper(spec, refinement_rounds) for sid, spec in specs.items()}
+        upper = max(values[-1] for values in hulls.values())+guard
+        state = classify_radius(lower, upper, limit, guard)
     report = {'status': state, 'outer_radius_limit_mm': limit,
         'sampled_radius_mm': lower, 'conservative_radius_upper_mm': upper,
         'sampling_resolutions': [61, 121, 241], 'sampled_radii_by_side_mm': samples,
         'control_hull_upper_by_refinement_mm': hulls, 'floating_point_guard_mm': guard,
-        'cap_heights_mm': cap_heights,
-        'method': 'Positive-weight NURBS convex-hull bounds tightened by three midpoint-knot insertions in each direction. A valid closed four-face solid with horizontal caps places cap interiors inside their boundary convex hull; the side bound therefore covers the caps too.',
+        'cap_heights_mm': cap_heights, 'side_surface_ids': side_ids, 'refinement_rounds': refinement_rounds,
+        'method': 'Positive-weight NURBS convex-hull bounds tightened by midpoint knot insertion, initially three rounds per direction and up to five for inconclusive limits. A valid closed solid with full-height side patches and horizontal planar caps places cap interiors inside their boundary convex hull; the side bound therefore covers the caps too.',
         'scope': 'Radial envelope of one native blade. Does not validate blade spacing, support contact, CFD or performance.'}
     if upper < lower-guard:
         raise ValueError('Inconsistent radial bounds')
@@ -116,7 +131,8 @@ def screen(run):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run')
+    parser.add_argument('--report-name', default='envelope.json')
     args = parser.parse_args()
     if not args.run.isalnum():
         parser.error('Run name must be alphanumeric')
-    print(json.dumps(screen(args.run), indent=2))
+    print(json.dumps(screen(args.run, args.report_name), indent=2))
