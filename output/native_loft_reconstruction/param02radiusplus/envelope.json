@@ -1,0 +1,44 @@
+{
+  "status": "pending_limit",
+  "outer_radius_limit_mm": null,
+  "sampled_radius_mm": 138.81743030830592,
+  "conservative_radius_upper_mm": 138.8305050403792,
+  "sampling_resolutions": [
+    61,
+    121,
+    241
+  ],
+  "sampled_radii_by_side_mm": {
+    "63": [
+      138.8173847638563,
+      138.8173847638563,
+      138.81743030830592
+    ],
+    "101": [
+      132.92353449392053,
+      132.92353449392053,
+      132.92498755740493
+    ]
+  },
+  "control_hull_upper_by_refinement_mm": {
+    "63": [
+      139.6117384355605,
+      139.02304021219246,
+      138.87320742226245,
+      138.8305049403792
+    ],
+    "101": [
+      133.99131694763818,
+      133.18781486753733,
+      132.9884763184793,
+      132.93965909017885
+    ]
+  },
+  "floating_point_guard_mm": 1e-07,
+  "cap_heights_mm": [
+    0.0,
+    410.0
+  ],
+  "method": "Positive-weight NURBS convex-hull bounds tightened by three midpoint-knot insertions in each direction. A valid closed four-face solid with horizontal caps places cap interiors inside their boundary convex hull; the side bound therefore covers the caps too.",
+  "scope": "Radial envelope of one native blade. Does not validate blade spacing, support contact, CFD or performance."
+}

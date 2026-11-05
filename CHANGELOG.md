@@ -1,5 +1,15 @@
 # Project checkpoints
 
+## 2026-11-04 - First native helical design controls (experimental branch)
+
+- Preserved main and native-loft-baseline-v1; implemented on experiment/helical-design-controls.
+- Added a validated design file and dependent placement/pitch rules for guide radius, total twist and uniform section scale. Unsupported thickness, nonlinear-twist and blade-count changes are rejected.
+- Rebuilt the baseline and six small one-at-a-time perturbations as single native solids with zero reported faults and matching transformed connector landmarks.
+- Rechecked the baseline against 21,594 preserved CAD surface samples (maximum approximately 1e-9 mm).
+- Added conservative positive-weight NURBS radial bounds with knot refinement; numerical R_max remains unspecified, so all envelope decisions are pending.
+- Preserved the initial strict guide-tolerance rejection; documented the measured native helix approximation and tested a separate 1e-4 mm guide tolerance in fresh runs.
+- Seven automated tests, compilation, native output checks and visual inspection of the final trial passed. Full parameter ranges, supports, rotor spacing, CFD and physical performance are not validated.
+
 ## 2026-11-04 - Native guided loft baseline reproduced
 
 - Corrected native helix direction and phase using evaluated guide points; the guide meets all three recovered sharp anchors within 6.61e-13 mm.
