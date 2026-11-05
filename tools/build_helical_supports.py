@@ -87,7 +87,11 @@ def build(rotor_run, run):
     warnings = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     def open_part(path):
         doc = app.GetOpenDocumentByName(str(path))
-        return doc if doc is not None else app.OpenDoc6(str(path), 1, 1, '', errors, warnings)
+        if doc is None:
+            doc = app.OpenDoc6(str(path), 1, 1, '', errors, warnings)
+        if doc is None or Path(get0(doc, 'GetPathName')).resolve() != path.resolve():
+            raise RuntimeError(f'Cannot open exact part {path}; native error {errors.value}. Close idle parts sharing its filename before retrying.')
+        return doc
     src = open_part(source/'rotor.SLDPRT')
     if src is None or get0(src, 'GetSaveFlag'):
         raise RuntimeError('Source rotor unavailable or dirty')

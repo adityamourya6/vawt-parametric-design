@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-04 - Supported two- and four-blade native variants
+
+- Generated four/eight independently trimmed arms around the accepted two/four-blade nonlinear candidates. Saved native parts, IGES and fingerprinted validation reports.
+- Native rebuilds pass with seven/thirteen zero-fault solids. All 21/78 body pairs have no positive-volume intersection; all 8/16 intended contacts have gaps below 2.3e-11 mm and form single zero-fault temporary union solids.
+- Both variants retain the same conservative radial enclosure and 0.807054618 mm clearance to the fixed default limit.
+- Extended the recorded support gates to all three approved blade counts; 33 automated tests pass. Added exact source-document path checking for native filename collisions.
+- Joint coverage assessment follows as a separate step; structural and CFD validation remain pending.
+
 ## 2026-11-04 - Dependent native supports for the nonlinear three-blade candidate
 
 - Recovered native Sketch18 ellipse placement and its 3.349509482 mm tangential offset from a separate rolled-forward inspection copy; preserved original CAD fingerprints.

@@ -13,18 +13,22 @@ from profile_placement import BASELINE
 class SupportPlacementTests(unittest.TestCase):
     def test_recorded_supported_rotor_retains_all_native_gates(self):
         root = Path(__file__).resolve().parents[1]
-        report = json.loads((root/'output/helical_supports/supported3native/validation.json').read_text())
-        self.assertTrue(report['accepted_native_contact_and_nonoverlap'])
-        self.assertEqual(report['body_count'], 10)
-        self.assertEqual(report['pair_count'], 45)
-        self.assertEqual(report['positive_intersections'], [])
-        self.assertEqual(report['fault_counts'], [0]*10)
-        self.assertEqual(len(report['arms']), 6)
-        for arm in report['arms']:
-            self.assertLess(arm['blade_gap_mm'], 1e-6)
-            self.assertLess(arm['hub_gap_mm'], 1e-6)
-            self.assertEqual(arm['interface_union_checks'], [{'union_body_count': 1, 'fault_counts': [0]}]*2)
-        self.assertGreater(report['conservative_radial_clearance_mm'], 0.)
+        for n, run in [(2, 'supported2native'), (3, 'supported3native'), (4, 'supported4verified')]:
+            with self.subTest(blade_count=n):
+                report = json.loads((root/f'output/helical_supports/{run}/validation.json').read_text())
+                self.assertTrue(report['accepted_native_contact_and_nonoverlap'])
+                count = 1+3*n
+                self.assertEqual(report['body_count'], count)
+                self.assertEqual(report['pair_count'], count*(count-1)//2)
+                self.assertEqual(report['positive_intersections'], [])
+                self.assertEqual(report['fault_counts'], [0]*count)
+                self.assertEqual(len(report['arms']), 2*n)
+                self.assertEqual(report['design']['parameters']['blade_count'], n)
+                for arm in report['arms']:
+                    self.assertLess(arm['blade_gap_mm'], 1e-6)
+                    self.assertLess(arm['hub_gap_mm'], 1e-6)
+                    self.assertEqual(arm['interface_union_checks'], [{'union_body_count': 1, 'fault_counts': [0]}]*2)
+                self.assertGreater(report['conservative_radial_clearance_mm'], 0.)
 
     def test_recovered_baseline_stations_and_section_frame(self):
         section = json.loads((Path(__file__).resolve().parents[1]/'output/helical_supports/referenceaudit/section.json').read_text())

@@ -178,6 +178,6 @@ fresh part from the accepted blades, preserved central shaft/hubs and six
 newly trimmed elliptical arms. Its reference inputs and limited verification
 are in `output/helical_supports/VERIFICATION.md`. Each arm uses the twist angle
 at its own recovered Y station plus the native angular offset; it is trimmed
-against the actual blade and central solids. The current three-blade example
-passes contacts, temporary unions, nonpenetration and radial checks. Supported
-two/four-blade outputs and structural/CFD validation remain pending.
+against the actual blade and central solids. The two-, three- and four-blade examples
+pass contacts, temporary unions, nonpenetration and radial checks. Joint coverage
+and structural/CFD validation are separate subsequent checks.

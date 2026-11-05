@@ -44,5 +44,22 @@ per-arm contact, union and enclosure evidence. Native deliverables are
 This verifies native solid validity, trim contacts, nonpenetration and radial
 enclosure for this one three-blade candidate. It does not establish structural
 bonding, manufacturing tolerances, complete original-support reproduction,
-CFD suitability or performance. Supported two/four-blade cases, interface
-coverage assessment and any CFD preparation remain subsequent checks.
+CFD suitability or performance. Interface coverage assessment and any CFD preparation remain subsequent checks;
+supported two/four-blade results are recorded below.
+
+
+## Supported blade-count variants
+
+| Run | Blades | Arms | Solid bodies | Tested body pairs | Intended contacts | Result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| supported2native | 2 | 4 | 7 | 21 | 8 | Pass |
+| supported3native | 3 | 6 | 10 | 45 | 12 | Pass |
+| supported4verified | 4 | 8 | 13 | 78 | 16 | Pass |
+
+All three rebuild as zero-fault solids with no positive-volume body
+intersections. Every intended arm contact has minimum distance below 2.3e-11 mm
+and forms one zero-fault temporary union solid. Conservative radial clearance
+is 0.807054618 mm in all three cases. Corresponding validation reports contain
+source/output fingerprints and per-arm evidence. These trials cover the same
+combined continuous parameters at three discrete blade counts, not the full
+approved parameter domain. Joint coverage assessment is separate.
