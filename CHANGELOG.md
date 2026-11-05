@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-04 - Coupled native candidate fits the default envelope
+
+- Built guide radius 126.5 mm, twist 120 degrees and section scale 1.02 together, with dependent pitch 1230 mm and fixed height 410 mm.
+- Native rebuild, one-body/zero-fault checks, 303 spline samples and nine transformed connector landmarks passed. Saved and visually inspected the fresh native candidate.
+- Conservative outer radius 137.81606408273916 mm fits fixed R_max with 0.15142738878663 mm conservative clearance.
+- Added an explicit native-blade-plus-radius candidate gate, including nonzero exit on rejection and source fingerprints.
+- Twelve automated tests, compilation and whitespace checks passed. Closed the now-idle baseline document, leaving only the current candidate open and active. Rotor/support/CFD and performance validation remain outstanding.
+
 ## 2026-11-04 - Default envelope fixed and idle CAD documents closed
 
 - Adopted the user-requested default enclosure as R_max = 137.9674914715258 mm, with provenance and its included numerical guard recorded.

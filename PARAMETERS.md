@@ -44,6 +44,7 @@ Example in a running SolidWorks session:
 ```powershell
 python tools/run_native_loft.py --build-loft mynewrun --design designs/helical_native_baseline.json
 python tools/screen_helical_envelope.py mynewrun
+python tools/verify_helical_candidate.py mynewrun
 ```
 
 Use a new run name to preserve artifacts. The baseline alone can be compared
@@ -52,6 +53,13 @@ Perturbations intentionally differ from that geometry and use transformed
 profile/guide/connector checks instead. Rotor replication, blade spacing,
 support regeneration, assembly intersections, CFD and physical validation remain
 outside this first single-blade control implementation.
+
+The candidate verifier combines native-body and radial checks, records a typed
+acceptance or rejection, and exits nonzero on rejection. Its acceptance flag is
+explicitly limited to the native isolated blade and its radius. The coupled
+trial in `designs/helical_coupled_trial.json` fits the default enclosure with
+approximately 0.151427 mm conservative clearance; see
+`output/helical_control_trials/step03/VERIFICATION.md`.
 
 All lengths in JSON are millimetres, angles are degrees, and the generator converts to SolidWorks API metres. The section coordinates are local sketch X/Y on the standard Top Plane. In the installed template, these correspond to global X/-Z and the rotor extrudes along global +Y. Earlier documentation incorrectly called this the global Z axis.
 

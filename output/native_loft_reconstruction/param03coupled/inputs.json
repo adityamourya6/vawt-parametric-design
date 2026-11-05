@@ -1,0 +1,285 @@
+{
+  "design": {
+    "schema_version": 1,
+    "name": "helical_coupled_radius_twist_scale",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 126.5,
+      "total_twist_deg": 120.0,
+      "twist_distribution": 0.0,
+      "chord_scale": 1.02,
+      "thickness_ratio_multiplier": 1.0,
+      "blade_count": 3
+    }
+  },
+  "derived": {
+    "settings": {
+      "height_mm": 410.0,
+      "guide_radius_mm": 126.5,
+      "total_twist_deg": 120.0,
+      "top_global_angle_deg": 75.0,
+      "profile_rotation_offset_deg": 0.0
+    },
+    "helix_pitch_mm": 1230.0,
+    "helix_revolutions": 0.3333333333333333,
+    "section_heights_mm": [
+      0.0,
+      205.0,
+      410.0
+    ],
+    "section_angles_deg": [
+      195.0,
+      135.0,
+      75.0
+    ],
+    "blade_spacing_deg": 120.0,
+    "chord_scale": 1.02,
+    "thickness_mapping": "Uniform similarity about sharp anchor scales both chord and thickness; t/c unchanged",
+    "scope": "One isolated blade; no replicated rotor or regenerated supports"
+  },
+  "settings": {
+    "height_mm": 410.0,
+    "guide_radius_mm": 126.5,
+    "total_twist_deg": 120.0,
+    "top_global_angle_deg": 75.0,
+    "profile_rotation_offset_deg": 0.0
+  },
+  "profiles": [
+    {
+      "name": "Sketch9",
+      "height_fraction": 0.0,
+      "local_axes": [
+        "radial",
+        "azimuthal tangent"
+      ],
+      "anchor": "Shared sharp endpoint of R100 and R170 arcs",
+      "segments": [
+        {
+          "type": "arc",
+          "radius_mm": 173.40000000000012,
+          "centre_mm": [
+            -169.2233411522188,
+            37.82883568503587
+          ],
+          "start_angle_deg": -12.600947221099991,
+          "signed_sweep_deg": -31.368607177900003
+        },
+        {
+          "type": "arc",
+          "radius_mm": 102.0,
+          "centre_mm": [
+            -100.40099999996914,
+            -17.98997495825749
+          ],
+          "start_angle_deg": 10.158527585900023,
+          "signed_sweep_deg": -60.770927527100014
+        },
+        {
+          "type": "bspline",
+          "degree": 3,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.319283775672984,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -44.42583115089377,
+              -82.55862835286743
+            ],
+            [
+              -46.24469115036726,
+              -84.44411701889416
+            ],
+            [
+              -48.01903012444913,
+              -90.34459615236258
+            ],
+            [
+              -39.38963271980568,
+              -99.87224757577275
+            ],
+            [
+              -35.675547123641365,
+              -96.82280917063413
+            ]
+          ],
+          "source": "Native SolidWorks ICurve B-spline coefficients"
+        }
+      ]
+    },
+    {
+      "name": "Sketch7",
+      "height_fraction": 0.5,
+      "local_axes": [
+        "radial",
+        "azimuthal tangent"
+      ],
+      "anchor": "Shared sharp endpoint of R100 and R170 arcs",
+      "segments": [
+        {
+          "type": "arc",
+          "radius_mm": 173.4,
+          "centre_mm": [
+            -170.71781690492423,
+            30.380700966259496
+          ],
+          "start_angle_deg": -10.09063973150002,
+          "signed_sweep_deg": -29.91491287529999
+        },
+        {
+          "type": "arc",
+          "radius_mm": 102.0,
+          "centre_mm": [
+            -100.40100000004966,
+            -17.989974958348434
+          ],
+          "start_angle_deg": 10.158527585900002,
+          "signed_sweep_deg": -41.406437337
+        },
+        {
+          "type": "bspline",
+          "degree": 3,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.454854692475626,
+            0.554854692475626,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -37.89651276117758,
+              -81.0915429581787
+            ],
+            [
+              -46.094559056247164,
+              -90.85967143579491
+            ],
+            [
+              -36.43185253374472,
+              -92.53977975879691
+            ],
+            [
+              -36.515308228465166,
+              -93.7081958988451
+            ],
+            [
+              -20.768258028783027,
+              -83.37799445381029
+            ],
+            [
+              -13.198058823519348,
+              -70.901666012152
+            ]
+          ],
+          "source": "Native SolidWorks ICurve B-spline coefficients"
+        }
+      ]
+    },
+    {
+      "name": "Sketch4",
+      "height_fraction": 1.0,
+      "local_axes": [
+        "radial",
+        "azimuthal tangent"
+      ],
+      "anchor": "Shared sharp endpoint of R100 and R170 arcs",
+      "segments": [
+        {
+          "type": "arc",
+          "radius_mm": 173.4,
+          "centre_mm": [
+            -169.75049068088435,
+            35.38828780260519
+          ],
+          "start_angle_deg": -11.775923787900021,
+          "signed_sweep_deg": -30.480947748000006
+        },
+        {
+          "type": "arc",
+          "radius_mm": 102.0,
+          "centre_mm": [
+            -100.40099999999678,
+            -17.98997495832089
+          ],
+          "start_angle_deg": 10.158527585900012,
+          "signed_sweep_deg": -58.80352685259999
+        },
+        {
+          "type": "bspline",
+          "degree": 3,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.555100971005883,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -33.00730141273252,
+              -94.55425769339925
+            ],
+            [
+              -37.388198202847484,
+              -98.41042700979646
+            ],
+            [
+              -45.624729206344405,
+              -90.71015548753397
+            ],
+            [
+              -43.62031317709702,
+              -83.6475717435259
+            ],
+            [
+              -41.410650852900154,
+              -81.21550936082558
+            ]
+          ],
+          "source": "Native SolidWorks ICurve B-spline coefficients"
+        }
+      ]
+    }
+  ]
+}
