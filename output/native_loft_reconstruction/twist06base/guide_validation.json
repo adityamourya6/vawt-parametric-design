@@ -1,0 +1,63 @@
+{
+  "sample_count": 1001,
+  "max_coordinate_error_mm": 4.195433711482233e-05,
+  "rms_coordinate_error_mm": 1.982143789668021e-05,
+  "max_radius_error_mm": 4.1933856735454356e-05,
+  "max_angle_error_deg": 8.372233679665442e-07,
+  "minimum_height_mm": 5.551115123125784e-14,
+  "maximum_height_mm": 410.0,
+  "tolerance_mm": 0.0001,
+  "minimum_analytic_angular_speed_deg_per_fraction": 123.0,
+  "passed": true,
+  "kind": "native_constant_pitch_helix",
+  "construction": null,
+  "native_parameter_bounds": [
+    0.0,
+    1.0
+  ],
+  "anchor_expected_mm": [
+    [
+      32.99942825057139,
+      410.0,
+      123.15554285185621
+    ],
+    [
+      -92.48523230406667,
+      205.0,
+      87.76520840095363
+    ],
+    [
+      -121.25970582763209,
+      0.0,
+      -39.39966678280578
+    ]
+  ],
+  "anchor_closest_mm": [
+    [
+      32.99942825057139,
+      410.0,
+      123.15554285185621
+    ],
+    [
+      -92.48523230411318,
+      204.99999999989922,
+      87.76520840090461
+    ],
+    [
+      -121.25970582763186,
+      5.551115123125784e-14,
+      -39.3996667828064
+    ]
+  ],
+  "anchor_errors_mm": [
+    0.0,
+    1.2133822772938564e-10,
+    6.609970653937319e-13
+  ],
+  "max_anchor_error_mm": 1.2133822772938564e-10,
+  "endpoint_position_max_error_mm": 6.609970653937319e-13,
+  "sampled_top_to_bottom_angle_deg": 123.00000000000028,
+  "sampled_height_decreases": true,
+  "sampled_angle_increases": true,
+  "scope": "1001 native-curve samples plus closest-point checks at all three profile anchors; sampled accuracy, not a global curve-error bound"
+}

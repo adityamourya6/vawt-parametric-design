@@ -1,0 +1,11 @@
+{
+  "scope": "Quadratic nonlinear twist with fixed endpoints and total twist; six new native controls/trials plus the retained positive trial, not full-domain feasibility",
+  "cases": {
+    "base": {"parameters": {}, "force_spline_guide": false},
+    "identity": {"parameters": {}, "force_spline_guide": true},
+    "negative": {"parameters": {"guide_radius_mm": 126.5, "twist_distribution": -0.1}, "force_spline_guide": false},
+    "low": {"parameters": {"guide_radius_mm": 126.5, "twist_distribution": -0.4}, "force_spline_guide": false},
+    "high": {"parameters": {"guide_radius_mm": 126.5, "twist_distribution": 0.4}, "force_spline_guide": false},
+    "combined": {"parameters": {"guide_radius_mm": 125.0, "total_twist_deg": 120.0, "twist_distribution": 0.1, "chord_scale": 1.02, "thickness_ratio_multiplier": 1.02}, "force_spline_guide": false}
+  }
+}

@@ -21,12 +21,23 @@ BASELINE={'height_mm':410.,'guide_radius_mm':127.5,'total_twist_deg':123.,
           'top_global_angle_deg':75.,'profile_rotation_offset_deg':0.}
 
 
+def twist_angle_deg(s, settings):
+    """Fixed upper phase; positive Phi is the verified bottom-minus-top angle."""
+    s = np.asarray(s)
+    a = settings.get('twist_distribution', 0.)
+    return settings['top_global_angle_deg']+settings['total_twist_deg']*(1-s-a*s*(1-s))
+
+
+def twist_rate_deg(s, settings):
+    return -settings['total_twist_deg']*(1+settings.get('twist_distribution', 0.)*(1-2*np.asarray(s)))
+
+
 def frame(s,settings):
     for key,value in settings.items():
         if not np.isfinite(value):raise ValueError(f'Non-finite {key}')
     if settings['height_mm']<=0 or settings['guide_radius_mm']<=0 or not 0<=s<=1:
         raise ValueError('Positive height/radius and section fraction in [0,1] required')
-    angle=np.radians(settings['top_global_angle_deg']+settings['total_twist_deg']*(1-s))
+    angle=np.radians(twist_angle_deg(s,settings))
     radial=np.array([np.cos(angle),0.,np.sin(angle)])
     tangent=np.array([-np.sin(angle),0.,np.cos(angle)])
     anchor=settings['guide_radius_mm']*radial+np.array([0.,s*settings['height_mm'],0.])

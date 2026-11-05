@@ -1,6 +1,6 @@
 """Validated inputs for the first native helical-blade parameter experiments.
 
-Radius, total twist, section scale and chord-normal thickness vary in this stage. The
+Radius, total twist/distribution, section scale and chord-normal thickness vary. The
 approved six-variable exploration bounds remain separate from CAD feasibility.
 """
 import copy
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from profile_placement import BASELINE, frame, place
+from profile_placement import BASELINE, frame, place, twist_angle_deg, twist_rate_deg
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DESIGN = ROOT / 'designs/helical_native_baseline.json'
@@ -57,7 +57,7 @@ def validate_design(data, require_current_envelope=False):
                 raise ValueError(f'{key} must be one of {spec["allowed"]}')
         elif not spec['bounds'][0] <= value <= spec['bounds'][1]:
             raise ValueError(f'{key} is outside approved preliminary bounds')
-    for key in ['twist_distribution', 'blade_count']:
+    for key in ['blade_count']:
         if params[key] != approved[key]['baseline']:
             raise ValueError(f'{key} variation is not implemented in this native-blade stage')
     return data
@@ -69,10 +69,17 @@ def derived(data):
     settings = dict(BASELINE, height_mm=float(data['height_mm']),
         top_global_angle_deg=float(data['top_global_angle_deg']),
         guide_radius_mm=float(params['guide_radius_mm']), total_twist_deg=float(params['total_twist_deg']))
-    return {'settings': settings, 'helix_pitch_mm': 360*settings['height_mm']/settings['total_twist_deg'],
+    a = float(params['twist_distribution'])
+    if a != 0:
+        settings['twist_distribution'] = a
+    mean_pitch = 360*settings['height_mm']/settings['total_twist_deg']
+    return {'settings': settings, 'helix_pitch_mm': mean_pitch if a == 0 else None,
+        'mean_pitch_mm': mean_pitch, 'twist_distribution': a,
+        'local_pitch_magnitudes_mm': [float(360*settings['height_mm']/abs(twist_rate_deg(s, settings))) for s in [0., .5, 1.]],
+        'guide_angle_law': 'theta_top + Phi*(1-s-a*s*(1-s)); signed proposal twist = -Phi',
         'helix_revolutions': settings['total_twist_deg']/360.,
         'section_heights_mm': [0., .5*settings['height_mm'], settings['height_mm']],
-        'section_angles_deg': [settings['top_global_angle_deg']+settings['total_twist_deg']*(1-s) for s in [0., .5, 1.]],
+        'section_angles_deg': [float(twist_angle_deg(s, settings)) for s in [0., .5, 1.]],
         'blade_spacing_deg': 360/params['blade_count'],
         'chord_scale': float(params['chord_scale']),
         'thickness_ratio_multiplier': float(params['thickness_ratio_multiplier']),

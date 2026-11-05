@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from profile_placement import curve, extract_profiles, place
 from helical_design import connector_targets, derived, load_design
 from helical_thickness import deform_profiles, deformation_checks
+from native_twist_guide import equation_guide, interpolated_guide, validate_native_guide
 
 # The native helix's curve representation is an approximation. Parameter trials
 # measured 2.55e-5 mm residual even with exact analytic section anchors.
@@ -24,7 +25,7 @@ def get0(obj, name):
     return value() if callable(value) and not hasattr(value, '_oleobj_') else value
 
 
-def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False):
+def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False):
     """Create exact native arcs/B-splines in a fresh part; never edit the source."""
     design = load_design(design_path)
     controls = derived(design)
@@ -61,7 +62,7 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
         multiplier = controls['thickness_ratio_multiplier']
         profiles = deform_profiles(originals, controls['chord_scale'], multiplier, force_rational)
         thickness_checks = deformation_checks(originals, profiles, controls['chord_scale'], multiplier)
-        (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles, 'force_rational_arcs': force_rational}, indent=2))
+        (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles, 'force_rational_arcs': force_rational, 'force_equation_guide': force_equation_guide, 'force_spline_guide': force_spline_guide}, indent=2))
         (out / 'thickness_checks.json').write_text(json.dumps(thickness_checks, indent=2))
         checks = []
         for profile in reversed(profiles):
@@ -128,36 +129,42 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
             record('PROFILE_VERIFIED', checks[-1])
         loft_checks = None
         if build_loft:
-            stage = 'guide_circle'
-            select('TopDatum')
-            manager.InsertSketch(True)
-            if manager.CreateCircleByRadius(0., 0., 0., settings['guide_radius_mm']/1000.) is None:
-                raise RuntimeError('Guide circle creation failed')
-            manager.InsertSketch(True)
-            doc.FeatureByPositionReverse(0).Name = 'GuideCircle'
-            select('GuideCircle', 'SKETCH')
-            stage = 'helix'
-            doc.InsertHelix(True, True, False, False, 2, settings['height_mm']/1000., controls['helix_pitch_mm']/1000., controls['helix_revolutions'], 0., float(np.radians(90-settings['top_global_angle_deg'])))
-            helix = doc.FeatureByName('Helix/Spiral1')
-            if helix is None:
-                raise RuntimeError('Helix creation failed')
-            definition = get0(helix, 'GetDefinition')
-            record('HELIX', {key: get0(definition, key) for key in ['Height', 'Pitch', 'Revolution', 'StartingAngle', 'Clockwise', 'ReverseDirection']})
+            if force_equation_guide:
+                stage = 'equation_guide'
+                guide, guide_name, guide_type, expressions = equation_guide(doc, manager, settings)
+                guide_kind = 'native_equation_3d'
+            elif controls['twist_distribution'] != 0 or force_spline_guide:
+                stage = 'interpolated_guide'
+                guide, guide_name, guide_type, expressions = interpolated_guide(doc, manager, settings)
+                guide_kind = 'native_interpolated_3d'
+            else:
+                stage = 'guide_circle'
+                select('TopDatum')
+                manager.InsertSketch(True)
+                if manager.CreateCircleByRadius(0., 0., 0., settings['guide_radius_mm']/1000.) is None:
+                    raise RuntimeError('Guide circle creation failed')
+                manager.InsertSketch(True)
+                doc.FeatureByPositionReverse(0).Name = 'GuideCircle'
+                select('GuideCircle', 'SKETCH')
+                stage = 'helix'
+                doc.InsertHelix(True, True, False, False, 2, settings['height_mm']/1000., controls['helix_pitch_mm']/1000., controls['helix_revolutions'], 0., float(np.radians(90-settings['top_global_angle_deg'])))
+                helix = doc.FeatureByName('Helix/Spiral1')
+                if helix is None:
+                    raise RuntimeError('Helix creation failed')
+                definition = get0(helix, 'GetDefinition')
+                record('HELIX', {key: get0(definition, key) for key in ['Height', 'Pitch', 'Revolution', 'StartingAngle', 'Clockwise', 'ReverseDirection']})
+                # Keep the reference-curve and edge owners alive while using the
+                # dependent ICurve handle; temporary chained wrappers disconnect.
+                reference_curve = get0(helix, 'GetSpecificFeature2')
+                guide_edges = get0(reference_curve, 'GetSegments')
+                guide_edge = guide_edges[0]
+                guide = get0(guide_edge, 'GetCurve')
+                guide_name, guide_type, guide_kind, expressions = 'Helix/Spiral1', 'REFERENCECURVES', 'native_constant_pitch_helix', None
             stage = 'guide_anchor_validation'
-            edge = get0(get0(helix, 'GetSpecificFeature2'), 'GetSegments')[0]
-            guide = get0(edge, 'GetCurve')
-            lo = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
-            hi = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
-            closed = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
-            periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
-            guide.GetEndParams(lo, hi, closed, periodic)
-            actual_guide = np.array([guide.Evaluate2(float(t), 0)[:3] for t in np.linspace(lo.value, hi.value, 3)]) * 1000.
-            expected_guide = np.array([place([[0., 0.]], s, settings)[0] for s in [1., .5, 0.]])
-            guide_error = float(np.linalg.norm(actual_guide - expected_guide, axis=1).max())
-            record('GUIDE_POINTS_MM', actual_guide.tolist())
+            guide_report = validate_native_guide(guide, settings, out, guide_kind, expressions, GUIDE_TOLERANCE_MM)
+            guide_error = guide_report['max_anchor_error_mm']
             record('GUIDE_ANCHOR_MAX_ERROR_MM', guide_error)
-            if guide_error > GUIDE_TOLERANCE_MM:
-                raise RuntimeError('Guide does not pass recovered sharp anchors')
+            record('GUIDE_DENSE_MAX_ERROR_MM', guide_report['max_coordinate_error_mm'])
             stage = 'loft_selection'
             doc.ClearSelection2(True)
             for profile in reversed(profiles):
@@ -165,7 +172,7 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
                 anchor = place([[0., 0.]], s, settings)[0] / 1000.
                 if not doc.Extension.SelectByID2(f'Profile_{profile["name"]}', 'SKETCH', *anchor.tolist(), True, 1, null, 0):
                     raise RuntimeError('Loft profile selection failed')
-            if not doc.Extension.SelectByID2('Helix/Spiral1', 'REFERENCECURVES', 0., 0., 0., True, 2, null, 0):
+            if not doc.Extension.SelectByID2(guide_name, guide_type, 0., 0., 0., True, 2, null, 0):
                 raise RuntimeError('Guide selection failed')
             stage = 'create_loft'
             loft = doc.FeatureManager.InsertProtrusionBlend2(False, True, False, 1, 0, 0, 1., 1., True, True, False, 0., 0., 0, False, False, True, 0)
@@ -230,15 +237,28 @@ def main():
     parser.add_argument('--build-loft')
     parser.add_argument('--design', type=Path, help='Validated helical design JSON; baseline by default')
     parser.add_argument('--rational-arcs', action='store_true', help='Identity/control experiment: use exact rational arcs even at k_t=1')
+    parser.add_argument('--equation-guide', action='store_true', help='Identity/control experiment: use a native equation guide even at a=0')
+    parser.add_argument('--spline-guide', action='store_true', help='Identity/control experiment: use the sampled nonlinear guide path even at a=0')
     parser.add_argument('--inspect-active', action='store_true')
     args = parser.parse_args()
+    if args.equation_guide and args.spline_guide:
+        parser.error('Choose only one forced guide representation')
     app = win32.GetActiveObject('SldWorks.Application')
     if args.inspect_active:
         doc = app.ActiveDoc
         print('active_document', get0(doc, 'GetTitle'))
         helix = doc.FeatureByName('Helix/Spiral1')
-        refcurve = get0(helix, 'GetSpecificFeature2')
-        segments = get0(refcurve, 'GetSegments')
+        if helix is not None:
+            owner = get0(helix, 'GetSpecificFeature2')
+            segments = get0(owner, 'GetSegments')
+        else:
+            feature = doc.FeatureByName('NonlinearGuide')
+            if feature is None:
+                feature = doc.FeatureByName('EquationGuide')
+            if feature is None:
+                raise RuntimeError('No supported guide feature in the active document')
+            owner = get0(feature, 'GetSpecificFeature2')
+            segments = get0(owner, 'GetSketchSegments')
         print('guide_segments', len(segments))
         for edge in segments:
             native = get0(edge, 'GetCurve')
@@ -267,7 +287,7 @@ def main():
                 print(name, obj._oleobj_.GetIDsOfNames(name))
         print('active_document', model.GetTitle)
     elif args.build_loft and args.build_loft.isalnum():
-        build_profiles(app, args.build_loft, build_loft=True, design_path=args.design, force_rational=args.rational_arcs)
+        build_profiles(app, args.build_loft, build_loft=True, design_path=args.design, force_rational=args.rational_arcs, force_equation_guide=args.equation_guide, force_spline_guide=args.spline_guide)
     elif args.build_profiles and args.build_profiles.isalnum():
         build_profiles(app, args.build_profiles, design_path=args.design, force_rational=args.rational_arcs)
     elif args.run and args.run.isalnum():

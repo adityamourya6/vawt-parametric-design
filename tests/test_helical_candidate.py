@@ -45,6 +45,25 @@ class CandidateGateTests(unittest.TestCase):
         self.assertFalse(result['accepted_native_blade_and_radius'])
         self.assertIn('thickness_control_check_failed', result['failures'])
 
+    def test_nonlinear_twist_requires_matching_dense_guide_evidence(self):
+        self.design['parameters']['twist_distribution'] = .1
+        result = evaluate_candidate(self.design, self.native, self.envelope)
+        self.assertFalse(result['accepted_native_blade_and_radius'])
+        self.assertIn('twist_distribution_check_failed', result['failures'])
+
+    def test_native_nonlinear_evidence_passes_and_wrong_midpoint_is_rejected(self):
+        out = ROOT/'output/native_loft_reconstruction/twist05positive4'
+        design = json.loads((out/'inputs.json').read_text())['design']
+        native = json.loads((out/'validation.json').read_text())
+        envelope = json.loads((out/'envelope.json').read_text())
+        thickness = json.loads((out/'thickness_checks.json').read_text())
+        guide = json.loads((out/'guide_validation.json').read_text())
+        self.assertTrue(evaluate_candidate(design, native, envelope, thickness, guide)['accepted_native_blade_and_radius'])
+        guide['anchor_expected_mm'][1][0] += 1.
+        result = evaluate_candidate(design, native, envelope, thickness, guide)
+        self.assertFalse(result['accepted_native_blade_and_radius'])
+        self.assertIn('twist_distribution_check_failed', result['failures'])
+
     def test_native_rational_thickness_evidence_and_changed_ratio_rejection(self):
         out = ROOT/'output/native_loft_reconstruction/thick04thin'
         design = json.loads((out/'inputs.json').read_text())['design']

@@ -13,14 +13,45 @@ establish native CAD feasibility or performance.
 | `guide_radius_mm` | Moves the sharp-corner guide and dependent section anchors | 127.5 mm |
 | `total_twist_deg` | Sets angular progression from fixed upper phase; pitch is derived | 123 degrees |
 | `chord_scale` | Uniformly scales each original outline about its sharp corner, preserving its t/c | 1 |
-| `twist_distribution` | Fixed at baseline; nonlinear guide variation is rejected | 0 |
+| `twist_distribution` | Quadratic guide-angle redistribution with fixed endpoint angles and total twist; moves the middle section and its connectors | 0 |
 | `thickness_ratio_multiplier` | Stretches each input outline normal to its fixed recovered baseline chord; native/radial gates still apply | 1 |
 | `blade_count` | Fixed at 3 as design metadata; output is one isolated blade | 3 |
 
 Height stays fixed at 410 mm and upper global phase at 75 degrees. The middle
-section height is H/2; section angles are `75 + Phi*(1-s)` degrees at normalized
-height s. Helix pitch is `360*H/Phi` mm and revolution count is `Phi/360`.
-Neither pitch nor dependent section heights can be supplied independently.
+section height is H/2; section angles are `75 + Phi*(1-s-a*s*(1-s))` degrees at
+normalized height s, with `a = twist_distribution`. This matches the proposal's
+signed-Phi convention using signed_Phi=-Phi for the verified handedness. End
+angles remain 75+Phi and 75 degrees, while the midpoint is 75+Phi*(0.5-a/4).
+Positive a concentrates angular change toward the bottom; negative a toward
+the top. The approved |a|<=0.4 interval is monotonic because
+`dtheta/ds = -Phi*(1+a*(1-2*s))` never changes sign.
+
+For a=0 the native constant-pitch helix is retained, with pitch `360*H/Phi` mm.
+For a!=0 there is no constant pitch: the angular-rate-equivalent local pitch
+magnitude is `360*H/[Phi*(1+a*(1-2*s))]`. The derived `helix_pitch_mm` is null for
+those designs, and endpoint/middle local pitches are recorded separately.
+Revolution count remains Phi/360. Dependent angles, pitch and heights cannot be
+supplied independently.
+
+The nonlinear guide is a native 3D spline through 101 end-dense points derived
+from this analytic law, checked at 1001 native parameters and at all three
+profile intersections. The native equation-curve trial exceeded the existing
+1e-4 mm guide tolerance and was not adopted. Section frames, guide anchors and
+loft connector targets all use the same centralized angle function.
+
+At guide radius 126.5 mm, a=+/-0.1 passes native and radial gates; a=-0.4 fails
+native loft creation and a=+0.4 exceeds R_max. An integrated candidate at R=125,
+Phi=120, a=0.1, section scale 1.02 and k_t=1.02 passes with about 0.807056 mm
+conservative clearance. Use `designs/helical_nonlinear_candidate.json` as its
+editable input example.
+
+The forced spline-guide identity control at a=0 differs from the original loft
+by approximately 0.006 mm in sampled surface comparisons and fails strict
+baseline reproduction. Wrapping the spline as a reference-curve feature did not
+remove that effect. Therefore production a=0 keeps the original helix and still
+passes the strict baseline comparison. This representation dependence near
+a=0 is a recorded precision limitation, not a certified continuous match to the
+original native loft. See `output/helical_control_trials/step05/VERIFICATION.md`.
 
 Uniform section scaling multiplies both arc radii, arc centres and spline
 control points in the local radial/tangential frame. It preserves circular arcs

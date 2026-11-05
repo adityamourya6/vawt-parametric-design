@@ -1,0 +1,190 @@
+{
+  "reference": "reports\\helical_baseline\\source_sketches\\rotor_recheck.igs",
+  "candidate": "output\\native_loft_reconstruction\\twist06base\\reconstructed_blade.igs",
+  "reference_sha256": "6591f3fafd718ae97eb673623f1d3a5562ad1b279eeeb670f5bb1bdf55ad089c",
+  "candidate_sha256": "c9da6851062d34bad6d06b79ddf159a5c9b1922773d8fadeaee55f73814c8de8",
+  "method": "Corresponding normalized parameters on matching side-patch topology; no best-fit alignment. 101 x 97 grid and 1000 seeded random points per patch. Trim curves sampled at 501 points each.",
+  "surfaces": [
+    {
+      "surface_id": 63,
+      "sample_count": 10797,
+      "max_distance_mm": 9.999965300266922e-10,
+      "rms_distance_mm": 1.414300818181289e-10,
+      "max_control_point_difference_mm": 1.4142187036815178e-09,
+      "max_knot_difference": 1.0103029524088925e-13,
+      "max_weight_difference": 0.0
+    },
+    {
+      "surface_id": 101,
+      "sample_count": 10797,
+      "max_distance_mm": 9.999965300266922e-10,
+      "rms_distance_mm": 1.845069712995509e-10,
+      "max_control_point_difference_mm": 1.4142262401810998e-09,
+      "max_knot_difference": 6.900036098045348e-14,
+      "max_weight_difference": 0.0
+    }
+  ],
+  "trim_curves": [
+    {
+      "face": 31,
+      "reference_curve": 27,
+      "candidate_curve": 27,
+      "sample_count": 2004,
+      "max_distance_mm": 8.830894398710978e-10
+    },
+    {
+      "face": 61,
+      "reference_curve": 57,
+      "candidate_curve": 57,
+      "sample_count": 2004,
+      "max_distance_mm": 2.3071596035376517e-10
+    },
+    {
+      "face": 99,
+      "reference_curve": 95,
+      "candidate_curve": 95,
+      "sample_count": 3006,
+      "max_distance_mm": 9.999965300266922e-10
+    },
+    {
+      "face": 137,
+      "reference_curve": 133,
+      "candidate_curve": 133,
+      "sample_count": 3006,
+      "max_distance_mm": 9.999965300266922e-10
+    }
+  ],
+  "mesh_comparisons": [
+    {
+      "resolution_per_patch": 201,
+      "reference": {
+        "vertices": 80400,
+        "triangles": 160796,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 5.2686997632722665e-05,
+        "area_mm2": 87028.15487837,
+        "volume_mm3": 399157.67462224927,
+        "bounds_mm": [
+          [
+            -133.23146268709746,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412527371449,
+            410.0000000000001,
+            132.09160317425864
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "candidate": {
+        "vertices": 80400,
+        "triangles": 160796,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 5.268688040693803e-05,
+        "area_mm2": 87028.15487847476,
+        "volume_mm3": 399157.6746220179,
+        "bounds_mm": [
+          [
+            -133.2314626870735,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412527371429,
+            410.0000000000001,
+            132.09160317448394
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "volume_difference_mm3": -2.3137545213103294e-07,
+      "volume_difference_percent": -5.796474411567942e-11
+    },
+    {
+      "resolution_per_patch": 401,
+      "reference": {
+        "vertices": 320800,
+        "triangles": 641596,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 4.883834192392911e-06,
+        "area_mm2": 87045.50612913833,
+        "volume_mm3": 399183.2778378025,
+        "bounds_mm": [
+          [
+            -133.23157895940372,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412527371449,
+            410.0000000000001,
+            132.09206513916456
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "candidate": {
+        "vertices": 320800,
+        "triangles": 641596,
+        "all_edges_have_two_faces": true,
+        "consistent_edge_orientation": true,
+        "euler_characteristic": 2,
+        "minimum_triangle_area_mm2": 4.883833537028259e-06,
+        "area_mm2": 87045.50612923056,
+        "volume_mm3": 399183.27783757215,
+        "bounds_mm": [
+          [
+            -133.23157895937905,
+            0.0,
+            -39.399666783
+          ],
+          [
+            114.83412527371429,
+            410.0000000000001,
+            132.0920651393068
+          ]
+        ],
+        "note": "Closed oriented mesh checks do not prove absence of all self-intersections or CAD-kernel solid validity."
+      },
+      "volume_difference_mm3": -2.3032771423459053e-07,
+      "volume_difference_percent": -5.7698290589769385e-11
+    }
+  ],
+  "limitations": "Sampled distances are not a global Hausdorff bound. Native validity applies to candidate only. Mesh volume differences are not independent native-kernel volume differences. No CFD or physical validation.",
+  "sample_count": 21594,
+  "max_distance_mm": 9.999965300266922e-10,
+  "rms_distance_mm": 1.6438566011245618e-10,
+  "sampled_reference_envelope_mm": [
+    [
+      -133.22846472178568,
+      0.0,
+      -39.399666783
+    ],
+    [
+      114.82120839651532,
+      410.00000000000006,
+      132.08886689506295
+    ]
+  ],
+  "sampled_candidate_envelope_mm": [
+    [
+      -133.22846472176755,
+      0.0,
+      -39.399666783
+    ],
+    [
+      114.82120839651617,
+      410.0000000000001,
+      132.08886689527773
+    ]
+  ],
+  "passed": true
+}

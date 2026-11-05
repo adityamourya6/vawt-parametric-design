@@ -1,0 +1,286 @@
+{
+  "rows": [
+    {
+      "case": "base",
+      "run": "twist06base",
+      "parameters": {
+        "guide_radius_mm": 127.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        198.0,
+        136.5,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        1200.0,
+        1200.0,
+        1200.0
+      ],
+      "guide_kind": "native_constant_pitch_helix",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 4.195433711482233e-05,
+      "max_guide_anchor_error_mm": 1.2133822772938564e-10,
+      "status": "accepted_native_blade_and_radius",
+      "candidate": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "twist_distribution_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.9674914715258,
+        "conservative_clearance_mm": 0.0,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0
+    },
+    {
+      "case": "identity",
+      "run": "twist06identity",
+      "parameters": {
+        "guide_radius_mm": 127.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        198.0,
+        136.5,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        1200.0,
+        1200.0,
+        1200.0
+      ],
+      "guide_kind": "native_interpolated_3d",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 4.291958791147779e-07,
+      "max_guide_anchor_error_mm": 1.2466564232150934e-09,
+      "status": "accepted_native_blade_and_radius",
+      "candidate": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "twist_distribution_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.95726776320214,
+        "conservative_clearance_mm": 0.010223708323650271,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0
+    },
+    {
+      "case": "positive",
+      "run": "twist05positive4",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.1,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        198.0,
+        133.425,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        1090.9090909090908,
+        1200.0,
+        1333.3333333333333
+      ],
+      "guide_kind": "native_interpolated_3d",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 4.699123298680121e-07,
+      "max_guide_anchor_error_mm": 5.441090608996888e-10,
+      "status": "accepted_native_blade_and_radius",
+      "candidate": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "twist_distribution_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.4842322267571,
+        "conservative_clearance_mm": 0.4832592447687034,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0
+    },
+    {
+      "case": "negative",
+      "run": "twist06negative",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": -0.1,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        198.0,
+        139.575,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        1333.3333333333333,
+        1200.0,
+        1090.9090909090908
+      ],
+      "guide_kind": "native_interpolated_3d",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 4.6991234819461254e-07,
+      "max_guide_anchor_error_mm": 4.137541294821167e-11,
+      "status": "accepted_native_blade_and_radius",
+      "candidate": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "twist_distribution_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 136.6827952124252,
+        "conservative_clearance_mm": 1.284696259100599,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0
+    },
+    {
+      "case": "low",
+      "run": "twist06low",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": -0.4,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        198.0,
+        148.8,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        2000.0,
+        1200.0,
+        857.1428571428572
+      ],
+      "guide_kind": "native_interpolated_3d",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 9.352031688949551e-07,
+      "max_guide_anchor_error_mm": 1.307911758121792e-09,
+      "status": "rejected_native_loft",
+      "failure": {
+        "status": "rejected",
+        "stage": "create_loft",
+        "error_type": "RuntimeError",
+        "error": "Guided loft failed",
+        "design_name": "twist06low",
+        "scope": "Fresh trial failed before complete native/radial acceptance; no reference CAD was saved."
+      }
+    },
+    {
+      "case": "high",
+      "run": "twist06high",
+      "parameters": {
+        "guide_radius_mm": 126.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.4,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        198.0,
+        124.2,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        857.1428571428572,
+        1200.0,
+        2000.0
+      ],
+      "guide_kind": "native_interpolated_3d",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 9.352031677368716e-07,
+      "max_guide_anchor_error_mm": 4.986738307468837e-10,
+      "status": "rejected_outside",
+      "candidate": {
+        "accepted_native_blade_and_radius": false,
+        "failures": [
+          "envelope_outside"
+        ],
+        "input_profile_thickness_verified": true,
+        "twist_distribution_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "outside",
+        "conservative_radius_upper_mm": 138.2966928654742,
+        "conservative_clearance_mm": -0.3292013939484093,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0
+    },
+    {
+      "case": "combined",
+      "run": "twist06combined",
+      "parameters": {
+        "guide_radius_mm": 125.0,
+        "total_twist_deg": 120.0,
+        "twist_distribution": 0.1,
+        "chord_scale": 1.02,
+        "thickness_ratio_multiplier": 1.02,
+        "blade_count": 3
+      },
+      "section_angles_deg": [
+        195.0,
+        132.0,
+        75.0
+      ],
+      "local_pitch_magnitudes_mm": [
+        1118.1818181818182,
+        1230.0,
+        1366.6666666666667
+      ],
+      "guide_kind": "native_interpolated_3d",
+      "guide_sample_count": 1001,
+      "max_guide_error_mm": 4.24495631712226e-07,
+      "max_guide_anchor_error_mm": 2.135802699792915e-09,
+      "status": "accepted_native_blade_and_radius",
+      "candidate": {
+        "accepted_native_blade_and_radius": true,
+        "failures": [],
+        "input_profile_thickness_verified": true,
+        "twist_distribution_verified": true,
+        "outer_radius_limit_mm": 137.9674914715258,
+        "envelope_status": "inside_conservative_bound",
+        "conservative_radius_upper_mm": 137.16043585354132,
+        "conservative_clearance_mm": 0.8070556179844743,
+        "scope": "Conjunction of recorded native single-blade and conservative radial checks. Does not accept a complete rotor, supports, CFD mesh, physical performance or the full parameter domain."
+      },
+      "native_body_count": 1,
+      "native_fault_count": 0
+    }
+  ],
+  "normal_baseline_max_reference_distance_mm": 9.999965300266922e-10,
+  "forced_spline_identity_max_corresponding_uv_distance_mm": 0.005952583835340138,
+  "forced_spline_identity_max_sampled_projection_distance_mm": 0.005878216386600437,
+  "identity_strict_reproduction_passed": false,
+  "scope": "Nonlinear guide/section/connector implementation with sampled native guide and single-blade radial gates. The alternate guide is not an exact reproduction of the original loft at a=0; that production case retains the original helix. Full-domain feasibility, rotor/support geometry, CFD and physical performance are not validated."
+}

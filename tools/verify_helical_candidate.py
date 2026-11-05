@@ -9,19 +9,20 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from helical_design import validate_design
+from helical_design import derived, validate_design
+from helical_twist import guide_points
 from screen_helical_envelope import classify_radius
 
 
 def artifact_sha256(path):
     data = path.read_bytes()
     # Git normalizes these text artifacts on checkout; keep fingerprints stable.
-    if path.suffix.lower() in {'.json', '.igs'}:
+    if path.suffix.lower() in {'.json', '.igs', '.csv'}:
         data = data.replace(b'\r\n', b'\n')
     return hashlib.sha256(data).hexdigest()
 
 
-def evaluate_candidate(design, native, envelope, thickness_checks=None):
+def evaluate_candidate(design, native, envelope, thickness_checks=None, guide_checks=None):
     validate_design(design, require_current_envelope=True)
     failures = []
     solid = native['solid']
@@ -64,8 +65,23 @@ def evaluate_candidate(design, native, envelope, thickness_checks=None):
             thickness_verified = False
         if not thickness_verified:
             failures.append('thickness_control_check_failed')
+    nonlinear_verified = None
+    a = design['parameters']['twist_distribution']
+    if a != 0 or guide_checks is not None:
+        nonlinear_verified = bool(guide_checks is not None and guide_checks.get('passed') is True and guide_checks.get('sample_count', 0) >= 1001)
+        if nonlinear_verified:
+            expected = guide_points([1., .5, 0.], derived(design)['settings'])
+            declared = np.array(guide_checks['anchor_expected_mm'])
+            errors = [guide_checks['max_coordinate_error_mm'], guide_checks['max_anchor_error_mm'], guide_checks['endpoint_position_max_error_mm']]
+            nonlinear_verified = bool(np.all(np.isfinite(errors)) and max(errors) <= 1e-4
+                and declared.shape == (3, 3) and np.max(np.linalg.norm(declared-expected, axis=1)) <= 1e-7
+                and guide_checks['sampled_height_decreases'] and guide_checks['sampled_angle_increases']
+                and abs(guide_checks['sampled_top_to_bottom_angle_deg']-design['parameters']['total_twist_deg']) <= 1e-4)
+        if not nonlinear_verified:
+            failures.append('twist_distribution_check_failed')
     return {'accepted_native_blade_and_radius': not failures, 'failures': failures,
         'input_profile_thickness_verified': thickness_verified,
+        'twist_distribution_verified': nonlinear_verified,
         'outer_radius_limit_mm': limit, 'envelope_status': status,
         'conservative_radius_upper_mm': envelope['conservative_radius_upper_mm'],
         'conservative_clearance_mm': limit-envelope['conservative_radius_upper_mm'],
@@ -93,12 +109,16 @@ def main():
     envelope = json.loads((out/args.envelope_name).read_text())
     thickness_path = out/'thickness_checks.json'
     thickness = json.loads(thickness_path.read_text()) if thickness_path.exists() else None
-    report = evaluate_candidate(inputs['design'], native, envelope, thickness)
-    report['hash_convention'] = 'JSON/IGES text uses LF-normalized bytes; native CAD uses original binary bytes'
+    guide_path = out/'guide_validation.json'
+    guide = json.loads(guide_path.read_text()) if guide_path.exists() else None
+    report = evaluate_candidate(inputs['design'], native, envelope, thickness, guide)
+    report['hash_convention'] = 'JSON/IGES/CSV text uses LF-normalized bytes; native CAD uses original binary bytes'
     report['sha256'] = {}
     names = ['inputs.json', 'validation.json', args.envelope_name, 'reconstructed_blade.SLDPRT', 'reconstructed_blade.igs']
     if thickness is not None:
         names.append('thickness_checks.json')
+    if guide is not None:
+        names.extend(['guide_validation.json', 'guide_samples.csv'])
     for name in names:
         path = out/name
         if not path.is_file():

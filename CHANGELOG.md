@@ -1,5 +1,14 @@
 # Project checkpoints
 
+## 2026-11-04 - Quadratic nonlinear twist implemented and locally verified
+
+- Implemented theta = theta_top + Phi*(1-s-a*s*(1-s)) consistently for guide points, section frames and connector targets. Derived local pitch replaces a misleading constant pitch for a!=0.
+- Kept the original native helix for a=0. The native equation-curve attempt exceeded the unchanged guide tolerance; adopted a dependent 101-node end-dense 3D spline, validated at 1001 native parameters and all three profile anchors.
+- Signed a=+/-0.1 and a combined five-control candidate pass native/profile/connector/guide/radial gates. Preserved the a=-0.4 loft failure and a=+0.4 outside-envelope rejection; full ranges remain uncertified.
+- The ordinary a=0 baseline still matches 21,594 preserved CAD surface samples within approximately 1e-9 mm. The forced spline identity has approximately 0.006 mm sampled loft differences and fails strict reproduction/projection criteria; a reference-curve wrapper did not remove this documented precision limitation.
+- Added guide evidence to candidate acceptance, retained diagnostic attempts and measured samples, and passed 28 automated tests plus compilation/whitespace checks. Visually inspected the combined model; closed 12 idle CAD documents, preserving source CAD and leaving only that model open.
+- Saved plan, trial definitions, native outputs and validation reports on the experimental branch. Rotor replication, supports, CFD and physical validation remain outstanding.
+
 ## 2026-11-04 - Nonlinear twist implementation plan
 
 - Recorded the quadratic distribution family with the verified blade handedness: theta = theta_top + Phi*(1-s-a*s*(1-s)).

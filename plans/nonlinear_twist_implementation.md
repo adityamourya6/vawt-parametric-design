@@ -1,5 +1,13 @@
 # Nonlinear twist implementation plan
 
+Implementation status: the quadratic law, dependent frames/connectors, native
+3D guide, candidate gates and declared native trials are implemented. The native
+equation curve missed the existing guide tolerance, so the planned controlled
+spline fallback is used. See ../output/helical_control_trials/step05/VERIFICATION.md
+for actual results, retained endpoint failures and the measured approximately
+0.006 mm alternate-guide loft representation limitation. The production a=0
+helix still passes its strict baseline comparison.
+
 ## Agreed geometry and sign convention
 
 The proposal records `theta = theta_bottom + signed_Phi * [s + a*s*(1-s)]`.

@@ -1,0 +1,70 @@
+{
+  "sample_count": 1001,
+  "max_coordinate_error_mm": 4.291958791147779e-07,
+  "rms_coordinate_error_mm": 1.7450983595589722e-07,
+  "max_radius_error_mm": 4.2919580778288946e-07,
+  "max_angle_error_deg": 2.03240801965876e-09,
+  "minimum_height_mm": 7.485135854652629e-18,
+  "maximum_height_mm": 410.0,
+  "tolerance_mm": 0.0001,
+  "minimum_analytic_angular_speed_deg_per_fraction": 123.0,
+  "passed": true,
+  "kind": "native_interpolated_3d",
+  "construction": {
+    "node_count": 101,
+    "node_distribution": "Chebyshev-Lobatto fractions from top to bottom",
+    "numeric_api_units": "metres",
+    "simulate_natural_ends": false,
+    "law": "theta_top + Phi*(1-s-a*s*(1-s)); nodes are dependent on the design, not free controls",
+    "reference_curve_wrapper": true
+  },
+  "native_parameter_bounds": [
+    0.0,
+    1.0
+  ],
+  "anchor_expected_mm": [
+    [
+      32.99942825057139,
+      410.0,
+      123.15554285185621
+    ],
+    [
+      -92.48523230406667,
+      205.0,
+      87.76520840095363
+    ],
+    [
+      -121.25970582763209,
+      0.0,
+      -39.39966678280578
+    ]
+  ],
+  "anchor_closest_mm": [
+    [
+      32.99942825057139,
+      410.0,
+      123.15554285185621
+    ],
+    [
+      -92.48523230454313,
+      204.99999999896315,
+      87.76520840045156
+    ],
+    [
+      -121.25970582763209,
+      7.485135854652629e-18,
+      -39.39966678280578
+    ]
+  ],
+  "anchor_errors_mm": [
+    0.0,
+    1.2466564232150934e-09,
+    7.485135854652629e-18
+  ],
+  "max_anchor_error_mm": 1.2466564232150934e-09,
+  "endpoint_position_max_error_mm": 7.485135854652629e-18,
+  "sampled_top_to_bottom_angle_deg": 122.99999999999999,
+  "sampled_height_decreases": true,
+  "sampled_angle_increases": true,
+  "scope": "1001 native-curve samples plus closest-point checks at all three profile anchors; sampled accuracy, not a global curve-error bound"
+}
