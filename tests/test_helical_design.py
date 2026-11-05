@@ -8,6 +8,17 @@ from profile_placement import BASELINE, curve, extract_profiles, place
 
 
 class HelicalDesignTests(unittest.TestCase):
+    def test_new_designs_require_fixed_envelope_but_history_is_readable(self):
+        baseline = load_design()
+        self.assertAlmostEqual(baseline['outer_radius_limit_mm'], 137.9674914715258)
+        baseline['outer_radius_limit_mm'] = None
+        validate_design(baseline)  # Historical pending-limit records stay readable.
+        with self.assertRaises(ValueError):
+            derived(baseline)
+        baseline['outer_radius_limit_mm'] = 150.
+        with self.assertRaises(ValueError):
+            derived(baseline)
+
     def test_baseline_and_dependent_pitch(self):
         baseline = load_design()
         values = derived(baseline)

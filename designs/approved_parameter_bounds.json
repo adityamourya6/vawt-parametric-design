@@ -2,7 +2,9 @@
   "status": "user-approved preliminary exploration bounds; geometry validity not certified",
   "approved_on": "2026-11-03",
   "fixed_height_mm": 410,
-  "outer_radius_limit": "fixed working-space envelope; enforce using full blade geometry",
+  "outer_radius_limit": "fixed default-blade conservative envelope; enforce using full blade geometry",
+  "outer_radius_limit_mm": 137.9674914715258,
+  "outer_radius_limit_source": "User instruction 2026-11-04: use the default. Adopted the recorded conservative upper radius of native baseline run14, including its numerical guard; see helical_envelope_default.json.",
   "parameters": {
     "guide_radius_mm": {
       "baseline": 127.5,

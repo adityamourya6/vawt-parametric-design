@@ -18,7 +18,7 @@ DEFAULT_DESIGN = ROOT / 'designs/helical_native_baseline.json'
 
 def load_design(path=None):
     data = json.loads(Path(path or DEFAULT_DESIGN).read_text(encoding='utf-8'))
-    validate_design(data)
+    validate_design(data, require_current_envelope=True)
     return data
 
 
@@ -28,7 +28,7 @@ def number(value, label):
     return float(value)
 
 
-def validate_design(data):
+def validate_design(data, require_current_envelope=False):
     expected = {'schema_version', 'name', 'height_mm', 'top_global_angle_deg', 'outer_radius_limit_mm', 'parameters'}
     if not isinstance(data, dict) or set(data) != expected:
         raise ValueError(f'Expected exactly these design fields: {sorted(expected)}')
@@ -43,7 +43,10 @@ def validate_design(data):
     limit = data['outer_radius_limit_mm']
     if limit is not None and number(limit, 'outer_radius_limit_mm') <= 0:
         raise ValueError('Outer radius limit must be positive or null (pending)')
-    approved = json.loads((ROOT / 'designs/approved_parameter_bounds.json').read_text())['parameters']
+    approval = json.loads((ROOT / 'designs/approved_parameter_bounds.json').read_text())
+    if require_current_envelope and limit != approval['outer_radius_limit_mm']:
+        raise ValueError('New native designs must use the fixed default outer radius limit')
+    approved = approval['parameters']
     params = data['parameters']
     if not isinstance(params, dict) or set(params) != set(approved):
         raise ValueError('Parameter fields must match the approved six-variable definitions')
@@ -61,7 +64,7 @@ def validate_design(data):
 
 
 def derived(data):
-    validate_design(data)
+    validate_design(data, require_current_envelope=True)
     params = data['parameters']
     settings = dict(BASELINE, height_mm=float(data['height_mm']),
         top_global_angle_deg=float(data['top_global_angle_deg']),

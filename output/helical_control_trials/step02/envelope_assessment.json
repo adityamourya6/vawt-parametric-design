@@ -1,0 +1,82 @@
+{
+  "outer_radius_limit_mm": 137.9674914715258,
+  "definition": {
+    "outer_radius_limit_mm": 137.9674914715258,
+    "height_mm": 410.0,
+    "basis": "The conservative enclosure recorded for the reproduced default blade, not the rounded 137.95 mm sampled estimate or the 127.5 mm guide radius",
+    "source": "output/native_loft_reconstruction/run14/envelope.json",
+    "source_sampled_radius_mm": 137.95362715279396,
+    "source_conservative_upper_mm": 137.9674914715258,
+    "included_floating_point_guard_mm": 1e-07,
+    "authorization": "User on 2026-11-04: add whatever the default had",
+    "scope": "Fixed computational working-space envelope for subsequent blade variants. Preserves the default with its existing conservative radial bound; does not assert an exact physical maximum radius."
+  },
+  "rows": [
+    {
+      "case": "baseline",
+      "run": "param01baseline",
+      "previous_status": "pending_limit",
+      "status": "inside_conservative_bound",
+      "sampled_radius_mm": 137.95362715279396,
+      "conservative_radius_upper_mm": 137.9674914715258,
+      "conservative_clearance_mm": 0.0
+    },
+    {
+      "case": "radiusminus",
+      "run": "param01radiusminus",
+      "previous_status": "pending_limit",
+      "status": "inside_conservative_bound",
+      "sampled_radius_mm": 137.09391422320988,
+      "conservative_radius_upper_mm": 137.10776821285924,
+      "conservative_clearance_mm": 0.8597232586665484
+    },
+    {
+      "case": "radiusplus",
+      "run": "param02radiusplus",
+      "previous_status": "pending_limit",
+      "status": "outside",
+      "sampled_radius_mm": 138.81743030830592,
+      "conservative_radius_upper_mm": 138.8305050403792,
+      "conservative_clearance_mm": -0.863013568853404
+    },
+    {
+      "case": "twistminus",
+      "run": "param02twistminus",
+      "previous_status": "pending_limit",
+      "status": "outside",
+      "sampled_radius_mm": 138.06817623008826,
+      "conservative_radius_upper_mm": 138.08244138844114,
+      "conservative_clearance_mm": -0.11494991691535006
+    },
+    {
+      "case": "twistplus",
+      "run": "param02twistplus",
+      "previous_status": "pending_limit",
+      "status": "inside_conservative_bound",
+      "sampled_radius_mm": 137.82677808793028,
+      "conservative_radius_upper_mm": 137.84162810084678,
+      "conservative_clearance_mm": 0.12586337067901354
+    },
+    {
+      "case": "scaleminus",
+      "run": "param02scaleminus",
+      "previous_status": "pending_limit",
+      "status": "inside_conservative_bound",
+      "sampled_radius_mm": 137.40565426963755,
+      "conservative_radius_upper_mm": 137.41888489392926,
+      "conservative_clearance_mm": 0.5486065775965301
+    },
+    {
+      "case": "scaleplus",
+      "run": "param02scaleplus",
+      "previous_status": "pending_limit",
+      "status": "outside",
+      "sampled_radius_mm": 138.52949702003096,
+      "conservative_radius_upper_mm": 138.54381685241054,
+      "conservative_clearance_mm": -0.5763253808847537
+    }
+  ],
+  "inside_count": 4,
+  "outside_count": 3,
+  "scope": "Radial acceptance only. Historical null-limit design inputs and envelope reports remain unchanged. Native body checks were previously completed; rotor spacing, supports, CFD and physical performance remain outstanding."
+}

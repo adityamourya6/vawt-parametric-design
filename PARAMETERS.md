@@ -28,13 +28,16 @@ and the existing thickness-to-chord ratio. It does not implement the separate
 approved thickness-ratio multiplier. Connector targets follow the same placement
 and scaling map rather than remaining pinned to old world coordinates.
 
-`outer_radius_limit_mm` is null until the fixed numerical working-space limit is
-provided. The envelope checker records a sampled lower radius and a conservative
+`outer_radius_limit_mm` is now fixed at **137.9674914715258 mm**, adopting the
+recorded conservative enclosure of the reproduced default blade at the user's
+request on 4 November 2026. The source and numerical guard are recorded in
+`designs/helical_envelope_default.json`. Historical null-limit trial inputs remain
+unchanged; newly built designs must use the fixed default limit. The envelope checker records a sampled lower radius and a conservative
 upper bound from positive-weight NURBS control hulls after knot refinement.
 Horizontal end caps of the valid closed four-face blade are covered by the side
 boundary bound. Its statuses are `pending_limit`, `outside`,
 `inside_conservative_bound`, or `inconclusive`. No design is accepted against an
-unspecified limit or solely because a coarse sample is inside it.
+unspecified historical limit or solely because a coarse sample is inside it.
 
 Example in a running SolidWorks session:
 

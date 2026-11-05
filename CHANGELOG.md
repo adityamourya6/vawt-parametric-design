@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-04 - Default envelope fixed and idle CAD documents closed
+
+- Adopted the user-requested default enclosure as R_max = 137.9674914715258 mm, with provenance and its included numerical guard recorded.
+- Applied it to existing trial bounds in a separate assessment: four radial passes and three outside-envelope rejections, preserving historical inputs.
+- Required the fixed limit for new native designs while retaining readability of historical pending-limit records.
+- Closed 15 idle SolidWorks documents, including six unsaved generated diagnostics; kept the parameter baseline open and active. Saved CAD and tracked reference files remain preserved.
+- Eight design/envelope regression tests and compilation checks passed; this is radial acceptance only, with rotor/support/CFD validation still outstanding.
+
 ## 2026-11-04 - First native helical design controls (experimental branch)
 
 - Preserved main and native-loft-baseline-v1; implemented on experiment/helical-design-controls.
