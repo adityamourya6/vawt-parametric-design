@@ -1,0 +1,153 @@
+{
+  "seed": 20261105,
+  "cases": [
+    {
+      "run": "doe1105base",
+      "kind": "default_baseline",
+      "input_file": "designs/helical_sweep_20261105/doe1105base.json",
+      "parameters": {
+        "guide_radius_mm": 127.5,
+        "total_twist_deg": 123.0,
+        "twist_distribution": 0.0,
+        "chord_scale": 1.0,
+        "thickness_ratio_multiplier": 1.0,
+        "blade_count": 3
+      }
+    },
+    {
+      "run": "doe1105c01",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c01.json",
+      "parameters": {
+        "guide_radius_mm": 125.0,
+        "total_twist_deg": 120.0,
+        "twist_distribution": 0.1,
+        "chord_scale": 1.02,
+        "thickness_ratio_multiplier": 1.02,
+        "blade_count": 3
+      }
+    },
+    {
+      "run": "doe1105c02",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c02.json",
+      "parameters": {
+        "guide_radius_mm": 121.111111111111,
+        "total_twist_deg": 150.0,
+        "twist_distribution": 0.044444444444,
+        "chord_scale": 0.844444444444,
+        "thickness_ratio_multiplier": 1.111111111111,
+        "blade_count": 4
+      }
+    },
+    {
+      "run": "doe1105c03",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c03.json",
+      "parameters": {
+        "guide_radius_mm": 116.666666666667,
+        "total_twist_deg": 130.0,
+        "twist_distribution": 0.311111111111,
+        "chord_scale": 0.933333333333,
+        "thickness_ratio_multiplier": 0.8,
+        "blade_count": 2
+      }
+    },
+    {
+      "run": "doe1105c04",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c04.json",
+      "parameters": {
+        "guide_radius_mm": 118.888888888889,
+        "total_twist_deg": 103.333333333333,
+        "twist_distribution": -0.311111111111,
+        "chord_scale": 1.155555555556,
+        "thickness_ratio_multiplier": 0.844444444444,
+        "blade_count": 3
+      }
+    },
+    {
+      "run": "doe1105c05",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c05.json",
+      "parameters": {
+        "guide_radius_mm": 110.0,
+        "total_twist_deg": 136.666666666667,
+        "twist_distribution": -0.044444444444,
+        "chord_scale": 1.111111111111,
+        "thickness_ratio_multiplier": 0.888888888889,
+        "blade_count": 3
+      }
+    },
+    {
+      "run": "doe1105c06",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c06.json",
+      "parameters": {
+        "guide_radius_mm": 112.222222222222,
+        "total_twist_deg": 123.333333333333,
+        "twist_distribution": -0.222222222222,
+        "chord_scale": 0.8,
+        "thickness_ratio_multiplier": 0.933333333333,
+        "blade_count": 3
+      }
+    },
+    {
+      "run": "doe1105c07",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c07.json",
+      "parameters": {
+        "guide_radius_mm": 123.333333333333,
+        "total_twist_deg": 96.666666666667,
+        "twist_distribution": 0.222222222222,
+        "chord_scale": 1.2,
+        "thickness_ratio_multiplier": 1.2,
+        "blade_count": 2
+      }
+    },
+    {
+      "run": "doe1105c08",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c08.json",
+      "parameters": {
+        "guide_radius_mm": 114.444444444444,
+        "total_twist_deg": 143.333333333333,
+        "twist_distribution": -0.133333333333,
+        "chord_scale": 1.066666666667,
+        "thickness_ratio_multiplier": 1.155555555556,
+        "blade_count": 2
+      }
+    },
+    {
+      "run": "doe1105c09",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c09.json",
+      "parameters": {
+        "guide_radius_mm": 127.777777777778,
+        "total_twist_deg": 90.0,
+        "twist_distribution": 0.4,
+        "chord_scale": 0.888888888889,
+        "thickness_ratio_multiplier": 1.066666666667,
+        "blade_count": 4
+      }
+    },
+    {
+      "run": "doe1105c10",
+      "kind": "sampled_design",
+      "input_file": "designs/helical_sweep_20261105/doe1105c10.json",
+      "parameters": {
+        "guide_radius_mm": 130.0,
+        "total_twist_deg": 110.0,
+        "twist_distribution": -0.4,
+        "chord_scale": 0.977777777778,
+        "thickness_ratio_multiplier": 0.977777777778,
+        "blade_count": 4
+      }
+    }
+  ],
+  "sampling": "Ten distinct levels per continuous control, including both approved endpoints. One level is anchored to the previously accepted combined candidate. Remaining levels are permuted in 4000 seeded trials to maximize minimum normalized Euclidean distance, then mean distance. Discrete counts balanced 3/4/3 across N=2/3/4.",
+  "min_normalized_continuous_distance": 0.7027283689263065,
+  "mean_normalized_continuous_distance": 1.036258080488952,
+  "evaluation": "Fresh default baseline and ten sampled inputs. Attempt native blade, conservative envelope, typed candidate gate, blade replication, regenerated supports and sampled joint coverage in order. Stop downstream generation on rejection; retain all failures. Baseline also receives strict sampled comparison with preserved original blade.",
+  "scope": "Geometric design sweep, not optimization, full-domain certification, CFD or physical performance assessment."
+}

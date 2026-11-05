@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-05 - Frozen ten-design bounds sweep and default control
+
+- Defined ten reproducible endpoint-inclusive, maximin-ranked coupled samples across all five continuous bounds, with blade counts 2/3/4 balanced 3/4/3. Included the known accepted combined candidate as C01.
+- Added the unchanged default parameter set as a separate fresh-pipeline baseline, for eleven requested cases total. Validated input schemas, endpoint/rank coverage and count balance.
+- Committed the sampling script, frozen inputs, manifest and evaluation plan before native generation. Evaluation retains rejected cases and will distinguish blade reproduction from regenerated support geometry; CFD and physical performance are outside this study.
+
 ## 2026-11-04 - Mathematical model and generation documentation
 
 - Added MATHEMATICAL_MODEL.md covering all six independent controls, fixed/reference inputs, coordinate units, nonlinear twist and pitch, recovered spline/arc equations, chord-normal deformation, section placement, native loft and replicated rotor construction.
