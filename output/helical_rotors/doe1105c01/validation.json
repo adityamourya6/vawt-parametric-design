@@ -1,0 +1,133 @@
+{
+  "accepted_blades_only_rotor": true,
+  "design": {
+    "schema_version": 1,
+    "name": "doe1105c01",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 125.0,
+      "total_twist_deg": 120.0,
+      "twist_distribution": 0.1,
+      "chord_scale": 1.02,
+      "thickness_ratio_multiplier": 1.02,
+      "blade_count": 3
+    }
+  },
+  "source_run": "doe1105c01",
+  "source_gate_sha256": "13b99684e4fc34a5f57279c062bec57b8301196d9a3baf03411c8ae39ce6016c",
+  "source_sha256": {
+    "inputs.json": "095221ae007dbc5a27f0cfee5275ed07787bd5fc8981f7b599ac3596e46aec05",
+    "validation.json": "89b75d70494c1c695d2f8efa76bc47589b6d830816c08d82ba08f8e7fb0e5bc4",
+    "envelope.json": "d489acd28c27d6ab4598f458e861b9eb8ed84edd3c34cb20d33884410a63859e",
+    "reconstructed_blade.SLDPRT": "f39f4acc5b855b6527661b18a26cd9e707afa99ac477b6329dcc9531b3be861a",
+    "reconstructed_blade.igs": "4c61abd6a31f34a2ae52081f770496c1f485ebd95a6e091a059a54c32c02542f",
+    "thickness_checks.json": "84d3841cbeca94946cb34f41fc5f8566a5c8e58463c04ec6b878d22a5b8114f5",
+    "guide_validation.json": "4fb51b9be04a39731c4523d5c96bbe4929941da1c75acb8462e9e3d14ea5709a",
+    "guide_samples.csv": "ac677f22d7559d6cfcfee524da9b66170b86d9ef7f84a231e7b236bdeaf72566"
+  },
+  "rebuild_success": true,
+  "body_count": 3,
+  "rebuilt_body_fault_counts": [
+    0,
+    0,
+    0
+  ],
+  "blades": [
+    {
+      "angle_deg": 0.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 0.0,
+      "fault_count": 0
+    },
+    {
+      "angle_deg": 120.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 6.355287432313019e-14,
+      "fault_count": 0
+    },
+    {
+      "angle_deg": 240.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 5.859285502108464e-14,
+      "fault_count": 0
+    }
+  ],
+  "pairs": [
+    {
+      "body_indices": [
+        0,
+        1
+      ],
+      "minimum_distance_mm": 126.35130110398701,
+      "closest_points_mm": [
+        [
+          114.24353857529393,
+          127.2705656318257,
+          -23.49600126383778
+        ],
+        [
+          52.646431826336794,
+          63.29286357272466,
+          -113.36980929523736
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        0,
+        2
+      ],
+      "minimum_distance_mm": 126.35130110398704,
+      "closest_points_mm": [
+        [
+          71.85791895871296,
+          63.29286357274011,
+          102.27805202782582
+        ],
+        [
+          -36.77363530580351,
+          127.27056563183997,
+          110.68580725635476
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        1,
+        2
+      ],
+      "minimum_distance_mm": 126.35130110398698,
+      "closest_points_mm": [
+        [
+          -77.46990326948928,
+          127.27056563183925,
+          -87.18980599250794
+        ],
+        [
+          -124.5043507850402,
+          63.29286357273943,
+          11.09175726741544
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    }
+  ],
+  "conservative_radius_upper_mm": 137.149299618319,
+  "conservative_radial_clearance_mm": 0.8181918532067982,
+  "envelope_basis": "Source conservative bound is invariant under verified rigid rotations about global Y; Includes 1e-6 mm additional numerical transform guard.",
+  "scope": "Native blades-only multibody part. No shaft, arms, joints, manufacturing tolerances, CFD or physical validation. Source nonlinear spline precision limitations remain applicable.",
+  "sha256": {
+    "rotor.SLDPRT": "1d793153856f0b186e2251ac085c62c2c8c047377e4ddd59cdc1812877d6c455",
+    "rotor.igs": "0711c9aeefa1775d89451a3d19931ddfb58cbcad2699f47feae0fe9b16589f39"
+  }
+}

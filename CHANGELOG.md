@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-05 - Ten-design bounds study and fresh default pipeline evaluation complete
+
+- Evaluated all ten frozen sampled designs plus the original default parameters. Six complete geometric passes: default, C01, C02, C08, C09 and C10. C03-C06 fail native guided-loft creation; C07 creates a valid blade but exceeds the unchanged radius limit. All rejected partial/native models and evidence are retained.
+- The six supported deliverables contain 66 valid native solids in total, with 345 tested body pairs free of positive-volume overlap. All 80 intended interfaces pass native contact/temporary-union gates and 8,080 sampled contact points pass the joint-coverage criteria.
+- Default blade reproduction remains within approximately 1e-9 mm of the preserved reference. Default supported conservative radial clearance is 0.010084578 mm; accepted sampled designs range from 0.176003223 to 9.080846283 mm.
+- Published native part/IGES links, JSON/CSV outcomes, parameter-coverage/gate figure, per-stage logs, fingerprints and documented scope. Forty-four tests pass, including replay of archived coverage meshes and contact gates, original-vs-bulk sampling parity, baseline reproduction and retained rejections.
+- Reopened all six saved supported deliverables after restoring the CAD automation setting, checked native body counts/faults and unchanged saved hashes, preserved source CAD, and left the freshly regenerated default model open. This completes a finite geometric evaluation, not full-domain, CFD, structural or physical validation.
+
 ## 2026-11-05 - Default baseline completes the parametric supported-rotor pipeline
 
 - Fresh default blade reproduces the preserved original blade within approximately 1e-9 mm across 21,594 reference surface samples, with trim/closed-mesh checks also passing.

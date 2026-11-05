@@ -1,0 +1,144 @@
+{
+  "accepted_native_contact_and_nonoverlap": true,
+  "design": {
+    "schema_version": 1,
+    "name": "doe1105c08",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 114.444444444444,
+      "total_twist_deg": 143.333333333333,
+      "twist_distribution": -0.133333333333,
+      "chord_scale": 1.066666666667,
+      "thickness_ratio_multiplier": 1.155555555556,
+      "blade_count": 2
+    }
+  },
+  "source_rotor_run": "doe1105c08",
+  "source_gate_sha256": "9bf2b7ead68aec52520aac0669c82c5fe16defaf154b5eddefc2741aff4a7e7e",
+  "section_sha256": "eb0591c07e8a6a44354c50b4c8f6c0629215937727c15e2b3dc9613bd426c49a",
+  "body_count": 7,
+  "fault_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_provenance_sha256": "0a43701e98bd16f827495de242a110a80e927628b5c4a81c36857f63e9488368",
+  "rebuild_success": true,
+  "arms": [
+    {
+      "station": "lower",
+      "blade_azimuth_index": 0,
+      "target_body_index": 1,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 179.7474960222258,
+      "blade_gap_mm": 2.423651445728339e-13,
+      "hub_gap_mm": 4.906538933386797e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 111.2849692763418,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 0,
+      "target_body_index": 1,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 74.53784632738278,
+      "blade_gap_mm": 1.1631705747361535e-13,
+      "hub_gap_mm": 1.471961680016039e-14,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 110.9656797210643,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "lower",
+      "blade_azimuth_index": 1,
+      "target_body_index": 0,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 359.7474960222258,
+      "blade_gap_mm": 2.2377932840100812e-13,
+      "hub_gap_mm": 7.949501638480627e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 111.28496927634177,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 1,
+      "target_body_index": 0,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 254.5378463273828,
+      "blade_gap_mm": 5.594315114139762e-14,
+      "hub_gap_mm": 7.757919228897728e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 110.96567972106432,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "positive_intersections": [],
+  "conservative_radius_upper_mm": 129.384147869848,
+  "conservative_radial_clearance_mm": 8.583343601677797,
+  "pair_count": 21,
+  "scope": "Native trimmed support experiment with conservative radial enclosure. Zero distance verifies contact but not complete interface coverage or structural bonding. Full original-support reproduction is not claimed. No CFD or physical validation.",
+  "sha256": {
+    "rotor_supported.SLDPRT": "dbafcc80340cd7b9cb306e91a668cf083d0e8879de09729c99c195cb39b0e8ca",
+    "rotor_supported.igs": "a36db64d0fd897ff69a0d44263d96357026ced817a58f052426f56f7725e0edf"
+  }
+}

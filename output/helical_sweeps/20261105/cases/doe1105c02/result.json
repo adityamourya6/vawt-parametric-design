@@ -51,7 +51,45 @@
       "exit_code": 0,
       "elapsed_seconds": 1.692,
       "log": "output/helical_sweeps/20261105/cases/doe1105c02/blade_gate.log"
+    },
+    {
+      "stage": "rotor",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\build_helical_rotor.py",
+        "doe1105c02",
+        "doe1105c02"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.648,
+      "log": "output/helical_sweeps/20261105/cases/doe1105c02/rotor.log"
+    },
+    {
+      "stage": "supports",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\build_helical_supports.py",
+        "doe1105c02",
+        "doe1105c02"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 21.229,
+      "log": "output/helical_sweeps/20261105/cases/doe1105c02/supports.log"
+    },
+    {
+      "stage": "coverage",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\check_support_coverage.py",
+        "doe1105c02"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 19.044,
+      "log": "output/helical_sweeps/20261105/cases/doe1105c02/coverage.log"
     }
   ],
-  "status": "blade_gate_passed"
+  "status": "all_geometric_gates_passed"
 }

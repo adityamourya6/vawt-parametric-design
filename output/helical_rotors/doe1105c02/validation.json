@@ -1,0 +1,207 @@
+{
+  "accepted_blades_only_rotor": true,
+  "design": {
+    "schema_version": 1,
+    "name": "doe1105c02",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 121.111111111111,
+      "total_twist_deg": 150.0,
+      "twist_distribution": 0.044444444444,
+      "chord_scale": 0.844444444444,
+      "thickness_ratio_multiplier": 1.111111111111,
+      "blade_count": 4
+    }
+  },
+  "source_run": "doe1105c02",
+  "source_gate_sha256": "7bb4915aa2cde8010f04fd32837a7cc763e056840569161f90f6dbb6a34dd55f",
+  "source_sha256": {
+    "inputs.json": "6dff772bb10a3e4405e8b6719c7eb68a4e1afaef13e5bec16e6a51f891a3a301",
+    "validation.json": "003398878f366472b8684cc507f3da881e94c42c69b176532d4525e197977a54",
+    "envelope.json": "dee454e9c18f004601f01d48bb85d46952460355f7c0e73c3efac097af66ca87",
+    "reconstructed_blade.SLDPRT": "f48e82af174c04c8c86e35b4a77f3551f178ff8c97519e32406d0a5db001dd82",
+    "reconstructed_blade.igs": "7f12983e7705e4431dd014f039e4ebf2c0138123cb755a82ac851463369908ae",
+    "thickness_checks.json": "3d0442e514ba3338ae4533b31235054437804e1b684577acb45463caab58c4f2",
+    "guide_validation.json": "6989f50f0bafbd1549cab8afbe2aa18835d0964ada005d48bf70f0a57ae13a5c",
+    "guide_samples.csv": "b35b20b6a8f9351963d9170c4fa0b05ff7cfe814c95026f8b24c8070f0c43bbe",
+    "guide_native_bulk.csv": "c6c2529293764dfc6f48a819903f26647089afe23610e3a0af4459ceb88eb140"
+  },
+  "rebuild_success": true,
+  "body_count": 4,
+  "rebuilt_body_fault_counts": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "blades": [
+    {
+      "angle_deg": 0.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 0.0,
+      "fault_count": 0
+    },
+    {
+      "angle_deg": 90.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 1.4210854715202004e-14,
+      "fault_count": 0
+    },
+    {
+      "angle_deg": 180.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 4.0194366942304644e-14,
+      "fault_count": 0
+    },
+    {
+      "angle_deg": 270.0,
+      "surface_sample_count": 100,
+      "max_transform_error_mm": 6.355287432313019e-14,
+      "fault_count": 0
+    }
+  ],
+  "pairs": [
+    {
+      "body_indices": [
+        0,
+        1
+      ],
+      "minimum_distance_mm": 79.19847394201521,
+      "closest_points_mm": [
+        [
+          95.4525201085926,
+          169.45082886376534,
+          55.85539934407356
+        ],
+        [
+          121.05724975371588,
+          123.45293960409768,
+          -3.313767273342616
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        0,
+        2
+      ],
+      "minimum_distance_mm": 202.35674573832196,
+      "closest_points_mm": [
+        [
+          -55.16667551030271,
+          47.07664598548562,
+          107.80837996068726
+        ],
+        [
+          -68.32797929807306,
+          124.44906978172843,
+          -78.70848432858956
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        0,
+        3
+      ],
+      "minimum_distance_mm": 79.19847394201524,
+      "closest_points_mm": [
+        [
+          3.3137672733438315,
+          123.45293960409919,
+          121.05724975371582
+        ],
+        [
+          -55.855399344072886,
+          169.4508288637667,
+          95.45252010859343
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        1,
+        2
+      ],
+      "minimum_distance_mm": 79.19847394201521,
+      "closest_points_mm": [
+        [
+          55.855399344228594,
+          169.45082886349772,
+          -95.45252010847004
+        ],
+        [
+          -3.3137672731545207,
+          123.45293960385858,
+          -121.05724975372098
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        1,
+        3
+      ],
+      "minimum_distance_mm": 202.35674573832196,
+      "closest_points_mm": [
+        [
+          107.80837995558879,
+          47.07664597150185,
+          55.16667552025695
+        ],
+        [
+          -78.70848433315264,
+          124.44906977173811,
+          68.32797929213787
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    },
+    {
+      "body_indices": [
+        2,
+        3
+      ],
+      "minimum_distance_mm": 79.1984739420152,
+      "closest_points_mm": [
+        [
+          -95.4525201085937,
+          169.4508288637672,
+          -55.85539934407258
+        ],
+        [
+          -121.05724975371581,
+          123.45293960409984,
+          3.31376727334431
+        ]
+      ],
+      "intersection_body_count": 0,
+      "intersection_error_code": 0,
+      "passed": true
+    }
+  ],
+  "conservative_radius_upper_mm": 128.8866451883959,
+  "conservative_radial_clearance_mm": 9.080846283129887,
+  "envelope_basis": "Source conservative bound is invariant under verified rigid rotations about global Y; Includes 1e-6 mm additional numerical transform guard.",
+  "scope": "Native blades-only multibody part. No shaft, arms, joints, manufacturing tolerances, CFD or physical validation. Source nonlinear spline precision limitations remain applicable.",
+  "sha256": {
+    "rotor.SLDPRT": "b03b5bc526131eaa6e8e8fede189c956d96e9cb04433acc9dc0548a5ac16e906",
+    "rotor.igs": "5c7ba990b64bfceedf0987674d34d63a484fc467db512ce00b43a75e7d0a698d"
+  }
+}

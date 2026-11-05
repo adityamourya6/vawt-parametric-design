@@ -28,3 +28,13 @@ replaced with better-looking designs. The baseline additionally receives the
 strict sampled blade reproduction comparison. Default-parameter supports are
 regenerated and trimmed, so they are not claimed to reproduce the original
 penetrating support joints. No CFD or physical performance evaluation is included.
+
+## Completed evaluation
+
+See [EVALUATION.md](EVALUATION.md) for all eleven outcomes and native CAD links,
+[results.csv](results.csv) for machine-readable values, and
+[overview.png](overview.png) for input coverage and gate results. Six cases pass
+the entire geometric pipeline: baseline, C01, C02, C08, C09 and C10. C03-C06
+fail native guided-loft construction; C07 is a valid blade outside the fixed
+envelope. Every rejected case is retained as evidence. These are coupled
+experiments, not a certification of every point within the input ranges.

@@ -87,6 +87,9 @@ def main():
                'counts': {'requested': len(rows), 'native_blades': sum(r['native_blade_pass'] for r in rows),
                           'blade_gate_pass': sum(r['blade_gate_pass'] for r in rows),
                           'full_pipeline_pass': sum(r['all_requested_geometric_gates_pass'] for r in rows),
+                          'sampled_design_full_pass': sum(r['kind']=='sampled_design' and r['all_requested_geometric_gates_pass'] for r in rows),
+                          'native_generation_failures': sum('native_blade' in r['stages'] and not r['native_blade_pass'] for r in rows),
+                          'outside_envelope': sum(r['envelope_status']=='outside' for r in rows),
                           'pending': sum(r['evaluation_status'] == 'pending' for r in rows)},
                'scope': 'Geometric feasibility study at eleven frozen inputs. Coupled samples do not isolate parameter causality or certify the continuous domain. No CFD, material strength or physical-performance evaluation.'}
     (STUDY/'results.json').write_text(json.dumps(summary, indent=2))
@@ -105,6 +108,11 @@ def main():
     text += 'Ten frozen sampled designs plus the separately rebuilt original default baseline. '
     text += 'The five continuous controls span both approved endpoints; blade counts are balanced across 2/3/4. '
     text += 'Full pipeline means native blade, radial gate, blade replication, regenerated supports and sampled joint coverage all pass.\n\n'
+    counts = summary['counts']
+    text += f"**Results:** {counts['requested']} cases attempted, {counts['native_blades']} native blade solids and {counts['full_pipeline_pass']} complete geometric passes. "
+    text += f"Native construction failures: {sum(not r['native_blade_pass'] and 'native_blade' in r['stages'] for r in rows)}. Outside-envelope blades: {sum(r['envelope_status']=='outside' for r in rows)}. "
+    text += f"Cases awaiting a terminal evaluation: {counts['pending']}.\n\n"
+    text += '![Frozen parameter coverage and geometric gate outcomes](overview.png)\n\n'
     text += '| Case | R mm | Phi deg | a | Scale | k_t | N | Blade | Radius | Rotor | Supports | Coverage | Overall |\n'
     text += '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |\n'
     for row in rows:
@@ -112,6 +120,13 @@ def main():
         fields += [status(row,'native_blade_pass','native_blade'), row['envelope_status'],
                    status(row,'rotor_pass','rotor'), status(row,'supports_pass','supports'), status(row,'coverage_pass','coverage'),row['evaluation_status']]
         text += '| '+' | '.join(fields)+' |\n'
+    text += '\n## Verified supported-rotor deliverables\n\n'
+    text += '| Case | Blades | Solid bodies | Conservative radial clearance (mm) | Native CAD | IGES |\n'
+    text += '| --- | ---: | ---: | ---: | --- | --- |\n'
+    for row in rows:
+        if row['all_requested_geometric_gates_pass']:
+            folder = ROOT/'output/helical_supports'/row['run']
+            text += f"| {row['run']} | {row['blade_count']} | {row['supported_body_count']} | {row['supported_clearance_mm']:.9f} | {link(folder/'rotor_supported.SLDPRT', 'SLDPRT')} | {link(folder/'rotor_supported.igs', 'IGES')} |\n"
     text += '\n## Per-case evidence\n\n'
     for row in rows:
         text += f"### {row['run']}\n\n"
@@ -138,6 +153,8 @@ def main():
     text += 'Native generation errors, outside-envelope rejections, support failures and unassessed coverage must not be conflated. '
     text += 'Four exact knot-insertion rounds tighten the radius bound while retaining the same fixed limit and numerical guards. '
     text += 'Dense guide sampling now runs read-only in the native process with unchanged parameters/tolerances; a same-live-guide parity control is recorded in `transport_parity/`.\n\n'
+    text += 'During later downstream cases, a guarded temporary [SOLIDWORKS automation batch setting](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISldWorks~CommandInProgress.html) reduces application update overhead. '
+    text += 'It changes no geometry or acceptance criteria; its restoration is recorded in `cad_batch_mode.json`.\n\n'
     text += 'These are geometric checks, not CFD, structural strength, manufacturing tolerance or performance predictions. '
     text += 'The native source baseline and previously accepted outputs remain unchanged. See `results.json` for per-case source/output fingerprints and `cases/` for commands, logs and cleanup records.\n'
     (STUDY/'EVALUATION.md').write_text(text, encoding='utf-8')
