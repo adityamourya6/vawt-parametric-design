@@ -1,0 +1,382 @@
+{
+  "passed_sampled_interface_coverage": true,
+  "source_validation_sha256": "cb61c57ef85413ea568395138ae6b44f0dab75fe2696d8e6b8b4c5e5b82efa08",
+  "source_native_sha256": {
+    "rotor_supported.SLDPRT": "fd549f075dd63a0c5150fb23604e091bcf5add88400053c2dc5f034b093589c6",
+    "rotor_supported.igs": "5a0d46fef7cef31b8017c727277b379606c7caf4ab5febe2c1822024d7d647bb"
+  },
+  "interfaces": [
+    {
+      "arm_index": 0,
+      "station": "lower",
+      "interface": "hub",
+      "native_approximate_face_area_mm2": 205.51183850032075,
+      "mesh_levels": [
+        {
+          "area_mm2": 205.4862966794911,
+          "projected_area_mm2": 188.470533637919,
+          "triangle_count": 510,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 205.5166304900065,
+          "projected_area_mm2": 188.4903547636468,
+          "triangle_count": 1642,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999723895259781,
+      "relative_projected_area_change": 0.00010515433790744453,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 4.9065389333868e-15,
+      "passed": true
+    },
+    {
+      "arm_index": 0,
+      "station": "lower",
+      "interface": "blade",
+      "native_approximate_face_area_mm2": 190.54003185997692,
+      "mesh_levels": [
+        {
+          "area_mm2": 190.4737918637383,
+          "projected_area_mm2": 188.45702403789574,
+          "triangle_count": 768,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 190.5048238490627,
+          "projected_area_mm2": 188.48761404112196,
+          "triangle_count": 2391,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999578495413958,
+      "relative_projected_area_change": 0.0001622850074216802,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 0.0,
+      "passed": true
+    },
+    {
+      "arm_index": 1,
+      "station": "upper",
+      "interface": "hub",
+      "native_approximate_face_area_mm2": 205.5118385003206,
+      "mesh_levels": [
+        {
+          "area_mm2": 205.48629721517648,
+          "projected_area_mm2": 188.47053363791863,
+          "triangle_count": 510,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 205.51663049211695,
+          "projected_area_mm2": 188.49035476364742,
+          "triangle_count": 1642,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999723895259814,
+      "relative_projected_area_change": 0.0001051543379127219,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 7.75791922889773e-15,
+      "passed": true
+    },
+    {
+      "arm_index": 1,
+      "station": "upper",
+      "interface": "blade",
+      "native_approximate_face_area_mm2": 189.42879210323693,
+      "mesh_levels": [
+        {
+          "area_mm2": 189.35977389700184,
+          "projected_area_mm2": 188.45621062679407,
+          "triangle_count": 778,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 189.39009380238005,
+          "projected_area_mm2": 188.48744070020737,
+          "triangle_count": 2393,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999569299392825,
+      "relative_projected_area_change": 0.00016568068522830262,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 0.0,
+      "passed": true
+    },
+    {
+      "arm_index": 2,
+      "station": "lower",
+      "interface": "hub",
+      "native_approximate_face_area_mm2": 205.5118385003208,
+      "mesh_levels": [
+        {
+          "area_mm2": 205.48629667949112,
+          "projected_area_mm2": 188.47053363791898,
+          "triangle_count": 510,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 205.51663049000652,
+          "projected_area_mm2": 188.49035476364682,
+          "triangle_count": 1642,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999723895259783,
+      "relative_projected_area_change": 0.0001051543379077461,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 7.05981306231723e-15,
+      "passed": true
+    },
+    {
+      "arm_index": 2,
+      "station": "lower",
+      "interface": "blade",
+      "native_approximate_face_area_mm2": 190.54003185997718,
+      "mesh_levels": [
+        {
+          "area_mm2": 190.47379186373843,
+          "projected_area_mm2": 188.45702403789574,
+          "triangle_count": 768,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 190.50482386125466,
+          "projected_area_mm2": 188.48761404112165,
+          "triangle_count": 2393,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999578495413941,
+      "relative_projected_area_change": 0.0001622850074200216,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 0.0,
+      "passed": true
+    },
+    {
+      "arm_index": 3,
+      "station": "upper",
+      "interface": "hub",
+      "native_approximate_face_area_mm2": 205.51183850032052,
+      "mesh_levels": [
+        {
+          "area_mm2": 205.48629721517653,
+          "projected_area_mm2": 188.47053363791872,
+          "triangle_count": 510,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 205.51663049211717,
+          "projected_area_mm2": 188.49035476364756,
+          "triangle_count": 1642,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999723895259822,
+      "relative_projected_area_change": 0.00010515433791302347,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 4.9065389333868e-15,
+      "passed": true
+    },
+    {
+      "arm_index": 3,
+      "station": "upper",
+      "interface": "blade",
+      "native_approximate_face_area_mm2": 189.42879210323386,
+      "mesh_levels": [
+        {
+          "area_mm2": 189.3597730570375,
+          "projected_area_mm2": 188.45621062679294,
+          "triangle_count": 776,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 189.39009380237874,
+          "projected_area_mm2": 188.48744070020598,
+          "triangle_count": 2393,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999569299392752,
+      "relative_projected_area_change": 0.00016568068522694558,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 0.0,
+      "passed": true
+    },
+    {
+      "arm_index": 4,
+      "station": "lower",
+      "interface": "hub",
+      "native_approximate_face_area_mm2": 205.51183850032064,
+      "mesh_levels": [
+        {
+          "area_mm2": 205.48629667949115,
+          "projected_area_mm2": 188.47053363791906,
+          "triangle_count": 510,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 205.51663049000643,
+          "projected_area_mm2": 188.4903547636468,
+          "triangle_count": 1642,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999723895259781,
+      "relative_projected_area_change": 0.00010515433790714297,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 4.9065389333868e-15,
+      "passed": true
+    },
+    {
+      "arm_index": 4,
+      "station": "lower",
+      "interface": "blade",
+      "native_approximate_face_area_mm2": 190.54003185997692,
+      "mesh_levels": [
+        {
+          "area_mm2": 190.47379186373888,
+          "projected_area_mm2": 188.45702403789636,
+          "triangle_count": 768,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 190.50482386125483,
+          "projected_area_mm2": 188.4876140411219,
+          "triangle_count": 2393,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999578495413954,
+      "relative_projected_area_change": 0.00016228500741806144,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 0.0,
+      "passed": true
+    },
+    {
+      "arm_index": 5,
+      "station": "upper",
+      "interface": "hub",
+      "native_approximate_face_area_mm2": 205.51183850032103,
+      "mesh_levels": [
+        {
+          "area_mm2": 205.48629721517625,
+          "projected_area_mm2": 188.4705336379185,
+          "triangle_count": 510,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 205.5166304921171,
+          "projected_area_mm2": 188.49035476364753,
+          "triangle_count": 1642,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999723895259821,
+      "relative_projected_area_change": 0.00010515433791407894,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 4.9065389333868e-15,
+      "passed": true
+    },
+    {
+      "arm_index": 5,
+      "station": "upper",
+      "interface": "blade",
+      "native_approximate_face_area_mm2": 189.4287921032405,
+      "mesh_levels": [
+        {
+          "area_mm2": 189.35977305703773,
+          "projected_area_mm2": 188.4562106267931,
+          "triangle_count": 776,
+          "curve_chord_tolerance_mm": 0.005,
+          "surface_plane_tolerance_mm": 0.005,
+          "max_facet_width_mm": 3.0
+        },
+        {
+          "area_mm2": 189.39009380237945,
+          "projected_area_mm2": 188.48744070020678,
+          "triangle_count": 2393,
+          "curve_chord_tolerance_mm": 0.001,
+          "surface_plane_tolerance_mm": 0.001,
+          "max_facet_width_mm": 1.5
+        }
+      ],
+      "expected_ellipse_projected_area_mm2": 188.49555921538774,
+      "fine_projected_coverage_fraction": 0.9999569299392794,
+      "relative_projected_area_change": 0.00016568068523026278,
+      "contact_sample_count": 101,
+      "max_contact_error_mm": 0.0,
+      "passed": true
+    }
+  ],
+  "criteria": {
+    "max_native_contact_sample_error_mm": 0.0001,
+    "projected_area_relative_error": 0.001,
+    "relative_refinement_change": 0.001
+  },
+  "scope": "Sampled trimmed-face contact and two-level mesh projection assessment of full elliptical cross-section coverage. Not exact continuous coverage, structural bonding, CFD mesh or performance validation.",
+  "mesh_transport": "Read-only in-process native macros; exact exported triangles retained as compressed NumPy arrays in mm",
+  "sha256": {
+    "coverage_samples.csv": "9144c29e48f0c3cab4edd4a53c832d7baa1a1a4d3093e0e06d48f1c9cfda68db",
+    "coverage_meshes.npz": "093052cb8c40881b7b2975f0c922b45096a3f5f987ccf649dcb838e7e87aa103"
+  },
+  "source_section_sha256": "eb0591c07e8a6a44354c50b4c8f6c0629215937727c15e2b3dc9613bd426c49a"
+}

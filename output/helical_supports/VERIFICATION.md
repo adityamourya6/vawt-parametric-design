@@ -1,4 +1,4 @@
-# Dependent support trial: three-blade nonlinear rotor
+# Dependent supports and sampled joint coverage
 
 The `supported3native` experiment combines the accepted `count3final` blades
 with the recovered central shaft/hubs and six newly trimmed elliptical arms.
@@ -44,8 +44,8 @@ per-arm contact, union and enclosure evidence. Native deliverables are
 This verifies native solid validity, trim contacts, nonpenetration and radial
 enclosure for this one three-blade candidate. It does not establish structural
 bonding, manufacturing tolerances, complete original-support reproduction,
-CFD suitability or performance. Interface coverage assessment and any CFD preparation remain subsequent checks;
-supported two/four-blade results are recorded below.
+CFD suitability or performance. Supported two/four-blade results and sampled interface coverage are recorded
+below. CFD preparation remains a subsequent step.
 
 
 ## Supported blade-count variants
@@ -62,4 +62,47 @@ and forms one zero-fault temporary union solid. Conservative radial clearance
 is 0.807054618 mm in all three cases. Corresponding validation reports contain
 source/output fingerprints and per-arm evidence. These trials cover the same
 combined continuous parameters at three discrete blade counts, not the full
-approved parameter domain. Joint coverage assessment is separate.
+approved parameter domain. Joint coverage assessment is recorded separately below.
+
+
+## Sampled joint coverage
+
+Run `python tools/check_support_coverage.py <supportedRun>` after the native
+support gate passes. New `coverage.json`, `coverage_samples.csv` and
+`coverage_meshes.npz` files preserve the separate assessment and its evidence.
+
+| Blades | Interfaces | Contact samples | Fine projected coverage | Maximum refinement change | Result |
+| --- | ---: | ---: | --- | ---: | --- |
+| 2 | 8 | 808 | 99.9957-99.9973% | 0.016569% | Pass |
+| 3 | 12 | 1,212 | 99.9957-99.9973% | 0.016569% | Pass |
+| 4 | 16 | 1,616 | 99.9957-99.9973% | 0.016569% | Pass |
+
+Each arm has one cylindrical hub end, one spline blade end and an extruded
+elliptical side. Unsupported face topologies are rejected for explicit
+classification. Native meshes at chord/plane tolerances 0.005 and 0.001 mm,
+with maximum facet widths 3 and 1.5 mm, are projected onto the plane normal to
+the arm axis. Their areas are compared with pi*15*4 = 188.495559215 mm2.
+A curved end has greater actual surface area than its planar footprint, so
+actual end-face area is not used as a coverage fraction.
+
+Acceptance requires fine projected-area relative error <=0.001, refinement
+change relative to the full ellipse <=0.001, and maximum native contact sample
+gap <=0.0001 mm. For each interface, 101 fine-mesh triangle centroids are
+projected onto the native trimmed arm-end face and compared with native
+trimmed faces on its intended blade or hub. All 3,636 samples pass, with maximum
+recorded residual below 8e-15 mm. These residuals describe native numerical
+self-consistency; they are not physical or manufacturing accuracy.
+
+The fractions slightly below 100% are mesh estimates of the curved boundary,
+not measurements of missing material. Finite sampling and integrated projected
+area do not prove exact continuous coverage or rule out arbitrarily small
+local defects. Structural bonding, materials, tolerances, CFD volume/mesh
+quality and performance remain unverified.
+
+Read-only macros perform bulk extraction inside SOLIDWORKS; all three saved
+parts retain their original fingerprints. The [native area API](https://help.solidworks.com/2026/english/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IFace2~GetArea.html)
+reports approximate areas, so its numbers are retained only as diagnostics.
+Mesh extraction uses the documented [tessellation API](https://help.solidworks.com/2025/English/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IBody2~GetTessellation.html)
+and face-facet maps. All 37 automated helical tests pass, including independent
+recomputation of the archived projected areas, contact gates and fingerprints,
+and rejection checks for deliberately partial coverage and gapped contacts.

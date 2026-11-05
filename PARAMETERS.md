@@ -179,5 +179,16 @@ newly trimmed elliptical arms. Its reference inputs and limited verification
 are in `output/helical_supports/VERIFICATION.md`. Each arm uses the twist angle
 at its own recovered Y station plus the native angular offset; it is trimmed
 against the actual blade and central solids. The two-, three- and four-blade examples
-pass contacts, temporary unions, nonpenetration and radial checks. Joint coverage
-and structural/CFD validation are separate subsequent checks.
+pass contacts, temporary unions, nonpenetration and radial checks. Sampled joint coverage also passes on all three cases;
+structural/CFD validation remains separate.
+
+
+After a supported rotor passes its native gate, use
+`python tools/check_support_coverage.py mySupportedRun` to create separate
+coverage evidence. This compares each trimmed end-face mesh projected along
+its arm axis with the full elliptical section area, using two refinements,
+and checks 101 native contact points per interface. Criteria are maximum gap
+1e-4 mm, relative fine projected-area error 1e-3 and relative refinement change
+1e-3. Archived meshes and CSV samples support independent recomputation.
+This is a sampled assessment, not exact continuous coverage or a manufacturing
+tolerance. The original native validation reports remain preserved.

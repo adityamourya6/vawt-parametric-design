@@ -1,5 +1,14 @@
 # Project checkpoints
 
+## 2026-11-04 - Sampled joint coverage across all supported blade counts
+
+- Added read-only native mesh/contact extraction and a coverage assessment for the existing two-, three- and four-blade supported candidates. Saved native CAD is unchanged.
+- All 36 intended arm-end interfaces pass two-level projected-area checks against the 188.495559215 mm2 ellipse footprint, with estimated fine-mesh coverage 99.9957-99.9973 percent and maximum refinement change 0.016569 percent.
+- All 3,636 native trimmed-face contact samples pass the 1e-4 mm gap criterion; maximum recorded residual is below 8e-15 mm. These are numerical residuals, not physical manufacturing tolerances.
+- Preserved compressed meshes, sample CSVs, source fingerprints and per-interface criteria/results. Added rejection tests for partial projected coverage, gaps, insufficient samples, nonfinite data and unstable refinement; all 37 helical tests pass.
+- Saved native fingerprints remain unchanged. Closed four idle CAD documents without saving and left only the supported three-blade candidate open.
+- Coverage is a sampled native geometry assessment, not exact continuous coverage, structural bonding or CFD validation. Mesh preparation and operating conditions remain separate subsequent steps.
+
 ## 2026-11-04 - Supported two- and four-blade native variants
 
 - Generated four/eight independently trimmed arms around the accepted two/four-blade nonlinear candidates. Saved native parts, IGES and fingerprinted validation reports.

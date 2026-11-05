@@ -1,0 +1,113 @@
+' Read-only trimmed-face projection samples, executed inside SOLIDWORKS.
+Sub main()
+    On Error GoTo Failed
+    Dim app As Object
+    Dim doc As Object
+    Dim face As Object
+    Dim body As Object
+    Dim targetBody As Object
+    Dim candidate As Object
+    Dim surface As Object
+    Dim tess As Object
+    Dim faces As Variant
+    Dim targetFaces As Variant
+    Dim ids As Variant
+    Dim fins As Variant
+    Dim first As Variant
+    Dim second As Variant
+    Dim p0 As Variant
+    Dim p1 As Variant
+    Dim p2 As Variant
+    Dim point As Variant
+    Dim nearest As Variant
+    Dim i As Long
+    Dim j As Long
+    Dim k As Long
+    Dim ordinal As Long
+    Dim third As Long
+    Dim f As Integer
+    Dim x As Double
+    Dim y As Double
+    Dim z As Double
+    Dim dx As Double
+    Dim dy As Double
+    Dim dz As Double
+    Dim gap As Double
+    Dim best As Double
+    Dim message As String
+    Dim stage As String
+    Set app = Application.SldWorks
+    Set doc = app.GetOpenDocumentByName(@DOC@)
+    If doc Is Nothing Then Err.Raise 100, , "Expected source document is not open"
+    If LCase(doc.GetPathName) <> LCase(@DOC@) Then Err.Raise 101, , "Source path mismatch"
+    If doc.GetSaveFlag Then Err.Raise 102, , "Source document has unsaved changes"
+    faces = doc.FeatureByName(@FEATURE@).GetFaces
+    Set face = faces(0)
+    Set body = face.GetBody
+    faces = body.GetFaces
+    Set face = faces(@FACE@)
+    faces = doc.FeatureByName(@TARGET@).GetFaces
+    Set candidate = faces(0)
+    Set targetBody = candidate.GetBody
+    targetFaces = targetBody.GetFaces
+    Set tess = body.GetTessellation(Empty)
+    tess.NeedFaceFacetMap = True
+    tess.CurveChordTolerance = 0.000001
+    tess.SurfacePlaneTolerance = 0.000001
+    tess.MaxFacetWidth = 0.0015
+    If Not tess.Tessellate Then Err.Raise 103, , "Tessellation failed"
+    ids = tess.GetFaceFacets(face)
+    If Not IsArray(ids) Then Err.Raise 104, , "No native face facets"
+    f = FreeFile
+    Open @SAMPLES@ For Output As #f
+    For k = 0 To 100
+        ordinal = Int(k * (UBound(ids) - LBound(ids)) / 100) + LBound(ids)
+        fins = tess.GetFacetFins(ids(ordinal))
+        first = tess.GetFinVertices(fins(0))
+        second = tess.GetFinVertices(fins(1))
+        third = second(0)
+        If third = first(0) Or third = first(1) Then third = second(1)
+        If third = first(0) Or third = first(1) Then Err.Raise 105, , "Degenerate facet indices"
+        p0 = tess.GetVertexPoint(first(0))
+        p1 = tess.GetVertexPoint(first(1))
+        p2 = tess.GetVertexPoint(third)
+        x = (p0(0) + p1(0) + p2(0)) / 3
+        y = (p0(1) + p1(1) + p2(1)) / 3
+        z = (p0(2) + p1(2) + p2(2)) / 3
+        stage = "project_arm"
+        point = face.GetClosestPointOn(x, y, z)
+        If Not (point(0) > -10 And point(0) < 10 And point(1) > -10 And point(1) < 10 And point(2) > -10 And point(2) < 10) Then Err.Raise 106, , "Invalid arm projection"
+        best = 1000000000
+        For j = LBound(targetFaces) To UBound(targetFaces)
+            Set candidate = targetFaces(j)
+            Set surface = candidate.GetSurface
+            If surface.Identity = @TYPE@ Then
+                stage = "project_target"
+                x = point(0)
+                y = point(1)
+                z = point(2)
+                nearest = candidate.GetClosestPointOn(x, y, z)
+                If nearest(0) > -10 And nearest(0) < 10 And nearest(1) > -10 And nearest(1) < 10 And nearest(2) > -10 And nearest(2) < 10 Then
+                    stage = "distance"
+                    dx = nearest(0) - point(0)
+                    dy = nearest(1) - point(1)
+                    dz = nearest(2) - point(2)
+                    gap = dx*dx + dy*dy + dz*dz
+                    If gap > 0 Then gap = Sqr(gap)
+                    If gap < best Then best = gap
+                    If best <= 0.0000000001 Then Exit For
+                End If
+            End If
+        Next j
+        stage = "write_sample"
+        Print #f, Str(ordinal) & "," & Str(point(0)) & "," & Str(point(1)) & "," & Str(point(2)) & "," & Str(best)
+    Next k
+    Close #f
+    Exit Sub
+Failed:
+    message = Str(Err.Number) & "|" & Err.Description & "|" & stage & "|" & Str(k)
+    Close
+    Open @ERROR@ For Output As #2
+    Print #2, message
+    Close #2
+End Sub

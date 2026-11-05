@@ -1,0 +1,62 @@
+' Template filled by check_support_coverage.py. Read-only native mesh export.
+Sub main()
+    On Error GoTo Failed
+    Dim app As Object
+    Dim doc As Object
+    Dim face As Object
+    Dim body As Object
+    Dim tess As Object
+    Dim faces As Variant
+    Dim ids As Variant
+    Dim fins As Variant
+    Dim first As Variant
+    Dim second As Variant
+    Dim p0 As Variant
+    Dim p1 As Variant
+    Dim p2 As Variant
+    Dim i As Long
+    Dim third As Long
+    Dim f As Integer
+    Dim message As String
+    Set app = Application.SldWorks
+    Set doc = app.GetOpenDocumentByName(@DOC@)
+    If doc Is Nothing Then Err.Raise 100, , "Expected source document is not open"
+    If LCase(doc.GetPathName) <> LCase(@DOC@) Then Err.Raise 101, , "Source path mismatch"
+    If doc.GetSaveFlag Then Err.Raise 102, , "Source document has unsaved changes"
+    faces = doc.FeatureByName(@FEATURE@).GetFaces
+    Set face = faces(0)
+    Set body = face.GetBody
+    faces = body.GetFaces
+    Set face = faces(@FACE@)
+    Set tess = body.GetTessellation(Empty)
+    tess.NeedFaceFacetMap = True
+    tess.CurveChordTolerance = @CHORD@
+    tess.SurfacePlaneTolerance = @CHORD@
+    tess.MaxFacetWidth = @WIDTH@
+    If Not tess.Tessellate Then Err.Raise 103, , "Tessellation failed"
+    ids = tess.GetFaceFacets(face)
+    If Not IsArray(ids) Then Err.Raise 104, , "No native face facets"
+    f = FreeFile
+    Open @MESH@ For Output As #f
+    For i = LBound(ids) To UBound(ids)
+        fins = tess.GetFacetFins(ids(i))
+        If UBound(fins) - LBound(fins) <> 2 Then Err.Raise 105, , "Expected triangular facets"
+        first = tess.GetFinVertices(fins(0))
+        second = tess.GetFinVertices(fins(1))
+        third = second(0)
+        If third = first(0) Or third = first(1) Then third = second(1)
+        If third = first(0) Or third = first(1) Then Err.Raise 106, , "Degenerate facet indices"
+        p0 = tess.GetVertexPoint(first(0))
+        p1 = tess.GetVertexPoint(first(1))
+        p2 = tess.GetVertexPoint(third)
+        Print #f, Str(p0(0)) & "," & Str(p0(1)) & "," & Str(p0(2)) & "," & Str(p1(0)) & "," & Str(p1(1)) & "," & Str(p1(2)) & "," & Str(p2(0)) & "," & Str(p2(1)) & "," & Str(p2(2))
+    Next i
+    Close #f
+    Exit Sub
+Failed:
+    message = Str(Err.Number) & "|" & Err.Description
+    Close
+    Open @ERROR@ For Output As #2
+    Print #2, message
+    Close #2
+End Sub
