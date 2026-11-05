@@ -70,7 +70,9 @@ def classify_radius(lower, upper, limit, guard=1e-7):
             'inside_conservative_bound' if upper <= limit else 'inconclusive')
 
 
-def screen(run, report_name='envelope.json'):
+def screen(run, report_name='envelope.json', min_refinements=3):
+    if type(min_refinements) is not int or min_refinements not in [3, 4, 5]:
+        raise ValueError('Initial refinement count must be 3, 4 or 5')
     out = ROOT/'output/native_loft_reconstruction'/run
     if Path(report_name).name != report_name or Path(report_name).suffix != '.json':
         raise ValueError('Envelope report must be a JSON filename without directories')
@@ -103,13 +105,13 @@ def screen(run, report_name='envelope.json'):
     samples, hulls = {}, {}
     for sid, spec in specs.items():
         samples[sid] = [sampled_radius(spec, n) for n in [61, 121, 241]]
-        hulls[sid] = radial_upper(spec)
+        hulls[sid] = radial_upper(spec, min_refinements)
     lower = max(max(values) for values in samples.values())
     guard = 1e-7
     upper = max(values[-1] for values in hulls.values())+guard
     limit = validation.get('outer_radius_limit_mm')
     state = classify_radius(lower, upper, limit, guard)
-    refinement_rounds = 3
+    refinement_rounds = min_refinements
     while state == 'inconclusive' and refinement_rounds < 5:
         refinement_rounds += 1
         hulls = {sid: radial_upper(spec, refinement_rounds) for sid, spec in specs.items()}
@@ -120,7 +122,7 @@ def screen(run, report_name='envelope.json'):
         'sampling_resolutions': [61, 121, 241], 'sampled_radii_by_side_mm': samples,
         'control_hull_upper_by_refinement_mm': hulls, 'floating_point_guard_mm': guard,
         'cap_heights_mm': cap_heights, 'side_surface_ids': side_ids, 'refinement_rounds': refinement_rounds,
-        'method': 'Positive-weight NURBS convex-hull bounds tightened by midpoint knot insertion, initially three rounds per direction and up to five for inconclusive limits. A valid closed solid with full-height side patches and horizontal planar caps places cap interiors inside their boundary convex hull; the side bound therefore covers the caps too.',
+        'method': f'Positive-weight NURBS convex-hull bounds tightened by midpoint knot insertion, initially {min_refinements} rounds per direction and up to five for inconclusive limits. A valid closed solid with full-height side patches and horizontal planar caps places cap interiors inside their boundary convex hull; the side bound therefore covers the caps too.',
         'scope': 'Radial envelope of one native blade. Does not validate blade spacing, support contact, CFD or performance.'}
     if upper < lower-guard:
         raise ValueError('Inconsistent radial bounds')
@@ -132,7 +134,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run')
     parser.add_argument('--report-name', default='envelope.json')
+    parser.add_argument('--min-refinements', type=int, choices=[3, 4, 5], default=3)
     args = parser.parse_args()
     if not args.run.isalnum():
         parser.error('Run name must be alphanumeric')
-    print(json.dumps(screen(args.run, args.report_name), indent=2))
+    print(json.dumps(screen(args.run, args.report_name, args.min_refinements), indent=2))

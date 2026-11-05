@@ -1,0 +1,51 @@
+{
+  "status": "inside_conservative_bound",
+  "outer_radius_limit_mm": 137.9674914715258,
+  "sampled_radius_mm": 128.8815061612663,
+  "conservative_radius_upper_mm": 128.8866441883959,
+  "sampling_resolutions": [
+    61,
+    121,
+    241
+  ],
+  "sampled_radii_by_side_mm": {
+    "55": [
+      128.8800977668407,
+      128.8810486637043,
+      128.8815061612663
+    ],
+    "89": [
+      123.85703289630284,
+      123.85703289630284,
+      123.85703289630283
+    ]
+  },
+  "control_hull_upper_by_refinement_mm": {
+    "55": [
+      130.8034701817367,
+      129.27694501117537,
+      128.9636006703098,
+      128.90226267657363,
+      128.8866440883959
+    ],
+    "89": [
+      125.45870640826865,
+      124.43956364127673,
+      123.98092723855349,
+      123.89452954765959,
+      123.86601413269474
+    ]
+  },
+  "floating_point_guard_mm": 1e-07,
+  "cap_heights_mm": [
+    0.0,
+    410.0
+  ],
+  "side_surface_ids": [
+    55,
+    89
+  ],
+  "refinement_rounds": 4,
+  "method": "Positive-weight NURBS convex-hull bounds tightened by midpoint knot insertion, initially 4 rounds per direction and up to five for inconclusive limits. A valid closed solid with full-height side patches and horizontal planar caps places cap interiors inside their boundary convex hull; the side bound therefore covers the caps too.",
+  "scope": "Radial envelope of one native blade. Does not validate blade spacing, support contact, CFD or performance."
+}

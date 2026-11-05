@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-05 - Fresh baseline and initial sweep blade checkpoints
+
+- The default blade regenerated through the native parametric path passes its native/radial gates and strict original-reference comparison: 21,594 surface samples, maximum difference approximately 1e-9 mm. Four exact knot-refinement rounds bound its radius at 137.957405893 mm under the unchanged fixed limit.
+- Fresh C01 (known combined control) and C02 pass native/radial gates; C03 passes input-profile/guide checks but fails native guided loft creation. Preserved its rejected native diagnostic part and failure record.
+- Added reproducible serial stage orchestration, diagnostic preservation, per-stage logs/cleanup and typed study summaries. Added explicit initial radial refinement selection without changing geometry, limits or acceptance guards.
+- Accelerated dense guide evaluation through a read-only in-process macro using the same 1001 native parameters and acceptance criteria. Same-live-guide control agrees with external-COM samples within 7e-13 mm.
+- Forty-one automated tests pass, including endpoint/count sampling checks and exact-circle refinement resolution. Remaining frozen cases and downstream rotor/support/coverage evaluation are in progress; no full-sweep or CFD acceptance is claimed at this checkpoint.
+
 ## 2026-11-05 - Frozen ten-design bounds sweep and default control
 
 - Defined ten reproducible endpoint-inclusive, maximin-ranked coupled samples across all five continuous bounds, with blade counts 2/3/4 balanced 3/4/3. Included the known accepted combined candidate as C01.

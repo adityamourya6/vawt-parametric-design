@@ -464,7 +464,10 @@ $$
 $$
 
 Knot insertion preserves the surface while tightening this bound. The screen
-uses three refinement rounds, extending to five if needed, and adds a
+defaults to three refinement rounds, extending to five if needed;
+`--min-refinements 4` or `5` can request a tighter initial bound without changing
+the surface or radius limit. The 2026-11-05 sweep starts at four rounds to leave
+room for the downstream transform guard. The screen adds a
 $10^{-7}$ mm guard. This requires the supported full clamped parameter domains,
 positive weights, and valid closed blade with the checked horizontal end caps.
 

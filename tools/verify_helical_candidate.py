@@ -119,6 +119,8 @@ def main():
         names.append('thickness_checks.json')
     if guide is not None:
         names.extend(['guide_validation.json', 'guide_samples.csv'])
+        if (out/'guide_native_bulk.csv').exists():
+            names.append('guide_native_bulk.csv')
     for name in names:
         path = out/name
         if not path.is_file():

@@ -1,0 +1,69 @@
+{
+  "run": "doe1105base",
+  "kind": "default_baseline",
+  "parameters": {
+    "guide_radius_mm": 127.5,
+    "total_twist_deg": 123.0,
+    "twist_distribution": 0.0,
+    "chord_scale": 1.0,
+    "thickness_ratio_multiplier": 1.0,
+    "blade_count": 3
+  },
+  "input_sha256": "26ba3b6efc7281541d0121ef7b0b351bf54ab8fd30fe8a4467ceaf0c7793862d",
+  "stages": [
+    {
+      "stage": "native_blade",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\run_native_loft.py",
+        "--build-loft",
+        "doe1105base",
+        "--design",
+        "C:\\Projects\\vertical axis windmill cad generator\\designs\\helical_sweep_20261105\\doe1105base.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 141.015,
+      "log": "output/helical_sweeps/20261105/cases/doe1105base/native_blade.log"
+    },
+    {
+      "stage": "baseline_comparison",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\compare_native_loft.py",
+        "doe1105base"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.497,
+      "log": "output/helical_sweeps/20261105/cases/doe1105base/baseline_comparison.log"
+    },
+    {
+      "stage": "envelope",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\screen_helical_envelope.py",
+        "doe1105base",
+        "--min-refinements",
+        "4"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.489,
+      "log": "output/helical_sweeps/20261105/cases/doe1105base/envelope.log"
+    },
+    {
+      "stage": "blade_gate",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\verify_helical_candidate.py",
+        "doe1105base"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.717,
+      "log": "output/helical_sweeps/20261105/cases/doe1105base/blade_gate.log"
+    }
+  ],
+  "status": "blade_gate_passed"
+}

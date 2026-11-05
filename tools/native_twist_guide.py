@@ -1,6 +1,7 @@
 """Create and independently sample a native analytic 3D twist guide."""
 import csv
 import json
+from pathlib import Path
 
 import numpy as np
 import pythoncom
@@ -65,13 +66,14 @@ def validate_native_guide(guide, settings, out, kind, expressions=None, toleranc
     periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
     guide.GetEndParams(lo, hi, closed, periodic)
     parameters = np.linspace(lo.value, hi.value, 1001)
-    points = np.array([guide.Evaluate2(float(u), 0)[:3] for u in parameters])*1000.
+    points = bulk_guide_samples(kind, out, parameters)
     report = check_guide_samples(points, settings, tolerance_mm)
     expected_anchors = guide_points([1., .5, 0.], settings)
     closest = np.array([guide.GetClosestPointOn(*(point/1000.).tolist())[:3] for point in expected_anchors])*1000.
     errors = np.linalg.norm(closest-expected_anchors, axis=1)
     angles = np.unwrap(np.arctan2(points[:, 2], points[:, 0]))
     report.update(kind=kind, construction=expressions, native_parameter_bounds=[lo.value, hi.value],
+        sampling_transport='Read-only in-process ICurve.Evaluate2 macro; same 1001 native parameters and analytic acceptance criteria',
         anchor_expected_mm=expected_anchors.tolist(), anchor_closest_mm=closest.tolist(),
         anchor_errors_mm=errors.tolist(), max_anchor_error_mm=float(errors.max()),
         endpoint_position_max_error_mm=float(np.linalg.norm(points[[0, -1]]-expected_anchors[[0, -1]], axis=1).max()),
@@ -91,3 +93,33 @@ def validate_native_guide(guide, settings, out, kind, expressions=None, toleranc
     if not report['passed']:
         raise RuntimeError('Dense native guide validation failed')
     return report
+
+
+def bulk_guide_samples(kind, out, parameters):
+    """Keep identical checks while avoiding one cross-process call per sample."""
+    app = win32.GetActiveObject('SldWorks.Application')
+    features = {'native_constant_pitch_helix': 'Helix/Spiral1',
+                'native_interpolated_3d': 'NonlinearGuide', 'native_equation_3d': 'EquationGuide'}
+    if kind not in features:
+        raise ValueError(f'Unsupported guide kind: {kind}')
+    template = (Path(__file__).with_name('export_twist_guide_samples.swb')).read_text(encoding='ascii')
+    def quoted(value):
+        value = str(value)
+        if '\n' in value or '\r' in value:
+            raise ValueError('Invalid macro string')
+        return '"'+value.replace('"', '""')+'"'
+    output, error, macro = out/'guide_native_bulk.csv', out/'guide_bulk_error.txt', out/'sample_native_guide.swb'
+    if any(path.exists() for path in [output, error, macro]):
+        raise FileExistsError('Preserve earlier native guide sampling evidence')
+    values = {'@TITLE@': quoted(get0(app.ActiveDoc, 'GetTitle')), '@FEATURE@': quoted(features[kind]),
+              '@ISHELIX@': 'True' if kind == 'native_constant_pitch_helix' else 'False',
+              '@OUTPUT@': quoted(output), '@ERROR@': quoted(error)}
+    for key, value in values.items():
+        template = template.replace(key, value)
+    macro.write_text(template, encoding='ascii')
+    if not app.RunMacro(str(macro), '', 'main') or error.exists() or not output.exists():
+        raise RuntimeError(f'Native guide bulk sampling failed: {error.read_text() if error.exists() else "no sample output"}')
+    samples = np.loadtxt(output, delimiter=',', ndmin=2)
+    if samples.shape != (1001, 4) or not np.all(np.isfinite(samples)) or not np.allclose(samples[:, 0], parameters, rtol=0, atol=1e-12):
+        raise RuntimeError('Bulk native sample count/parameter correspondence failed')
+    return samples[:, 1:]*1000

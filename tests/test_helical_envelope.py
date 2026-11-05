@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
-from screen_helical_envelope import classify_radius, radial_upper, sampled_radius
+from screen_helical_envelope import classify_radius, radial_upper, sampled_radius, screen
 
 
 class EnvelopeBoundTests(unittest.TestCase):
@@ -31,6 +31,19 @@ class EnvelopeBoundTests(unittest.TestCase):
         spec = self.quarter_cylinder(); spec['parameter_bounds'][0] = .1
         with self.assertRaises(ValueError):
             radial_upper(spec)
+
+    def test_extra_refinement_can_resolve_a_fixed_limit_without_geometry_change(self):
+        spec = self.quarter_cylinder()
+        history = radial_upper(spec, 5)
+        limit = (history[3]+history[4])/2+1e-7
+        self.assertEqual(classify_radius(1., history[3]+1e-7, limit), 'inconclusive')
+        self.assertEqual(classify_radius(1., history[4]+1e-7, limit), 'inside_conservative_bound')
+        self.assertGreaterEqual(history[5], 1.-1e-12)
+        self.assertLessEqual(history[5], history[4]+1e-12)
+        self.assertAlmostEqual(sampled_radius(spec, 51), 1., places=12)
+        for invalid in [2, 6, True, 4.]:
+            with self.assertRaises(ValueError):
+                screen('unused', min_refinements=invalid)
 
     def test_gate_requires_upper_bound_for_acceptance(self):
         self.assertEqual(classify_radius(137.95, 137.97, None), 'pending_limit')
