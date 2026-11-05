@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-05 - All eleven native blade attempts evaluated
+
+- Finished fresh native generation attempts for the default baseline plus all ten frozen bounds-spanning designs: seven native blade solids, six blade/radius acceptances, four native guided-loft failures and one outside-envelope rejection.
+- C09 and C10 pass native/radial gates, including the sampled twist-distribution endpoints +0.4 and -0.4 under their respective coupled inputs. This does not establish an independent feasible distribution interval.
+- Archived all successful blade parts/IGES, rejected partial native parts, profile/thickness/guide checks and typed candidate decisions. Rotor, support and coverage stages now proceed only for the six accepted source blades.
+
 ## 2026-11-05 - Bounds sweep retains construction and envelope rejections
 
 - C04, C05 and C06 join C03 as native guided-loft failures after successful input-profile and guide checks; each rejected partial native part is saved with its failure record.

@@ -433,27 +433,47 @@
       "chord_scale": 0.888888888889,
       "thickness_ratio_multiplier": 1.066666666667,
       "blade_count": 4,
-      "native_blade_pass": false,
-      "envelope_status": "not_evaluated",
-      "blade_gate_pass": false,
+      "native_blade_pass": true,
+      "envelope_status": "inside_conservative_bound",
+      "blade_gate_pass": true,
       "rotor_pass": false,
       "supports_pass": false,
       "coverage_pass": false,
       "baseline_reproduction_pass": null,
       "baseline_max_surface_error_mm": null,
-      "sampled_blade_radius_mm": null,
-      "blade_radius_upper_mm": null,
-      "blade_clearance_mm": null,
+      "sampled_blade_radius_mm": 137.49401191762144,
+      "blade_radius_upper_mm": 137.49704227024597,
+      "blade_clearance_mm": 0.4704492012798198,
       "supported_radius_upper_mm": null,
       "supported_clearance_mm": null,
       "supported_body_count": null,
-      "native_fault_count": null,
+      "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
-      "stages": {},
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 98.156
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 2.706
+        },
+        "blade_gate": {
+          "exit_code": 0,
+          "elapsed_seconds": 1.816
+        }
+      },
       "all_requested_geometric_gates_pass": false,
       "evaluation_status": "pending",
-      "artifacts": {}
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c09/reconstructed_blade.SLDPRT": "4eb3bcdbefe7eb570141daa0b7e19e1467b7be67030a4faa8c00481ee90593b5",
+        "output/native_loft_reconstruction/doe1105c09/reconstructed_blade.igs": "deee30538f0d7507d600cad9d71326fdc1a36af15b5df0f6e38c8c1268a848dc",
+        "output/native_loft_reconstruction/doe1105c09/validation.json": "3b371a49bf787f6afb30fe52448cc7c1d74a7191f2fb2f7c4b0934811fc91063",
+        "output/native_loft_reconstruction/doe1105c09/guide_validation.json": "d9351db980496ff63ff35ba490857cdd96b98fe23c69b0db0b095cc455e1536b",
+        "output/native_loft_reconstruction/doe1105c09/envelope.json": "6624cca160bfb65c9888e800aebfeed47fb2d313f942ee923b7be6d4b0ec88dc",
+        "output/native_loft_reconstruction/doe1105c09/candidate_verification.json": "18f163366e12a1c10e4fc8b089b2450431762c55966809e3ed61817471726420"
+      }
     },
     {
       "run": "doe1105c10",
@@ -464,34 +484,54 @@
       "chord_scale": 0.977777777778,
       "thickness_ratio_multiplier": 0.977777777778,
       "blade_count": 4,
-      "native_blade_pass": false,
-      "envelope_status": "not_evaluated",
-      "blade_gate_pass": false,
+      "native_blade_pass": true,
+      "envelope_status": "inside_conservative_bound",
+      "blade_gate_pass": true,
       "rotor_pass": false,
       "supports_pass": false,
       "coverage_pass": false,
       "baseline_reproduction_pass": null,
       "baseline_max_surface_error_mm": null,
-      "sampled_blade_radius_mm": null,
-      "blade_radius_upper_mm": null,
-      "blade_clearance_mm": null,
+      "sampled_blade_radius_mm": 137.78852297350232,
+      "blade_radius_upper_mm": 137.79148724815303,
+      "blade_clearance_mm": 0.17600422337275745,
       "supported_radius_upper_mm": null,
       "supported_clearance_mm": null,
       "supported_body_count": null,
-      "native_fault_count": null,
+      "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
-      "stages": {},
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 95.635
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 10.521
+        },
+        "blade_gate": {
+          "exit_code": 0,
+          "elapsed_seconds": 1.756
+        }
+      },
       "all_requested_geometric_gates_pass": false,
       "evaluation_status": "pending",
-      "artifacts": {}
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c10/reconstructed_blade.SLDPRT": "101bb06b0f6f849b8aa4e8a1475a4994ae13e4488d2c32ecff9f8556bb049614",
+        "output/native_loft_reconstruction/doe1105c10/reconstructed_blade.igs": "b03d0378e33b61cf2c82d7d9be65f829442544606c2cabde66d1216dbfd5d4ea",
+        "output/native_loft_reconstruction/doe1105c10/validation.json": "58b9199f053c6b1d6417021a4756eab9b43476b5454dcb5c8fea0e9525cc4985",
+        "output/native_loft_reconstruction/doe1105c10/guide_validation.json": "b89513030858ad834896f2c439b24a60b8c36804680463f129c7f5461e4dc163",
+        "output/native_loft_reconstruction/doe1105c10/envelope.json": "710007bebc2a42d02d07a92976807f40957cf6606d9d508668f309e15836c510",
+        "output/native_loft_reconstruction/doe1105c10/candidate_verification.json": "f09510de0c50e9d611d1eb9a4dc9ec57b58936a819745f94f2dcbaca5afc3dc6"
+      }
     }
   ],
   "manifest_sha256": "01972b01b7935b2ad471116c6a423615d9903acde201098e046b28ed1a84d350",
   "counts": {
     "requested": 11,
-    "native_blades": 5,
-    "blade_gate_pass": 4,
+    "native_blades": 7,
+    "blade_gate_pass": 6,
     "full_pipeline_pass": 0,
     "pending": 6
   },

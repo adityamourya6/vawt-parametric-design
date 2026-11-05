@@ -13,8 +13,8 @@ Ten frozen sampled designs plus the separately rebuilt original default baseline
 | doe1105c06 | 112.22 | 123.33 | -0.22222 | 0.8 | 0.93333 | 3 | Fail | not_evaluated | - | - | - | failed_or_rejected |
 | doe1105c07 | 123.33 | 96.667 | 0.22222 | 1.2 | 1.2 | 2 | Pass | outside | - | - | - | failed_or_rejected |
 | doe1105c08 | 114.44 | 143.33 | -0.13333 | 1.0667 | 1.1556 | 2 | Pass | inside_conservative_bound | - | - | - | pending |
-| doe1105c09 | 127.78 | 90 | 0.4 | 0.88889 | 1.0667 | 4 | - | not_evaluated | - | - | - | pending |
-| doe1105c10 | 130 | 110 | -0.4 | 0.97778 | 0.97778 | 4 | - | not_evaluated | - | - | - | pending |
+| doe1105c09 | 127.78 | 90 | 0.4 | 0.88889 | 1.0667 | 4 | Pass | inside_conservative_bound | - | - | - | pending |
+| doe1105c10 | 130 | 110 | -0.4 | 0.97778 | 0.97778 | 4 | Pass | inside_conservative_bound | - | - | - | pending |
 
 ## Per-case evidence
 
@@ -78,11 +78,15 @@ Blade radius: sampled 129.381130323 mm, conservative upper 129.384146870 mm. Fix
 
 ### doe1105c09
 
+Blade radius: sampled 137.494011918 mm, conservative upper 137.497042270 mm. Fixed limit: 137.967491472 mm.
 
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105c09/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105c09/reconstructed_blade.igs)
 
 ### doe1105c10
 
+Blade radius: sampled 137.788522974 mm, conservative upper 137.791487248 mm. Fixed limit: 137.967491472 mm.
 
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105c10/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105c10/reconstructed_blade.igs)
 
 ## Interpretation and limits
 
