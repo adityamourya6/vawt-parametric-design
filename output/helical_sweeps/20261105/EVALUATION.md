@@ -1,0 +1,91 @@
+# Native bounds sweep: geometric evaluation
+
+Ten frozen sampled designs plus the separately rebuilt original default baseline. The five continuous controls span both approved endpoints; blade counts are balanced across 2/3/4. Full pipeline means native blade, radial gate, blade replication, regenerated supports and sampled joint coverage all pass.
+
+| Case | R mm | Phi deg | a | Scale | k_t | N | Blade | Radius | Rotor | Supports | Coverage | Overall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| doe1105base | 127.5 | 123 | 0 | 1 | 1 | 3 | Pass | inside_conservative_bound | - | - | - | pending |
+| doe1105c01 | 125 | 120 | 0.1 | 1.02 | 1.02 | 3 | Pass | inside_conservative_bound | - | - | - | pending |
+| doe1105c02 | 121.11 | 150 | 0.044444 | 0.84444 | 1.1111 | 4 | Pass | inside_conservative_bound | - | - | - | pending |
+| doe1105c03 | 116.67 | 130 | 0.31111 | 0.93333 | 0.8 | 2 | Fail | not_evaluated | - | - | - | failed_or_rejected |
+| doe1105c04 | 118.89 | 103.33 | -0.31111 | 1.1556 | 0.84444 | 3 | Fail | not_evaluated | - | - | - | failed_or_rejected |
+| doe1105c05 | 110 | 136.67 | -0.044444 | 1.1111 | 0.88889 | 3 | Fail | not_evaluated | - | - | - | failed_or_rejected |
+| doe1105c06 | 112.22 | 123.33 | -0.22222 | 0.8 | 0.93333 | 3 | Fail | not_evaluated | - | - | - | failed_or_rejected |
+| doe1105c07 | 123.33 | 96.667 | 0.22222 | 1.2 | 1.2 | 2 | Pass | outside | - | - | - | failed_or_rejected |
+| doe1105c08 | 114.44 | 143.33 | -0.13333 | 1.0667 | 1.1556 | 2 | Pass | inside_conservative_bound | - | - | - | pending |
+| doe1105c09 | 127.78 | 90 | 0.4 | 0.88889 | 1.0667 | 4 | - | not_evaluated | - | - | - | pending |
+| doe1105c10 | 130 | 110 | -0.4 | 0.97778 | 0.97778 | 4 | - | not_evaluated | - | - | - | pending |
+
+## Per-case evidence
+
+### doe1105base
+
+Strict sampled blade reproduction: pass, maximum surface difference 9.99996530027e-10 mm. Default supports are newly trimmed; full original-support reproduction is not claimed.
+
+Blade radius: sampled 137.953627153 mm, conservative upper 137.957405893 mm. Fixed limit: 137.967491472 mm.
+
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105base/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105base/reconstructed_blade.igs), [native_loft_reconstruction/comparison.json](../../native_loft_reconstruction/doe1105base/comparison.json)
+
+### doe1105c01
+
+Blade radius: sampled 137.145573788 mm, conservative upper 137.149298618 mm. Fixed limit: 137.967491472 mm.
+
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105c01/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105c01/reconstructed_blade.igs)
+
+### doe1105c02
+
+Blade radius: sampled 128.881506161 mm, conservative upper 128.886644188 mm. Fixed limit: 137.967491472 mm.
+
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105c02/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105c02/reconstructed_blade.igs)
+
+### doe1105c03
+
+Stopped at **create_loft**: Guided loft failed.
+
+[Rejected diagnostic part](../../native_loft_reconstruction/doe1105c03/failed_trial.SLDPRT), [native_loft_reconstruction/failure.json](../../native_loft_reconstruction/doe1105c03/failure.json)
+
+### doe1105c04
+
+Stopped at **create_loft**: Guided loft failed.
+
+[Rejected diagnostic part](../../native_loft_reconstruction/doe1105c04/failed_trial.SLDPRT), [native_loft_reconstruction/failure.json](../../native_loft_reconstruction/doe1105c04/failure.json)
+
+### doe1105c05
+
+Stopped at **create_loft**: Guided loft failed.
+
+[Rejected diagnostic part](../../native_loft_reconstruction/doe1105c05/failed_trial.SLDPRT), [native_loft_reconstruction/failure.json](../../native_loft_reconstruction/doe1105c05/failure.json)
+
+### doe1105c06
+
+Stopped at **create_loft**: Guided loft failed.
+
+[Rejected diagnostic part](../../native_loft_reconstruction/doe1105c06/failed_trial.SLDPRT), [native_loft_reconstruction/failure.json](../../native_loft_reconstruction/doe1105c06/failure.json)
+
+### doe1105c07
+
+Stopped at **blade_gate**: envelope_outside.
+
+Blade radius: sampled 145.800384407 mm, conservative upper 145.803487340 mm. Fixed limit: 137.967491472 mm.
+
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105c07/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105c07/reconstructed_blade.igs)
+
+### doe1105c08
+
+Blade radius: sampled 129.381130323 mm, conservative upper 129.384146870 mm. Fixed limit: 137.967491472 mm.
+
+[native_loft_reconstruction/reconstructed_blade.SLDPRT](../../native_loft_reconstruction/doe1105c08/reconstructed_blade.SLDPRT), [native_loft_reconstruction/reconstructed_blade.igs](../../native_loft_reconstruction/doe1105c08/reconstructed_blade.igs)
+
+### doe1105c09
+
+
+
+### doe1105c10
+
+
+
+## Interpretation and limits
+
+Inputs are coupled: a failed case does not identify a single failing parameter or a feasible interval. Construction failures are preserved as diagnostics. Downstream stages are skipped when the source blade is not accepted. Native generation errors, outside-envelope rejections, support failures and unassessed coverage must not be conflated. Four exact knot-insertion rounds tighten the radius bound while retaining the same fixed limit and numerical guards. Dense guide sampling now runs read-only in the native process with unchanged parameters/tolerances; a same-live-guide parity control is recorded in `transport_parity/`.
+
+These are geometric checks, not CFD, structural strength, manufacturing tolerance or performance predictions. The native source baseline and previously accepted outputs remain unchanged. See `results.json` for per-case source/output fingerprints and `cases/` for commands, logs and cleanup records.

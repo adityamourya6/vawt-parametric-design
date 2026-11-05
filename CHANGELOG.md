@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-05 - Bounds sweep retains construction and envelope rejections
+
+- C04, C05 and C06 join C03 as native guided-loft failures after successful input-profile and guide checks; each rejected partial native part is saved with its failure record.
+- C07 builds a valid native blade but is outside the unchanged fixed envelope: sampled radius 145.800384407 mm, conservative upper 145.803487340 mm, limit 137.967491472 mm. Its typed candidate gate rejects downstream generation.
+- C08 passes native blade and radial gates. Preserved these additional native outputs and stage evidence while the remaining frozen cases continue.
+- Added a typed aggregate evaluation report/CSV/JSON and a parameter-coverage versus gate-outcome figure generator. Forty-one tests pass; this remains an in-progress geometric study, without CFD or physical evaluation.
+
 ## 2026-11-05 - Fresh baseline and initial sweep blade checkpoints
 
 - The default blade regenerated through the native parametric path passes its native/radial gates and strict original-reference comparison: 21,594 surface samples, maximum difference approximately 1e-9 mm. Four exact knot-refinement rounds bound its radius at 137.957405893 mm under the unchanged fixed limit.

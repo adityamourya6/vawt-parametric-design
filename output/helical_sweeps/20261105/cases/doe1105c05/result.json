@@ -1,0 +1,31 @@
+{
+  "run": "doe1105c05",
+  "kind": "sampled_design",
+  "parameters": {
+    "guide_radius_mm": 110.0,
+    "total_twist_deg": 136.666666666667,
+    "twist_distribution": -0.044444444444,
+    "chord_scale": 1.111111111111,
+    "thickness_ratio_multiplier": 0.888888888889,
+    "blade_count": 3
+  },
+  "input_sha256": "d77d65385e3ef961260238445d4bd1abf01a390602f151210ef6c43fe89a4533",
+  "stages": [
+    {
+      "stage": "native_blade",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-u",
+        "C:\\Projects\\vertical axis windmill cad generator\\tools\\run_native_loft.py",
+        "--build-loft",
+        "doe1105c05",
+        "--design",
+        "C:\\Projects\\vertical axis windmill cad generator\\designs\\helical_sweep_20261105\\doe1105c05.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 98.208,
+      "log": "output/helical_sweeps/20261105/cases/doe1105c05/native_blade.log"
+    }
+  ],
+  "status": "native_blade_failed"
+}

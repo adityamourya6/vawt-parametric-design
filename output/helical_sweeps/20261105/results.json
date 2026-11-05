@@ -1,0 +1,499 @@
+{
+  "cases": [
+    {
+      "run": "doe1105base",
+      "kind": "default_baseline",
+      "guide_radius_mm": 127.5,
+      "total_twist_deg": 123.0,
+      "twist_distribution": 0.0,
+      "chord_scale": 1.0,
+      "thickness_ratio_multiplier": 1.0,
+      "blade_count": 3,
+      "native_blade_pass": true,
+      "envelope_status": "inside_conservative_bound",
+      "blade_gate_pass": true,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": true,
+      "baseline_max_surface_error_mm": 9.999965300266922e-10,
+      "sampled_blade_radius_mm": 137.95362715279396,
+      "blade_radius_upper_mm": 137.95740589317919,
+      "blade_clearance_mm": 0.010085578346604507,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": 0,
+      "failure_stage": null,
+      "reason": null,
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 141.015
+        },
+        "baseline_comparison": {
+          "exit_code": 0,
+          "elapsed_seconds": 16.497
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 5.489
+        },
+        "blade_gate": {
+          "exit_code": 0,
+          "elapsed_seconds": 1.717
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "pending",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105base/reconstructed_blade.SLDPRT": "030bdd26c1471cf86183b88facf7580497f02cdad5e7dee46a617e21195509b0",
+        "output/native_loft_reconstruction/doe1105base/reconstructed_blade.igs": "b0604b9776bb3c2ddac1b0677712191f6aa7318c9c7f99e89450b20c8a8de572",
+        "output/native_loft_reconstruction/doe1105base/validation.json": "2dcbf07c7d9a0f063798c6f0c52b1764fc4595d6e72571581bc2cc31cdd390cb",
+        "output/native_loft_reconstruction/doe1105base/guide_validation.json": "b79474304b6dc8d333095dfd6ff8513e8a3bbd9a6da666c5383172f9b061375a",
+        "output/native_loft_reconstruction/doe1105base/envelope.json": "06f11d337c1270dfc9431cc0c89e67c53a7374902c79943e6401782f4ebc44a8",
+        "output/native_loft_reconstruction/doe1105base/candidate_verification.json": "29e07c265985581a17f7227cda7b016c12f6da2a42b985222bf124de6df23059",
+        "output/native_loft_reconstruction/doe1105base/comparison.json": "a1a8b7b50e0f936b7a3bf092744ee7376a3245c13bb66a7ccb4b0ffc449f276d"
+      }
+    },
+    {
+      "run": "doe1105c01",
+      "kind": "sampled_design",
+      "guide_radius_mm": 125.0,
+      "total_twist_deg": 120.0,
+      "twist_distribution": 0.1,
+      "chord_scale": 1.02,
+      "thickness_ratio_multiplier": 1.02,
+      "blade_count": 3,
+      "native_blade_pass": true,
+      "envelope_status": "inside_conservative_bound",
+      "blade_gate_pass": true,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": 137.14557378755327,
+      "blade_radius_upper_mm": 137.149298618319,
+      "blade_clearance_mm": 0.8181928532067957,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": 0,
+      "failure_stage": null,
+      "reason": null,
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 185.468
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 2.901
+        },
+        "blade_gate": {
+          "exit_code": 0,
+          "elapsed_seconds": 1.965
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "pending",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c01/reconstructed_blade.SLDPRT": "f39f4acc5b855b6527661b18a26cd9e707afa99ac477b6329dcc9531b3be861a",
+        "output/native_loft_reconstruction/doe1105c01/reconstructed_blade.igs": "4c61abd6a31f34a2ae52081f770496c1f485ebd95a6e091a059a54c32c02542f",
+        "output/native_loft_reconstruction/doe1105c01/validation.json": "89b75d70494c1c695d2f8efa76bc47589b6d830816c08d82ba08f8e7fb0e5bc4",
+        "output/native_loft_reconstruction/doe1105c01/guide_validation.json": "4fb51b9be04a39731c4523d5c96bbe4929941da1c75acb8462e9e3d14ea5709a",
+        "output/native_loft_reconstruction/doe1105c01/envelope.json": "d489acd28c27d6ab4598f458e861b9eb8ed84edd3c34cb20d33884410a63859e",
+        "output/native_loft_reconstruction/doe1105c01/candidate_verification.json": "13b99684e4fc34a5f57279c062bec57b8301196d9a3baf03411c8ae39ce6016c"
+      }
+    },
+    {
+      "run": "doe1105c02",
+      "kind": "sampled_design",
+      "guide_radius_mm": 121.111111111111,
+      "total_twist_deg": 150.0,
+      "twist_distribution": 0.044444444444,
+      "chord_scale": 0.844444444444,
+      "thickness_ratio_multiplier": 1.111111111111,
+      "blade_count": 4,
+      "native_blade_pass": true,
+      "envelope_status": "inside_conservative_bound",
+      "blade_gate_pass": true,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": 128.8815061612663,
+      "blade_radius_upper_mm": 128.8866441883959,
+      "blade_clearance_mm": 9.080847283129884,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": 0,
+      "failure_stage": null,
+      "reason": null,
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 111.534
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 2.863
+        },
+        "blade_gate": {
+          "exit_code": 0,
+          "elapsed_seconds": 1.692
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "pending",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c02/reconstructed_blade.SLDPRT": "f48e82af174c04c8c86e35b4a77f3551f178ff8c97519e32406d0a5db001dd82",
+        "output/native_loft_reconstruction/doe1105c02/reconstructed_blade.igs": "7f12983e7705e4431dd014f039e4ebf2c0138123cb755a82ac851463369908ae",
+        "output/native_loft_reconstruction/doe1105c02/validation.json": "003398878f366472b8684cc507f3da881e94c42c69b176532d4525e197977a54",
+        "output/native_loft_reconstruction/doe1105c02/guide_validation.json": "6989f50f0bafbd1549cab8afbe2aa18835d0964ada005d48bf70f0a57ae13a5c",
+        "output/native_loft_reconstruction/doe1105c02/envelope.json": "dee454e9c18f004601f01d48bb85d46952460355f7c0e73c3efac097af66ca87",
+        "output/native_loft_reconstruction/doe1105c02/candidate_verification.json": "7bb4915aa2cde8010f04fd32837a7cc763e056840569161f90f6dbb6a34dd55f"
+      }
+    },
+    {
+      "run": "doe1105c03",
+      "kind": "sampled_design",
+      "guide_radius_mm": 116.666666666667,
+      "total_twist_deg": 130.0,
+      "twist_distribution": 0.311111111111,
+      "chord_scale": 0.933333333333,
+      "thickness_ratio_multiplier": 0.8,
+      "blade_count": 2,
+      "native_blade_pass": false,
+      "envelope_status": "not_evaluated",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": null,
+      "blade_radius_upper_mm": null,
+      "blade_clearance_mm": null,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": null,
+      "failure_stage": "create_loft",
+      "reason": "Guided loft failed",
+      "stages": {
+        "native_blade": {
+          "exit_code": 1,
+          "elapsed_seconds": 107.285
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "failed_or_rejected",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c03/failed_trial.SLDPRT": "36b29e76adacdab4ff275d2016d220b84755dd698b84354fc338b08c6fadd123",
+        "output/native_loft_reconstruction/doe1105c03/failure.json": "4fb9e163bc0e6a5ceb8892b924f356e05e201cab93b7f21ebad5adc25eedf96d",
+        "output/native_loft_reconstruction/doe1105c03/diagnostic_save.json": "9fe0832aaa883e028d3e6be9446c6d86f1da3b3c7a4bc0d071a6ecb25a6a8276",
+        "output/native_loft_reconstruction/doe1105c03/guide_validation.json": "7bc5f9e0f60faef98d80960511cfec70e50e0cd748d49411b4563c4ed151d698"
+      }
+    },
+    {
+      "run": "doe1105c04",
+      "kind": "sampled_design",
+      "guide_radius_mm": 118.888888888889,
+      "total_twist_deg": 103.333333333333,
+      "twist_distribution": -0.311111111111,
+      "chord_scale": 1.155555555556,
+      "thickness_ratio_multiplier": 0.844444444444,
+      "blade_count": 3,
+      "native_blade_pass": false,
+      "envelope_status": "not_evaluated",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": null,
+      "blade_radius_upper_mm": null,
+      "blade_clearance_mm": null,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": null,
+      "failure_stage": "create_loft",
+      "reason": "Guided loft failed",
+      "stages": {
+        "native_blade": {
+          "exit_code": 1,
+          "elapsed_seconds": 100.388
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "failed_or_rejected",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c04/failed_trial.SLDPRT": "3928f89bd5817b27fce0a0a7247761035e1ae8e2f9d27cb937392c929cf0b40c",
+        "output/native_loft_reconstruction/doe1105c04/failure.json": "f096900e7a4aa75635daebcebb7f920dc9132260d02efdf04c94860fed875a28",
+        "output/native_loft_reconstruction/doe1105c04/diagnostic_save.json": "298ae02ae3442a77adf9f2b39d95c54403ab99eaf5641378009d5a3fa979f6f9",
+        "output/native_loft_reconstruction/doe1105c04/guide_validation.json": "68459fa77842b66bc6f24d29b35b21e63e2fd74eb2c5140e0a1acd29e4811269"
+      }
+    },
+    {
+      "run": "doe1105c05",
+      "kind": "sampled_design",
+      "guide_radius_mm": 110.0,
+      "total_twist_deg": 136.666666666667,
+      "twist_distribution": -0.044444444444,
+      "chord_scale": 1.111111111111,
+      "thickness_ratio_multiplier": 0.888888888889,
+      "blade_count": 3,
+      "native_blade_pass": false,
+      "envelope_status": "not_evaluated",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": null,
+      "blade_radius_upper_mm": null,
+      "blade_clearance_mm": null,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": null,
+      "failure_stage": "create_loft",
+      "reason": "Guided loft failed",
+      "stages": {
+        "native_blade": {
+          "exit_code": 1,
+          "elapsed_seconds": 98.208
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "failed_or_rejected",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c05/failed_trial.SLDPRT": "f9f20ee35b8aecaa823f215fcc43a199df73df4230d5376c7882427d9dcc75cf",
+        "output/native_loft_reconstruction/doe1105c05/failure.json": "fdde559bcd614a4494026657f75cb4e8bbb102ff9f267779a9f381e498ede2cc",
+        "output/native_loft_reconstruction/doe1105c05/diagnostic_save.json": "5ec7c5351650546c7d018bbab0d2ff7c9eba9855f8cb2940d1d4257e05bdb009",
+        "output/native_loft_reconstruction/doe1105c05/guide_validation.json": "e1f5bb307d22329553a84824425bb21232b9a77674b3711865fb4e3dd7240e02"
+      }
+    },
+    {
+      "run": "doe1105c06",
+      "kind": "sampled_design",
+      "guide_radius_mm": 112.222222222222,
+      "total_twist_deg": 123.333333333333,
+      "twist_distribution": -0.222222222222,
+      "chord_scale": 0.8,
+      "thickness_ratio_multiplier": 0.933333333333,
+      "blade_count": 3,
+      "native_blade_pass": false,
+      "envelope_status": "not_evaluated",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": null,
+      "blade_radius_upper_mm": null,
+      "blade_clearance_mm": null,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": null,
+      "failure_stage": "create_loft",
+      "reason": "Guided loft failed",
+      "stages": {
+        "native_blade": {
+          "exit_code": 1,
+          "elapsed_seconds": 93.412
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "failed_or_rejected",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c06/failed_trial.SLDPRT": "e1854dc7b1214f50a8df1624c4cb90e4e94035b58433a4626a23419c9c7ff4e6",
+        "output/native_loft_reconstruction/doe1105c06/failure.json": "c68cdad5fb8195b00ca3ea311a4c37dd1171fe5806d6085945aff65362aa2cb6",
+        "output/native_loft_reconstruction/doe1105c06/diagnostic_save.json": "6042db523a70085f7817d68717739aac2d814c6b4a2323eb9fc2fc33a60ea83c",
+        "output/native_loft_reconstruction/doe1105c06/guide_validation.json": "941ad50af1d6dd46db0a11d867c981182197f51a84d7194330dfb8dc9bbb78a4"
+      }
+    },
+    {
+      "run": "doe1105c07",
+      "kind": "sampled_design",
+      "guide_radius_mm": 123.333333333333,
+      "total_twist_deg": 96.666666666667,
+      "twist_distribution": 0.222222222222,
+      "chord_scale": 1.2,
+      "thickness_ratio_multiplier": 1.2,
+      "blade_count": 2,
+      "native_blade_pass": true,
+      "envelope_status": "outside",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": 145.80038440717664,
+      "blade_radius_upper_mm": 145.80348734039023,
+      "blade_clearance_mm": -7.835995868864444,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": 0,
+      "failure_stage": "blade_gate",
+      "reason": "envelope_outside",
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 98.509
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 3.131
+        },
+        "blade_gate": {
+          "exit_code": 2,
+          "elapsed_seconds": 1.723
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "failed_or_rejected",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c07/reconstructed_blade.SLDPRT": "2727634d39a4bd78602c5234441020ec91575028072558da41aef50c521dfb8a",
+        "output/native_loft_reconstruction/doe1105c07/reconstructed_blade.igs": "e9ca17609cace5579b69bdd814504ddb8cec946d3eb1bccbbe8ded8be45b93fb",
+        "output/native_loft_reconstruction/doe1105c07/validation.json": "a5cd1f721e3205eb33ce79a57fab1f73d91cf3f23ab88bd3df1b9386eaf8d0bf",
+        "output/native_loft_reconstruction/doe1105c07/guide_validation.json": "805088e88bca547ea4be412699925b7863cfd5d5455e4741dff03485418d18d3",
+        "output/native_loft_reconstruction/doe1105c07/envelope.json": "af3a8507bb8fccd374909e067464737cae2a7e109d5a4126e3d7ba328386bd5a",
+        "output/native_loft_reconstruction/doe1105c07/candidate_verification.json": "a375f0bb0d1ea261d68ed35d80efba96c77c648deaa54a72b6fb0254f615ba53"
+      }
+    },
+    {
+      "run": "doe1105c08",
+      "kind": "sampled_design",
+      "guide_radius_mm": 114.444444444444,
+      "total_twist_deg": 143.333333333333,
+      "twist_distribution": -0.133333333333,
+      "chord_scale": 1.066666666667,
+      "thickness_ratio_multiplier": 1.155555555556,
+      "blade_count": 2,
+      "native_blade_pass": true,
+      "envelope_status": "inside_conservative_bound",
+      "blade_gate_pass": true,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": 129.3811303230269,
+      "blade_radius_upper_mm": 129.384146869848,
+      "blade_clearance_mm": 8.583344601677794,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": 0,
+      "failure_stage": null,
+      "reason": null,
+      "stages": {
+        "native_blade": {
+          "exit_code": 0,
+          "elapsed_seconds": 97.251
+        },
+        "envelope": {
+          "exit_code": 0,
+          "elapsed_seconds": 3.932
+        },
+        "blade_gate": {
+          "exit_code": 0,
+          "elapsed_seconds": 1.723
+        }
+      },
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "pending",
+      "artifacts": {
+        "output/native_loft_reconstruction/doe1105c08/reconstructed_blade.SLDPRT": "df4eb719e5528ff57a3f9c965f8f11784e8721fabdbbc7d0335642069cbd35eb",
+        "output/native_loft_reconstruction/doe1105c08/reconstructed_blade.igs": "c34bf255f2369c401f50d89a3ccd18458272c874c2e6e4902b1683654032bd8a",
+        "output/native_loft_reconstruction/doe1105c08/validation.json": "0a6fa4de2e8e9cd28a35d25c28c60c698add20f1968d047a7d44e420357d165d",
+        "output/native_loft_reconstruction/doe1105c08/guide_validation.json": "8a2e9a5872d779fc74c1ca4d6e553f825ff0269acfecd7a13765dad6dcd82b0a",
+        "output/native_loft_reconstruction/doe1105c08/envelope.json": "28c287ed0b6e79a5202fbd9351c0671301131edf99b82cb20ceaff5b5ac0598e",
+        "output/native_loft_reconstruction/doe1105c08/candidate_verification.json": "e47724efabe55b95da66eb77e6b87a8fe37d34e136b21eb8392042fcf3963be5"
+      }
+    },
+    {
+      "run": "doe1105c09",
+      "kind": "sampled_design",
+      "guide_radius_mm": 127.777777777778,
+      "total_twist_deg": 90.0,
+      "twist_distribution": 0.4,
+      "chord_scale": 0.888888888889,
+      "thickness_ratio_multiplier": 1.066666666667,
+      "blade_count": 4,
+      "native_blade_pass": false,
+      "envelope_status": "not_evaluated",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": null,
+      "blade_radius_upper_mm": null,
+      "blade_clearance_mm": null,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": null,
+      "failure_stage": null,
+      "reason": null,
+      "stages": {},
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "pending",
+      "artifacts": {}
+    },
+    {
+      "run": "doe1105c10",
+      "kind": "sampled_design",
+      "guide_radius_mm": 130.0,
+      "total_twist_deg": 110.0,
+      "twist_distribution": -0.4,
+      "chord_scale": 0.977777777778,
+      "thickness_ratio_multiplier": 0.977777777778,
+      "blade_count": 4,
+      "native_blade_pass": false,
+      "envelope_status": "not_evaluated",
+      "blade_gate_pass": false,
+      "rotor_pass": false,
+      "supports_pass": false,
+      "coverage_pass": false,
+      "baseline_reproduction_pass": null,
+      "baseline_max_surface_error_mm": null,
+      "sampled_blade_radius_mm": null,
+      "blade_radius_upper_mm": null,
+      "blade_clearance_mm": null,
+      "supported_radius_upper_mm": null,
+      "supported_clearance_mm": null,
+      "supported_body_count": null,
+      "native_fault_count": null,
+      "failure_stage": null,
+      "reason": null,
+      "stages": {},
+      "all_requested_geometric_gates_pass": false,
+      "evaluation_status": "pending",
+      "artifacts": {}
+    }
+  ],
+  "manifest_sha256": "01972b01b7935b2ad471116c6a423615d9903acde201098e046b28ed1a84d350",
+  "counts": {
+    "requested": 11,
+    "native_blades": 5,
+    "blade_gate_pass": 4,
+    "full_pipeline_pass": 0,
+    "pending": 6
+  },
+  "scope": "Geometric feasibility study at eleven frozen inputs. Coupled samples do not isolate parameter causality or certify the continuous domain. No CFD, material strength or physical-performance evaluation."
+}

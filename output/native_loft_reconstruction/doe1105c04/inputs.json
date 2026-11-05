@@ -1,0 +1,476 @@
+{
+  "design": {
+    "schema_version": 1,
+    "name": "doe1105c04",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 118.888888888889,
+      "total_twist_deg": 103.333333333333,
+      "twist_distribution": -0.311111111111,
+      "chord_scale": 1.155555555556,
+      "thickness_ratio_multiplier": 0.844444444444,
+      "blade_count": 3
+    }
+  },
+  "derived": {
+    "settings": {
+      "height_mm": 410.0,
+      "guide_radius_mm": 118.888888888889,
+      "total_twist_deg": 103.333333333333,
+      "top_global_angle_deg": 75.0,
+      "profile_rotation_offset_deg": 0.0,
+      "twist_distribution": -0.311111111111
+    },
+    "helix_pitch_mm": null,
+    "mean_pitch_mm": 1428.3870967741982,
+    "twist_distribution": -0.311111111111,
+    "local_pitch_magnitudes_mm": [
+      2073.46514047834,
+      1428.3870967741982,
+      1089.4477856753283
+    ],
+    "guide_angle_law": "theta_top + Phi*(1-s-a*s*(1-s)); signed proposal twist = -Phi",
+    "helix_revolutions": 0.2870370370370361,
+    "section_heights_mm": [
+      0.0,
+      205.0,
+      410.0
+    ],
+    "section_angles_deg": [
+      178.333333333333,
+      134.70370370370063,
+      75.0
+    ],
+    "blade_spacing_deg": 120.0,
+    "chord_scale": 1.155555555556,
+    "thickness_ratio_multiplier": 0.844444444444,
+    "thickness_mapping": "q_new = chord_scale * (q_chord + k_t*q_normal), about each fixed baseline chord through the sharp anchor. Scales camber relative to that chord line; k_t acts on input-sketch t/c, not every finished-loft slice.",
+    "scope": "One isolated blade; no replicated rotor or regenerated supports"
+  },
+  "settings": {
+    "height_mm": 410.0,
+    "guide_radius_mm": 118.888888888889,
+    "total_twist_deg": 103.333333333333,
+    "top_global_angle_deg": 75.0,
+    "profile_rotation_offset_deg": 0.0,
+    "twist_distribution": -0.311111111111
+  },
+  "profiles": [
+    {
+      "name": "Sketch9",
+      "height_fraction": 0.0,
+      "local_axes": [
+        "radial",
+        "azimuthal tangent"
+      ],
+      "anchor": "Shared sharp endpoint of R100 and R170 arcs",
+      "segments": [
+        {
+          "type": "bspline",
+          "degree": 2,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            0.9627658423892202,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -3.068647623744547e-11,
+              -5.826934663360406e-11
+            ],
+            [
+              -13.349192839808824,
+              -53.29642980394808
+            ],
+            [
+              -48.68824006514169,
+              -94.198010794723
+            ]
+          ],
+          "source": "Exact rational quadratic conversion of recovered circular arc"
+        },
+        {
+          "type": "bspline",
+          "degree": 2,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            0.8626420248381685,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              3.064378799382478e-11,
+              5.826667268044795e-11
+            ],
+            [
+              6.735171957354477,
+              -64.57384162579982
+            ],
+            [
+              -40.9754461493479,
+              -109.46314824500683
+            ]
+          ],
+          "source": "Exact rational quadratic conversion of recovered circular arc"
+        },
+        {
+          "type": "bspline",
+          "degree": 3,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.319283775672984,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -48.688240065177695,
+              -94.19801079480017
+            ],
+            [
+              -50.58970580069218,
+              -96.39877626214077
+            ],
+            [
+              -52.69435259365253,
+              -103.04498837742074
+            ],
+            [
+              -44.80897542037313,
+              -113.0699862552938
+            ],
+            [
+              -40.97544614928135,
+              -109.46314824495614
+            ]
+          ],
+          "source": "Native SolidWorks ICurve B-spline coefficients"
+        }
+      ],
+      "thickness_frame": {
+        "axis": [
+          -0.37667105314271676,
+          -0.9263470827526563
+        ],
+        "normal": [
+          0.9263470827526563,
+          -0.37667105314271676
+        ],
+        "chord_mm": 102.91852900090794,
+        "nose_mm": [
+          -38.76643070667123,
+          -95.33827910118572
+        ]
+      }
+    },
+    {
+      "name": "Sketch7",
+      "height_fraction": 0.5,
+      "local_axes": [
+        "radial",
+        "azimuthal tangent"
+      ],
+      "anchor": "Shared sharp endpoint of R100 and R170 arcs",
+      "segments": [
+        {
+          "type": "bspline",
+          "degree": 2,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            0.9661177396660493,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              5.382609793397216e-11,
+              4.7466443883800486e-11
+            ],
+            [
+              -10.68829728993491,
+              -51.083108034004034
+            ],
+            [
+              -42.00445170347443,
+              -92.23268993561722
+            ]
+          ],
+          "source": "Exact rational quadratic conversion of recovered circular arc"
+        },
+        {
+          "type": "bspline",
+          "degree": 2,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            0.9354241724227639,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -5.3839871431420793e-11,
+              -4.745927211608277e-11
+            ],
+            [
+              4.390562092325424,
+              -41.68809238792364
+            ],
+            [
+              -17.184944903975975,
+              -79.44822459627325
+            ]
+          ],
+          "source": "Exact rational quadratic conversion of recovered circular arc"
+        },
+        {
+          "type": "bspline",
+          "degree": 3,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.454854692475626,
+            0.554854692475626,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -42.00445170348,
+              -92.23268993560188
+            ],
+            [
+              -50.62532291247085,
+              -103.56055737402262
+            ],
+            [
+              -41.25480764228384,
+              -104.84545180664553
+            ],
+            [
+              -41.40662150578068,
+              -106.14667822797742
+            ],
+            [
+              -25.352690338759427,
+              -93.74291289800114
+            ],
+            [
+              -17.1849449039043,
+              -79.44822459624808
+            ]
+          ],
+          "source": "Native SolidWorks ICurve B-spline coefficients"
+        }
+      ],
+      "thickness_frame": {
+        "axis": [
+          -0.36525285031231647,
+          -0.9309083495912627
+        ],
+        "normal": [
+          0.9309083495912627,
+          -0.36525285031231647
+        ],
+        "chord_mm": 98.00753390642502,
+        "nose_mm": [
+          -35.79753111140274,
+          -91.23603163633983
+        ]
+      }
+    },
+    {
+      "name": "Sketch4",
+      "height_fraction": 1.0,
+      "local_axes": [
+        "radial",
+        "azimuthal tangent"
+      ],
+      "anchor": "Shared sharp endpoint of R100 and R170 arcs",
+      "segments": [
+        {
+          "type": "bspline",
+          "degree": 2,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            0.9648310426588649,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              3.568847037133019e-13,
+              1.3695500145352082e-11
+            ],
+            [
+              -12.28158063420495,
+              -51.84903924670255
+            ],
+            [
+              -45.58627953422647,
+              -92.54276585514978
+            ]
+          ],
+          "source": "Exact rational quadratic conversion of recovered circular arc"
+        },
+        {
+          "type": "bspline",
+          "degree": 2,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            0.8711987018706208,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -3.711072470182451e-13,
+              -1.3696384356026851e-11
+            ],
+            [
+              6.4957096614710235,
+              -62.089886940308034
+            ],
+            [
+              -38.15459936914416,
+              -106.81439880801388
+            ]
+          ],
+          "source": "Exact rational quadratic conversion of recovered circular arc"
+        },
+        {
+          "type": "bspline",
+          "degree": 3,
+          "knots": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.555100971005883,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "control_points_mm": [
+            [
+              -38.154599369176786,
+              -106.81439880810159
+            ],
+            [
+              -42.68835823900655,
+              -111.35569217831672
+            ],
+            [
+              -50.300307876178245,
+              -103.32339128336643
+            ],
+            [
+              -47.90275468211987,
+              -95.37317746304983
+            ],
+            [
+              -45.58627953408675,
+              -92.542765854993
+            ]
+          ],
+          "source": "Native SolidWorks ICurve B-spline coefficients"
+        }
+      ],
+      "thickness_frame": {
+        "axis": [
+          -0.37308332726862503,
+          -0.9277978394640569
+        ],
+        "normal": [
+          0.9277978394640569,
+          -0.37308332726862503
+        ],
+        "chord_mm": 101.11335090817435,
+        "nose_mm": [
+          -37.723705388101735,
+          -93.8127485135752
+        ]
+      }
+    }
+  ],
+  "force_rational_arcs": false,
+  "force_equation_guide": false,
+  "force_spline_guide": false
+}
