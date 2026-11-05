@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-04 - Native blade-count control
+
+- Enabled approved integer blade counts 2/3/4 and added a separate blades-only rotor builder from fingerprint-verified accepted source blades. Rejects mismatched shape inputs.
+- Created native multibody parts and IGES exports with equally spaced rigid copies about global Y. Native rebuilds, zero-fault checks and 100 corresponding surface samples per blade pass.
+- All ten body pairs across the three trials have no native Boolean intersection; minimum distances are 210.852, 126.351 and 75.940 mm respectively.
+- Inherited the source conservative radial enclosure under verified rotation with an additional 1e-6 mm guard, leaving 0.807055 mm clearance to the fixed default limit.
+- Thirty automated tests pass. Audited saved model fingerprints, body counts and closest-point distances; closed five idle documents, leaving only the 3-blade rotor open. Preserved source CAD and baseline geometry. Supports, joints, CFD, physical validation and full-domain feasibility remain pending.
+
 ## 2026-11-04 - Quadratic nonlinear twist implemented and locally verified
 
 - Implemented theta = theta_top + Phi*(1-s-a*s*(1-s)) consistently for guide points, section frames and connector targets. Derived local pitch replaces a misleading constant pitch for a!=0.

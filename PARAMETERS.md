@@ -15,7 +15,7 @@ establish native CAD feasibility or performance.
 | `chord_scale` | Uniformly scales each original outline about its sharp corner, preserving its t/c | 1 |
 | `twist_distribution` | Quadratic guide-angle redistribution with fixed endpoint angles and total twist; moves the middle section and its connectors | 0 |
 | `thickness_ratio_multiplier` | Stretches each input outline normal to its fixed recovered baseline chord; native/radial gates still apply | 1 |
-| `blade_count` | Fixed at 3 as design metadata; output is one isolated blade | 3 |
+| `blade_count` | 2, 3 or 4 equally spaced exact native body copies in the rotor builder | 3 |
 
 Height stays fixed at 410 mm and upper global phase at 75 degrees. The middle
 section height is H/2; section angles are `75 + Phi*(1-s-a*s*(1-s))` degrees at
@@ -94,9 +94,9 @@ python tools/verify_helical_candidate.py mynewrun
 Use a new run name to preserve artifacts. The baseline alone can be compared
 against the original with `python tools/compare_native_loft.py mynewrun`.
 Perturbations intentionally differ from that geometry and use transformed
-profile/guide/connector checks instead. Rotor replication, blade spacing,
-support regeneration, assembly intersections, CFD and physical validation remain
-outside this first single-blade control implementation.
+profile/guide/connector checks instead. The single-blade builder remains a component
+builder; blade count is applied by the separate rotor command below. Support
+regeneration, support intersections, CFD and physical validation remain pending.
 
 The candidate verifier combines native-body and radial checks, records a typed
 acceptance or rejection, and exits nonzero on rejection. Its acceptance flag is
@@ -145,3 +145,27 @@ Derived values such as blade spacing (`360 / blade_count`), radius (`diameter / 
 - Raciti Castelli, Englaro, and Benini, *The Darrieus wind turbine: Proposal for a new performance prediction model based on CFD*, Energy (2011): https://doi.org/10.1016/j.energy.2011.05.036
 - Published geometry table and reconstruction: https://journals.sagepub.com/doi/10.1177/0309524X221084980
 - Independent reconstruction with finite trailing edge and strut attachment discussion: https://uwe-repository.worktribe.com/index.php/OutputFile/7260521
+
+
+## Native blades-only rotor
+
+After the source blade passes its candidate gate, generate an equally spaced
+rotor around global Y:
+
+```powershell
+python tools/build_helical_rotor.py twist06combined myrotor --count 3
+```
+
+Alternatively use `--design designs/helical_nonlinear_candidate.json`; all source
+geometry inputs must match except name and blade count. The command verifies
+source fingerprints, creates a fresh multibody part from rigid body copies,
+checks each native copy at 100 corresponding underlying-surface samples, and
+checks every body pair using native minimum distance and Boolean intersection.
+Imported bodies are static; rebuild the source and rerun the command after
+changing blade shape. A new output run name is required.
+
+The 2/3/4-blade combined nonlinear trials pass, with minimum blade separations
+210.852/126.351/75.940 mm respectively. Rotations preserve the source radial
+bound; a further 1e-6 mm numerical guard leaves 0.807055 mm conservative radial
+clearance. These are blades-only parts with no supports or shaft. Evidence:
+`output/helical_rotors/VERIFICATION.md`.

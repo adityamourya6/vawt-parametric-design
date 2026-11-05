@@ -57,9 +57,6 @@ def validate_design(data, require_current_envelope=False):
                 raise ValueError(f'{key} must be one of {spec["allowed"]}')
         elif not spec['bounds'][0] <= value <= spec['bounds'][1]:
             raise ValueError(f'{key} is outside approved preliminary bounds')
-    for key in ['blade_count']:
-        if params[key] != approved[key]['baseline']:
-            raise ValueError(f'{key} variation is not implemented in this native-blade stage')
     return data
 
 

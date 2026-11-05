@@ -34,7 +34,7 @@ class HelicalDesignTests(unittest.TestCase):
         mutations = [
             ('height_mm', 411.), ('outer_radius_limit_mm', -1.),
             ('guide_radius_mm', 109.), ('guide_radius_mm', float('nan')),
-            ('chord_scale', True), ('blade_count', 3.), ('blade_count', 4),
+            ('chord_scale', True), ('blade_count', 3.), ('blade_count', 5),
             ('thickness_ratio_multiplier', 1.21), ('twist_distribution', .41),
         ]
         for key, value in mutations:
