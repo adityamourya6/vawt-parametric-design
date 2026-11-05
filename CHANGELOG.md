@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-04 - Nonlinear twist implementation plan
+
+- Recorded the quadratic distribution family with the verified blade handedness: theta = theta_top + Phi*(1-s-a*s*(1-s)).
+- Planned consistent section/guide/connector placement, preservation of the a=0 helix path, native guide accuracy checks and fresh signed/endpoint/combined-control trials.
+- The analytic derivative retains its sign throughout the approved |a| <= 0.4 interval. Implementation and native validation follow on the experimental branch; no new geometry is accepted at this planning checkpoint.
+
 ## 2026-11-04 - Independent input-profile thickness control
 
 - Added a fixed-chord affine thickness map that preserves chordwise coordinates and the sharp guide anchor, scales input-sketch t/c by k_t, and explicitly also scales camber relative to the chord line.
