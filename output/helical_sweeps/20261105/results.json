@@ -12,17 +12,17 @@
       "native_blade_pass": true,
       "envelope_status": "inside_conservative_bound",
       "blade_gate_pass": true,
-      "rotor_pass": false,
-      "supports_pass": false,
-      "coverage_pass": false,
+      "rotor_pass": true,
+      "supports_pass": true,
+      "coverage_pass": true,
       "baseline_reproduction_pass": true,
       "baseline_max_surface_error_mm": 9.999965300266922e-10,
       "sampled_blade_radius_mm": 137.95362715279396,
       "blade_radius_upper_mm": 137.95740589317919,
       "blade_clearance_mm": 0.010085578346604507,
-      "supported_radius_upper_mm": null,
-      "supported_clearance_mm": null,
-      "supported_body_count": null,
+      "supported_radius_upper_mm": 137.95740689317918,
+      "supported_clearance_mm": 0.010084578346607032,
+      "supported_body_count": 10,
       "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
@@ -42,10 +42,26 @@
         "blade_gate": {
           "exit_code": 0,
           "elapsed_seconds": 1.717
+        },
+        "rotor": {
+          "exit_code": 0,
+          "elapsed_seconds": 65.509
+        },
+        "supports": {
+          "exit_code": 0,
+          "elapsed_seconds": 228.117
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_seconds": 48.022
         }
       },
-      "all_requested_geometric_gates_pass": false,
-      "evaluation_status": "pending",
+      "all_requested_geometric_gates_pass": true,
+      "evaluation_status": "pass",
+      "coverage_interface_count": 12,
+      "coverage_sample_count": 1212,
+      "coverage_min_fraction": 0.9999570996072512,
+      "coverage_max_sample_gap_mm": 6.95243322195995e-15,
       "artifacts": {
         "output/native_loft_reconstruction/doe1105base/reconstructed_blade.SLDPRT": "030bdd26c1471cf86183b88facf7580497f02cdad5e7dee46a617e21195509b0",
         "output/native_loft_reconstruction/doe1105base/reconstructed_blade.igs": "b0604b9776bb3c2ddac1b0677712191f6aa7318c9c7f99e89450b20c8a8de572",
@@ -53,7 +69,15 @@
         "output/native_loft_reconstruction/doe1105base/guide_validation.json": "b79474304b6dc8d333095dfd6ff8513e8a3bbd9a6da666c5383172f9b061375a",
         "output/native_loft_reconstruction/doe1105base/envelope.json": "06f11d337c1270dfc9431cc0c89e67c53a7374902c79943e6401782f4ebc44a8",
         "output/native_loft_reconstruction/doe1105base/candidate_verification.json": "29e07c265985581a17f7227cda7b016c12f6da2a42b985222bf124de6df23059",
-        "output/native_loft_reconstruction/doe1105base/comparison.json": "a1a8b7b50e0f936b7a3bf092744ee7376a3245c13bb66a7ccb4b0ffc449f276d"
+        "output/native_loft_reconstruction/doe1105base/comparison.json": "a1a8b7b50e0f936b7a3bf092744ee7376a3245c13bb66a7ccb4b0ffc449f276d",
+        "output/helical_rotors/doe1105base/rotor.SLDPRT": "b461a962c6bcd56024a432e921d9f2a216184ca02bb37acab99ab021473160c9",
+        "output/helical_rotors/doe1105base/validation.json": "4a4cd3f1be512123968a688fab48e46b23699086d918c6ec269be8ee1c03e541",
+        "output/helical_supports/doe1105base/rotor_supported.SLDPRT": "75216633d895ba7d9857a28d8bf3b9f862bb0ed69eff374f0bcdd8f1a48d04cf",
+        "output/helical_supports/doe1105base/rotor_supported.igs": "a78a8c50f03718da67ce10ad64eeb19d08f5311eceac156f45ca9bea4247b92a",
+        "output/helical_supports/doe1105base/validation.json": "c7a7da77b090eae4f12252192f2e2fa08ac4a608973129d1f2a91791a6790adc",
+        "output/helical_supports/doe1105base/coverage.json": "a637b747a7f03a649961a7b34532833bb6863f205197d871c6c4d4a840a27486",
+        "output/helical_supports/doe1105base/coverage_meshes.npz": "e67174d033ee1bff98eaac2ed3556f03db4341fb2838c6ec5422d1b4c610136b",
+        "output/helical_supports/doe1105base/coverage_samples.csv": "5d9bf1fa0b3d3cc0c5aaec17dd09216afeb1bbad53e659faf0de8bd8e3548929"
       }
     },
     {
@@ -68,17 +92,17 @@
       "native_blade_pass": true,
       "envelope_status": "inside_conservative_bound",
       "blade_gate_pass": true,
-      "rotor_pass": false,
-      "supports_pass": false,
-      "coverage_pass": false,
+      "rotor_pass": true,
+      "supports_pass": true,
+      "coverage_pass": true,
       "baseline_reproduction_pass": null,
       "baseline_max_surface_error_mm": null,
       "sampled_blade_radius_mm": 137.14557378755327,
       "blade_radius_upper_mm": 137.149298618319,
       "blade_clearance_mm": 0.8181928532067957,
-      "supported_radius_upper_mm": null,
-      "supported_clearance_mm": null,
-      "supported_body_count": null,
+      "supported_radius_upper_mm": 137.149299618319,
+      "supported_clearance_mm": 0.8181918532067982,
+      "supported_body_count": 10,
       "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
@@ -94,17 +118,41 @@
         "blade_gate": {
           "exit_code": 0,
           "elapsed_seconds": 1.965
+        },
+        "rotor": {
+          "exit_code": 0,
+          "elapsed_seconds": 63.738
+        },
+        "supports": {
+          "exit_code": 0,
+          "elapsed_seconds": 394.854
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_seconds": 42.659
         }
       },
-      "all_requested_geometric_gates_pass": false,
-      "evaluation_status": "pending",
+      "all_requested_geometric_gates_pass": true,
+      "evaluation_status": "pass",
+      "coverage_interface_count": 12,
+      "coverage_sample_count": 1212,
+      "coverage_min_fraction": 0.9999569299392788,
+      "coverage_max_sample_gap_mm": 7.75791922889773e-15,
       "artifacts": {
         "output/native_loft_reconstruction/doe1105c01/reconstructed_blade.SLDPRT": "f39f4acc5b855b6527661b18a26cd9e707afa99ac477b6329dcc9531b3be861a",
         "output/native_loft_reconstruction/doe1105c01/reconstructed_blade.igs": "4c61abd6a31f34a2ae52081f770496c1f485ebd95a6e091a059a54c32c02542f",
         "output/native_loft_reconstruction/doe1105c01/validation.json": "89b75d70494c1c695d2f8efa76bc47589b6d830816c08d82ba08f8e7fb0e5bc4",
         "output/native_loft_reconstruction/doe1105c01/guide_validation.json": "4fb51b9be04a39731c4523d5c96bbe4929941da1c75acb8462e9e3d14ea5709a",
         "output/native_loft_reconstruction/doe1105c01/envelope.json": "d489acd28c27d6ab4598f458e861b9eb8ed84edd3c34cb20d33884410a63859e",
-        "output/native_loft_reconstruction/doe1105c01/candidate_verification.json": "13b99684e4fc34a5f57279c062bec57b8301196d9a3baf03411c8ae39ce6016c"
+        "output/native_loft_reconstruction/doe1105c01/candidate_verification.json": "13b99684e4fc34a5f57279c062bec57b8301196d9a3baf03411c8ae39ce6016c",
+        "output/helical_rotors/doe1105c01/rotor.SLDPRT": "1d793153856f0b186e2251ac085c62c2c8c047377e4ddd59cdc1812877d6c455",
+        "output/helical_rotors/doe1105c01/validation.json": "c18235a819e1f700a6d6af49399c3f20cfa74bdde16e7f190a41c6acf4eee279",
+        "output/helical_supports/doe1105c01/rotor_supported.SLDPRT": "4fccb8e0e08b96ae20642fad7ae6a1304aa8d8e8344d8773c694c87463677fef",
+        "output/helical_supports/doe1105c01/rotor_supported.igs": "d921f3af7256cba8a62cfaf72b00a9213b10971d7d9387a0fcb0ff01e0194c24",
+        "output/helical_supports/doe1105c01/validation.json": "a6b420ef5acd6afde11eaceb61ba6fdaa4f77b5c094986f9fcffd746a988156e",
+        "output/helical_supports/doe1105c01/coverage.json": "f19662f233766bf850782bb5786edcc4a2d3eb113306eb9df1338e1ade0d31a5",
+        "output/helical_supports/doe1105c01/coverage_meshes.npz": "876639adb443eabf4bd5ae0ef51cf3c7b0b28a476bd072ee148667ca265e80a9",
+        "output/helical_supports/doe1105c01/coverage_samples.csv": "574bc3ff4870617f57c73c1bb1cbcce1a530475b82a2bc0a4f9b7cf2c0062916"
       }
     },
     {
@@ -119,17 +167,17 @@
       "native_blade_pass": true,
       "envelope_status": "inside_conservative_bound",
       "blade_gate_pass": true,
-      "rotor_pass": false,
-      "supports_pass": false,
-      "coverage_pass": false,
+      "rotor_pass": true,
+      "supports_pass": true,
+      "coverage_pass": true,
       "baseline_reproduction_pass": null,
       "baseline_max_surface_error_mm": null,
       "sampled_blade_radius_mm": 128.8815061612663,
       "blade_radius_upper_mm": 128.8866441883959,
       "blade_clearance_mm": 9.080847283129884,
-      "supported_radius_upper_mm": null,
-      "supported_clearance_mm": null,
-      "supported_body_count": null,
+      "supported_radius_upper_mm": 128.8866451883959,
+      "supported_clearance_mm": 9.080846283129887,
+      "supported_body_count": 13,
       "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
@@ -145,17 +193,41 @@
         "blade_gate": {
           "exit_code": 0,
           "elapsed_seconds": 1.692
+        },
+        "rotor": {
+          "exit_code": 0,
+          "elapsed_seconds": 9.648
+        },
+        "supports": {
+          "exit_code": 0,
+          "elapsed_seconds": 21.229
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_seconds": 19.044
         }
       },
-      "all_requested_geometric_gates_pass": false,
-      "evaluation_status": "pending",
+      "all_requested_geometric_gates_pass": true,
+      "evaluation_status": "pass",
+      "coverage_interface_count": 16,
+      "coverage_sample_count": 1616,
+      "coverage_min_fraction": 0.9999576900078643,
+      "coverage_max_sample_gap_mm": 9.81307786677359e-15,
       "artifacts": {
         "output/native_loft_reconstruction/doe1105c02/reconstructed_blade.SLDPRT": "f48e82af174c04c8c86e35b4a77f3551f178ff8c97519e32406d0a5db001dd82",
         "output/native_loft_reconstruction/doe1105c02/reconstructed_blade.igs": "7f12983e7705e4431dd014f039e4ebf2c0138123cb755a82ac851463369908ae",
         "output/native_loft_reconstruction/doe1105c02/validation.json": "003398878f366472b8684cc507f3da881e94c42c69b176532d4525e197977a54",
         "output/native_loft_reconstruction/doe1105c02/guide_validation.json": "6989f50f0bafbd1549cab8afbe2aa18835d0964ada005d48bf70f0a57ae13a5c",
         "output/native_loft_reconstruction/doe1105c02/envelope.json": "dee454e9c18f004601f01d48bb85d46952460355f7c0e73c3efac097af66ca87",
-        "output/native_loft_reconstruction/doe1105c02/candidate_verification.json": "7bb4915aa2cde8010f04fd32837a7cc763e056840569161f90f6dbb6a34dd55f"
+        "output/native_loft_reconstruction/doe1105c02/candidate_verification.json": "7bb4915aa2cde8010f04fd32837a7cc763e056840569161f90f6dbb6a34dd55f",
+        "output/helical_rotors/doe1105c02/rotor.SLDPRT": "b03b5bc526131eaa6e8e8fede189c956d96e9cb04433acc9dc0548a5ac16e906",
+        "output/helical_rotors/doe1105c02/validation.json": "8df56d04c78491751392aec3c2017cfea85ae0b2dd0621a4cc436c729fce8893",
+        "output/helical_supports/doe1105c02/rotor_supported.SLDPRT": "5c6ba7f80cd11319980c771c5e34dfbb488b7ca80188005adba02ec40f16535a",
+        "output/helical_supports/doe1105c02/rotor_supported.igs": "4c6ac501933f928dfde62b6206263b72ce4d16f26e05a877ae1c844d624d2bbe",
+        "output/helical_supports/doe1105c02/validation.json": "ba2a43dc08c99f6bb8ac03be59ad2ee9ca365925175fb2dd0ac27dde10a0e46d",
+        "output/helical_supports/doe1105c02/coverage.json": "daa20a3a53b34e46b6625d87718b383726d8f4e33b13d2d0e11f0cc3c3777197",
+        "output/helical_supports/doe1105c02/coverage_meshes.npz": "0c8fb5635d2b32a68eb2d44dddef0d0127fc600bab1d0e4405637c0cd50188a7",
+        "output/helical_supports/doe1105c02/coverage_samples.csv": "5f7a18b42099025ca2fab096a8946abc904920bab2af8eb21831887fccd9e53c"
       }
     },
     {
@@ -385,17 +457,17 @@
       "native_blade_pass": true,
       "envelope_status": "inside_conservative_bound",
       "blade_gate_pass": true,
-      "rotor_pass": false,
-      "supports_pass": false,
-      "coverage_pass": false,
+      "rotor_pass": true,
+      "supports_pass": true,
+      "coverage_pass": true,
       "baseline_reproduction_pass": null,
       "baseline_max_surface_error_mm": null,
       "sampled_blade_radius_mm": 129.3811303230269,
       "blade_radius_upper_mm": 129.384146869848,
       "blade_clearance_mm": 8.583344601677794,
-      "supported_radius_upper_mm": null,
-      "supported_clearance_mm": null,
-      "supported_body_count": null,
+      "supported_radius_upper_mm": 129.384147869848,
+      "supported_clearance_mm": 8.583343601677797,
+      "supported_body_count": 7,
       "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
@@ -411,17 +483,41 @@
         "blade_gate": {
           "exit_code": 0,
           "elapsed_seconds": 1.723
+        },
+        "rotor": {
+          "exit_code": 0,
+          "elapsed_seconds": 8.392
+        },
+        "supports": {
+          "exit_code": 0,
+          "elapsed_seconds": 13.154
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_seconds": 9.903
         }
       },
-      "all_requested_geometric_gates_pass": false,
-      "evaluation_status": "pending",
+      "all_requested_geometric_gates_pass": true,
+      "evaluation_status": "pass",
+      "coverage_interface_count": 8,
+      "coverage_sample_count": 808,
+      "coverage_min_fraction": 0.9999576620436224,
+      "coverage_max_sample_gap_mm": 4.9065389333868e-15,
       "artifacts": {
         "output/native_loft_reconstruction/doe1105c08/reconstructed_blade.SLDPRT": "df4eb719e5528ff57a3f9c965f8f11784e8721fabdbbc7d0335642069cbd35eb",
         "output/native_loft_reconstruction/doe1105c08/reconstructed_blade.igs": "c34bf255f2369c401f50d89a3ccd18458272c874c2e6e4902b1683654032bd8a",
         "output/native_loft_reconstruction/doe1105c08/validation.json": "0a6fa4de2e8e9cd28a35d25c28c60c698add20f1968d047a7d44e420357d165d",
         "output/native_loft_reconstruction/doe1105c08/guide_validation.json": "8a2e9a5872d779fc74c1ca4d6e553f825ff0269acfecd7a13765dad6dcd82b0a",
         "output/native_loft_reconstruction/doe1105c08/envelope.json": "28c287ed0b6e79a5202fbd9351c0671301131edf99b82cb20ceaff5b5ac0598e",
-        "output/native_loft_reconstruction/doe1105c08/candidate_verification.json": "e47724efabe55b95da66eb77e6b87a8fe37d34e136b21eb8392042fcf3963be5"
+        "output/native_loft_reconstruction/doe1105c08/candidate_verification.json": "e47724efabe55b95da66eb77e6b87a8fe37d34e136b21eb8392042fcf3963be5",
+        "output/helical_rotors/doe1105c08/rotor.SLDPRT": "2c5744a21107935f9c6e5561408329d036a41a7672bdd356896ef36ba8798bc3",
+        "output/helical_rotors/doe1105c08/validation.json": "9bf2b7ead68aec52520aac0669c82c5fe16defaf154b5eddefc2741aff4a7e7e",
+        "output/helical_supports/doe1105c08/rotor_supported.SLDPRT": "dbafcc80340cd7b9cb306e91a668cf083d0e8879de09729c99c195cb39b0e8ca",
+        "output/helical_supports/doe1105c08/rotor_supported.igs": "a36db64d0fd897ff69a0d44263d96357026ced817a58f052426f56f7725e0edf",
+        "output/helical_supports/doe1105c08/validation.json": "16b8154f93c83161a5259ff8c4939ab0ecad8134dc731c532f89d02b99de2d52",
+        "output/helical_supports/doe1105c08/coverage.json": "1d06ff60732386c5b79c0571250036718e85af008f5d868c8925baad71288a18",
+        "output/helical_supports/doe1105c08/coverage_meshes.npz": "cde1de5b08c5548665a297892fb354a607ad0f9a74ecbd4152a8d01e9f93668e",
+        "output/helical_supports/doe1105c08/coverage_samples.csv": "fef05e1c1999a0ff6a0ac797a000efe35cb6597cf884be92f9aa14d492e6f38d"
       }
     },
     {
@@ -436,17 +532,17 @@
       "native_blade_pass": true,
       "envelope_status": "inside_conservative_bound",
       "blade_gate_pass": true,
-      "rotor_pass": false,
-      "supports_pass": false,
+      "rotor_pass": true,
+      "supports_pass": true,
       "coverage_pass": false,
       "baseline_reproduction_pass": null,
       "baseline_max_surface_error_mm": null,
       "sampled_blade_radius_mm": 137.49401191762144,
       "blade_radius_upper_mm": 137.49704227024597,
       "blade_clearance_mm": 0.4704492012798198,
-      "supported_radius_upper_mm": null,
-      "supported_clearance_mm": null,
-      "supported_body_count": null,
+      "supported_radius_upper_mm": 137.49704327024597,
+      "supported_clearance_mm": 0.47044820127982234,
+      "supported_body_count": 13,
       "native_fault_count": 0,
       "failure_stage": null,
       "reason": null,
@@ -462,6 +558,10 @@
         "blade_gate": {
           "exit_code": 0,
           "elapsed_seconds": 1.816
+        },
+        "rotor": {
+          "exit_code": 0,
+          "elapsed_seconds": 9.748
         }
       },
       "all_requested_geometric_gates_pass": false,
@@ -472,7 +572,12 @@
         "output/native_loft_reconstruction/doe1105c09/validation.json": "3b371a49bf787f6afb30fe52448cc7c1d74a7191f2fb2f7c4b0934811fc91063",
         "output/native_loft_reconstruction/doe1105c09/guide_validation.json": "d9351db980496ff63ff35ba490857cdd96b98fe23c69b0db0b095cc455e1536b",
         "output/native_loft_reconstruction/doe1105c09/envelope.json": "6624cca160bfb65c9888e800aebfeed47fb2d313f942ee923b7be6d4b0ec88dc",
-        "output/native_loft_reconstruction/doe1105c09/candidate_verification.json": "18f163366e12a1c10e4fc8b089b2450431762c55966809e3ed61817471726420"
+        "output/native_loft_reconstruction/doe1105c09/candidate_verification.json": "18f163366e12a1c10e4fc8b089b2450431762c55966809e3ed61817471726420",
+        "output/helical_rotors/doe1105c09/rotor.SLDPRT": "640caa194f09b4a702212d3c7ca3c373d602f76243cea23c1b47e8c12fb39120",
+        "output/helical_rotors/doe1105c09/validation.json": "b3d51fad78a99b66cd2af697829ff88afa59c1a186066e7edd087f2ad3f7028d",
+        "output/helical_supports/doe1105c09/rotor_supported.SLDPRT": "d25aff92d19adda89a983257fe0d8dab79411be407b509fe39533219514960a3",
+        "output/helical_supports/doe1105c09/rotor_supported.igs": "6a234a8736355b630a10f05ea4622b4687c36504d0fb9e07384444e7e0aa7556",
+        "output/helical_supports/doe1105c09/validation.json": "fa6d6f096dab711e0734c3406477a20caa5029de47545d359dcaa279a17ad41f"
       }
     },
     {
@@ -532,8 +637,8 @@
     "requested": 11,
     "native_blades": 7,
     "blade_gate_pass": 6,
-    "full_pipeline_pass": 0,
-    "pending": 6
+    "full_pipeline_pass": 4,
+    "pending": 2
   },
   "scope": "Geometric feasibility study at eleven frozen inputs. Coupled samples do not isolate parameter causality or certify the continuous domain. No CFD, material strength or physical-performance evaluation."
 }

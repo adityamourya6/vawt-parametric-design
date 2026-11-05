@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-05 - Default baseline completes the parametric supported-rotor pipeline
+
+- Fresh default blade reproduces the preserved original blade within approximately 1e-9 mm across 21,594 reference surface samples, with trim/closed-mesh checks also passing.
+- Its replicated and regenerated supported rotor passes native rebuild, ten zero-fault solids, all 45 nonoverlap pairs, twelve contact/union checks and sampled joint coverage. Conservative radius upper 137.957406893 mm leaves 0.010084578 mm clearance to the unchanged default limit.
+- Saved the complete native blade, rotor and supported-rotor artifacts with stage logs and fingerprints. This baseline verifies default-parameter pipeline generation; regenerated support joints are not claimed to reproduce the original penetrating joints.
+- The remaining accepted sampled cases continue downstream. A temporary documented CAD automation batch mode reduces update overhead with a worker-exit restoration guard; validation criteria remain unchanged.
+
 ## 2026-11-05 - All eleven native blade attempts evaluated
 
 - Finished fresh native generation attempts for the default baseline plus all ten frozen bounds-spanning designs: seven native blade solids, six blade/radius acceptances, four native guided-loft failures and one outside-envelope rejection.
