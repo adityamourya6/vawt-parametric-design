@@ -59,14 +59,14 @@ def interpolated_guide(doc, manager, settings, node_count=101):
         'law': 'theta_top + Phi*(1-s-a*s*(1-s)); nodes are dependent on the design, not free controls'}
 
 
-def validate_native_guide(guide, settings, out, kind, expressions=None, tolerance_mm=1e-4):
+def validate_native_guide(guide, settings, out, kind, expressions=None, tolerance_mm=1e-4, app=None):
     lo = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
     hi = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_R8, 0.)
     closed = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
     periodic = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_BOOL, False)
     guide.GetEndParams(lo, hi, closed, periodic)
     parameters = np.linspace(lo.value, hi.value, 1001)
-    points = bulk_guide_samples(kind, out, parameters)
+    points = bulk_guide_samples(kind, out, parameters, app=app)
     report = check_guide_samples(points, settings, tolerance_mm)
     expected_anchors = guide_points([1., .5, 0.], settings)
     closest = np.array([guide.GetClosestPointOn(*(point/1000.).tolist())[:3] for point in expected_anchors])*1000.
@@ -95,9 +95,10 @@ def validate_native_guide(guide, settings, out, kind, expressions=None, toleranc
     return report
 
 
-def bulk_guide_samples(kind, out, parameters):
+def bulk_guide_samples(kind, out, parameters, app=None):
     """Keep identical checks while avoiding one cross-process call per sample."""
-    app = win32.GetActiveObject('SldWorks.Application')
+    if app is None:
+        app = win32.GetActiveObject('SldWorks.Application')
     features = {'native_constant_pitch_helix': 'Helix/Spiral1',
                 'native_interpolated_3d': 'NonlinearGuide', 'native_equation_3d': 'EquationGuide'}
     if kind not in features:

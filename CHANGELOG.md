@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-07 - Bounds-study failure diagnosis complete
+
+- Classified C03–C06 as current native-loft construction limitations within approved input bounds; C07 remains a correct fixed-envelope rejection. Preserved frozen inputs and original results.
+- Archived serial positive controls, 15 valid profile extrusions, paired-span trials, constructive feasibility analysis and eight one-parameter controls. Unit thickness permits native creation in all four failed cases; zero twist distribution permits two. These altered controls are not recovered original designs.
+- Two joined-span diagnostic solids are valid and within the radius limit but fail stricter finished-boundary fidelity checks. Independent surface projections also expose the distinction between historical input-curve gates and finished-loft accuracy; no automatic fallback is promoted.
+- Added diagnostic cubic profile probes, blocked their production acceptance, and passed the explicit native application handle to guide sampling. Added evidence/approximation regression checks. Native reference and geometric baseline remain preserved; no CFD or physical acceptance is implied.
+
 ## 2026-11-05 - Ten-design bounds study and fresh default pipeline evaluation complete
 
 - Evaluated all ten frozen sampled designs plus the original default parameters. Six complete geometric passes: default, C01, C02, C08, C09 and C10. C03-C06 fail native guided-loft creation; C07 creates a valid blade but exceeds the unchanged radius limit. All rejected partial/native models and evidence are retained.

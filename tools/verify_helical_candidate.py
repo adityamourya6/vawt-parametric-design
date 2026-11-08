@@ -105,6 +105,8 @@ def main():
     if target.exists():
         raise FileExistsError('Preserve the existing candidate verification')
     inputs = json.loads((out/'inputs.json').read_text())
+    if inputs.get('diagnostic_cubic_profiles'):
+        raise ValueError('Diagnostic profile approximations cannot enter production candidate acceptance')
     native = json.loads((out/'validation.json').read_text())
     envelope = json.loads((out/args.envelope_name).read_text())
     thickness_path = out/'thickness_checks.json'

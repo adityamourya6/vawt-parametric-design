@@ -25,7 +25,7 @@ def get0(obj, name):
     return value() if callable(value) and not hasattr(value, '_oleobj_') else value
 
 
-def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False):
+def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False, diagnostic_cubic_profiles=False):
     """Create exact native arcs/B-splines in a fresh part; never edit the source."""
     design = load_design(design_path)
     controls = derived(design)
@@ -61,9 +61,19 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
         originals = profiles
         multiplier = controls['thickness_ratio_multiplier']
         profiles = deform_profiles(originals, controls['chord_scale'], multiplier, force_rational)
+        if diagnostic_cubic_profiles:
+            from helical_profile_diagnostics import cubic_profiles
+            profiles, representation_checks = cubic_profiles(profiles)
+            (out/'profile_representation_checks.json').write_text(json.dumps(representation_checks,indent=2))
         thickness_checks = deformation_checks(originals, profiles, controls['chord_scale'], multiplier)
         (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles, 'force_rational_arcs': force_rational, 'force_equation_guide': force_equation_guide, 'force_spline_guide': force_spline_guide}, indent=2))
         (out / 'thickness_checks.json').write_text(json.dumps(thickness_checks, indent=2))
+        if diagnostic_cubic_profiles:
+            inputs_path = out/'inputs.json'
+            diagnostic_inputs = json.loads(inputs_path.read_text())
+            diagnostic_inputs['diagnostic_cubic_profiles'] = True
+            diagnostic_inputs['diagnostic_scope'] = 'Approximate input representation only; no production acceptance or automatic fallback.'
+            inputs_path.write_text(json.dumps(diagnostic_inputs,indent=2))
         checks = []
         for profile in reversed(profiles):
             name, s = profile['name'], profile['height_fraction']
@@ -161,7 +171,7 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
                 guide = get0(guide_edge, 'GetCurve')
                 guide_name, guide_type, guide_kind, expressions = 'Helix/Spiral1', 'REFERENCECURVES', 'native_constant_pitch_helix', None
             stage = 'guide_anchor_validation'
-            guide_report = validate_native_guide(guide, settings, out, guide_kind, expressions, GUIDE_TOLERANCE_MM)
+            guide_report = validate_native_guide(guide, settings, out, guide_kind, expressions, GUIDE_TOLERANCE_MM, app=app)
             guide_error = guide_report['max_anchor_error_mm']
             record('GUIDE_ANCHOR_MAX_ERROR_MM', guide_error)
             record('GUIDE_DENSE_MAX_ERROR_MM', guide_report['max_coordinate_error_mm'])
@@ -239,6 +249,7 @@ def main():
     parser.add_argument('--rational-arcs', action='store_true', help='Identity/control experiment: use exact rational arcs even at k_t=1')
     parser.add_argument('--equation-guide', action='store_true', help='Identity/control experiment: use a native equation guide even at a=0')
     parser.add_argument('--spline-guide', action='store_true', help='Identity/control experiment: use the sampled nonlinear guide path even at a=0')
+    parser.add_argument('--diagnostic-cubic-profiles', action='store_true', help='Diagnostic only: approximate rational input curves by nonrational cubics within the original profile tolerance')
     parser.add_argument('--inspect-active', action='store_true')
     args = parser.parse_args()
     if args.equation_guide and args.spline_guide:
@@ -287,7 +298,7 @@ def main():
                 print(name, obj._oleobj_.GetIDsOfNames(name))
         print('active_document', model.GetTitle)
     elif args.build_loft and args.build_loft.isalnum():
-        build_profiles(app, args.build_loft, build_loft=True, design_path=args.design, force_rational=args.rational_arcs, force_equation_guide=args.equation_guide, force_spline_guide=args.spline_guide)
+        build_profiles(app, args.build_loft, build_loft=True, design_path=args.design, force_rational=args.rational_arcs, force_equation_guide=args.equation_guide, force_spline_guide=args.spline_guide, diagnostic_cubic_profiles=args.diagnostic_cubic_profiles)
     elif args.build_profiles and args.build_profiles.isalnum():
         build_profiles(app, args.build_profiles, design_path=args.design, force_rational=args.rational_arcs)
     elif args.run and args.run.isalnum():

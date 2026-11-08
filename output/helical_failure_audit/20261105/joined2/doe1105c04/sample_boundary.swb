@@ -1,0 +1,119 @@
+' Read-only boundary checks against unchanged source guide and sketch curves.
+Sub main()
+    On Error GoTo Failed
+    Dim app As Object
+    Dim doc As Object
+    Dim src As Object
+    Dim owner As Object
+    Dim segment As Object
+    Dim curve As Object
+    Dim face As Object
+    Dim surface As Object
+    Dim body As Object
+    Dim feature As Object
+    Dim transform As Object
+    Dim bodies As Variant
+    Dim faces As Variant
+    Dim segments As Variant
+    Dim point As Variant
+    Dim near As Variant
+    Dim tr As Variant
+    Dim names As Variant
+    Dim g As Long
+    Dim j As Long
+    Dim k As Long
+    Dim n As Long
+    Dim m As Long
+    Dim f As Integer
+    Dim lo As Double
+    Dim hi As Double
+    Dim u As Double
+    Dim x As Double
+    Dim y As Double
+    Dim z As Double
+    Dim dx As Double
+    Dim dy As Double
+    Dim dz As Double
+    Dim gap As Double
+    Dim best As Double
+    Dim closed As Boolean
+    Dim periodic As Boolean
+    Dim message As String
+    Dim stage As String
+    Set app = Application.SldWorks
+    Set doc = app.GetOpenDocumentByName("C:\Projects\vertical axis windmill cad generator\output\helical_failure_audit\20261105\joined2\doe1105c04\joined_diagnostic.SLDPRT")
+    Set src = app.GetOpenDocumentByName("C:\Projects\vertical axis windmill cad generator\output\helical_failure_audit\20261105\pairs\doe1105c04\topPair\doe1105c04_topPair.SLDPRT")
+    If doc Is Nothing Or src Is Nothing Then Err.Raise 100, , "Diagnostic/source document unavailable"
+    bodies = doc.GetBodies2(0, False)
+    If UBound(bodies) <> 0 Then Err.Raise 101, , "Expected one recovered solid"
+    Set body = bodies(0)
+    faces = body.GetFaces
+    names = Array("Profile_Sketch4", "Profile_Sketch7", "Profile_Sketch9")
+    f = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\output\helical_failure_audit\20261105\joined2\doe1105c04\boundary_samples.csv" For Output As #f
+    For g = 0 To 3
+        If g = 0 Then
+            stage = "guide_owner"
+            Set feature = src.FeatureByName("NonlinearGuide")
+            Set owner = feature.GetSpecificFeature2
+            segments = owner.GetSketchSegments
+            n = 1000
+        Else
+            stage = "profile_owner"
+            Set feature = src.FeatureByName(names(g-1))
+            Set owner = feature.GetSpecificFeature2
+            segments = owner.GetSketchSegments
+            Set transform = owner.ModelToSketchTransform
+            tr = transform.ArrayData
+            n = 100
+        End If
+        For j = LBound(segments) To UBound(segments)
+            stage = "curve"
+            Set segment = segments(j)
+            Set curve = segment.GetCurve
+            curve.GetEndParams lo, hi, closed, periodic
+            For k = 0 To n
+                u = lo + (hi - lo)*k/n
+                point = curve.Evaluate2(u, 0)
+                x = point(0)
+                y = point(1)
+                z = point(2)
+                If g > 0 Then
+                    dx = x - tr(9)
+                    dy = y - tr(10)
+                    dz = z - tr(11)
+                    x = (dx*tr(0) + dy*tr(1) + dz*tr(2))/tr(12)
+                    y = (dx*tr(3) + dy*tr(4) + dz*tr(5))/tr(12)
+                    z = (dx*tr(6) + dy*tr(7) + dz*tr(8))/tr(12)
+                End If
+                best = 1000000000
+                For m = LBound(faces) To UBound(faces)
+                    stage = "target_face"
+                    Set face = faces(m)
+                    Set surface = face.GetSurface
+                    If surface.Identity = 4006 Then
+                        near = face.GetClosestPointOn(x, y, z)
+                        If near(0)>-10 And near(0)<10 And near(1)>-10 And near(1)<10 And near(2)>-10 And near(2)<10 Then
+                            dx=near(0)-x
+                            dy=near(1)-y
+                            dz=near(2)-z
+                            gap=dx*dx+dy*dy+dz*dz
+                            If gap > 0 Then gap=Sqr(gap)
+                            If gap < best Then best=gap
+                            If best <= 0.000000000001 Then Exit For
+                        End If
+                    End If
+                Next m
+                Print #f, Str(g) & "," & Str(j) & "," & Str(u) & "," & Str(x*1000) & "," & Str(y*1000) & "," & Str(z*1000) & "," & Str(best*1000)
+            Next k
+        Next j
+    Next g
+    Close #f
+    Exit Sub
+Failed:
+    message = Str(Err.Number) & "|" & Err.Description & "|" & stage & "|" & Str(g) & "|" & Str(j) & "|" & Str(k)
+    Close
+    Open "C:\Projects\vertical axis windmill cad generator\output\helical_failure_audit\20261105\joined2\doe1105c04\boundary_error.txt" For Output As #2
+    Print #2, message
+    Close #2
+End Sub
