@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-09 - Native loft causal controls isolate thinning/twist interaction
+
+- Completed 67 additional serial native trials: alternate selection locations, guide influence, closed/open surface lofts and twelve one-parameter controls. Positive controls pass; original native inputs remain unchanged.
+- All four original thinned cases build when only total twist is reduced to 90 degrees. All four also build at thickness multipliers 0.9999 and 1.0001 with original twist. This isolates a conditional geometry interaction, without establishing a universal threshold or an internal kernel defect.
+- C03 creates a valid no-guide solid at alternate selection locations; guided variants still fail. Surface-only and individual open-segment failures narrow the issue to surface construction rather than only end caps or sewing closed sides.
+- Archived diagnostic native parts, checks and input definitions. No repair promoted, bounds changed, or finished-body/rotor/CFD acceptance claimed. The follow-up report distinguishes demonstrated causes from unobserved internal mechanisms.
+
 ## 2026-11-07 - Bounds-study failure diagnosis complete
 
 - Classified C03–C06 as current native-loft construction limitations within approved input bounds; C07 remains a correct fixed-envelope rejection. Preserved frozen inputs and original results.

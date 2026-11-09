@@ -1,0 +1,70 @@
+{
+  "sample_count": 1001,
+  "max_coordinate_error_mm": 2.667920247468465e-07,
+  "rms_coordinate_error_mm": 1.0688778566163508e-07,
+  "max_radius_error_mm": 1.4128470127161563e-07,
+  "max_angle_error_deg": 1.1351697537520522e-07,
+  "minimum_height_mm": -7.48181777652296e-17,
+  "maximum_height_mm": 410.0,
+  "tolerance_mm": 0.0001,
+  "minimum_analytic_angular_speed_deg_per_fraction": 62.000000000010004,
+  "passed": true,
+  "kind": "native_interpolated_3d",
+  "construction": {
+    "node_count": 101,
+    "node_distribution": "Chebyshev-Lobatto fractions from top to bottom",
+    "numeric_api_units": "metres",
+    "simulate_natural_ends": false,
+    "law": "theta_top + Phi*(1-s-a*s*(1-s)); nodes are dependent on the design, not free controls"
+  },
+  "native_parameter_bounds": [
+    0.0,
+    1.0
+  ],
+  "sampling_transport": "Read-only in-process ICurve.Evaluate2 macro; same 1001 native parameters and analytic acceptance criteria",
+  "anchor_expected_mm": [
+    [
+      30.195555261960838,
+      410.0,
+      112.69134640039162
+    ],
+    [
+      -45.58529832375341,
+      205.0,
+      107.39223290278302
+    ],
+    [
+      -112.69134640039161,
+      0.0,
+      30.19555526196087
+    ]
+  ],
+  "anchor_closest_mm": [
+    [
+      30.195555261960838,
+      410.0,
+      112.69134640039162
+    ],
+    [
+      -45.58529832375343,
+      204.99999999999997,
+      107.39223290278302
+    ],
+    [
+      -112.69134640039162,
+      -7.481817776522965e-17,
+      30.195555261960873
+    ]
+  ],
+  "anchor_errors_mm": [
+    0.0,
+    3.1776437161565096e-14,
+    1.4648404827142078e-14
+  ],
+  "max_anchor_error_mm": 3.1776437161565096e-14,
+  "endpoint_position_max_error_mm": 3.8502304724119085e-13,
+  "sampled_top_to_bottom_angle_deg": 89.99999999999994,
+  "sampled_height_decreases": true,
+  "sampled_angle_increases": true,
+  "scope": "1001 native-curve samples plus closest-point checks at all three profile anchors; sampled accuracy, not a global curve-error bound"
+}

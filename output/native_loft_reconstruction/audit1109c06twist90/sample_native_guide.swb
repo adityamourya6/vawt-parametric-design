@@ -1,0 +1,50 @@
+' Read-only dense guide sampling inside the CAD process.
+Sub main()
+    On Error GoTo Failed
+    Dim app As Object
+    Dim doc As Object
+    Dim feature As Object
+    Dim owner As Object
+    Dim edge As Object
+    Dim curve As Object
+    Dim segments As Variant
+    Dim point As Variant
+    Dim lo As Double
+    Dim hi As Double
+    Dim u As Double
+    Dim closed As Boolean
+    Dim periodic As Boolean
+    Dim i As Long
+    Dim f As Integer
+    Dim message As String
+    Set app = Application.SldWorks
+    Set doc = app.ActiveDoc
+    If doc Is Nothing Then Err.Raise 100, , "No active guide document"
+    If doc.GetTitle <> "Part12" Then Err.Raise 101, , "Active document mismatch"
+    Set feature = doc.FeatureByName("NonlinearGuide")
+    Set owner = feature.GetSpecificFeature2
+    If False Then
+        segments = owner.GetSegments
+    Else
+        segments = owner.GetSketchSegments
+    End If
+    If UBound(segments) - LBound(segments) <> 0 Then Err.Raise 102, , "Expected one guide segment"
+    Set edge = segments(LBound(segments))
+    Set curve = edge.GetCurve
+    curve.GetEndParams lo, hi, closed, periodic
+    f = FreeFile
+    Open "C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\audit1109c06twist90\guide_native_bulk.csv" For Output As #f
+    For i = 0 To 1000
+        u = lo + (hi - lo) * i / 1000
+        point = curve.Evaluate2(u, 0)
+        Print #f, Str(u) & "," & Str(point(0)) & "," & Str(point(1)) & "," & Str(point(2))
+    Next i
+    Close #f
+    Exit Sub
+Failed:
+    message = Str(Err.Number) & "|" & Err.Description
+    Close
+    Open "C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\audit1109c06twist90\guide_bulk_error.txt" For Output As #2
+    Print #2, message
+    Close #2
+End Sub

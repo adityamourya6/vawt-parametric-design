@@ -1,5 +1,7 @@
 # Failed-design investigation
 
+[November 9 causal follow-up](CAUSE_FOLLOWUP_20261109.md) records 67 additional native trials isolating the thinning/twist interaction, surface-stage failure and C03 selection-location sensitivity.
+
 Completed 2026-11-07. Original study: [evaluation](../../helical_sweeps/20261105/EVALUATION.md). Original outcomes and approved bounds remain unchanged.
 
 ## Diagnosis

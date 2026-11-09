@@ -12,6 +12,48 @@ def read(path):
     return json.loads(path.read_text())
 
 class FailureAuditTests(unittest.TestCase):
+    def test_near_identity_and_lower_twist_controls(self):
+        rows = read(AUDIT/'near_identity_controls.json')
+        self.assertEqual(len(rows), 12)
+        for row in rows:
+            self.assertTrue(row['native_solid_created'])
+            source = read(ROOT/'designs/helical_sweep_20261105'/(row['case']+'.json'))
+            out = ROOT/'output/native_loft_reconstruction'/row['run']
+            generated = read(out/'inputs.json')
+            expected = dict(source['parameters'])
+            expected[row['changed_parameter']] = row['new']
+            self.assertEqual(generated['design']['parameters'], expected)
+            self.assertTrue(generated['force_rational_arcs'])
+            self.assertTrue(generated['force_spline_guide'])
+            native = read(out/'validation.json')
+            self.assertEqual(native['solid']['body_count'], 1)
+            self.assertEqual(native['solid']['fault_count'], 0)
+            self.assertTrue(native['solid']['rebuild_result'])
+
+    def test_surface_failure_is_before_caps_and_side_sewing(self):
+        for batch, count in [('surface1109', 10), ('sides1109', 15)]:
+            paths = list((AUDIT/batch).glob('*/*/probe.json'))
+            self.assertEqual(len(paths), count)
+            for path in paths:
+                row = read(path)
+                positive = row['case']=='doe1105c01'
+                self.assertNotIn('probe_error', row)
+                self.assertEqual(row['sheet_body_count'], int(positive))
+                self.assertEqual(row['sheet_fault_counts'], [0] if positive else [])
+                self.assertIsNone(row['feature_created'])
+
+    def test_selection_location_and_guide_influence_controls(self):
+        for batch in ('seams1109', 'influence1109'):
+            paths = list((AUDIT/batch).glob('*/*/probe.json'))
+            self.assertEqual(len(paths), 15)
+            for path in paths:
+                row = read(path)
+                expected = row['case']=='doe1105c01' or (row['case']=='doe1105c03' and row['mode'] in ('seam1NoGuide','seam2NoGuide'))
+                self.assertNotIn('probe_error', row)
+                self.assertEqual(row['valid_single_native_solid'], expected)
+                if expected:
+                    self.assertLess(row['connector_landmark_max_error_mm'], 1e-5)
+
     def test_cubic_diagnostic_preserves_sampled_profiles(self):
         profiles = read(ROOT/'output/native_loft_reconstruction/doe1105c03/inputs.json')['profiles']
         converted, checks = cubic_profiles(profiles)

@@ -1,0 +1,70 @@
+{
+  "sample_count": 1001,
+  "max_coordinate_error_mm": 2.7165508788880475e-07,
+  "rms_coordinate_error_mm": 1.0864229906050019e-07,
+  "max_radius_error_mm": 1.4513267387883388e-07,
+  "max_angle_error_deg": 1.123368633670907e-07,
+  "minimum_height_mm": 5.23710162788138e-17,
+  "maximum_height_mm": 410.0,
+  "tolerance_mm": 0.0001,
+  "minimum_analytic_angular_speed_deg_per_fraction": 62.000000000010004,
+  "passed": true,
+  "kind": "native_interpolated_3d",
+  "construction": {
+    "node_count": 101,
+    "node_distribution": "Chebyshev-Lobatto fractions from top to bottom",
+    "numeric_api_units": "metres",
+    "simulate_natural_ends": false,
+    "law": "theta_top + Phi*(1-s-a*s*(1-s)); nodes are dependent on the design, not free controls"
+  },
+  "native_parameter_bounds": [
+    0.0,
+    1.0
+  ],
+  "sampling_transport": "Read-only in-process ICurve.Evaluate2 macro; same 1001 native parameters and analytic acceptance criteria",
+  "anchor_expected_mm": [
+    [
+      30.77070869552194,
+      410.0,
+      114.83784823658934
+    ],
+    [
+      -71.54911941918387,
+      205.0,
+      94.94888841673693
+    ],
+    [
+      -114.83784823658932,
+      0.0,
+      30.77070869552197
+    ]
+  ],
+  "anchor_closest_mm": [
+    [
+      30.77070869552194,
+      410.0,
+      114.83784823658934
+    ],
+    [
+      -71.5491194192277,
+      204.99999999987946,
+      94.94888841670392
+    ],
+    [
+      -114.83784823658932,
+      5.237101627881385e-17,
+      30.77070869552197
+    ]
+  ],
+  "anchor_errors_mm": [
+    0.0,
+    1.3243701503780342e-10,
+    5.237101627881385e-17
+  ],
+  "max_anchor_error_mm": 1.3243701503780342e-10,
+  "endpoint_position_max_error_mm": 3.2917766318685443e-13,
+  "sampled_top_to_bottom_angle_deg": 89.99999999999996,
+  "sampled_height_decreases": true,
+  "sampled_angle_increases": true,
+  "scope": "1001 native-curve samples plus closest-point checks at all three profile anchors; sampled accuracy, not a global curve-error bound"
+}

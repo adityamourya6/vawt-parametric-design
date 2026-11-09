@@ -13,7 +13,7 @@ import win32com.client as win32
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from helical_design import connector_targets, derived, load_design
-from profile_placement import place
+from profile_placement import place, curve
 from run_native_loft import get0
 from verify_helical_candidate import artifact_sha256
 
@@ -28,6 +28,15 @@ MODES = {
     'bottomPair': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': True, 'subset':['Sketch7','Sketch9']},
     'topPairNoGuide': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': False, 'subset':['Sketch4','Sketch7']},
     'bottomPairNoGuide': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': False, 'subset':['Sketch7','Sketch9']},
+    'seam1': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': True, 'seam_segment': 0},
+    'seam2': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': True, 'seam_segment': 1},
+    'seam1NoGuide': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': False, 'seam_segment': 0},
+    'seam2NoGuide': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': False, 'seam_segment': 1},
+    'influence1': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': True, 'influence': 1},
+    'influence2': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': True, 'influence': 2},
+    'surface': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': True, 'surface': True},
+    'surfaceNoGuide': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': False, 'surface': True},
+    **{f'side{i}': {'reverse': False, 'keep_tangency': True, 'force_nonrational': False, 'guide': False, 'surface': True, 'segment_index': i} for i in range(3)},
 }
 
 
@@ -72,7 +81,21 @@ def probe(app, case, mode, batch):
             profiles.reverse()
         for name, s in profiles:
             anchor = place([[0., 0.]], s, settings)[0]/1000
-            if config.get('contours'):
+            if 'seam_segment' in config:
+                inputs = json.loads((source/'inputs.json').read_text())
+                profile = next(p for p in inputs['profiles'] if p['name']==name)
+                local = curve(profile['segments'][config['seam_segment']], 2)[-1:]
+                anchor = place(local, s, settings)[0]/1000
+            if 'segment_index' in config:
+                sketch = get0(doc.FeatureByName(f'Profile_{name}'), 'GetSpecificFeature2')
+                segments = get0(sketch, 'GetSketchSegments')
+                if len(segments) != 3:
+                    raise RuntimeError('Expected exactly three native segments')
+                data = get0(doc.SelectionManager, 'CreateSelectData')
+                data.Mark = 1
+                if not segments[config['segment_index']].Select4(True, data):
+                    raise RuntimeError('Open segment selection failed')
+            elif config.get('contours'):
                 sketch = get0(doc.FeatureByName(f'Profile_{name}'), 'GetSpecificFeature2')
                 contours = get0(sketch, 'GetSketchContours')
                 if len(contours) != 1 or not get0(contours[0], 'IsClosed'):
@@ -90,8 +113,16 @@ def probe(app, case, mode, batch):
         report['active_path_before_loft'] = get0(app.ActiveDoc, 'GetPathName')
         if Path(report['active_path_before_loft']).resolve() != path:
             raise RuntimeError('Active CAD context changed before loft creation')
-        feature = doc.FeatureManager.InsertProtrusionBlend2(False, config['keep_tangency'], config['force_nonrational'], 1., 0, 0, 1., 1., True, True, False, 0., 0., 0, False, False, True, 0)
-        report['feature_created'] = feature is not None
+        if config.get('surface'):
+            doc.InsertLoftRefSurface2(False, config['keep_tangency'], config['force_nonrational'], 1., 0, 0)
+            feature = None
+            sheets = doc.GetBodies2(1, False) or []
+            report['sheet_body_count'] = len(sheets)
+            report['sheet_fault_counts'] = [get0(body, 'Check3').Count for body in sheets]
+            report['surface_created'] = bool(sheets)
+        else:
+            feature = doc.FeatureManager.InsertProtrusionBlend2(False, config['keep_tangency'], config['force_nonrational'], 1., 0, 0, 1., 1., True, True, False, 0., 0., 0, False, False, True, config.get('influence', 0))
+        report['feature_created'] = None if config.get('surface') else feature is not None
         if feature is not None:
             feature.Name = 'DiagnosticLoft'
             report['feature_error_code'] = get0(feature, 'GetErrorCode')
@@ -113,7 +144,7 @@ def probe(app, case, mode, batch):
         else:
             report['solid_body_count'] = len(doc.GetBodies2(0, False) or [])
             report['valid_single_native_solid'] = False
-            report['native_error_limit'] = 'No feature handle returned. GetCreateFeatureErrors is documented only for Mate Controller creation, so it is not used as a loft error code.'
+            report['native_error_limit'] = ('Surface API returns void; use sheet_body_count and sheet_fault_counts for its result.' if config.get('surface') else 'No feature handle returned. GetCreateFeatureErrors is documented only for Mate Controller creation, so it is not used as a loft error code.')
         doc.ClearSelection2(True)
         if not doc.Extension.SaveAs(str(path), 0, 1, null, errors, warnings) or errors.value:
             raise RuntimeError('Diagnostic native save failed')
@@ -129,7 +160,7 @@ def probe(app, case, mode, batch):
         (out/'probe.json').write_text(json.dumps(report, indent=2))
         app.CloseDoc(str(path))
     assert artifact_sha256(source_part) == before_hash
-    print(case, mode, 'feature', report.get('feature_created'), 'valid solid', report.get('valid_single_native_solid'), 'error', report.get('probe_error'), flush=True)
+    print(case, mode, 'feature', report.get('feature_created'), 'surface', report.get('surface_created'), 'valid solid', report.get('valid_single_native_solid'), 'error', report.get('probe_error'), flush=True)
     return report
 
 
@@ -141,7 +172,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if not args.batch.isalnum() or not set(args.cases) <= {f'doe1105c{i:02}' for i in [1,2,3,4,5,6,10]}:
         parser.error('Use a new alphanumeric batch and frozen failure/positive-control cases')
-    app = win32.GetActiveObject('SldWorks.Application')
+    app = win32.Dispatch('SldWorks.Application')
     old_mode = bool(app.CommandInProgress)
     try:
         app.CommandInProgress = True
