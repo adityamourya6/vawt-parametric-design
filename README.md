@@ -1,5 +1,7 @@
 # Vertical Axis Windmill CAD Generator
 
+[Illustrated parametric modeling report and regenerated eleven-case check](output/parametric_model_report/20261109/REPORT.md): explains which equations control each shape and documents the experimental nine-section method. All eleven native blades build, but none passes the new finished-body fidelity gate. These experimental surfaces are not promoted baseline replacements.
+
 [Failure diagnosis and validation scope](output/helical_failure_audit/20261105/FAILURE_ANALYSIS.md): C03–C06 are native loft construction failures within approved inputs; C07 exceeds the fixed envelope. Controlled trials and finished-body fidelity limitations are documented; diagnostic alternatives are not accepted replacements.
 
 [Mathematical equations and generation workflow](MATHEMATICAL_MODEL.md) documents all six design controls, fixed constraints, profile deformation, nonlinear twist, native lofting, support construction and validation equations.

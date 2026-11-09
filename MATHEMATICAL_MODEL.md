@@ -1,5 +1,7 @@
 # Mathematical model and CAD generation workflow
 
+The [November 9 illustrated experimental report](output/parametric_model_report/20261109/REPORT.md) adds explicit intermediate-section equations, matched curve directions and finished-body position/normal checks. Its nine-section surfaces differ from the historical three-profile loft described below; all eleven native attempts build but fail the new fidelity gate. The historical verified baseline remains unchanged.
+
 This document describes the implemented helical rotor generator on
 `experiment/helical-design-controls`, including the supported 2-, 3- and 4-blade
 nonlinear candidates verified through commit `5712004`. Equations define the

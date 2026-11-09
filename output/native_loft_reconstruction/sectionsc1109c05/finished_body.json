@@ -1,0 +1,39 @@
+{
+  "tolerances": {
+    "guide_mm": 0.0001,
+    "original_profile_mm": 1e-07,
+    "skin_mm": 0.001,
+    "normal_deg": 1.0
+  },
+  "sample_count": 4268,
+  "max_errors_mm": {
+    "guide": 0.00671778184363495,
+    "original_profile": 0.0020043398618622,
+    "skin": 0.901037099075504
+  },
+  "failures": [
+    "guide_fidelity",
+    "original_profile_fidelity",
+    "skin_fidelity",
+    "skin_normal_fidelity"
+  ],
+  "normal_sample_count": 3069,
+  "max_normal_error_deg": 33.51219366361165,
+  "conservative_radius_upper_mm": 126.92125454799759,
+  "outer_radius_limit_mm": 137.9674914715258,
+  "accepted_experimental_blade": false,
+  "scope": "Finite forward equation-to-native-face distances and unoriented normal comparisons, plus native support-function radial bound. Not a global bidirectional Hausdorff certificate, structural/CFD validation or full rotor acceptance. Normal checks compare intended tangency within smooth sides; the sharp guide corner is excluded.",
+  "native_support_count": 720,
+  "sampled_radial_lower_mm": 126.92004534914034,
+  "native_sha256": "5bb06f7ced337931711f620fbee9bc3a5d202245e14385992c06167789580b99",
+  "case": "doe1105c05",
+  "run": "sectionsc1109c05",
+  "sha256": {
+    "inputs.json": "1c67c4870e6e44636eb81d0a29e3ac6ff214d758700c26516e0d2f19b9aad460",
+    "validation.json": "6a433f222d09213809a0c50aed01091583c2373e4f991fc1a6b42b11e13a2c59",
+    "equation_points.csv": "17b4f4ce12fa4d93a64b30d0f26b7e3c4ca23812b9d29605229e4c2a4e481750",
+    "equation_distances.csv": "7e36b5cd98b758185af16b23e1b3ef22d911be5999da6abc005cf050db80e34e",
+    "equation_expected.npz": "75f5888d75247f9661b0a6aebb4aaa39af5c85e4932722d7f5a5a13d3a61a0d2",
+    "reconstructed_blade.igs": "6f45ed40af6d6771d30d3526c527f14e0754332b210da5c16809296531a3af5d"
+  }
+}

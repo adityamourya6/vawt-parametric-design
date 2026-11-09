@@ -3,6 +3,22 @@ import copy
 import numpy as np
 from scipy.interpolate import BSpline
 from helical_thickness import arc_as_nurbs
+from profile_placement import curve
+
+
+def align_profiles(profiles):
+    """Give joining splines the same R170-end to R100-end direction."""
+    result=copy.deepcopy(profiles)
+    for profile in result:
+        target=curve(profile['segments'][0],2)[-1]
+        segment=profile['segments'][2]
+        ends=curve(segment,2)
+        if np.linalg.norm(ends[-1]-target)<np.linalg.norm(ends[0]-target):
+            segment['control_points_mm']=segment['control_points_mm'][::-1]
+            segment['weights']=segment['weights'][::-1]
+            lo,hi=segment['knots'][0],segment['knots'][-1]
+            segment['knots']=[lo+hi-t for t in segment['knots'][::-1]]
+    return result
 
 
 def compatible_segments(segments):
@@ -35,7 +51,7 @@ def compatible_segments(segments):
 def intermediate_profiles(profiles, count=9):
     if count<5 or count%2!=1:
         raise ValueError('An odd section count >=5 must include the three reference planes')
-    source=sorted(profiles,key=lambda p:p['height_fraction'])
+    source=sorted(align_profiles(profiles),key=lambda p:p['height_fraction'])
     bases=[compatible_segments([p['segments'][i] for p in source]) for i in range(3)]
     result=[]
     for j,s in enumerate(np.linspace(0.,1.,count)):
@@ -54,3 +70,13 @@ def intermediate_profiles(profiles, count=9):
             p['segments'].append({'type':'bspline','degree':3,'knots':family[i].t.tolist(),'weights':h[:,2].tolist(),'control_points_mm':(h[:,:2]/h[:,2,None]).tolist()})
         result.append(p)
     return result
+
+
+def native_sections(profiles, references):
+    """Retain original reference representations; intermediate curves remain exact."""
+    result=copy.deepcopy(profiles)
+    for profile in result:
+        ref=next((p for p in references if p['height_fraction']==profile['height_fraction']),None)
+        if ref is not None:
+            profile['segments']=copy.deepcopy(ref['segments'])
+    return result, []

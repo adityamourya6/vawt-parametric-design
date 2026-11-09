@@ -1,0 +1,70 @@
+{
+  "sample_count": 1001,
+  "max_coordinate_error_mm": 2.702089915377505e-07,
+  "rms_coordinate_error_mm": 1.0880863563166346e-07,
+  "max_radius_error_mm": 1.8262062440044247e-07,
+  "max_angle_error_deg": 9.399815326105454e-08,
+  "minimum_height_mm": 7.48476282563766e-18,
+  "maximum_height_mm": 410.0,
+  "tolerance_mm": 0.0001,
+  "minimum_analytic_angular_speed_deg_per_fraction": 75.18518518520692,
+  "passed": true,
+  "kind": "native_interpolated_3d",
+  "construction": {
+    "node_count": 101,
+    "node_distribution": "Chebyshev-Lobatto fractions from top to bottom",
+    "numeric_api_units": "metres",
+    "simulate_natural_ends": false,
+    "law": "theta_top + Phi*(1-s-a*s*(1-s)); nodes are dependent on the design, not free controls"
+  },
+  "native_parameter_bounds": [
+    0.0,
+    1.0
+  ],
+  "sampling_transport": "Read-only in-process ICurve.Evaluate2 macro; same 1001 native parameters and analytic acceptance criteria",
+  "anchor_expected_mm": [
+    [
+      31.92101556264414,
+      410.0,
+      119.13085190898477
+    ],
+    [
+      -57.831087728177856,
+      205.0,
+      108.9342756128062
+    ],
+    [
+      -122.03113542498293,
+      0.0,
+      17.87492931455971
+    ]
+  ],
+  "anchor_closest_mm": [
+    [
+      31.921015562644136,
+      410.0,
+      119.13085190898477
+    ],
+    [
+      -57.831087728177884,
+      204.99999999999997,
+      108.93427561280622
+    ],
+    [
+      -122.03113542498293,
+      7.484762825637661e-18,
+      17.87492931455971
+    ]
+  ],
+  "anchor_errors_mm": [
+    3.552713678800501e-15,
+    4.263256414560601e-14,
+    7.484762825637661e-18
+  ],
+  "max_anchor_error_mm": 4.263256414560601e-14,
+  "endpoint_position_max_error_mm": 2.307076569970579e-13,
+  "sampled_top_to_bottom_angle_deg": 96.66666666666694,
+  "sampled_height_decreases": true,
+  "sampled_angle_increases": true,
+  "scope": "1001 native-curve samples plus closest-point checks at all three profile anchors; sampled accuracy, not a global curve-error bound"
+}

@@ -75,8 +75,10 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
         (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles, 'force_rational_arcs': force_rational, 'force_equation_guide': force_equation_guide, 'force_spline_guide': force_spline_guide}, indent=2))
         (out / 'thickness_checks.json').write_text(json.dumps(thickness_checks, indent=2))
         if section_count != 3:
-            from helical_sections import intermediate_profiles
-            profiles = intermediate_profiles(profiles, section_count)
+            from helical_sections import intermediate_profiles, native_sections, align_profiles
+            references = align_profiles(profiles)
+            profiles, section_checks = native_sections(intermediate_profiles(profiles, section_count), references)
+            (out/'section_representation_checks.json').write_text(json.dumps(section_checks, indent=2))
             inputs_path = out/'inputs.json'
             data = json.loads(inputs_path.read_text())
             data.update(section_count=section_count, construction='experimental_homogeneous_smoothstep_sections', profiles=profiles)

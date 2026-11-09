@@ -1,0 +1,53 @@
+' Read-only distance and normal evaluation against equation-derived sample points.
+Sub main()
+ On Error GoTo Failed
+ Dim app As Object, doc As Object, body As Object, face As Object, surf As Object
+ Dim faces As Variant, bodies As Variant, near As Variant, norm As Variant, cols As Variant
+ Dim line As String, best As Double, gap As Double, x As Double, y As Double, z As Double
+ Dim bx As Double, by As Double, bz As Double, nx As Double, ny As Double, nz As Double
+ Dim i As Long, f As Integer, g As Integer
+ Set app=Application.SldWorks
+ Set doc=app.GetOpenDocumentByName("C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\sectionsc1109c02\reconstructed_blade.SLDPRT")
+ If doc Is Nothing Then Err.Raise 100, , "Target unavailable"
+ bodies=doc.GetBodies2(0,False)
+ If UBound(bodies)<>0 Then Err.Raise 101, , "Expected one solid"
+ Set body=bodies(0)
+ faces=body.GetFaces
+ f=FreeFile
+ Open "C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\sectionsc1109c02\equation_points.csv" For Input As #f
+ g=FreeFile
+ Open "C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\sectionsc1109c02\equation_distances.csv" For Output As #g
+ Do While Not EOF(f)
+  Line Input #f,line
+  cols=Split(line,",")
+  x=CDbl(cols(1))/1000
+  y=CDbl(cols(2))/1000
+  z=CDbl(cols(3))/1000
+  best=1E+20
+  For i=LBound(faces) To UBound(faces)
+   Set face=faces(i)
+   Set surf=face.GetSurface
+   If surf.Identity=4006 Then
+    near=face.GetClosestPointOn(x,y,z)
+    gap=(near(0)-x)^2+(near(1)-y)^2+(near(2)-z)^2
+    If gap<best Then
+     best=gap
+     bx=near(0):by=near(1):bz=near(2)
+     norm=surf.EvaluateAtPoint(bx,by,bz)
+     nx=norm(0):ny=norm(1):nz=norm(2)
+    End If
+   End If
+  Next i
+  If best>0 Then best=Sqr(best)
+  Print #g,cols(0) & "," & Str(best*1000) & "," & Str(nx) & "," & Str(ny) & "," & Str(nz)
+ Loop
+ Close #f
+ Close #g
+ Exit Sub
+Failed:
+ line=Str(Err.Number) & "|" & Err.Description
+ Close
+ Open "C:\Projects\vertical axis windmill cad generator\output\native_loft_reconstruction\sectionsc1109c02\equation_error.txt" For Output As #1
+ Print #1,line
+ Close #1
+End Sub

@@ -240,3 +240,12 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Added exact homogeneous degree elevation and knot compatibility, followed by smoothstep interpolation of rational profile coefficients. Nine dependent sections retain the original three cross-sections within 1e-9 mm in automated checks.
 - Added an opt-in native builder path while retaining the legacy default path. Experimental outputs are blocked from the historical candidate gate and require separate finished-body evaluation.
 - Fifty-three automated tests pass. This defines an experimental inter-section shape; it does not establish native loft success, equivalence to the historical loft surface or production acceptance.
+
+## 2026-11-09 - Same eleven designs regenerated and checked with intermediate sections
+
+- Corrected opposite top joining-spline direction before coefficient interpolation; preserved original section boundary shapes. All eleven unchanged frozen input sets now create rebuilt, zero-fault single-blade solids with nine dependent sections. Failed preliminary representations and the interrupted pilot are retained separately.
+- Added finished-body position/normal checks against the explicit continuous skin and a native 720-direction conservative radius bound. All eleven are rejected by the new fidelity gate; C07 also exceeds the unchanged radial constraint. No experimental blade was promoted or sent through supported-rotor acceptance.
+- A 33-section C03 control builds but only reduces maximum sampled skin deviation from 0.742621 to 0.419538 mm; normal deviation remains 23.738 degrees. Its denser evaluation retains samples between input planes.
+- Analytic checks identify a further mathematical defect: unconstrained homogeneous coefficient blending does not preserve side-join G1 tangency (sampled mismatches 7.174–9.750 degrees). This experiment requires a tangency-preserving section law before acceptance, independently of native solver fidelity.
+- Created an illustrated Markdown report mapping all six parameters and dependent equations to intended geometry, with source profiles, twist, blade repetition, intended skin and measured results. The default-input experimental blade changes native volume by about +9.14%; it is explicitly distinguished from verified baseline reproduction.
+- Regression/evidence replay tests pass; original native reference hash remains unchanged. No CFD, physical, structural or full-domain verification claimed.
