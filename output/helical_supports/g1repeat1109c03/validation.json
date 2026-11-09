@@ -1,0 +1,144 @@
+{
+  "accepted_native_contact_and_nonoverlap": true,
+  "design": {
+    "schema_version": 1,
+    "name": "doe1105c03",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 116.666666666667,
+      "total_twist_deg": 130.0,
+      "twist_distribution": 0.311111111111,
+      "chord_scale": 0.933333333333,
+      "thickness_ratio_multiplier": 0.8,
+      "blade_count": 2
+    }
+  },
+  "source_rotor_run": "g1repeat1109c03",
+  "source_gate_sha256": "94ce3995a1700b3e9e8bebc4d8d03ec99b9973117ec790257681e7205850a330",
+  "section_sha256": "eb0591c07e8a6a44354c50b4c8f6c0629215937727c15e2b3dc9613bd426c49a",
+  "body_count": 7,
+  "fault_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_provenance_sha256": "0a43701e98bd16f827495de242a110a80e927628b5c4a81c36857f63e9488368",
+  "rebuild_success": true,
+  "arms": [
+    {
+      "station": "lower",
+      "blade_azimuth_index": 0,
+      "target_body_index": 1,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 160.93511791170738,
+      "blade_gap_mm": 3.2165347287489733e-12,
+      "hub_gap_mm": 8.673617379884035e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 112.4539840952723,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 0,
+      "target_body_index": 1,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 66.51492676676288,
+      "blade_gap_mm": 1.489843703516006e-13,
+      "hub_gap_mm": 5.572756979560851e-14,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 112.5168207738269,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "lower",
+      "blade_azimuth_index": 1,
+      "target_body_index": 0,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 340.9351179117074,
+      "blade_gap_mm": 3.1917478893366394e-12,
+      "hub_gap_mm": 4.906538933386797e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 112.45398409527229,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 1,
+      "target_body_index": 0,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 246.51492676676287,
+      "blade_gap_mm": 6.206335383118183e-14,
+      "hub_gap_mm": 2.715271730114205e-14,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 112.5168207738269,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "positive_intersections": [],
+  "conservative_radius_upper_mm": 121.53878744576176,
+  "conservative_radial_clearance_mm": 16.428704025764034,
+  "pair_count": 21,
+  "scope": "Native trimmed support experiment with conservative radial enclosure. Zero distance verifies contact but not complete interface coverage or structural bonding. Full original-support reproduction is not claimed. No CFD or physical validation.",
+  "sha256": {
+    "rotor_supported.SLDPRT": "5abf7f78e7ec8f53bdd584a23acfe8f59794562c4e96ac097c8a845bc58633e3",
+    "rotor_supported.igs": "ad3d2c616d01dcdb8b70c9a9c3e335180dba3f4774a9f15a965ad15d3b6f298b"
+  }
+}

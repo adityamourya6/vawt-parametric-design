@@ -283,3 +283,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Added a typed downstream source gate binding native validity, finished-body accuracy, native smooth joins, independent exported-surface verification, equation fitting and fixed-envelope checks to saved fingerprints.
 - The existing rotor builder now consumes that explicit gate for direct G1 sources while retaining legacy candidate handling. Direct native files use their unique run names to avoid CAD title conflicts; CAD tools attach through the existing application dispatch.
 - All ten accepted blades pass authorization; C07 is explicitly prevented from advancing. Sixty-five tests pass. Full rotor/support verification has not yet been established by this compatibility checkpoint.
+
+## 2026-11-09 - Default/C03 direct-G1 supported rotors pass
+
+- Default (three blades) and C03 (two blades) pass native rotor copying/spacing and regenerated support checks: 17 valid solids total, 66 tested body pairs without positive-volume overlap, 20 intended interfaces and 2,020 sampled coverage points.
+- Whole-model native envelopes, arm-to-hub/blade contact and temporary unions, two-level projected-area convergence and sampled coverage all pass. Added unique supported-part filenames plus read-back native dimensions and volume; full height is 560 mm including the preserved shaft extension.
+- Added serial stage orchestration preserving failed diagnostics, user-open documents, native reference hashes and CAD automation state. Sixty-seven tests pass, including saved coverage-mesh/contact replay.
+- This paired checkpoint verifies finite native multibody geometry, not historical joint identity, structural bonding, CFD or physical performance. The remaining eight accepted blades are next.

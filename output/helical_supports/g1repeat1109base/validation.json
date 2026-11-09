@@ -1,0 +1,197 @@
+{
+  "accepted_native_contact_and_nonoverlap": true,
+  "design": {
+    "schema_version": 1,
+    "name": "doe1105base",
+    "height_mm": 410.0,
+    "top_global_angle_deg": 75.0,
+    "outer_radius_limit_mm": 137.9674914715258,
+    "parameters": {
+      "guide_radius_mm": 127.5,
+      "total_twist_deg": 123.0,
+      "twist_distribution": 0.0,
+      "chord_scale": 1.0,
+      "thickness_ratio_multiplier": 1.0,
+      "blade_count": 3
+    }
+  },
+  "source_rotor_run": "g1repeat1109base",
+  "source_gate_sha256": "09d7aebf5e44a801f85dc88b4d9e18e9531d27de6653a0d7e7af63e976588214",
+  "section_sha256": "eb0591c07e8a6a44354c50b4c8f6c0629215937727c15e2b3dc9613bd426c49a",
+  "body_count": 10,
+  "fault_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_provenance_sha256": "0a43701e98bd16f827495de242a110a80e927628b5c4a81c36857f63e9488368",
+  "rebuild_success": true,
+  "arms": [
+    {
+      "station": "lower",
+      "blade_azimuth_index": 0,
+      "target_body_index": 2,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 160.00000000000017,
+      "blade_gap_mm": 1.5612704029654367e-12,
+      "hub_gap_mm": 3.878959614448864e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 122.97202784026825,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 0,
+      "target_body_index": 2,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 70.00000000000016,
+      "blade_gap_mm": 7.244417918960238e-14,
+      "hub_gap_mm": 6.254634441385501e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 123.214785126644,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "lower",
+      "blade_azimuth_index": 1,
+      "target_body_index": 1,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 280.00000000000017,
+      "blade_gap_mm": 1.574823208374849e-12,
+      "hub_gap_mm": 7.949501638480627e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 122.97202784026825,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 1,
+      "target_body_index": 1,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 190.00000000000017,
+      "blade_gap_mm": 5.815852873680767e-14,
+      "hub_gap_mm": 3.878959614448864e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 123.21478512664399,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "lower",
+      "blade_azimuth_index": 2,
+      "target_body_index": 0,
+      "y_mm": 59.86123084621727,
+      "heading_deg": 400.00000000000017,
+      "blade_gap_mm": 1.5390116288891492e-12,
+      "hub_gap_mm": 2.459777331904756e-14,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 122.9720278402682,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "station": "upper",
+      "blade_azimuth_index": 2,
+      "target_body_index": 0,
+      "y_mm": 359.86123084621727,
+      "heading_deg": 310.00000000000017,
+      "blade_gap_mm": 7.47341745035227e-14,
+      "hub_gap_mm": 7.489632195324383e-15,
+      "cut_component_count": 2,
+      "conservative_radius_upper_mm": 123.21478512664399,
+      "interface_union_checks": [
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        },
+        {
+          "union_body_count": 1,
+          "fault_counts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "positive_intersections": [],
+  "conservative_radius_upper_mm": 134.00119309298339,
+  "conservative_radial_clearance_mm": 3.9662983785424046,
+  "pair_count": 45,
+  "scope": "Native trimmed support experiment with conservative radial enclosure. Zero distance verifies contact but not complete interface coverage or structural bonding. Full original-support reproduction is not claimed. No CFD or physical validation.",
+  "sha256": {
+    "rotor_supported.SLDPRT": "3ecf0cb273bc4a876ef350595e0023eb9fcbc2f635e3ec67ade4c1493da12a5d",
+    "rotor_supported.igs": "8e3569bfbbc6daa4c5a955e9b2fa585d1cfe2701a2ae13a74856b141388f2ee4"
+  }
+}
