@@ -306,3 +306,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Recorded the capability gate: ANSYS Student v241 folders exist but a working Fluent executable/license has not been established; PyFluent is absent and an OpenFOAM runtime is not established. Solver/version-specific automation must be demonstrated before release.
 - Made the CAD phase/sign conversion explicit: positive X-to-Z phase corresponds to negative-Y angular velocity, so driving torque is -M_y for that convention. Planned deterministic sign/unit tests, mesh/time/domain sensitivity and physics benchmarks before fleet CFD.
 - Proposed staged release: default pilot, C03/four-blade controls, then ten matched one-point cases and a later six-condition campaign. Numerical convergence and experimental validation remain separate statuses.
+
+## 2026-11-09 - Immediate evaluator tier clarified: DMS, AC and unsteady wake
+
+- Corrected planning scope to the previously discussed reduced-order aerodynamic evaluators: corrected DMS, independent actuator cylinder and a demonstrated 3D unsteady-wake route. The full-CFD plan is retained for later verification.
+- Prioritized an aerodynamic station/frame contract and credible polars for the actual recovered section shapes, followed by a shared force/torque kernel, DMS and AC benchmarks, and LLFVW assessment for helix effects and ripple.
+- Documented the matched 24-point steady sweep: ten designs produce 240 DMS plus 240 AC operating evaluations after pilot release. No solver implementation, polar generation or aerodynamic case has yet been executed.
+- Separated steady azimuthal diagnostics from validated transient ripple and documented geometry-dependent support-loss/applicability requirements before optimization.

@@ -2,6 +2,8 @@
 
 Status: proposed implementation plan, not executed CFD or approved numerical accuracy. Current geometry checkpoint: `direct-g1-supported-rotors-v1`.
 
+Sequence clarification: the [DMS/actuator-cylinder/unsteady-wake plan](low_cost_aerodynamic_evaluators.md) is the immediate next evaluator tier. This full-CFD plan is retained for later verification, after those lower-cost evaluators are established.
+
 ## 1. Scope
 
 Build Python modules that prepare, execute, verify and score real CFD cases using an established solver. Do not write a new Navier–Stokes solver. Fast DMS/actuator-cylinder models, if added later, are a separate fidelity tier; they do not provide validated transient torque ripple for these helical rotors.
