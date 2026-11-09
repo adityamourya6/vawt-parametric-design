@@ -298,3 +298,11 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Published a ten-model native comparison with exact read-back axis extrema, minimum blade spacing, summed solid volume, conservative radial clearance and uniquely named SolidWorks multibody parts. Overall height is 560 mm including the unchanged shaft extension. Original and inspection native references remain byte-identical.
 - Seventy tests pass, including replay of all remaining mesh/contact evidence and source/artifact fingerprints. Opened the complete default and C03 models for review, closing only unmodified generated blade views.
 - This is a finite geometric milestone, not a mated-assembly, manufacturing-fit, structural-bonding, CFD or physical-performance certification.
+
+## 2026-11-09 - Proposed low-level CFD evaluator implementation plan
+
+- Documented a solver-adapter pipeline from accepted supported CAD to CFD analysis geometry, fluid domains, mesh, transient runs, convergence assessment, torque/power metrics and a provenance registry. No CFD solver or case has been executed.
+- Kept the current six-parameter geometry contract and explicitly separated proposed operating/normalization assumptions from validated geometry. The prior blueprint's nominal wind/air conditions are provisional pilot inputs, not measurements or current solver validation.
+- Recorded the capability gate: ANSYS Student v241 folders exist but a working Fluent executable/license has not been established; PyFluent is absent and an OpenFOAM runtime is not established. Solver/version-specific automation must be demonstrated before release.
+- Made the CAD phase/sign conversion explicit: positive X-to-Z phase corresponds to negative-Y angular velocity, so driving torque is -M_y for that convention. Planned deterministic sign/unit tests, mesh/time/domain sensitivity and physics benchmarks before fleet CFD.
+- Proposed staged release: default pilot, C03/four-blade controls, then ten matched one-point cases and a later six-condition campaign. Numerical convergence and experimental validation remain separate statuses.
