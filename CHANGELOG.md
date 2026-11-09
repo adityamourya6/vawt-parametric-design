@@ -255,3 +255,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Added a self-contained HTML walkthrough comparing the historical three-profile pipeline with the experimental nine-section workflow. Embedded equation-derived section sketches, highlighted changes and clickable explanations distinguish native construction from acceptance.
 - Shows the unchanged inputs, new correspondence/interpolation steps, finished-body and analytic smoothness gates, historical versus experimental outcomes, dense C03 control and next tangency requirement.
 - Checked desktop and 390-pixel mobile layout in Chrome; the mobile document has no horizontal overflow. Verified all ten step interactions, including a browser click that updates the selected explanation. No CAD or parameter changes.
+
+## 2026-11-09 - Tangency-preserving intermediate section law
+
+- Added a separate experimental section law that projects joining-spline end handles onto the corresponding arc tangents while retaining handle length and endpoints. This preserves the three original section curves and enforces smooth arc/spline joins between them.
+- Checked the default inputs and C03 through the same law at 129 section planes each: reference-curve differences below 1e-9 mm and sampled tangent mismatch below 2e-6 degrees. Fifty-eight tests pass.
+- This mathematical checkpoint does not yet establish native CAD construction or finished-body acceptance. The historical and prior experimental laws remain available and unchanged.
