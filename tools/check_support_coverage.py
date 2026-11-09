@@ -104,7 +104,7 @@ def check(run):
     for name, digest in native['sha256'].items():
         if artifact_sha256(out/name) != digest:
             raise ValueError('Native artifact fingerprint mismatch')
-    app = win32.GetActiveObject('SldWorks.Application')
+    app = win32.Dispatch('SldWorks.Application')
     path = out/'rotor_supported.SLDPRT'
     doc = app.GetOpenDocumentByName(str(path))
     errors = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)

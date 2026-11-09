@@ -277,3 +277,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Eight of the new nine pass every blade gate. C07 is retained as a correct envelope rejection: native radius lower 140.739043218 mm and conservative upper 140.740383965 mm exceed the unchanged 137.967491472 mm limit. No generator or smoothness failure remains in these tested inputs.
 - Published per-case native/STEP/IGES models, fingerprints, full measurements, logs and a combined eleven-case Markdown/JSON/CSV index. The complete finite study has ten accepted blades and one valid but outside-envelope blade; previous pair outputs and the historical baseline remain unchanged.
 - Sixty-three tests pass, including new nine-case artifact/input fingerprint checks, recorded-gate replay and explicit preservation of the C07 rejection. New full rotors/supports, CFD, structural performance and full-domain feasibility are outside this single-blade milestone.
+
+## 2026-11-09 - Direct-surface blade authorization for downstream rotor generation
+
+- Added a typed downstream source gate binding native validity, finished-body accuracy, native smooth joins, independent exported-surface verification, equation fitting and fixed-envelope checks to saved fingerprints.
+- The existing rotor builder now consumes that explicit gate for direct G1 sources while retaining legacy candidate handling. Direct native files use their unique run names to avoid CAD title conflicts; CAD tools attach through the existing application dispatch.
+- All ten accepted blades pass authorization; C07 is explicitly prevented from advancing. Sixty-five tests pass. Full rotor/support verification has not yet been established by this compatibility checkpoint.

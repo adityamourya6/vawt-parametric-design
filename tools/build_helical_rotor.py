@@ -37,7 +37,14 @@ def build(source_run, run, design_path=None, count=None):
     if not source_run.isalnum() or not run.isalnum():
         raise ValueError('Run names must be alphanumeric')
     source = ROOT/'output/native_loft_reconstruction'/source_run
-    gate = json.loads((source/'candidate_verification.json').read_text())
+    inputs = json.loads((source/'inputs.json').read_text())
+    gate_name = 'candidate_verification.json'
+    if inputs.get('construction') == 'direct_g1_surface_v1':
+        from authorize_direct_blade import authorize
+        gate = authorize(source)
+        gate_name = 'direct_rotor_source.json'
+    else:
+        gate = json.loads((source/gate_name).read_text())
     if gate['accepted_native_blade_and_radius'] is not True:
         raise ValueError('Source blade must pass its candidate gate')
     for name, digest in gate['sha256'].items():
@@ -59,10 +66,10 @@ def build(source_run, run, design_path=None, count=None):
     n = design['parameters']['blade_count']
     out = ROOT/'output/helical_rotors'/run
     out.mkdir(parents=True, exist_ok=False)
-    app = win32.GetActiveObject('SldWorks.Application')
+    app = win32.Dispatch('SldWorks.Application')
     errors = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     warnings = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
-    source_path = str(source/'reconstructed_blade.SLDPRT')
+    source_path = str(source/gate.get('source_native_filename','reconstructed_blade.SLDPRT'))
     src = app.GetOpenDocumentByName(source_path)
     if src is None:
         src = app.OpenDoc6(source_path, 1, 1, '', errors, warnings)
@@ -118,7 +125,7 @@ def build(source_run, run, design_path=None, count=None):
     upper = gate['conservative_radius_upper_mm']+1e-6
     accepted = rebuilt and len(rotor) == n and not any(rebuilt_faults) and all(p['passed'] for p in pairs) and upper <= design['outer_radius_limit_mm']
     report = {'accepted_blades_only_rotor': accepted, 'design': design, 'source_run': source_run,
-        'source_gate_sha256': artifact_sha256(source/'candidate_verification.json'),
+        'source_gate_filename': gate_name, 'source_gate_sha256': artifact_sha256(source/gate_name),
         'source_sha256': gate['sha256'], 'rebuild_success': rebuilt, 'body_count': len(rotor), 'rebuilt_body_fault_counts': rebuilt_faults,
         'blades': reports, 'pairs': pairs,
         'conservative_radius_upper_mm': upper,

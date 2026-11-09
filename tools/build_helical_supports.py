@@ -82,7 +82,7 @@ def build(rotor_run, run):
         raise ValueError('Inspection reference fingerprint mismatch')
     out = ROOT/'output/helical_supports'/run
     out.mkdir(parents=True, exist_ok=False)
-    app = win32.GetActiveObject('SldWorks.Application')
+    app = win32.Dispatch('SldWorks.Application')
     errors = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     warnings = win32.VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     def open_part(path):
