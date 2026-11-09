@@ -1,5 +1,7 @@
 # Mathematical model and CAD generation workflow
 
+[Complete supported-model verification](output/supported_direct_study/summary1109/VERIFICATION.md) now covers all ten accepted direct-G1 designs: the existing rotation and support equations regenerate valid native multibody rotors with recorded contact, nonoverlap, coverage and full-model radial checks. Overall height is 560 mm including the preserved shaft extension; blade height remains 410 mm.
+
 The [complete eleven-design direct-surface evaluation](output/direct_surface_studies/directg1rest1109/VERIFICATION.md) extends the corrected construction to all frozen study inputs: all eleven pass construction and recorded shape/smoothness checks; ten also pass the fixed envelope. C07 is retained as outside the radius constraint. This remains a finite single-blade study.
 
 The latest [tangency-preserving direct-surface verification](output/direct_surface_studies/directg1repeat1109/VERIFICATION.md) resolves the tested C03/default pair's section-smoothness and finished-surface problems without loosening checks. It adds an explicit join-handle projection and direct surface construction. It is a separate Python-regenerated/imported-solid backend; the historical guided-loft geometry below remains available and reproducible.

@@ -290,3 +290,11 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Whole-model native envelopes, arm-to-hub/blade contact and temporary unions, two-level projected-area convergence and sampled coverage all pass. Added unique supported-part filenames plus read-back native dimensions and volume; full height is 560 mm including the preserved shaft extension.
 - Added serial stage orchestration preserving failed diagnostics, user-open documents, native reference hashes and CAD automation state. Sixty-seven tests pass, including saved coverage-mesh/contact replay.
 - This paired checkpoint verifies finite native multibody geometry, not historical joint identity, structural bonding, CFD or physical performance. The remaining eight accepted blades are next.
+
+## 2026-11-09 - All ten accepted direct-G1 designs complete supported-rotor verification
+
+- Completed the remaining eight accepted designs after the verified default/C03 pair. All ten pass native rotor spacing, regenerated support contact/temporary unions, body nonoverlap, sampled interface coverage and complete-model enclosure.
+- Recorded 103 valid native solids, 501 body-pair nonoverlap checks, 35 blade-spacing pairs, 124 intended interfaces and 12,524 retained contact samples. C07 remains excluded at the source blade envelope gate.
+- Published a ten-model native comparison with exact read-back axis extrema, minimum blade spacing, summed solid volume, conservative radial clearance and uniquely named SolidWorks multibody parts. Overall height is 560 mm including the unchanged shaft extension. Original and inspection native references remain byte-identical.
+- Seventy tests pass, including replay of all remaining mesh/contact evidence and source/artifact fingerprints. Opened the complete default and C03 models for review, closing only unmodified generated blade views.
+- This is a finite geometric milestone, not a mated-assembly, manufacturing-fit, structural-bonding, CFD or physical-performance certification.

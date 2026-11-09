@@ -1,5 +1,7 @@
 # Vertical Axis Windmill CAD Generator
 
+[Ten complete direct-G1 supported rotors verified](output/supported_direct_study/summary1109/VERIFICATION.md): every accepted blade now completes rotor spacing, regenerated supports, native contact/nonoverlap, sampled interface coverage and whole-model envelope checks. The comparison report links all ten native multibody parts and records dimensions, blade spacing, volume and radial clearance. C07 remains excluded by its blade envelope rejection.
+
 [All eleven frozen designs evaluated with the direct G1 pipeline](output/direct_surface_studies/directg1rest1109/VERIFICATION.md): the remaining nine models have been regenerated and verified. All eleven build and pass surface/smoothness checks; ten pass every recorded blade gate. C07 remains a correct fixed-envelope rejection. The report links every native model and retains the rejected candidate.
 
 [C03 and default-input recovery: verified direct G1 surfaces](output/direct_surface_studies/directg1repeat1109/VERIFICATION.md). The same equation-driven pipeline now passes native validity, unchanged finished-body checks, smooth native joins and independent exported-surface checks for both cases, including a fresh repeat. Native solids are imported from generated STEP; parameter changes regenerate through Python. The historical default was also freshly reproduced within approximately 1e-9 mm and remains preserved.
