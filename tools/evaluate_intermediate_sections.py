@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import shutil
 import numpy as np
 import pythoncom
 import win32com.client as win32
@@ -28,8 +29,15 @@ def main():
    inputs=json.loads((out/'inputs.json').read_text());points,normals,groups=equation_samples(inputs)
    np.savetxt(out/'equation_points.csv',np.column_stack([np.arange(len(points)),points]),delimiter=',',fmt='%.15g')
    np.savez_compressed(out/'equation_expected.npz',normals=normals,groups=groups)
+   source_path=path
+   inspection=out/('inspection_'+row['run']+'.SLDPRT')
+   if inspection.exists():raise FileExistsError('Preserve existing inspection copy')
+   shutil.copy2(path,inspection)
+   path=inspection
    doc=app.OpenDoc6(str(path),1,1,'',err,warn)
-   if doc is None:raise RuntimeError('Native part unavailable')
+   if doc is None:
+    inspection.unlink()
+    raise RuntimeError(f'Native part unavailable: {err.value}')
    try:
     body=doc.GetBodies2(0,False)[0]
     if get0(body,'Check3').Count:raise RuntimeError('Native body faults')
@@ -54,7 +62,8 @@ def main():
     print('GATE',row['case'],report['max_errors_mm'],report['max_normal_error_deg'],report['failures'],flush=True)
    finally:
     app.CloseDoc(str(path))
-    if artifact_sha256(path)!=before:raise RuntimeError('Native source changed during read-only evaluation')
+    if artifact_sha256(source_path)!=before:raise RuntimeError('Native source changed during read-only evaluation')
+    inspection.unlink()
    (study/'evaluation.json').write_text(json.dumps(rows,indent=2))
  finally:app.CommandInProgress=previous
 

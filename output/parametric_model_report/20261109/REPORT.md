@@ -1,5 +1,7 @@
 # How the parametric blade is defined, generated and checked
 
+**Subsequent recovery:** the [direct G1 surface method now passes the tested default/C03 pair](../../direct_surface_studies/directg1repeat1109/VERIFICATION.md). The report below preserves the earlier nine-section experiment and the failures that led to that correction.
+
 2026-11-09 · Experimental intermediate-section branch
 
 ## Result and purpose

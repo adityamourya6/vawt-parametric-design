@@ -13,6 +13,8 @@ from profile_placement import frame,twist_rate_deg
 LIMITS={'guide_mm':1e-4,'original_profile_mm':1e-7,'skin_mm':1e-3,'normal_deg':1.0}
 
 def equation_samples(inputs):
+ if inputs.get('construction') in ('tangent_preserving_sections_v1','direct_g1_surface_v1'):
+  return smooth_equation_samples(inputs)
  refs=[p for p in inputs['profiles'] if p['height_fraction'] in (0.,.5,1.)]
  refs=sorted(align_profiles(refs),key=lambda p:p['height_fraction'])
  families=[compatible_segments([p['segments'][j] for p in refs]) for j in range(3)]
@@ -37,6 +39,22 @@ def equation_samples(inputs):
  for p in guide_points(np.linspace(0.,1.,1001),settings):
   rows.append(p);normals.append(np.zeros(3));meta.append('guide')
  return np.array(rows),np.array(normals),np.array(meta)
+
+def smooth_equation_samples(inputs):
+ from helical_smooth_sections import SmoothSections
+ refs=[p for p in inputs['profiles'] if p['height_fraction'] in (0.,.5,1.)]
+ law=SmoothSections(refs,inputs['settings'])
+ rows=[];normals=[];groups=[]
+ u=np.linspace(0.,1.,33)
+ for s in np.linspace(0.,1.,4*(inputs.get('section_count',9)-1)+1):
+  for j in range(3):
+   points=law.points(float(s),j,u);normal=law.normals(float(s),j,u)
+   normal[[0,-1]]=0
+   rows.extend(points);normals.extend(normal)
+   groups.extend(['original_profile' if s in (0.,.5,1.) else 'skin']*len(u))
+ for point in guide_points(np.linspace(0.,1.,1001),inputs['settings']):
+  rows.append(point);normals.append(np.zeros(3));groups.append('guide')
+ return np.array(rows),np.array(normals),np.array(groups)
 
 def evaluate(samples,expected_normals,groups,radius_upper,limit):
  if samples.shape!=(len(groups),5) or not np.all(np.isfinite(samples)) or not np.array_equal(samples[:,0],np.arange(len(groups))):

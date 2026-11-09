@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.interpolate import BSpline
 from helical_sections import align_profiles,compatible_segments
-from profile_placement import frame,twist_rate_deg
+from profile_placement import frame
 
 class SmoothSections:
     def __init__(self,profiles,settings):
@@ -19,7 +19,7 @@ class SmoothSections:
         join=values[2].copy()
         if not np.allclose(join[:,2],1.,atol=1e-14,rtol=0):
             raise ValueError('Joining spline must be polynomial')
-        for arc_index,pole,end,neighbour in [(0,1,0,0),(1,-2,-1,-1)]:
+        for arc_index,pole,end in [(0,1,0),(1,-2,-1)]:
             arc=BSpline(self.families[arc_index][0].t,values[arc_index],3)
             h=arc(1.);d=arc.derivative()(1.)
             tangent=(d[:2]*h[2]-h[:2]*d[2])/h[2]**2

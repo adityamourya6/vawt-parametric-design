@@ -25,7 +25,7 @@ def get0(obj, name):
     return value() if callable(value) and not hasattr(value, '_oleobj_') else value
 
 
-def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False, diagnostic_cubic_profiles=False, section_count=3):
+def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False, diagnostic_cubic_profiles=False, section_count=3, smooth_sections=False):
     """Create exact native arcs/B-splines in a fresh part; never edit the source."""
     design = load_design(design_path)
     controls = derived(design)
@@ -77,11 +77,16 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
         if section_count != 3:
             from helical_sections import intermediate_profiles, native_sections, align_profiles
             references = align_profiles(profiles)
-            profiles, section_checks = native_sections(intermediate_profiles(profiles, section_count), references)
+            if smooth_sections:
+                from helical_smooth_sections import SmoothSections
+                profiles = SmoothSections(references, settings).profiles(section_count)
+                section_checks = []
+            else:
+                profiles, section_checks = native_sections(intermediate_profiles(profiles, section_count), references)
             (out/'section_representation_checks.json').write_text(json.dumps(section_checks, indent=2))
             inputs_path = out/'inputs.json'
             data = json.loads(inputs_path.read_text())
-            data.update(section_count=section_count, construction='experimental_homogeneous_smoothstep_sections', profiles=profiles)
+            data.update(section_count=section_count, construction='tangent_preserving_sections_v1' if smooth_sections else 'experimental_homogeneous_smoothstep_sections', profiles=profiles)
             inputs_path.write_text(json.dumps(data, indent=2))
         if diagnostic_cubic_profiles:
             inputs_path = out/'inputs.json'

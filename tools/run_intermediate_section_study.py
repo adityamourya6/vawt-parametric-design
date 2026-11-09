@@ -16,6 +16,7 @@ def main():
  parser.add_argument('--prefix', default='sectionsb1109')
  parser.add_argument('--section-count', type=int, default=9)
  parser.add_argument('--cases', nargs='+', default=['base']+[f'c{i:02}' for i in range(1,11)])
+ parser.add_argument('--smooth', action='store_true')
  args=parser.parse_args()
  if not args.batch.isalnum() or not args.prefix.isalnum():parser.error('Use alphanumeric identifiers')
  if args.section_count<5 or args.section_count%2!=1:parser.error('Use an odd section count >=5')
@@ -33,7 +34,7 @@ def main():
    before=documents(app)
    row={'case':case,'run':run,'section_count':args.section_count,'input_sha256':artifact_sha256(design),'native_solid_created':False}
    try:
-    build_profiles(app,run,True,design,force_rational=True,force_spline_guide=True,section_count=args.section_count)
+    build_profiles(app,run,True,design,force_rational=True,force_spline_guide=True,section_count=args.section_count,smooth_sections=args.smooth)
     row['native_solid_created']=True
    except Exception as exc:
     row['error']=str(exc)

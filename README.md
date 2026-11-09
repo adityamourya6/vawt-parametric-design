@@ -1,5 +1,7 @@
 # Vertical Axis Windmill CAD Generator
 
+[C03 and default-input recovery: verified direct G1 surfaces](output/direct_surface_studies/directg1repeat1109/VERIFICATION.md). The same equation-driven pipeline now passes native validity, unchanged finished-body checks, smooth native joins and independent exported-surface checks for both cases, including a fresh repeat. Native solids are imported from generated STEP; parameter changes regenerate through Python. The historical default was also freshly reproduced within approximately 1e-9 mm and remains preserved.
+
 [Illustrated parametric modeling report and regenerated eleven-case check](output/parametric_model_report/20261109/REPORT.md): explains which equations control each shape and documents the experimental nine-section method. All eleven native blades build, but none passes the new finished-body fidelity gate. These experimental surfaces are not promoted baseline replacements.
 
 [Failure diagnosis and validation scope](output/helical_failure_audit/20261105/FAILURE_ANALYSIS.md): C03–C06 are native loft construction failures within approved inputs; C07 exceeds the fixed envelope. Controlled trials and finished-body fidelity limitations are documented; diagnostic alternatives are not accepted replacements.
