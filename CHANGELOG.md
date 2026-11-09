@@ -249,3 +249,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Analytic checks identify a further mathematical defect: unconstrained homogeneous coefficient blending does not preserve side-join G1 tangency (sampled mismatches 7.174–9.750 degrees). This experiment requires a tangency-preserving section law before acceptance, independently of native solver fidelity.
 - Created an illustrated Markdown report mapping all six parameters and dependent equations to intended geometry, with source profiles, twist, blade repetition, intended skin and measured results. The default-input experimental blade changes native volume by about +9.14%; it is explicitly distinguished from verified baseline reproduction.
 - Regression/evidence replay tests pass; original native reference hash remains unchanged. No CFD, physical, structural or full-domain verification claimed.
+
+## 2026-11-09 - Visual before-and-after workflow explanation
+
+- Added a self-contained HTML walkthrough comparing the historical three-profile pipeline with the experimental nine-section workflow. Embedded equation-derived section sketches, highlighted changes and clickable explanations distinguish native construction from acceptance.
+- Shows the unchanged inputs, new correspondence/interpolation steps, finished-body and analytic smoothness gates, historical versus experimental outcomes, dense C03 control and next tangency requirement.
+- Checked desktop and 390-pixel mobile layout in Chrome; the mobile document has no horizontal overflow. Verified all ten step interactions, including a browser click that updates the selected explanation. No CAD or parameter changes.
