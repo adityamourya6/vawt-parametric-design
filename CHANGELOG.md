@@ -234,3 +234,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Added L-BFGS-B and qLogNEHVI expansions beneath the slide 11 flowchart.
 - Exported 14 slides and rendered all pages; delivery checked. Git checkpoint pending: session has read-only access to .git.
 
+
+## 2026-11-09 - Experimental dependent intermediate-section definition
+
+- Added exact homogeneous degree elevation and knot compatibility, followed by smoothstep interpolation of rational profile coefficients. Nine dependent sections retain the original three cross-sections within 1e-9 mm in automated checks.
+- Added an opt-in native builder path while retaining the legacy default path. Experimental outputs are blocked from the historical candidate gate and require separate finished-body evaluation.
+- Fifty-three automated tests pass. This defines an experimental inter-section shape; it does not establish native loft success, equivalence to the historical loft surface or production acceptance.

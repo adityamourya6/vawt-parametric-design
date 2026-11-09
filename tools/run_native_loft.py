@@ -25,7 +25,7 @@ def get0(obj, name):
     return value() if callable(value) and not hasattr(value, '_oleobj_') else value
 
 
-def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False, diagnostic_cubic_profiles=False):
+def build_profiles(app, run, build_loft=False, design_path=None, force_rational=False, force_equation_guide=False, force_spline_guide=False, diagnostic_cubic_profiles=False, section_count=3):
     """Create exact native arcs/B-splines in a fresh part; never edit the source."""
     design = load_design(design_path)
     controls = derived(design)
@@ -51,7 +51,13 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
             doc.ClearSelection2(True)
             if not doc.Extension.SelectByID2(name, kind, 0., 0., 0., False, 0, null, 0):
                 raise RuntimeError(f'Selection failed: {name}')
-        for height, name in [(settings['height_mm']/2000., 'MidDatum'), (settings['height_mm']/1000., 'TopDatum')]:
+        fractions = np.linspace(0., 1., section_count)
+        planes = {float(s): ('MidDatum' if s==.5 else 'TopDatum' if s==1. else f'SectionDatum{j:02}') for j,s in enumerate(fractions) if s>0}
+        planes[0.] = 'Top Plane'
+        for s, name in planes.items():
+            if s==0:
+                continue
+            height=settings['height_mm']*s/1000.
             select('Top Plane')
             feature = doc.FeatureManager.InsertRefPlane(8, height, 0, 0., 0, 0.)
             if feature is None:
@@ -68,6 +74,13 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
         thickness_checks = deformation_checks(originals, profiles, controls['chord_scale'], multiplier)
         (out / 'inputs.json').write_text(json.dumps({'design': design, 'derived': controls, 'settings': settings, 'profiles': profiles, 'force_rational_arcs': force_rational, 'force_equation_guide': force_equation_guide, 'force_spline_guide': force_spline_guide}, indent=2))
         (out / 'thickness_checks.json').write_text(json.dumps(thickness_checks, indent=2))
+        if section_count != 3:
+            from helical_sections import intermediate_profiles
+            profiles = intermediate_profiles(profiles, section_count)
+            inputs_path = out/'inputs.json'
+            data = json.loads(inputs_path.read_text())
+            data.update(section_count=section_count, construction='experimental_homogeneous_smoothstep_sections', profiles=profiles)
+            inputs_path.write_text(json.dumps(data, indent=2))
         if diagnostic_cubic_profiles:
             inputs_path = out/'inputs.json'
             diagnostic_inputs = json.loads(inputs_path.read_text())
@@ -78,7 +91,7 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
         for profile in reversed(profiles):
             name, s = profile['name'], profile['height_fraction']
             stage = f'{name}|select_plane'
-            select({0.: 'Top Plane', .5: 'MidDatum', 1.: 'TopDatum'}[s])
+            select(planes[s])
             manager.InsertSketch(True)
             sketch = manager.ActiveSketch
             transform = np.array(get0(sketch.ModelToSketchTransform, 'ArrayData'))
@@ -195,6 +208,8 @@ def build_profiles(app, run, build_loft=False, design_path=None, force_rational=
             connector_errors = []
             for chain in summary['native_loft_connectors']:
                 actual = np.array([get0(win32.Dispatch(point), 'ArrayData') for point in picks[chain['chain_index']]]) * 1000.
+                if section_count != 3:
+                    actual = actual[[0, section_count//2, section_count-1]]
                 expected = np.array(connector_targets(chain, settings, controls['chord_scale'], multiplier))
                 error = float(np.linalg.norm(actual - expected, axis=1).max())
                 connector_errors.append(error)

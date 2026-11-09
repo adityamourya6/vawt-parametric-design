@@ -107,6 +107,8 @@ def main():
     inputs = json.loads((out/'inputs.json').read_text())
     if inputs.get('diagnostic_cubic_profiles'):
         raise ValueError('Diagnostic profile approximations cannot enter production candidate acceptance')
+    if inputs.get('section_count', 3) != 3:
+        raise ValueError('Experimental intermediate sections require their own finished-body validation gate')
     native = json.loads((out/'validation.json').read_text())
     envelope = json.loads((out/args.envelope_name).read_text())
     thickness_path = out/'thickness_checks.json'
