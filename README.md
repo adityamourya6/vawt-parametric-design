@@ -1,5 +1,7 @@
 # Vertical Axis Windmill CAD Generator
 
+[All eleven frozen designs evaluated with the direct G1 pipeline](output/direct_surface_studies/directg1rest1109/VERIFICATION.md): the remaining nine models have been regenerated and verified. All eleven build and pass surface/smoothness checks; ten pass every recorded blade gate. C07 remains a correct fixed-envelope rejection. The report links every native model and retains the rejected candidate.
+
 [C03 and default-input recovery: verified direct G1 surfaces](output/direct_surface_studies/directg1repeat1109/VERIFICATION.md). The same equation-driven pipeline now passes native validity, unchanged finished-body checks, smooth native joins and independent exported-surface checks for both cases, including a fresh repeat. Native solids are imported from generated STEP; parameter changes regenerate through Python. The historical default was also freshly reproduced within approximately 1e-9 mm and remains preserved.
 
 [Illustrated parametric modeling report and regenerated eleven-case check](output/parametric_model_report/20261109/REPORT.md): explains which equations control each shape and documents the experimental nine-section method. All eleven native blades build, but none passes the new finished-body fidelity gate. These experimental surfaces are not promoted baseline replacements.

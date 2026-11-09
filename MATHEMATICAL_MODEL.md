@@ -1,5 +1,7 @@
 # Mathematical model and CAD generation workflow
 
+The [complete eleven-design direct-surface evaluation](output/direct_surface_studies/directg1rest1109/VERIFICATION.md) extends the corrected construction to all frozen study inputs: all eleven pass construction and recorded shape/smoothness checks; ten also pass the fixed envelope. C07 is retained as outside the radius constraint. This remains a finite single-blade study.
+
 The latest [tangency-preserving direct-surface verification](output/direct_surface_studies/directg1repeat1109/VERIFICATION.md) resolves the tested C03/default pair's section-smoothness and finished-surface problems without loosening checks. It adds an explicit join-handle projection and direct surface construction. It is a separate Python-regenerated/imported-solid backend; the historical guided-loft geometry below remains available and reproducible.
 
 The [November 9 illustrated experimental report](output/parametric_model_report/20261109/REPORT.md) adds explicit intermediate-section equations, matched curve directions and finished-body position/normal checks. Its nine-section surfaces differ from the historical three-profile loft described below; all eleven native attempts build but fail the new fidelity gate. The historical verified baseline remains unchanged.
