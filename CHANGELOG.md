@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-10 - Shared metrics and guarded DMS development path
+
+- Implemented signed mean power/Cp/Cq, periodic averaging and a versioned corrected actuator closure, with independent force/sign and manufactured-root checks.
+- Imported an independent NACA0021 development fixture with provider DOI, source/archive hashes and full license notice; it is never substituted for recovered CAD profiles.
+- Added paired upstream/downstream straight-blade DMS development runs. A coarse case converges but finer grids fail the admissible-root gate, so no production performance, matched benchmark or aerodynamic acceptance is claimed.
+- Preserved preflight evidence separately from checked results and documented the azimuth mapping correction. All 88 tests pass; accepted CAD and original polar data remain unchanged.
+
+
 ## 2026-11-09 - Polar coverage and signed-motion diagnosis
 
 - Derived provisional zero-induction Re/angle coverage for all ten accepted geometries, and archived an opposite-motion diagnostic without changing CAD or production sign conventions.

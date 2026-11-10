@@ -1,0 +1,199 @@
+{
+  "status": "incomplete",
+  "model": "straight_dms_development_v1",
+  "metrics": null,
+  "cells": [
+    {
+      "theta_rad": 0.05235987755982988,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.024139585972449674,
+      "residual": -1.1934897514720433e-15,
+      "roots": [
+        0.024139585972449674
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 3.025167283485406,
+      "wake_speed_m_s": 2.953862271238079,
+      "alpha_deg": 2.851188266542657,
+      "reynolds": 448309.41867352964,
+      "blade_torque_Nm": 5.660954492195673e-06,
+      "blade_force_x_N": 0.0004738320845799196
+    },
+    {
+      "theta_rad": 0.05235987755982988,
+      "side": "downstream",
+      "inlet_m_s": 2.953862271238079,
+      "status": "converged",
+      "induction": 0.02480919106233774,
+      "residual": -1.124100812432971e-15,
+      "roots": [
+        0.02480919106233774
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.880579337779103,
+      "wake_speed_m_s": 2.8108445580908934,
+      "alpha_deg": -2.597326341299803,
+      "reynolds": 468572.91616610443,
+      "blade_torque_Nm": 4.030288906032161e-06,
+      "blade_force_x_N": 0.00044175630438061947
+    },
+    {
+      "theta_rad": 0.15707963267948966,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.09330316172469762,
+      "residual": -2.7755575615628914e-16,
+      "roots": [
+        0.09330316172469762
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.8107601986534374,
+      "wake_speed_m_s": 2.5708882010543466,
+      "alpha_deg": 7.318029461293039,
+      "reynolds": 486203.93344050145,
+      "blade_torque_Nm": 9.025014692681975e-05,
+      "blade_force_x_N": 0.005008746099164954
+    },
+    {
+      "theta_rad": 0.15707963267948966,
+      "side": "downstream",
+      "inlet_m_s": 2.5708882010543466,
+      "status": "converged",
+      "induction": 0.11201256244123392,
+      "residual": -9.658940314238862e-15,
+      "roots": [
+        0.11201256244123392
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.282916425904315,
+      "wake_speed_m_s": 2.052959204788623,
+      "alpha_deg": -5.172435793955956,
+      "reynolds": 557946.2315370113,
+      "blade_torque_Nm": 5.6201726559413e-05,
+      "blade_force_x_N": 0.004039883631720516
+    },
+    {
+      "theta_rad": 0.2617993877991494,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.15458035204088455,
+      "residual": -7.771561172376096e-16,
+      "roots": [
+        0.15458035204088455
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.620800908673258,
+      "wake_speed_m_s": 2.2699164281122752,
+      "alpha_deg": 10.475789918937153,
+      "reynolds": 525461.4074863045,
+      "blade_torque_Nm": 0.00022178996008430146,
+      "blade_force_x_N": 0.012726640221214823
+    },
+    {
+      "theta_rad": 0.2617993877991494,
+      "side": "downstream",
+      "inlet_m_s": 2.2699164281122752,
+      "status": "converged",
+      "induction": 0.22092255676602057,
+      "residual": 1.092459456231154e-13,
+      "roots": [
+        0.22092255676602057
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.7684406871685185,
+      "wake_speed_m_s": 1.4484462404009995,
+      "alpha_deg": -5.8182297487310395,
+      "reynolds": 635941.9268424257,
+      "blade_torque_Nm": 9.711657409802808e-05,
+      "blade_force_x_N": 0.009007126294272891
+    },
+    {
+      "theta_rad": 0.3665191429188092,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "ambiguous_roots",
+      "induction": null,
+      "roots": [
+        0.02242500544969771,
+        0.05212980435359395,
+        0.1723522734363825
+      ],
+      "evaluations": 62,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "reason": "Exactly one bracketed residual-qualified root required"
+    }
+  ],
+  "reason": "Failed induction/polar cell; no partial performance released",
+  "actual_design_eligible": false,
+  "aerodynamic_validated": false,
+  "inputs": {
+    "rotor": {
+      "radius_m": 0.0483,
+      "height_m": 0.16258,
+      "chord_m": 0.02163,
+      "blade_count": 3
+    },
+    "wind_m_s": 3.1,
+    "tsr": 2.0,
+    "rho_kg_m3": 1.225,
+    "mu_Pa_s": 1.8812230769230774e-07,
+    "reynolds_diameter": 1950000.0,
+    "polar_manifest": {
+      "dataset_doi": "10.7799/3014033",
+      "landing_url": "https://data.nlr.gov/submissions/311",
+      "archive_url": "https://data.nlr.gov/system/files/311/1768508676-NACA0021_0.zip",
+      "archive_sha256": "ba73dce1088772e014c81539905847a5d2783c92028b830125af80721c6c94ec",
+      "retrieved_date": "2026-11-10",
+      "file_sha256_lf": {
+        "cl_exp_data_Re_270k.txt": "b0328e21a30ca4903c59f6248647e924eff74d6fedc35366f8012aab26d52ebc",
+        "cd_exp_data_Re_270k.txt": "f2facefad51492b3255cc9573dcbf1eee916b68a76ed901ce3e8e8fc88b3cb8b",
+        "cl_exp_data_2000k.txt": "6826ce4d88d6b6ec4cf4be51ce96a0a0693299e7e1ca261c227147c520e207fb",
+        "cd_exp_data_2000k.txt": "a9d74fb9952095a189c0a10f8ac3d797248ee3f01f507b65d065dc8add4e1d7b"
+      },
+      "license_url": "https://data.nlr.gov/node/311/license",
+      "credit": "Bidadi, Vijayakumar, Sharma, Sprague (2026); DOE/NREL/ALLIANCE; NLR Data Catalog",
+      "scope": "Independent NACA0021 development fixture only. Not our recovered profiles. Provider labels 270k and 2000k; 2000k files are identical to the archive Sheldahl files. Do not describe all values as direct measurements. Moment data not supplied."
+    },
+    "geometry_source": "https://doi.org/10.5194/wes-4-653-2019",
+    "scope": "Source straight-rotor dimensions, independent provider polars, prescribed Re. Not an exact reproduction of the published rotor comparisons."
+  },
+  "source_code_sha256_lf": {
+    "aero/dms.py": "922418e2c9aa539b45ffcf6acc1f64b2118cc53ab8af70fa1f7edb537c7f64dc",
+    "aero/metrics.py": "6e0132e70eed20714e0673cb2a999a04326046a70484f5a9389c5f26c09fff2f",
+    "aero/momentum.py": "cd80f0d8465e991d3214eed5bf5302b19b239d8611fdbf76e2fa3c6199679c1e",
+    "aero/blade_element.py": "38d02503f9648fd7ce304412292e030dd3590da61f78f1e70322b0476b54b89a",
+    "aero/benchmark_polars.py": "9836d5a3a7edb84f342458a1531ff224611c3635f4bb4c77a3e792f664911083",
+    "aero/run_dms_development.py": "22f1841509f419c8257187a5ccba28ca4d42695bc5ead44e6c8df7c2afede31d"
+  }
+}
