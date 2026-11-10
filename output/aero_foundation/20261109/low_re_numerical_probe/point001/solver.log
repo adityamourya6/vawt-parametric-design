@@ -1,0 +1,3234 @@
+
+ ===================================================
+  XFOIL Version 6.99
+  Copyright (C) 2000   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ File  xfoil.def  not found
+
+   QUIT    Exit program
+
+  .OPER    Direct operating point(s)
+  .MDES    Complex mapping design routine
+  .QDES    Surface speed design routine
+  .GDES    Geometry design routine
+
+   SAVE f  Write airfoil to labeled coordinate file
+   PSAV f  Write airfoil to plain coordinate file
+   ISAV f  Write airfoil to ISES coordinate file
+   MSAV f  Write airfoil to MSES coordinate file
+   REVE    Reverse written-airfoil node ordering
+
+   LOAD f  Read buffer airfoil from coordinate file
+   NACA i  Set NACA 4,5-digit airfoil and buffer airfoil
+   INTE    Set buffer airfoil by interpolating two airfoils
+   NORM    Buffer airfoil normalization toggle
+   XYCM rr Change CM reference location, currently  0.25000 0.00000
+
+   BEND    Display structural properties of current airfoil
+
+   PCOP    Set current-airfoil panel nodes directly from buffer airfoil points
+   PANE    Set current-airfoil panel nodes ( 160 ) based on curvature
+  .PPAR    Show/change paneling
+
+  .PLOP    Plotting options
+
+   WDEF f  Write  current-settings file
+   RDEF f  Reread current-settings file
+   NAME s  Specify new airfoil name
+   NINC    Increment name version number
+
+   Z       Zoom    | (available in all menus)
+   U       Unzoom  | 
+
+ XFOIL   c>   ...............................................
+
+  G raphics-enable flag:        T
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>   ...............................................
+
+  G raphics-enable flag:        F
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>  
+ XFOIL   c>  
+ Labeled airfoil file.  Name:  foil_cd0515860caefddb                           
+
+ Number of input coordinate points: 201
+ Counterclockwise ordering
+ Max thickness =     0.173337  at x =   0.134
+ Max camber    =     0.080730  at x =   0.577
+
+  LE  x,y  =  -0.00000  -0.00000  |   Chord =   1.00000
+  TE  x,y  =   1.00000   0.00000  |
+
+ Current airfoil nodes set from buffer airfoil nodes ( 201 )
+
+ XFOIL   c>  
+    Present paneling parameters...
+  N  i   Number of panel nodes       160
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.150
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+
+Change what ? (<cr> if nothing else)   c>  
+Change what ? (<cr> if nothing else)   c>  
+ Sharp trailing edge
+
+ Maximum panel corner angle =  4.553   at  i,x,y  =  99   0.0113   0.0283
+
+    Present paneling parameters...
+  N  i   Number of panel nodes       240
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.150
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+
+Change what ? (<cr> if nothing else)   c>  
+ XFOIL   c>  
+ Sharp trailing edge
+
+ Paneling parameters used...
+   Number of panel nodes       240
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.150
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+ XFOIL   c>  
+.OPERi   c>  
+ M  =    0.0000
+ Re =    100000
+
+.OPERv   c>  
+.OPERv   c>  
+ Xtr/c     =  1.0000    top    side
+ Xtr/c     =  1.0000    bottom side
+ Ncrit     =    9.00   ( 0.070 % turb. level )
+ Vacc      =  0.0100
+
+ Klag  =  5.6000     Uxwt  =    1.00
+ A     =  6.7000     B     =  0.7500       KCt = 0.01485
+ CtiniK=  1.8000     CtiniX=  3.3000
+
+..VPAR   c>  
+..VPAR   c>  
+..VPAR   c>  
+..VPAR   c>  
+.OPERv   c>  
+.OPERv   c>  
+ Polar  1 newly created for accumulation
+ Airfoil archived with polar: foil_cd0515860caefddb                           
+
+Enter  polar save filename  OR  <return> for no file   s>  
+ New polar save file available
+
+Enter  polar dump filename  OR  <return> for no file   s>  
+ Polar dump file will NOT be written
+
+ Polar accumulation enabled
+
+.OPERva   c>   Calculating unit vorticity distributions ...
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Initializing BL ...
+    side            1  ...
+ MRCHUE: Inverse mode at  21     Hk =   3.800
+ MRCHUE: Inverse mode at  22     Hk =   4.062
+ MRCHUE: Inverse mode at  23     Hk =   4.308
+ MRCHUE: Inverse mode at  90     Hk =   3.821
+ MRCHUE: Inverse mode at  91     Hk =   4.095
+ MRCHUE: Inverse mode at  92     Hk =   4.363
+ MRCHUE: Inverse mode at  93     Hk =   4.627
+ MRCHUE: Inverse mode at  94     Hk =   4.886
+ MRCHUE: Inverse mode at  95     Hk =   5.141
+ MRCHUE: Inverse mode at  96     Hk =   5.392
+ MRCHUE: Inverse mode at  97     Hk =   5.640
+ MRCHUE: Inverse mode at  98     Hk =   5.884
+ MRCHUE: Inverse mode at  99     Hk =   6.125
+ MRCHUE: Inverse mode at 100     Hk =   6.363
+ MRCHUE: Inverse mode at 101     Hk =   6.599
+ MRCHUE: Inverse mode at 102     Hk =   6.831
+ MRCHUE: Inverse mode at 103     Hk =   7.060
+ MRCHUE: Inverse mode at 104     Hk =   7.285
+ MRCHUE: Inverse mode at 105     Hk =   7.507
+ MRCHUE: Inverse mode at 106     Hk =   7.726
+ MRCHUE: Inverse mode at 107     Hk =   7.940
+ MRCHUE: Inverse mode at 108     Hk =   8.149
+ MRCHUE: Inverse mode at 109     Hk =   8.354
+ MRCHUE: Inverse mode at 110     Hk =   8.552
+ MRCHUE: Inverse mode at 111     Hk =   8.745
+ MRCHUE: Inverse mode at 112     Hk =   8.931
+ MRCHUE: Inverse mode at 113     Hk =   9.109
+ MRCHUE: Inverse mode at 114     Hk =   9.279
+ MRCHUE: Inverse mode at 115     Hk =   9.388
+    side            2  ...
+ MRCHUE: Inverse mode at  51     Hk =   3.800
+ MRCHUE: Inverse mode at  52     Hk =   4.117
+ MRCHUE: Inverse mode at  53     Hk =   4.423
+ MRCHUE: Inverse mode at  54     Hk =   4.723
+ MRCHUE: Convergence failed at  55  side 2    Res =  0.6853E+01
+ MRCHUE: Inverse mode at  56     Hk =   5.030
+ MRCHUE: Convergence failed at  57  side 2    Res =  0.6562E+01
+ MRCHUE: Convergence failed at  58  side 2    Res =  0.4105E+01
+ MRCHUE: Inverse mode at  59     Hk =   5.364
+ MRCHUE: Convergence failed at  59  side 2    Res =  0.1145E-01
+ MRCHUE: Convergence failed at  60  side 2    Res =  0.4137E+01
+ MRCHUE: Inverse mode at  61     Hk =   5.718
+ MRCHUE: Inverse mode at  62     Hk =   6.075
+ MRCHUE: Convergence failed at  63  side 2    Res =  0.2768E+01
+ MRCHUE: Inverse mode at  64     Hk =   6.459
+ MRCHUE: Inverse mode at  65     Hk =   6.849
+ MRCHUE: Inverse mode at  66     Hk =   7.248
+ MRCHUE: Inverse mode at  67     Hk =   7.656
+ MRCHUE: Inverse mode at  68     Hk =   8.076
+ MRCHUE: Inverse mode at  69     Hk =   8.507
+ MRCHUE: Inverse mode at  70     Hk =   8.949
+ MRCHUE: Inverse mode at  71     Hk =   7.253
+ MRCHUE: Inverse mode at  72     Hk =   5.623
+ MRCHUE: Inverse mode at  73     Hk =   4.426
+ MRCHUE: Inverse mode at  74     Hk =   3.477
+ MRCHUE: Inverse mode at  75     Hk =   2.679
+ MRCHUE: Inverse mode at  76     Hk =   2.500
+ MRCHUE: Inverse mode at  77     Hk =   2.500
+ MRCHUE: Inverse mode at  78     Hk =   2.500
+ MRCHUE: Inverse mode at  79     Hk =   2.500
+ MRCHUE: Inverse mode at  80     Hk =   2.500
+ MRCHUE: Inverse mode at  81     Hk =   2.500
+ MRCHUE: Inverse mode at  82     Hk =   2.500
+ MRCHUE: Inverse mode at  83     Hk =   2.500
+ MRCHUE: Inverse mode at  84     Hk =   2.500
+ MRCHUE: Inverse mode at  85     Hk =   2.500
+ MRCHUE: Inverse mode at  86     Hk =   2.500
+ MRCHUE: Inverse mode at  87     Hk =   2.500
+ MRCHUE: Inverse mode at  88     Hk =   2.500
+ MRCHUE: Inverse mode at  89     Hk =   2.500
+ MRCHUE: Inverse mode at  90     Hk =   2.500
+ MRCHUE: Inverse mode at  91     Hk =   2.500
+ MRCHUE: Inverse mode at  92     Hk =   2.500
+ MRCHUE: Inverse mode at  93     Hk =   2.500
+ MRCHUE: Inverse mode at  94     Hk =   2.500
+ MRCHUE: Inverse mode at  95     Hk =   2.500
+ MRCHUE: Inverse mode at  96     Hk =   2.500
+ MRCHUE: Inverse mode at  97     Hk =   2.500
+ MRCHUE: Inverse mode at  98     Hk =   2.500
+ MRCHUE: Inverse mode at  99     Hk =   2.500
+ MRCHUE: Inverse mode at 100     Hk =   2.500
+ MRCHUE: Inverse mode at 101     Hk =   2.500
+ MRCHUE: Inverse mode at 102     Hk =   2.500
+ MRCHUE: Inverse mode at 127     Hk =   2.500
+
+ MRCHDU: Convergence failed at  57  side 2    Res =  0.4200E+01
+ MRCHDU: Convergence failed at  58  side 2    Res =  0.7624E+01
+ MRCHDU: Convergence failed at  59  side 2    Res =  0.5948E+01
+ MRCHDU: Convergence failed at  60  side 2    Res =  0.1687E+02
+ MRCHDU: Convergence failed at  61  side 2    Res =  0.3902E+02
+ MRCHDU: Convergence failed at  62  side 2    Res =  0.9407E+02
+ MRCHDU: Convergence failed at  63  side 2    Res =  0.1969E+02
+ MRCHDU: Convergence failed at  64  side 2    Res =  0.1275E+02
+ MRCHDU: Convergence failed at  65  side 2    Res =  0.1237E+02
+ MRCHDU: Convergence failed at  66  side 2    Res =  0.1616E+02
+ MRCHDU: Convergence failed at  67  side 2    Res =  0.2348E+02
+ MRCHDU: Convergence failed at  68  side 2    Res =  0.4481E+02
+ MRCHDU: Convergence failed at  69  side 2    Res =  0.3719E+03
+ MRCHDU: Convergence failed at  70  side 2    Res =  0.5800E+02
+ MRCHDU: Convergence failed at  71  side 2    Res =  0.3989E+02
+ MRCHDU: Convergence failed at  72  side 2    Res =  0.2002E+02
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.1607E+02
+ MRCHDU: Convergence failed at  74  side 2    Res =  0.1977E+02
+ MRCHDU: Convergence failed at  75  side 2    Res =  0.1509E+03
+ MRCHDU: Convergence failed at  76  side 2    Res =  0.6415E+02
+ MRCHDU: Convergence failed at  77  side 2    Res =  0.3725E+02
+ MRCHDU: Convergence failed at  78  side 2    Res =  0.3603E+02
+ MRCHDU: Convergence failed at  79  side 2    Res =  0.2812E+02
+ MRCHDU: Convergence failed at  80  side 2    Res =  0.2586E+02
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.4280E+03
+ MRCHDU: Convergence failed at  82  side 2    Res =  0.1097E+04
+ MRCHDU: Convergence failed at  83  side 2    Res =  0.3297E+02
+ MRCHDU: Convergence failed at  84  side 2    Res =  0.3587E+02
+ MRCHDU: Convergence failed at  85  side 2    Res =  0.4528E+02
+ MRCHDU: Convergence failed at  86  side 2    Res =  0.4977E+02
+ MRCHDU: Convergence failed at  87  side 2    Res =  0.3888E+02
+ MRCHDU: Convergence failed at  88  side 2    Res =  0.3366E+02
+ MRCHDU: Convergence failed at  89  side 2    Res =  0.2930E+02
+ MRCHDU: Convergence failed at  90  side 2    Res =  0.2644E+02
+ MRCHDU: Convergence failed at  91  side 2    Res =  0.2456E+02
+ MRCHDU: Convergence failed at  92  side 2    Res =  0.2289E+02
+ MRCHDU: Convergence failed at  93  side 2    Res =  0.2175E+02
+ MRCHDU: Convergence failed at  94  side 2    Res =  0.2058E+02
+ MRCHDU: Convergence failed at  95  side 2    Res =  0.1968E+02
+ MRCHDU: Convergence failed at  96  side 2    Res =  0.1890E+02
+ MRCHDU: Convergence failed at  97  side 2    Res =  0.1832E+02
+ MRCHDU: Convergence failed at  98  side 2    Res =  0.1773E+02
+ MRCHDU: Convergence failed at  99  side 2    Res =  0.1722E+02
+ MRCHDU: Convergence failed at 100  side 2    Res =  0.1681E+02
+ MRCHDU: Convergence failed at 101  side 2    Res =  0.1640E+02
+ MRCHDU: Convergence failed at 102  side 2    Res =  0.1604E+02
+ MRCHDU: Convergence failed at 103  side 2    Res =  0.1589E+02
+ MRCHDU: Convergence failed at 104  side 2    Res =  0.1576E+02
+ MRCHDU: Convergence failed at 105  side 2    Res =  0.1566E+02
+ MRCHDU: Convergence failed at 106  side 2    Res =  0.1559E+02
+ MRCHDU: Convergence failed at 107  side 2    Res =  0.1541E+02
+ MRCHDU: Convergence failed at 108  side 2    Res =  0.1535E+02
+ MRCHDU: Convergence failed at 109  side 2    Res =  0.1530E+02
+ MRCHDU: Convergence failed at 110  side 2    Res =  0.1525E+02
+ MRCHDU: Convergence failed at 111  side 2    Res =  0.1522E+02
+ MRCHDU: Convergence failed at 112  side 2    Res =  0.1520E+02
+ MRCHDU: Convergence failed at 113  side 2    Res =  0.1518E+02
+ MRCHDU: Convergence failed at 114  side 2    Res =  0.1519E+02
+ MRCHDU: Convergence failed at 115  side 2    Res =  0.1518E+02
+ MRCHDU: Convergence failed at 116  side 2    Res =  0.1519E+02
+ MRCHDU: Convergence failed at 117  side 2    Res =  0.1520E+02
+ MRCHDU: Convergence failed at 118  side 2    Res =  0.1519E+02
+ MRCHDU: Convergence failed at 119  side 2    Res =  0.1520E+02
+ MRCHDU: Convergence failed at 120  side 2    Res =  0.1517E+02
+ MRCHDU: Convergence failed at 121  side 2    Res =  0.1513E+02
+ MRCHDU: Convergence failed at 122  side 2    Res =  0.1505E+02
+ MRCHDU: Convergence failed at 123  side 2    Res =  0.1491E+02
+ MRCHDU: Convergence failed at 124  side 2    Res =  0.1467E+02
+ MRCHDU: Convergence failed at 125  side 2    Res =  0.1425E+02
+ MRCHDU: Convergence failed at 126  side 2    Res =  0.1336E+02
+ MRCHDU: Convergence failed at 127  side 2    Res =  0.1356E+02
+ MRCHDU: Convergence failed at 129  side 2    Res =  0.7379E+00
+ MRCHDU: Convergence failed at 130  side 2    Res =  0.1026E+01
+ MRCHDU: Convergence failed at 131  side 2    Res =  0.1152E+01
+ MRCHDU: Convergence failed at 132  side 2    Res =  0.1207E+01
+ MRCHDU: Convergence failed at 133  side 2    Res =  0.1219E+01
+ MRCHDU: Convergence failed at 134  side 2    Res =  0.1200E+01
+ MRCHDU: Convergence failed at 135  side 2    Res =  0.1158E+01
+ MRCHDU: Convergence failed at 136  side 2    Res =  0.1096E+01
+ MRCHDU: Convergence failed at 137  side 2    Res =  0.1017E+01
+ MRCHDU: Convergence failed at 138  side 2    Res =  0.9228E+00
+ MRCHDU: Convergence failed at 139  side 2    Res =  0.8158E+00
+ MRCHDU: Convergence failed at 140  side 2    Res =  0.6963E+00
+ MRCHDU: Convergence failed at 141  side 2    Res =  0.5659E+00
+ MRCHDU: Convergence failed at 142  side 2    Res =  0.4342E+00
+ MRCHDU: Convergence failed at 143  side 2    Res =  0.3059E+00
+ MRCHDU: Convergence failed at 144  side 2    Res =  0.1869E+00
+ MRCHDU: Convergence failed at 145  side 2    Res =  0.8522E-01
+ Side 1 forced transition at x/c =  1.0000  115
+ Side 2  free  transition at x/c =  0.2042   71
+ idif Ue xi dudx           2  0.14309001      5.35619259E-03   26.714874    
+ Uenew xinew           3  8.71004835E-02  3.26037407E-03
+
+   1   rms: 0.2503E+01   max: 0.6170E+01   D at  145  2   RLX: 0.132
+       a = -4.000      CL = -1.8660
+      Cm =  0.4174     CD =  0.00204   =>   CDf =  0.00954    CDp = -0.00750
+
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.5271E+01
+ MRCHDU: Convergence failed at  74  side 2    Res =  0.6569E+01
+ Side 1  free  transition at x/c =  0.9670  110
+ Side 2  free  transition at x/c =  0.1793   71
+ idif Ue xi dudx           1  7.22660348E-02  2.68745422E-03   26.890146    
+ Uenew xinew           2  1.67394094E-02  6.22510910E-04
+
+   2   rms: 0.1251E+01   max: 0.8344E+01   T at   71  2   RLX: 0.180
+       a = -4.000      CL = -1.3835
+      Cm =  0.2519     CD =  0.01000   =>   CDf =  0.02413    CDp = -0.01413
+
+ MRCHDU: Convergence failed at  72  side 2    Res =  0.1818E+02
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.2180E+02
+ MRCHDU: Convergence failed at  74  side 2    Res =  0.3469E+02
+ MRCHDU: Convergence failed at  75  side 2    Res =  0.1385E+03
+ MRCHDU: Convergence failed at  76  side 2    Res =  0.1258E+02
+ MRCHDU: Convergence failed at  77  side 2    Res =  0.1559E+02
+ MRCHDU: Convergence failed at  78  side 2    Res =  0.1978E+02
+ MRCHDU: Convergence failed at  79  side 2    Res =  0.3375E+02
+ MRCHDU: Convergence failed at  80  side 2    Res =  0.2155E+03
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.6933E+02
+ MRCHDU: Convergence failed at  82  side 2    Res =  0.4134E+02
+ MRCHDU: Convergence failed at  83  side 2    Res =  0.3647E+02
+ MRCHDU: Convergence failed at  84  side 2    Res =  0.3757E+02
+ MRCHDU: Convergence failed at  85  side 2    Res =  0.4411E+02
+ MRCHDU: Convergence failed at  86  side 2    Res =  0.4919E+02
+ MRCHDU: Convergence failed at  87  side 2    Res =  0.5877E+02
+ MRCHDU: Convergence failed at  88  side 2    Res =  0.7277E+02
+ MRCHDU: Convergence failed at  89  side 2    Res =  0.9586E+02
+ MRCHDU: Convergence failed at  90  side 2    Res =  0.1398E+03
+ MRCHDU: Convergence failed at  91  side 2    Res =  0.2133E+03
+ MRCHDU: Convergence failed at  92  side 2    Res =  0.5906E+03
+ MRCHDU: Convergence failed at  93  side 2    Res =  0.2957E+03
+ MRCHDU: Convergence failed at  94  side 2    Res =  0.1537E+04
+ MRCHDU: Convergence failed at  95  side 2    Res =  0.4913E+03
+ MRCHDU: Convergence failed at  96  side 2    Res =  0.2182E+03
+ MRCHDU: Convergence failed at  97  side 2    Res =  0.1427E+03
+ MRCHDU: Convergence failed at  98  side 2    Res =  0.1283E+03
+ MRCHDU: Convergence failed at  99  side 2    Res =  0.1009E+03
+ MRCHDU: Convergence failed at 100  side 2    Res =  0.8379E+02
+ MRCHDU: Convergence failed at 101  side 2    Res =  0.7208E+02
+ MRCHDU: Convergence failed at 102  side 2    Res =  0.6358E+02
+ MRCHDU: Convergence failed at 103  side 2    Res =  0.6079E+02
+ MRCHDU: Convergence failed at 104  side 2    Res =  0.5525E+02
+ MRCHDU: Convergence failed at 105  side 2    Res =  0.5532E+02
+ MRCHDU: Convergence failed at 106  side 2    Res =  0.5112E+02
+ MRCHDU: Convergence failed at 107  side 2    Res =  0.4764E+02
+ MRCHDU: Convergence failed at 108  side 2    Res =  0.4471E+02
+ MRCHDU: Convergence failed at 109  side 2    Res =  0.4220E+02
+ MRCHDU: Convergence failed at 110  side 2    Res =  0.4002E+02
+ MRCHDU: Convergence failed at 111  side 2    Res =  0.3810E+02
+ MRCHDU: Convergence failed at 112  side 2    Res =  0.3640E+02
+ MRCHDU: Convergence failed at 113  side 2    Res =  0.3486E+02
+ MRCHDU: Convergence failed at 114  side 2    Res =  0.3331E+02
+ MRCHDU: Convergence failed at 115  side 2    Res =  0.3212E+02
+ MRCHDU: Convergence failed at 116  side 2    Res =  0.3098E+02
+ MRCHDU: Convergence failed at 117  side 2    Res =  0.2987E+02
+ MRCHDU: Convergence failed at 118  side 2    Res =  0.2877E+02
+ MRCHDU: Convergence failed at 119  side 2    Res =  0.2767E+02
+ MRCHDU: Convergence failed at 120  side 2    Res =  0.2657E+02
+ MRCHDU: Convergence failed at 121  side 2    Res =  0.2599E+02
+ MRCHDU: Convergence failed at 122  side 2    Res =  0.2479E+02
+ MRCHDU: Convergence failed at 123  side 2    Res =  0.2356E+02
+ MRCHDU: Convergence failed at 124  side 2    Res =  0.2229E+02
+ MRCHDU: Convergence failed at 125  side 2    Res =  0.2096E+02
+ MRCHDU: Convergence failed at 126  side 2    Res =  0.1959E+02
+ MRCHDU: Convergence failed at 127  side 2    Res =  0.1813E+02
+ MRCHDU: Convergence failed at 128  side 2    Res =  0.1670E+02
+ MRCHDU: Convergence failed at 129  side 2    Res =  0.1520E+02
+ MRCHDU: Convergence failed at 130  side 2    Res =  0.1720E+02
+ Side 1  free  transition at x/c =  0.9532  107
+ Side 2  free  transition at x/c =  0.1702   71
+
+   3   rms: 0.1643E+01   max: 0.4896E+01   D at   96  2   RLX: 0.285
+       a = -4.000      CL = -1.2734
+      Cm =  0.2837     CD =  0.01780   =>   CDf =  0.00868    CDp =  0.00912
+
+ MRCHDU: Convergence failed at 140  side 2    Res =  0.1523E+02
+ MRCHDU: Convergence failed at 141  side 2    Res =  0.5716E+01
+ MRCHDU: Convergence failed at 142  side 2    Res =  0.3439E+01
+ MRCHDU: Convergence failed at 143  side 2    Res =  0.1273E+02
+ MRCHDU: Convergence failed at 144  side 2    Res =  0.8115E+01
+ MRCHDU: Convergence failed at 145  side 2    Res =  0.3193E+01
+ MRCHDU: Convergence failed at 146  side 2    Res =  0.1990E+01
+ Side 1  free  transition at x/c =  0.9366  107
+ Side 2  free  transition at x/c =  0.2477   77
+ idif Ue xi dudx           1  7.41030872E-02  3.15284729E-03   23.503544    
+ Uenew xinew           2  2.55695991E-02  1.08790398E-03
+
+   4   rms: 0.4335E+01   max: 0.6979E+02   T at   77  2   RLX: 0.021
+       a = -4.000      CL = -1.0170
+      Cm =  0.1280     CD =  0.04656   =>   CDf =  0.00815    CDp =  0.03841
+
+ Side 1  free  transition at x/c =  0.9352  105
+ Side 2  free  transition at x/c =  0.2307   77
+ idif Ue xi dudx           2  0.13420667      4.19402122E-03   31.999521    
+ Uenew xinew           3  6.76183105E-02  2.11310387E-03
+
+   5   rms: 0.3355E+01   max: 0.3216E+02   T at   77  2   RLX: 0.047
+       a = -4.000      CL = -1.2120
+      Cm =  0.1482     CD =  0.05182   =>   CDf =  0.00834    CDp =  0.04348
+
+ Side 1  free  transition at x/c =  0.9308  103
+ Side 2  free  transition at x/c =  0.2270   78
+
+   6   rms: 0.4093E+01   max: -.5374E+02   T at   78  2   RLX: 0.009
+       a = -4.000      CL = -1.2232
+      Cm =  0.1353     CD =  0.04703   =>   CDf =  0.00821    CDp =  0.03882
+
+ Side 1  free  transition at x/c =  0.9302  103
+ Side 2  free  transition at x/c =  0.2302   78
+ idif Ue xi dudx           2  0.13006687      4.70149517E-03   27.665001    
+ Uenew xinew           3  7.15715736E-02  2.58708000E-03
+
+   7   rms: 0.2150E+01   max: 0.7827E+01   T at   79  2   RLX: 0.077
+       a = -4.000      CL = -1.3297
+      Cm =  0.1181     CD =  0.05319   =>   CDf =  0.00837    CDp =  0.04482
+
+ Side 1  free  transition at x/c =  0.9282  101
+ Side 2  free  transition at x/c =  0.2286   80
+
+   8   rms: 0.1421E+02   max: 0.6962E+02   D at    2  2   RLX: 0.020
+       a = -4.000      CL = -1.0167
+      Cm =  0.1193     CD =  0.05627   =>   CDf =  0.00806    CDp =  0.04821
+
+ Side 1  free  transition at x/c =  0.9304  104
+ Side 2  free  transition at x/c =  0.2284   77
+
+   9   rms: 0.1428E+01   max: 0.9062E+01   D at   79  2   RLX: 0.166
+       a = -4.000      CL = -0.5704
+      Cm =  0.0416     CD =  0.07532   =>   CDf =  0.00765    CDp =  0.06767
+
+ Side 1  free  transition at x/c =  0.9250  107
+ Side 2  free  transition at x/c =  0.2213   74
+
+  10   rms: 0.1087E+01   max: 0.2516E+02   C at   74  2   RLX: 0.060
+       a = -4.000      CL = -0.4538
+      Cm =  0.0072     CD =  0.07906   =>   CDf =  0.00745    CDp =  0.07161
+
+ Side 1  free  transition at x/c =  0.9236  106
+ Side 2  free  transition at x/c =  0.2117   73
+ idif Ue xi dudx           1  9.78102684E-02  3.35526466E-03   29.151283    
+ Uenew xinew           2  3.76353748E-02  1.29103661E-03
+
+  11   rms: 0.1362E+01   max: 0.2623E+02   T at   73  2   RLX: 0.057
+       a = -4.000      CL = -0.4616
+      Cm =  0.0000     CD =  0.08475   =>   CDf =  0.00751    CDp =  0.07724
+
+ Side 1  free  transition at x/c =  0.9182  105
+ Side 2  free  transition at x/c =  0.1986   73
+ idif Ue xi dudx           1  7.94396177E-02  2.90501118E-03   27.345718    
+ Uenew xinew           2  2.29722597E-02  8.40067863E-04
+
+  12   rms: 0.1122E+01   max: 0.1910E+02   T at   73  2   RLX: 0.079
+       a = -4.000      CL = -0.5138
+      Cm =  0.0060     CD =  0.09119   =>   CDf =  0.00739    CDp =  0.08380
+
+ Side 1  free  transition at x/c =  0.9162  104
+ Side 2  free  transition at x/c =  0.1931   73
+
+  13   rms: 0.6630E+00   max: 0.1392E+02   T at   73  2   RLX: 0.108
+       a = -4.000      CL = -0.4379
+      Cm = -0.0070     CD =  0.09001   =>   CDf =  0.00724    CDp =  0.08277
+
+ Side 1  free  transition at x/c =  0.9140  104
+ Side 2  free  transition at x/c =  0.1800   72
+
+  14   rms: 0.6766E+00   max: 0.1251E+02   T at   72  2   RLX: 0.120
+       a = -4.000      CL = -0.4611
+      Cm = -0.0024     CD =  0.10050   =>   CDf =  0.00711    CDp =  0.09338
+
+ Side 1  free  transition at x/c =  0.9134  103
+ Side 2  free  transition at x/c =  0.1746   71
+ idif Ue xi dudx           1  8.46836641E-02  3.24165821E-03   26.123564    
+ Uenew xinew           2  3.03226877E-02  1.16074085E-03
+
+  15   rms: 0.1479E+01   max: 0.1797E+02   T at   71  2   RLX: 0.055
+       a = -4.000      CL = -0.5339
+      Cm =  0.0136     CD =  0.09890   =>   CDf =  0.00714    CDp =  0.09176
+
+ Side 1  free  transition at x/c =  0.9322  104
+ Side 2  free  transition at x/c =  0.1669   71
+
+  16   rms: 0.1171E+02   max: -.1697E+03   T at  104  1   RLX: 0.003
+       a = -4.000      CL = -0.5977
+      Cm =  0.0303     CD =  0.10477   =>   CDf =  0.00681    CDp =  0.09796
+
+ Side 1 forced transition at x/c =  1.0000  111
+ Side 2  free  transition at x/c =  0.1652   71
+ idif Ue xi dudx           1  7.43640736E-02  2.38180161E-03   31.221775    
+ Uenew xinew           2  8.88795871E-03  2.84671783E-04
+
+  17   rms: 0.4619E+00   max: 0.9174E+01   T at   71  2   RLX: 0.164
+       a = -4.000      CL = -0.5656
+      Cm =  0.0241     CD =  0.10640   =>   CDf =  0.00680    CDp =  0.09959
+
+ Side 1  free  transition at x/c =  0.9615  106
+ Side 2  free  transition at x/c =  0.1582   71
+
+  18   rms: 0.4008E+00   max: 0.6212E+01   T at  106  1   RLX: 0.224
+       a = -4.000      CL = -0.4730
+      Cm =  0.0101     CD =  0.12208   =>   CDf =  0.00644    CDp =  0.11564
+
+ Side 1  free  transition at x/c =  0.9414  105
+ Side 2  free  transition at x/c =  0.1523   69
+
+  19   rms: 0.2951E+00   max: 0.3529E+01   T at   69  2   RLX: 0.405
+       a = -4.000      CL = -0.3449
+      Cm = -0.0063     CD =  0.13708   =>   CDf =  0.00640    CDp =  0.13069
+
+ Side 1  free  transition at x/c =  0.9223  103
+ Side 2  free  transition at x/c =  0.1436   68
+
+  20   rms: 0.1644E+00   max: 0.2721E+01   T at   68  2   RLX: 0.551
+       a = -4.000      CL = -0.2915
+      Cm = -0.0157     CD =  0.15378   =>   CDf =  0.00614    CDp =  0.14764
+
+ Side 1  free  transition at x/c =  0.9062  102
+ Side 2  free  transition at x/c =  0.1386   67
+
+  21   rms: 0.9187E-01   max: 0.1143E+01   T at   67  2
+       a = -4.000      CL = -0.1863
+      Cm = -0.0347     CD =  0.16295   =>   CDf =  0.00593    CDp =  0.15702
+
+ Side 1  free  transition at x/c =  0.8996  101
+ Side 2  free  transition at x/c =  0.1343   66
+
+  22   rms: 0.2573E-01   max: -.2419E+00   D at   66  2
+       a = -4.000      CL = -0.1636
+      Cm = -0.0396     CD =  0.16256   =>   CDf =  0.00577    CDp =  0.15679
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  23   rms: 0.1230E-01   max: -.8026E-01   T at   66  2
+       a = -4.000      CL = -0.1501
+      Cm = -0.0431     CD =  0.16233   =>   CDf =  0.00579    CDp =  0.15653
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  24   rms: 0.5161E-01   max: 0.7451E+00   D at  102  1
+       a = -4.000      CL = -0.1796
+      Cm = -0.0357     CD =  0.16377   =>   CDf =  0.00582    CDp =  0.15795
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  25   rms: 0.1649E-01   max: -.1630E+00   T at  101  1
+       a = -4.000      CL = -0.1614
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  26   rms: 0.1049E-01   max: -.6676E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  27   rms: 0.5083E-01   max: 0.7334E+00   D at  102  1
+       a = -4.000      CL = -0.1792
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  28   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  29   rms: 0.1025E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  30   rms: 0.5080E-01   max: 0.7330E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  31   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  32   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  33   rms: 0.5079E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  34   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  35   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  36   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  37   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  38   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  39   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  40   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  41   rms: 0.1022E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1505
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  42   rms: 0.5077E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  43   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  44   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  45   rms: 0.5079E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  46   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  47   rms: 0.1023E-01   max: -.6531E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  48   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  49   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  50   rms: 0.1022E-01   max: -.6527E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  51   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  52   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  53   rms: 0.1023E-01   max: -.6531E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  54   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  55   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  56   rms: 0.1022E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1505
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  57   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  58   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  59   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  60   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  61   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  62   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  63   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  64   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  65   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  66   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  67   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  68   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  69   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  70   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  71   rms: 0.1024E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  72   rms: 0.5080E-01   max: 0.7330E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  73   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  74   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  75   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  76   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  77   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  78   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1792
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  79   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  80   rms: 0.1024E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  81   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  82   rms: 0.1645E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  83   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  84   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  85   rms: 0.1645E-01   max: -.1615E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  86   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  87   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  88   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  89   rms: 0.1024E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  90   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  91   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  92   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  93   rms: 0.5077E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  94   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  95   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  96   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+  97   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+  98   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+  99   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 100   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 101   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 102   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 103   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 104   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 105   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 106   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 107   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 108   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1792
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 109   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 110   rms: 0.1024E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 111   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 112   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 113   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 114   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 115   rms: 0.1646E-01   max: -.1615E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 116   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 117   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 118   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 119   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 120   rms: 0.5081E-01   max: 0.7331E+00   D at  102  1
+       a = -4.000      CL = -0.1792
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 121   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 122   rms: 0.1024E-01   max: -.6541E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 123   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 124   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 125   rms: 0.1022E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 126   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 127   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 128   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 129   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 130   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 131   rms: 0.1024E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 132   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 133   rms: 0.1646E-01   max: -.1615E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 134   rms: 0.1024E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 135   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 136   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 137   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 138   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 139   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 140   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 141   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 142   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 143   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 144   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 145   rms: 0.1647E-01   max: -.1618E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 146   rms: 0.1022E-01   max: -.6525E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 147   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15787
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 148   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 149   rms: 0.1023E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 150   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 151   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 152   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 153   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 154   rms: 0.1647E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 155   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 156   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 157   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 158   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 159   rms: 0.5077E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 160   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 161   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 162   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 163   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 164   rms: 0.1022E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 165   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 166   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 167   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 168   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 169   rms: 0.1646E-01   max: -.1618E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 170   rms: 0.1022E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 171   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 172   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 173   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 174   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 175   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 176   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 177   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1792
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 178   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 179   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 180   rms: 0.5077E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 181   rms: 0.1645E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 182   rms: 0.1022E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 183   rms: 0.5077E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 184   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 185   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 186   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 187   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 188   rms: 0.1023E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1505
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 189   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 190   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 191   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 192   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 193   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 194   rms: 0.1024E-01   max: -.6541E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 195   rms: 0.5078E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 196   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 197   rms: 0.1023E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 198   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 199   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 200   rms: 0.1023E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 201   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 202   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 203   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1505
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 204   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 205   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 206   rms: 0.1023E-01   max: -.6531E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 207   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 208   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 209   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 210   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 211   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 212   rms: 0.1024E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 213   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 214   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 215   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 216   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 217   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 218   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 219   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 220   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 221   rms: 0.1023E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 222   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 223   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 224   rms: 0.1024E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 225   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 226   rms: 0.1647E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 227   rms: 0.1022E-01   max: -.6529E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 228   rms: 0.5079E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 229   rms: 0.1647E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 230   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 231   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 232   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 233   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 234   rms: 0.5081E-01   max: 0.7331E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 235   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 236   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 237   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 238   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 239   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 240   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 241   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 242   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 243   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 244   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 245   rms: 0.1024E-01   max: -.6542E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 246   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 247   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 248   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 249   rms: 0.5078E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 250   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 251   rms: 0.1023E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 252   rms: 0.5079E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 253   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 254   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 255   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 256   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 257   rms: 0.1024E-01   max: -.6540E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 258   rms: 0.5078E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 259   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 260   rms: 0.1023E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 261   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 262   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 263   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 264   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 265   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 266   rms: 0.1023E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 267   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 268   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 269   rms: 0.1024E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 270   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1792
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 271   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 272   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 273   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 274   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 275   rms: 0.1022E-01   max: -.6528E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 276   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 277   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 278   rms: 0.1024E-01   max: -.6541E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 279   rms: 0.5080E-01   max: 0.7330E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 280   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 281   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 282   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 283   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 284   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 285   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 286   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 287   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 288   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 289   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 290   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 291   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 292   rms: 0.1645E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 293   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 294   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 295   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 296   rms: 0.1023E-01   max: -.6531E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 297   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 298   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 299   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 300   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 301   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 302   rms: 0.1023E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 303   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 304   rms: 0.1645E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 305   rms: 0.1023E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 306   rms: 0.5077E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 307   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 308   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 309   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 310   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 311   rms: 0.1024E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 312   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 313   rms: 0.1645E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 314   rms: 0.1023E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 315   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 316   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 317   rms: 0.1024E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 318   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 319   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 320   rms: 0.1023E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 321   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 322   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 323   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 324   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 325   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 326   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 327   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15787
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 328   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 329   rms: 0.1022E-01   max: -.6527E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 330   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 331   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 332   rms: 0.1022E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 333   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 334   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 335   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 336   rms: 0.5078E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 337   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 338   rms: 0.1024E-01   max: -.6542E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 339   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 340   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 341   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 342   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 343   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 344   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 345   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 346   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 347   rms: 0.1022E-01   max: -.6527E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 348   rms: 0.5076E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15787
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 349   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 350   rms: 0.1023E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 351   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 352   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 353   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 354   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 355   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 356   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 357   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 358   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 359   rms: 0.1023E-01   max: -.6531E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 360   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 361   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 362   rms: 0.1022E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1505
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 363   rms: 0.5076E-01   max: 0.7325E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 364   rms: 0.1644E-01   max: -.1615E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15660
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 365   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 366   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 367   rms: 0.1647E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 368   rms: 0.1023E-01   max: -.6532E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 369   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 370   rms: 0.1646E-01   max: -.1615E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 371   rms: 0.1024E-01   max: -.6537E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 372   rms: 0.5080E-01   max: 0.7330E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 373   rms: 0.1647E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 374   rms: 0.1023E-01   max: -.6535E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 375   rms: 0.5078E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 376   rms: 0.1645E-01   max: -.1615E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 377   rms: 0.1023E-01   max: -.6538E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 378   rms: 0.5080E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 379   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 380   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 381   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 382   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 383   rms: 0.1024E-01   max: -.6539E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 384   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 385   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 386   rms: 0.1023E-01   max: -.6533E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 387   rms: 0.5079E-01   max: 0.7328E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 388   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 389   rms: 0.1023E-01   max: -.6530E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 390   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15787
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 391   rms: 0.1645E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 392   rms: 0.1024E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 393   rms: 0.5079E-01   max: 0.7329E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 394   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1611
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 395   rms: 0.1023E-01   max: -.6536E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 396   rms: 0.5078E-01   max: 0.7326E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16369   =>   CDf =  0.00582    CDp =  0.15787
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 397   rms: 0.1646E-01   max: -.1616E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+
+ Side 1  free  transition at x/c =  0.9021  101
+ Side 2  free  transition at x/c =  0.1351   66
+
+ 398   rms: 0.1023E-01   max: -.6534E-01   T at  101  1
+       a = -4.000      CL = -0.1504
+      Cm = -0.0430     CD =  0.16232   =>   CDf =  0.00580    CDp =  0.15652
+
+ Side 1  free  transition at x/c =  0.9101  102
+ Side 2  free  transition at x/c =  0.1353   66
+
+ 399   rms: 0.5078E-01   max: 0.7327E+00   D at  102  1
+       a = -4.000      CL = -0.1791
+      Cm = -0.0358     CD =  0.16370   =>   CDf =  0.00582    CDp =  0.15788
+
+ Side 1  free  transition at x/c =  0.9001  101
+ Side 2  free  transition at x/c =  0.1348   66
+
+ 400   rms: 0.1646E-01   max: -.1617E+00   T at  101  1
+       a = -4.000      CL = -0.1610
+      Cm = -0.0402     CD =  0.16236   =>   CDf =  0.00576    CDp =  0.15659
+ VISCAL:  Convergence failed
+
+.OPERva   c>  
+ Polar accumulation disabled
+
+.OPERv   c>  
+ XFOIL   c>  

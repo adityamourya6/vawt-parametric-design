@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "cache_key": "c15ffcfa4d00432f6bc5e532f18e28a134688f448ca2a94d67bb47dfe5313277",
+  "request": {
+    "shape_id": "cd0515860caefddb34a9d9d700c293589fbb6bd74b606c870e14eab88d0488d1",
+    "reynolds": 100000.0,
+    "mach": 0.0,
+    "ncrit": 9.0,
+    "trip_top": 1.0,
+    "trip_bottom": 1.0,
+    "iterations": 200,
+    "panels": 160,
+    "alpha_deg": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "transition_model": "e_to_N",
+    "surface_condition": "smooth",
+    "angle_sequence_policy": "listed order; reset viscous initialization before each angle"
+  },
+  "backend": {
+    "name": "XFOIL",
+    "version": "6.99",
+    "executable_sha256": "c17342f84ae260c2b11a74cd0e2fb8189a5f8954c6bb7a8467a0f27055c7faea",
+    "adapter": "fresh_process_per_alpha_v1",
+    "source_url": "https://web.mit.edu/drela/Public/web/xfoil/",
+    "license": "GPL; external tool, binary/source package not vendored"
+  },
+  "samples": [
+    {
+      "alpha_deg": 0.0,
+      "cl": null,
+      "cd": null,
+      "cm": null,
+      "status": "not_converged",
+      "reason": "No uniquely matching converged polar point from a completed, identified XFOIL process",
+      "exit_code": 0
+    },
+    {
+      "alpha_deg": 2.0,
+      "cl": null,
+      "cd": null,
+      "cm": null,
+      "status": "not_converged",
+      "reason": "No uniquely matching converged polar point from a completed, identified XFOIL process",
+      "exit_code": 0
+    },
+    {
+      "alpha_deg": 4.0,
+      "cl": null,
+      "cd": null,
+      "cm": null,
+      "status": "not_converged",
+      "reason": "No uniquely matching converged polar point from a completed, identified XFOIL process",
+      "exit_code": 0
+    }
+  ],
+  "converged_count": 0,
+  "requested_count": 3,
+  "complete_solver_polar": false,
+  "aerodynamic_validated": false,
+  "scope": "Converged static XFOIL points only; no broad-angle, Reynolds/transition sensitivity, panel-independence, dynamic-stall or experimental validity established.",
+  "artifact_sha256": {
+    "point000/commands.in": "6b55fc10335cfe233d52e3bd3ce94aa46e36ee11f452da11a5fec8164243a5b2",
+    "point000/foil.dat": "bb510e13ef22e7c6ecd34cb1429e2139c4aa79c0f9483349331e282c16f4cec9",
+    "point000/paneled.dat": "8f7d279ebeedf72c1d31f1c90f10cdb4411bb7a290bf81b29aa8eb1a6dca7514",
+    "point000/polar.txt": "8533cf3a728434b003c5bae0361311763c5cd7988b2cfedb3d72a220ebc5d932",
+    "point000/solver.log": "6fd60828b538324aab3a4c65c145b78e0cf66e8107eee4cd9bad700a766076f1",
+    "point001/commands.in": "c708918788dff8f26ae35e3aafb7c23e69fea5a907b6a5c91c7e7291178589da",
+    "point001/foil.dat": "bb510e13ef22e7c6ecd34cb1429e2139c4aa79c0f9483349331e282c16f4cec9",
+    "point001/paneled.dat": "8f7d279ebeedf72c1d31f1c90f10cdb4411bb7a290bf81b29aa8eb1a6dca7514",
+    "point001/polar.txt": "8533cf3a728434b003c5bae0361311763c5cd7988b2cfedb3d72a220ebc5d932",
+    "point001/solver.log": "6f2da58d4e09abc5f32681d2c81ad3a26e3afda02cd69380f9fe53ed13b070fa",
+    "point002/commands.in": "f03358bd37f64f4dbc740ce9692c7a32a863f55bbdd8769dfcd8fd5e57b1f769",
+    "point002/foil.dat": "bb510e13ef22e7c6ecd34cb1429e2139c4aa79c0f9483349331e282c16f4cec9",
+    "point002/paneled.dat": "8f7d279ebeedf72c1d31f1c90f10cdb4411bb7a290bf81b29aa8eb1a6dca7514",
+    "point002/polar.txt": "8533cf3a728434b003c5bae0361311763c5cd7988b2cfedb3d72a220ebc5d932",
+    "point002/solver.log": "bdc6c7ddc7193967d004489f4f547728cec805284fa6a494c13d642d070bac17"
+  },
+  "legacy_raw_artifact_sha256": {
+    "point000/commands.in": "a508765bf9ca341d42045dcbc4f598db0d2723a4bef6d06a5299cacd88d5864e",
+    "point000/foil.dat": "38172c496df47cdd9e7a942a47af61483e39aa37501e5ebb7046a62eeb1d8032",
+    "point000/paneled.dat": "91d6c86314f7c7d807d8f66e386a8180c35a36bd7294121acec15cbed7dc0829",
+    "point000/polar.txt": "a0a3660c36c424b53651bb405c5784ba83c6a0d4a4a5e59e25f3f1d19ec550db",
+    "point000/solver.log": "835cadb5a7aa65f1f7d7da82c1a50161a50f9d0a3f31d711396fe380e4c32fbd",
+    "point001/commands.in": "0d40b8f57713f42598f58acdd8cb72dc81bc20af3a32a86eaa325cd2523878a7",
+    "point001/foil.dat": "38172c496df47cdd9e7a942a47af61483e39aa37501e5ebb7046a62eeb1d8032",
+    "point001/paneled.dat": "91d6c86314f7c7d807d8f66e386a8180c35a36bd7294121acec15cbed7dc0829",
+    "point001/polar.txt": "a0a3660c36c424b53651bb405c5784ba83c6a0d4a4a5e59e25f3f1d19ec550db",
+    "point001/solver.log": "cd812b3c4742ce89cf49e2e4da07f9c6a209be1ff50f892ede39b13eab54e14d",
+    "point002/commands.in": "9c384eacc3d1cc5ede78dec1d171f26111539f759350e33fb324d315680d5624",
+    "point002/foil.dat": "38172c496df47cdd9e7a942a47af61483e39aa37501e5ebb7046a62eeb1d8032",
+    "point002/paneled.dat": "91d6c86314f7c7d807d8f66e386a8180c35a36bd7294121acec15cbed7dc0829",
+    "point002/polar.txt": "a0a3660c36c424b53651bb405c5784ba83c6a0d4a4a5e59e25f3f1d19ec550db",
+    "point002/solver.log": "8dc5de6d2920663ca73809ad572c8b0f089ce592370d24414f883c0d6c8056a8"
+  },
+  "hash_convention": "LF-normalized bytes for point text artifacts; executable uses original binary bytes"
+}

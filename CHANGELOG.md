@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-09 - Aerodynamic section and polar foundation
+
+- Exported 170 SI horizontal-strip sections for ten accepted designs. Integrated blade volumes agree with native results within 0.0274%; CAD geometry remains unchanged.
+- Added shared force/sign conventions, strict polar provenance, immutable cache and bounded interpolation with missing-point and unvalidated-production guards.
+- Official external XFOIL smoke control passes; actual low-Re profile convergence remains incomplete. Archived commands, logs and null failed points. No DMS/AC performance or aerodynamic validation claimed.
+- All 74 tests pass. Scope and next gate: `output/aero_foundation/20261109/REPORT.md`.
+
+
 ## 2026-11-09 - Native loft causal controls isolate thinning/twist interaction
 
 - Completed 67 additional serial native trials: alternate selection locations, guide influence, closed/open surface lofts and twelve one-parameter controls. Positive controls pass; original native inputs remain unchanged.
