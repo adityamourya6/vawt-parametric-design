@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "cache_key": "4115a0d5aca0218f8f7ccd02725e6d0d7886eb9093665e05b3807b77c629c2d7",
+  "request": {
+    "shape_id": "cd0515860caefddb34a9d9d700c293589fbb6bd74b606c870e14eab88d0488d1",
+    "reynolds": 100000.0,
+    "mach": 0.0,
+    "ncrit": 1.0,
+    "trip_top": 1.0,
+    "trip_bottom": 1.0,
+    "iterations": 400,
+    "panels": 240,
+    "alpha_deg": [
+      -4.0,
+      0.0,
+      4.0
+    ],
+    "transition_model": "e_to_N",
+    "surface_condition": "smooth",
+    "angle_sequence_policy": "listed order; reset viscous initialization before each angle"
+  },
+  "backend": {
+    "name": "XFOIL",
+    "version": "6.99",
+    "executable_sha256": "c17342f84ae260c2b11a74cd0e2fb8189a5f8954c6bb7a8467a0f27055c7faea",
+    "adapter": "fresh_process_per_alpha_v1",
+    "source_url": "https://web.mit.edu/drela/Public/web/xfoil/",
+    "license": "GPL; external tool, binary/source package not vendored"
+  },
+  "samples": [
+    {
+      "alpha_deg": -4.0,
+      "cl": 0.2201,
+      "cd": 0.10202,
+      "cm": -0.1074,
+      "transition_top": 0.7068,
+      "transition_bottom": 0.0798,
+      "status": "converged",
+      "reason": null,
+      "exit_code": 0
+    },
+    {
+      "alpha_deg": 0.0,
+      "cl": 0.1465,
+      "cd": 0.08888,
+      "cm": -0.0688,
+      "transition_top": 0.6306,
+      "transition_bottom": 0.0843,
+      "status": "converged",
+      "reason": null,
+      "exit_code": 0
+    },
+    {
+      "alpha_deg": 4.0,
+      "cl": 0.3311,
+      "cd": 0.07017,
+      "cm": -0.0802,
+      "transition_top": 0.0354,
+      "transition_bottom": 0.0897,
+      "status": "converged",
+      "reason": null,
+      "exit_code": 0
+    }
+  ],
+  "converged_count": 3,
+  "requested_count": 3,
+  "complete_solver_polar": true,
+  "aerodynamic_validated": false,
+  "scope": "Converged static XFOIL points only; no broad-angle, Reynolds/transition sensitivity, panel-independence, dynamic-stall or experimental validity established.",
+  "hash_convention": "LF-normalized bytes for point text artifacts; executable uses original binary bytes",
+  "artifact_sha256": {
+    "point000/commands.in": "db17d76dc6b3b2bc83a294e1cc144fd2838d75a86ff69921b4b95af6a6927e0c",
+    "point000/foil.dat": "bb510e13ef22e7c6ecd34cb1429e2139c4aa79c0f9483349331e282c16f4cec9",
+    "point000/paneled.dat": "541799735c19db5542dc45d0781ce50083402eeba70818073dc78e61b836ec03",
+    "point000/polar.txt": "2b259f5fd4746608bfc744535702a7f263c7042432d352908068a130602f270b",
+    "point000/solver.log": "28492ff87f5ff1ff77303f930e37a08ac2671a3378e520a186aa2afdbc8cffdc",
+    "point001/commands.in": "99b042dd2ea7e64eb9bf519f2b35df4e7e28c5adf063db5044ed3b638de62271",
+    "point001/foil.dat": "bb510e13ef22e7c6ecd34cb1429e2139c4aa79c0f9483349331e282c16f4cec9",
+    "point001/paneled.dat": "541799735c19db5542dc45d0781ce50083402eeba70818073dc78e61b836ec03",
+    "point001/polar.txt": "16b4b758946282aed337fbcd52392cabb6746b875a7c390fe34eea1d28ad0228",
+    "point001/solver.log": "18f313f4f5c69b5f8116aa414be97c80ea8c1a666be2ed066420cae4ddcf1728",
+    "point002/commands.in": "390f869a30701df97424b3e925585e5115d78825ff16672d0d6a21e88166bc94",
+    "point002/foil.dat": "bb510e13ef22e7c6ecd34cb1429e2139c4aa79c0f9483349331e282c16f4cec9",
+    "point002/paneled.dat": "541799735c19db5542dc45d0781ce50083402eeba70818073dc78e61b836ec03",
+    "point002/polar.txt": "3ef4ba0c025528b561b0d0d11f1950d0d43a5ea152a6903c85a398084ea9baca",
+    "point002/solver.log": "6695198b70b5c052f288e2f2b285b6483cf905d9baba0bbbbfb11bf0c6ed5b92"
+  }
+}

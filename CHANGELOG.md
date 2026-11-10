@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-09 - Polar coverage and signed-motion diagnosis
+
+- Derived provisional zero-induction Re/angle coverage for all ten accepted geometries, and archived an opposite-motion diagnostic without changing CAD or production sign conventions.
+- Completed 38 actual-section XFOIL requests: a controlled 2x2 numerical matrix plus representative sections and transition sensitivity. No numerical setting completes the five-angle baseline test; changed transition assumptions improve small-angle convergence but are not validated substitutes.
+- Identified reverse-flow exposure under positive CAD phase with the current LE/TE convention. Opposite motion still requires broad-angle data. Actual-design DMS/AC rankings remain gated; benchmark implementation can proceed separately.
+- Added reproducible probes, visual report, analytical coverage tests and raw-evidence hash checks. All 80 tests pass; no aerodynamic or CFD acceptance claimed.
+
+
 ## 2026-11-09 - Aerodynamic section and polar foundation
 
 - Exported 170 SI horizontal-strip sections for ten accepted designs. Integrated blade volumes agree with native results within 0.0274%; CAD geometry remains unchanged.
