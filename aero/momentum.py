@@ -7,17 +7,21 @@ import math
 
 
 MODEL = 'ayati2019_steiros_hultmark_glauert_eq5_eq6_v1'
+CONTINUOUS_MODEL = 'steiros_hultmark_eq4_eq6_uncorrected_v1'
 
 
-def actuator_state(induction):
+def actuator_state(induction, model=MODEL):
+    if model not in (MODEL, CONTINUOUS_MODEL):
+        raise ValueError('Unknown momentum closure')
     if isinstance(induction, bool) or not isinstance(induction, (int, float)) or not math.isfinite(induction) or not 0 <= induction <= 1:
         raise ValueError('Induction must be finite in [0,1]')
     a = float(induction)
-    if a <= .7:
+    if a <= .7 or model == CONTINUOUS_MODEL:
         ct = 4./3.*a*(3.-a)/(1.+a)
         branch = 'Steiros-Hultmark'
     else:
         ct = .889-(.0203-(a-.143)**2)/.6427
         branch = 'Glauert empirical high loading'
-    return {'model': MODEL, 'induction': a, 'disk_speed_ratio': 1.-a,
+    return {'model': model, 'induction': a, 'disk_speed_ratio': 1.-a,
+        'uncorrected_high_induction': model == CONTINUOUS_MODEL and a > .7,
         'wake_speed_ratio': (1.-a)/(1.+a), 'thrust_coefficient': ct, 'branch': branch}

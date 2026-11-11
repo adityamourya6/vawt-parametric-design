@@ -9,9 +9,10 @@ from pathlib import Path
 import sys
 from aero.benchmark_polars import NACA0021Fixture
 from aero.dms import StraightRotor, straight_dms
+from aero.momentum import MODEL, CONTINUOUS_MODEL
 
 
-def run(destination):
+def run(destination, closure_model=MODEL):
     out = Path(destination); out.mkdir(parents=True, exist_ok=False)
     rotor = StraightRotor(.0483, .16258, .02163, 3)
     polars = NACA0021Fixture(); rows = []
@@ -24,7 +25,7 @@ def run(destination):
     for name, tsr, kappa, re_d, count in cases:
         mu = rho*wind*(2*rotor.radius_m)/re_d
         result = straight_dms(rotor, polars, wind, tsr, rho=rho, mu=mu,
-            streamtubes=count, loading_factor=kappa)
+            streamtubes=count, loading_factor=kappa, closure_model=closure_model)
         result['inputs'] = {'rotor': asdict(rotor), 'wind_m_s': wind, 'tsr': tsr,
             'rho_kg_m3': rho, 'mu_Pa_s': mu, 'reynolds_diameter': re_d,
             'polar_manifest': polars.manifest, 'geometry_source': 'https://doi.org/10.5194/wes-4-653-2019',
@@ -40,4 +41,4 @@ def run(destination):
     return rows
 
 
-if __name__ == '__main__': run(sys.argv[1])
+if __name__ == '__main__': run(sys.argv[1], CONTINUOUS_MODEL if len(sys.argv)>2 and sys.argv[2]=='continuous' else MODEL)

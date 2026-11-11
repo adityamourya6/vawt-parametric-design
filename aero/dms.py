@@ -8,11 +8,11 @@ import numpy as np
 from scipy.optimize import brentq
 from aero.blade_element import relative_velocity, section_load, shaft_torque
 from aero.metrics import mean_performance
-from aero.momentum import actuator_state, MODEL
+from aero.momentum import actuator_state, MODEL, CONTINUOUS_MODEL
 from aero.polars import PolarUnavailable
 
 
-def solve_induction(thrust_coefficient, a_max=.95, tolerance=1e-8):
+def solve_induction(thrust_coefficient, a_max=.95, tolerance=1e-8, closure_model=MODEL):
     """Find all bracketed roots; never bracket across the closure's branch jump.
 
     A finite scan can miss even-multiplicity/closely-spaced roots. It is a
@@ -20,15 +20,18 @@ def solve_induction(thrust_coefficient, a_max=.95, tolerance=1e-8):
     """
     if not 0 < a_max < 1 or not 0 < tolerance < .01:
         raise ValueError('Invalid induction domain/tolerance')
+    actuator_state(0., closure_model)
     evaluations = 0
     def residual(a):
         nonlocal evaluations
         evaluations += 1
-        value = thrust_coefficient(float(a))-actuator_state(float(a))['thrust_coefficient']
+        value = thrust_coefficient(float(a))-actuator_state(float(a), closure_model)['thrust_coefficient']
         if not np.isfinite(value): raise ValueError('Nonfinite induction residual')
         return float(value)
     roots = []
     try:
+        # Keep the same scan nodes for matched closure experiments. Splitting
+        # a continuous model here is harmless and avoids a scan-density confound.
         intervals = [(0., min(.7, a_max))]
         if a_max > .7: intervals.append((np.nextafter(.7, 1.), a_max))
         for lower, upper in intervals:
@@ -67,7 +70,7 @@ class StraightRotor:
 
 
 def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
-                 streamtubes=30, loading_factor=1., a_max=.95):
+                 streamtubes=30, loading_factor=1., a_max=.95, closure_model=MODEL):
     """Tangent chord opposite positive motion, +Y span; wind +X; blade-only.
 
     loading_factor multiplies both mean actuator loading and mean torque.
@@ -80,8 +83,10 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
     if type(streamtubes) is not int or streamtubes < 4:
         raise ValueError('At least four streamtubes required')
     omega = tsr*wind_m_s/rotor.radius_m
-    identity = {'model': 'straight_dms_development_v1', 'closure': MODEL,
-        'streamtubes': streamtubes, 'loading_factor': loading_factor, 'a_max': a_max}
+    actuator_state(0., closure_model)
+    identity = {'model': 'straight_dms_development_v1', 'closure': closure_model,
+        'streamtubes': streamtubes, 'loading_factor': loading_factor, 'a_max': a_max,
+        'closure_scope': 'Uncorrected continuous relation; omits empirical high-induction wake-unsteadiness correction' if closure_model == CONTINUOUS_MODEL else 'Published piecewise empirical correction; branch jump retained'}
     theta = (np.arange(streamtubes)+.5)*np.pi/streamtubes
     cells = []; torque = 0.; thrust = 0.
     for angle in theta:
@@ -105,7 +110,7 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
                 # R*sin(theta)*dtheta per unit height; dtheta cancels.
                 return loading_factor*rotor.blade_count*result['force_per_span_N_m'][0]/(
                     np.pi*rho*rotor.radius_m*np.sin(angle)*inlet**2)
-            root = solve_induction(loading, a_max=a_max)
+            root = solve_induction(loading, a_max=a_max, closure_model=closure_model)
             cell = {'theta_rad': float(angle), 'side': side, 'inlet_m_s': inlet, **root}
             cells.append(cell)
             if root['status'] != 'converged':
@@ -117,15 +122,17 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
             q = shaft_torque(force, r)  # Cm unavailable: explicitly omitted.
             weight = loading_factor*rotor.blade_count/(2*streamtubes)
             torque += weight*q; thrust += weight*force[0]
-            wake = inlet*actuator_state(a)['wake_speed_ratio']
+            state = actuator_state(a, closure_model)
+            wake = inlet*state['wake_speed_ratio']
             cell.update({'disk_speed_m_s': inlet*(1.-a), 'wake_speed_m_s': wake,
+                'uncorrected_high_induction': state['uncorrected_high_induction'],
                 'alpha_deg': alpha, 'reynolds': re, 'blade_torque_Nm': q,
                 'blade_force_x_N': float(force[0])})
             inlet = wake
     metrics = mean_performance(torque, omega, wind_m_s, rho,
         2*rotor.radius_m*rotor.height_m, rotor.radius_m, 'straight_rotor_diameter_times_active_height')
     return {**identity, 'status': 'converged',
-        'closure': MODEL, 'metrics': metrics, 'mean_thrust_N': thrust, 'cells': cells,
+        'metrics': metrics, 'mean_thrust_N': thrust, 'cells': cells,
         'streamtubes': streamtubes, 'loading_factor': loading_factor, 'a_max': a_max,
         'actual_design_eligible': False, 'aerodynamic_validated': False,
         'scope': 'Straight-blade development calculation. No matched rotor experiment/QBlade comparison yet. Midpoint streamtube quadrature; fixed no-expansion pairing; no tip, dynamic-stall, curvature, support or pitching-moment corrections. No validated unsteady ripple.'}

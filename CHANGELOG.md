@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-11 - Explicit continuous-closure development experiment
+
+- Added an optional published continuous Steiros-Hultmark equation 4/6 relation while retaining the original piecewise closure as default. High-induction use explicitly flags the omitted empirical correction.
+- Matched frozen-cell experiments resolve all three branch-gap cells with residuals below 5e-16. Matched full-rotor runs still fail admissible-root checks, so all continuous-option power metrics remain null.
+- Archived both six-case campaigns, numerical/source identities and comparison results. Inputs, root-scan nodes and tolerances match; no CAD, source polar or accepted geometry changed.
+- All 94 tests pass, including continuity, optional-model identity and failed-result gates. No DMS refinement or aerodynamic validation is claimed.
+
+
 ## 2026-11-11 - DMS failed-cell diagnosis and failure provenance
 
 - Independently replayed five archived failed cells at 1,003 induction points each. Scalar and vector loading agree within 8.89e-15; three failures encounter a literal momentum-closure branch gap and two retain positive residual through the sampled search domain.

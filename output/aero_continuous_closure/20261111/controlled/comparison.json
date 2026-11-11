@@ -1,0 +1,193 @@
+{
+  "piecewise": [
+    {
+      "case": "source_geometry_low_tsr",
+      "status": "incomplete",
+      "streamtubes": 30,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "source_geometry_paper_kappa",
+      "status": "incomplete",
+      "streamtubes": 30,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_15",
+      "status": "converged",
+      "streamtubes": 15,
+      "cp": 0.303066183789961,
+      "last_cell_status": "converged",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_30",
+      "status": "incomplete",
+      "streamtubes": 30,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_60",
+      "status": "incomplete",
+      "streamtubes": 60,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_120",
+      "status": "incomplete",
+      "streamtubes": 120,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    }
+  ],
+  "continuous": [
+    {
+      "case": "source_geometry_low_tsr",
+      "status": "incomplete",
+      "streamtubes": 30,
+      "cp": null,
+      "last_cell_status": "ambiguous_roots",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "source_geometry_paper_kappa",
+      "status": "incomplete",
+      "streamtubes": 30,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_15",
+      "status": "incomplete",
+      "streamtubes": 15,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_30",
+      "status": "incomplete",
+      "streamtubes": 30,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_60",
+      "status": "incomplete",
+      "streamtubes": 60,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    },
+    {
+      "case": "development_refine_120",
+      "status": "incomplete",
+      "streamtubes": 120,
+      "cp": null,
+      "last_cell_status": "no_root",
+      "aerodynamic_validated": false
+    }
+  ],
+  "frozen_cells": [
+    {
+      "case": "development_refine_30",
+      "source": "output/aero_dms_cell_audit/20261111/checked/development_refine_30.json",
+      "piecewise": {
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "continuous": {
+        "status": "converged",
+        "induction": 0.7023861445689293,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.7023861445689293
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ]
+      },
+      "scope": "Frozen inlet, single-cell mathematical comparison only; no rotor performance implied"
+    },
+    {
+      "case": "development_refine_60",
+      "source": "output/aero_dms_cell_audit/20261111/checked/development_refine_60.json",
+      "piecewise": {
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "continuous": {
+        "status": "converged",
+        "induction": 0.7104337991824884,
+        "residual": 2.220446049250313e-16,
+        "roots": [
+          0.7104337991824884
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ]
+      },
+      "scope": "Frozen inlet, single-cell mathematical comparison only; no rotor performance implied"
+    },
+    {
+      "case": "source_geometry_low_tsr",
+      "source": "output/aero_dms_cell_audit/20261111/checked/source_geometry_low_tsr.json",
+      "piecewise": {
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "continuous": {
+        "status": "converged",
+        "induction": 0.7118454578315917,
+        "residual": -4.440892098500626e-16,
+        "roots": [
+          0.7118454578315917
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ]
+      },
+      "scope": "Frozen inlet, single-cell mathematical comparison only; no rotor performance implied"
+    }
+  ],
+  "default_closure_unchanged": true,
+  "aerodynamic_validated": false
+}
