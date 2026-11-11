@@ -1,0 +1,364 @@
+{
+  "qblade_reported_cp": [
+    [
+      2.0,
+      0.38910589
+    ],
+    [
+      2.5,
+      0.52093297
+    ],
+    [
+      3.0,
+      0.44431511
+    ]
+  ],
+  "qblade_curve_quality": [
+    {
+      "curve_index": 0,
+      "expected_tsr_in_creation_order": 2.0,
+      "curve_mapping_scope": "QBlade export labels show wind, not TSR. Order follows the created sweep; per-curve identity not independently exported.",
+      "samples": 72,
+      "max_iterations": 39.0,
+      "iteration_limit_samples": 0,
+      "max_plotted_induction": 0.99927455,
+      "max_global_induction_identity_error": 3.1612903295119565e-08,
+      "convergence_gate_passed": false,
+      "reason": "No independent momentum-residual/mesh validation; some curves reach iteration ceiling. Plotted induction is normalized by global free stream, not downstream local inlet."
+    },
+    {
+      "curve_index": 1,
+      "expected_tsr_in_creation_order": 2.5,
+      "curve_mapping_scope": "QBlade export labels show wind, not TSR. Order follows the created sweep; per-curve identity not independently exported.",
+      "samples": 72,
+      "max_iterations": 500.0,
+      "iteration_limit_samples": 6,
+      "max_plotted_induction": 0.9967742,
+      "max_global_induction_identity_error": 3.096774203736885e-08,
+      "convergence_gate_passed": false,
+      "reason": "No independent momentum-residual/mesh validation; some curves reach iteration ceiling. Plotted induction is normalized by global free stream, not downstream local inlet."
+    },
+    {
+      "curve_index": 2,
+      "expected_tsr_in_creation_order": 3.0,
+      "curve_mapping_scope": "QBlade export labels show wind, not TSR. Order follows the created sweep; per-curve identity not independently exported.",
+      "samples": 72,
+      "max_iterations": 500.0,
+      "iteration_limit_samples": 6,
+      "max_plotted_induction": 0.9967742,
+      "max_global_induction_identity_error": 3.967741935007041e-08,
+      "convergence_gate_passed": false,
+      "reason": "No independent momentum-residual/mesh validation; some curves reach iteration ceiling. Plotted induction is normalized by global free stream, not downstream local inlet."
+    }
+  ],
+  "python_replay": [
+    {
+      "case": "piecewise_linear_tsr2",
+      "tsr": 2.0,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 0.7417649320975901,
+        "side": "downstream",
+        "inlet_m_s": 1.100665951143481,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.6989154947270928,
+        "sampled_residual_max": 6.112905626212065,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "piecewise_linear_tsr2.5",
+      "tsr": 2.5,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 0.6544984694978735,
+        "side": "downstream",
+        "inlet_m_s": 0.9169524074611511,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.5523015937288096,
+        "sampled_residual_max": 8.563146712514344,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "piecewise_linear_tsr3",
+      "tsr": 3.0,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 0.5672320068981571,
+        "side": "downstream",
+        "inlet_m_s": 0.8615124533248458,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.367500931663893,
+        "sampled_residual_max": 8.942138290373807,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "continuous_linear_tsr2",
+      "tsr": 2.0,
+      "status": "converged",
+      "cp": 0.30464363927203275,
+      "last_cell": {
+        "theta_rad": 3.097959422289935,
+        "side": "downstream",
+        "inlet_m_s": 3.0081668910549384,
+        "status": "converged",
+        "induction": 0.0128794395492901,
+        "residual": -2.2412627309620348e-15,
+        "roots": [
+          0.0128794395492901
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "disk_speed_m_s": 2.9694233874274207,
+        "wake_speed_m_s": 2.931665182925177,
+        "uncorrected_high_induction": false,
+        "alpha_deg": -2.2939416420453527,
+        "reynolds": 350604.061864379,
+        "alpha_deg_range": [
+          -2.2939416420453527,
+          -2.2939416420453527
+        ],
+        "reynolds_range": [
+          350604.061864379,
+          350604.061864379
+        ],
+        "blade_torque_Nm": -1.6808801447268723e-06,
+        "blade_force_x_N": 0.00020136921148029217
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "continuous_linear_tsr2.5",
+      "tsr": 2.5,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 3.097959422289935,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.5911136455233044,
+        "sampled_residual_max": -0.007082244372479802,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "continuous_linear_tsr3",
+      "tsr": 3.0,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 3.097959422289935,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.703428020176287,
+        "sampled_residual_max": -0.08659102382931984,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "piecewise_log_tsr2",
+      "tsr": 2.0,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 0.7417649320975901,
+        "side": "downstream",
+        "inlet_m_s": 1.1000377560608052,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.6989871891306731,
+        "sampled_residual_max": 6.124177759016482,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "piecewise_log_tsr2.5",
+      "tsr": 2.5,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 0.6544984694978735,
+        "side": "downstream",
+        "inlet_m_s": 0.9166373364187463,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.552365852474487,
+        "sampled_residual_max": 8.565561804366203,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "piecewise_log_tsr3",
+      "tsr": 3.0,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 0.5672320068981571,
+        "side": "downstream",
+        "inlet_m_s": 0.8615610236228725,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.3676279128259687,
+        "sampled_residual_max": 8.941315776383798,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "continuous_log_tsr2",
+      "tsr": 2.0,
+      "status": "converged",
+      "cp": 0.3061999115894401,
+      "last_cell": {
+        "theta_rad": 3.097959422289935,
+        "side": "downstream",
+        "inlet_m_s": 3.0074440897770622,
+        "status": "converged",
+        "induction": 0.01292453720098844,
+        "residual": -2.2551405187698492e-15,
+        "roots": [
+          0.01292453720098844
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "disk_speed_m_s": 2.968574266758846,
+        "wake_speed_m_s": 2.93069637246808,
+        "uncorrected_high_induction": false,
+        "alpha_deg": -2.292685514379354,
+        "reynolds": 350695.73810891726,
+        "alpha_deg_range": [
+          -2.292685514379354,
+          -2.292685514379354
+        ],
+        "reynolds_range": [
+          350695.73810891726,
+          350695.73810891726
+        ],
+        "blade_torque_Nm": -1.6498043677178697e-06,
+        "blade_force_x_N": 0.00020196517168903337
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "continuous_log_tsr2.5",
+      "tsr": 2.5,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 3.097959422289935,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.5908361851331376,
+        "sampled_residual_max": -0.005753365947982188,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    },
+    {
+      "case": "continuous_log_tsr3",
+      "tsr": 3.0,
+      "status": "incomplete",
+      "cp": null,
+      "last_cell": {
+        "theta_rad": 3.097959422289935,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "no_root",
+        "induction": null,
+        "roots": [],
+        "evaluations": 34,
+        "sampled_residual_min": -1.7033850718098957,
+        "sampled_residual_max": -0.08601067967788467,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "reason": "Exactly one bracketed residual-qualified root required"
+      },
+      "actual_design_eligible": false
+    }
+  ],
+  "benchmark_validation_passed": false,
+  "scope": "First real matched-input external run. No claim of matched-method, experimental or actual-CAD aerodynamic validation."
+}

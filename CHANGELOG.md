@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-11 - Native QBlade matched-input reference route established
+
+- Launched the user-supplied QBlade CE 2.0.9.7b, exported the supplied Sandia sample's full-angle multi-Re tables and created a separate straight-blade comparison project without overwriting the supplied project or changing accepted CAD.
+- Ran TSR 2/2.5/3 externally and archived native project, Cp, azimuthal induction/velocity and iteration histories. Two exported curves reach the 500-iteration limit; reported Cp values are not promoted as validated targets.
+- Added strict ASCII readers and twelve same-input Python replays. Two continuous-option TSR=2 cases converge numerically; the others remain null. Momentum/interpolation and convergence-method equivalence is still pending.
+- Verified that the native plotted induction uses global free-stream normalization, requiring conversion before comparison with local downstream induction. Added a visual report, tool/input hashes and license provenance. All 102 tests pass; no aerodynamic or rotor-refinement acceptance claimed.
+
+
 ## 2026-11-11 - Full-rotor cell integration and search-domain controls
 
 - Added optional Gaussian force/shaft-moment integration at actual cell-node positions with exact projected cell width. Midpoint behavior remains the default and reproduces the prior coarse result.

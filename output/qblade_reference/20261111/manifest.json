@@ -1,0 +1,51 @@
+{
+  "tool": "QBlade CE v2.0.9.7b_beta windows",
+  "installation_path": "C:\\Users\\adity\\Downloads\\QBladeCE_2.0.9.7_win\\QBladeCE_2.0.9.7",
+  "executable_sha256": "d43ff9ed31036c44a1a073fb25db2866bad5939cb3c6e68e14120ce0229be1d0",
+  "library_sha256": "eadf9b86645abf61b8ec3a08c0ccbb0d92b8f20049dafb421a51bfa3e227c9cf",
+  "source_sample_project": "C:\\Users\\adity\\Downloads\\QBladeCE_2.0.9.7_win\\QBladeCE_2.0.9.7\\SampleProjects\\SANDIA_34_Blade.qpr",
+  "source_sample_sha256": "7506ab54d05dc236924f45cf9a59584fe9ffee8a725153c350654ddeec9ea889",
+  "native_project_sha256": "850900adb5c6e653b48d3186333f3e0430cb020b09cea465eedd1e4e53681c5f",
+  "rotor": {
+    "radius_m": 0.0483,
+    "height_m": 0.16258,
+    "chord_m": 0.02163,
+    "blade_count": 3,
+    "pitch_axis_fraction": 0.25,
+    "twist_deg": 0.0,
+    "circumferential_angle_deg": 0.0,
+    "inverted_foils": false
+  },
+  "qblade_settings": {
+    "wind_m_s": 3.1,
+    "rho_kg_m3": 1.225,
+    "kinematic_viscosity_m2_s": 1.9964e-07,
+    "height_elements": 20,
+    "max_iterations": 500,
+    "epsilon": 1e-05,
+    "relaxation": 0.3,
+    "tip_loss": false,
+    "double_multiple_streamtube": true,
+    "mean_induction_actuator_cylinder": false,
+    "tsr_start": 2.0,
+    "tsr_end": 3.0,
+    "tsr_delta": 0.5,
+    "selected_height_position_label": 0.006
+  },
+  "scope": "Straight independent code-comparison fixture using the supplied Sandia project polar data. Not the complete Sandia rotor, our CAD profiles, or a reproduced physical experiment. Method/curve identity qualification remains documented.",
+  "text_hash_policy": "LF normalized bytes",
+  "export_text_sha256_lf": {
+    "cp_curve.txt": "2fe3bdfb298c7e1928418a0f709a191c820293b9dd155eb817e02f41e9b76336",
+    "induction.txt": "b983a8f33ed0df81311b71a97e7e0ff392a563cbcef867e6d03326e84a8af1ff",
+    "iterations.txt": "6be92763925b90aceb0cde82724d77f9e15fe8560fb04637d4e20da2f36bfe90",
+    "streamwise_velocity.txt": "3a60976f63f22fa17706e91365625ab4de0fc46ef2d36cd076df1c3ae4e7d62f",
+    "vendor_export/MATCHED_STRAIGHT_0021.bld": "0014f0bb55fe3ea5cd4b7cd6f2ff7d36e1a38c25a7b03dbbf561d2610d67974c",
+    "vendor_export/SANDIA_34m.bld": "b05e7363c6f0b382caacb0cbdc5cad5c3f0c106873282f413c468e96425de34c",
+    "vendor_export/Airfoils/NACA_0021.afl": "dd13c344b7809dc8d602809ff6999fa3ce70c8968fa06fcca86ac4f0f20022e5",
+    "vendor_export/Airfoils/SNL1850.afl": "2873025146e595e1631bc47300c9e66bde34d53a03e8cfffbbfb7411f08763e8",
+    "vendor_export/Polars/NACA_0021_MultiRePolar.plr": "99018fda06e61f34cfd2f1ae535f9d259dceacdaf39e96bd84f6bb37a00cc4c8",
+    "vendor_export/Polars/SNL1850_MultiRePolar.plr": "0d69572db135eb26bf04b2ea515d39043c10f64a341887ebdfd5cef656f85722"
+  },
+  "native_reopen_observed": true,
+  "native_reopen_scope": "Saved project reopened in QBlade; three TSR entries, induction and iteration plots visibly retained."
+}
