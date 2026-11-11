@@ -1,0 +1,12 @@
+{
+  "repository": "rmaugusto/qblade",
+  "commit": "d56012fa3d0598c05ed52533e532369742dbf74a",
+  "source_url": "https://raw.githubusercontent.com/rmaugusto/qblade/d56012fa3d0598c05ed52533e532369742dbf74a/src/XDMS/DData.cpp",
+  "source_sha256": "3445c2728541eae99624370ba77267ccabe4df93bffce76469c94c86de3af8ad",
+  "scope": "Read-only review of legacy source fork, not a current QBlade executable or matched numerical benchmark. No source copied into this project.",
+  "observations": [
+    "Iterative variable u is converted via u=(1-u) before saving in the inspected path.",
+    "High-loading treatment uses CTT=4*u*(1-u) and a threshold of 0.96*F, not our Ayati eq5 switch.",
+    "Inspected update clamps u to 0.01/0.99. Clamps are not imported into our residual-qualified solver."
+  ]
+}

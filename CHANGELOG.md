@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-11 - DMS failed-cell diagnosis and failure provenance
+
+- Independently replayed five archived failed cells at 1,003 induction points each. Scalar and vector loading agree within 8.89e-15; three failures encounter a literal momentum-closure branch gap and two retain positive residual through the sampled search domain.
+- Added frozen-inlet finite-cell integration, search-extension and zero-drag causal controls. These diagnostics change no production model, omit no actual drag, and release no repaired power result.
+- Reviewed a pinned legacy QBlade source fork without claiming a current or matched numerical benchmark. Added residual plots and source/result fingerprints.
+- Fixed failed solver returns to preserve numerical controls and closure identity. All 91 tests pass; CAD and archived input results remain unchanged and the DMS refinement gate remains unpassed.
+
+
 ## 2026-11-10 - Shared metrics and guarded DMS development path
 
 - Implemented signed mean power/Cp/Cq, periodic averaging and a versioned corrected actuator closure, with independent force/sign and manufactured-root checks.

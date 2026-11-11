@@ -80,6 +80,8 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
     if type(streamtubes) is not int or streamtubes < 4:
         raise ValueError('At least four streamtubes required')
     omega = tsr*wind_m_s/rotor.radius_m
+    identity = {'model': 'straight_dms_development_v1', 'closure': MODEL,
+        'streamtubes': streamtubes, 'loading_factor': loading_factor, 'a_max': a_max}
     theta = (np.arange(streamtubes)+.5)*np.pi/streamtubes
     cells = []; torque = 0.; thrust = 0.
     for angle in theta:
@@ -107,7 +109,7 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
             cell = {'theta_rad': float(angle), 'side': side, 'inlet_m_s': inlet, **root}
             cells.append(cell)
             if root['status'] != 'converged':
-                return {'status': 'incomplete', 'model': 'straight_dms_development_v1',
+                return {**identity, 'status': 'incomplete',
                     'metrics': None, 'cells': cells, 'reason': 'Failed induction/polar cell; no partial performance released',
                     'actual_design_eligible': False, 'aerodynamic_validated': False}
             a = root['induction']; result, alpha, re = load(a)
@@ -122,7 +124,7 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
             inlet = wake
     metrics = mean_performance(torque, omega, wind_m_s, rho,
         2*rotor.radius_m*rotor.height_m, rotor.radius_m, 'straight_rotor_diameter_times_active_height')
-    return {'status': 'converged', 'model': 'straight_dms_development_v1',
+    return {**identity, 'status': 'converged',
         'closure': MODEL, 'metrics': metrics, 'mean_thrust_N': thrust, 'cells': cells,
         'streamtubes': streamtubes, 'loading_factor': loading_factor, 'a_max': a_max,
         'actual_design_eligible': False, 'aerodynamic_validated': False,
