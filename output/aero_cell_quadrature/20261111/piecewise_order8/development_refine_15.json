@@ -1,0 +1,1003 @@
+{
+  "model": "straight_dms_development_v1",
+  "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+  "streamtubes": 15,
+  "loading_factor": 1.0,
+  "a_max": 0.95,
+  "quadrature_order": 8,
+  "cell_area_policy": "exact_projected_width",
+  "closure_scope": "Published piecewise empirical correction; branch jump retained",
+  "status": "converged",
+  "metrics": {
+    "mean_torque_about_minus_y_Nm": 0.0004522984943483386,
+    "signed_omega_rad_s": 192.54658385093168,
+    "signed_tsr_relative_to_positive_CAD_phase": 3.0,
+    "mean_power_W": 0.08708852996769252,
+    "cp": 0.30389638898902704,
+    "cq_about_minus_y": 0.10129879632967567,
+    "cp_minus_signed_tsr_cq": 0.0,
+    "reference": {
+      "wind_m_s": 3.1,
+      "rho_kg_m3": 1.225,
+      "area_m2": 0.015705228,
+      "radius_m": 0.0483,
+      "definition": "straight_rotor_diameter_times_active_height"
+    },
+    "scope": "Algebraic mean metrics only; no induction, aerodynamic or unsteady-ripple validation"
+  },
+  "mean_thrust_N": 0.11920629812071473,
+  "cells": [
+    {
+      "theta_rad": 0.10471975511965977,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.20852525907068745,
+      "residual": 1.1102230246251565e-16,
+      "roots": [
+        0.20852525907068745
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.453571696880869,
+      "wake_speed_m_s": 2.0302196238476453,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        0.04973716446278091,
+        2.447312263302575
+      ],
+      "reynolds_range": [
+        1269016.9431936091,
+        1273439.1541123274
+      ],
+      "blade_torque_Nm": -3.550655514466717e-05,
+      "blade_force_x_N": 0.006486616674888008
+    },
+    {
+      "theta_rad": 0.10471975511965977,
+      "side": "downstream",
+      "inlet_m_s": 2.0302196238476453,
+      "status": "converged",
+      "induction": 0.3519253181822518,
+      "residual": 2.8199664825478976e-14,
+      "roots": [
+        0.3519253181822518
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.3157339367452112,
+      "wake_speed_m_s": 0.9732297480117451,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -1.4510215586017936,
+        -0.029530441059189536
+      ],
+      "reynolds_range": [
+        1147536.8035098633,
+        1150160.8369181054
+      ],
+      "blade_torque_Nm": -5.3865042061325085e-05,
+      "blade_force_x_N": 0.00398173441401798
+    },
+    {
+      "theta_rad": 0.3141592653589793,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.34696312623300773,
+      "residual": 1.0036416142611415e-13,
+      "roots": [
+        0.34696312623300773
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.024414308677676,
+      "wake_speed_m_s": 1.5029470883432914,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        2.178985876435241,
+        4.183112648335229
+      ],
+      "reynolds_range": [
+        1211578.248817055,
+        1222843.6203050094
+      ],
+      "blade_torque_Nm": 0.00015420321413705986,
+      "blade_force_x_N": 0.027208230253887994
+    },
+    {
+      "theta_rad": 0.3141592653589793,
+      "side": "downstream",
+      "inlet_m_s": 1.5029470883432914,
+      "status": "converged",
+      "induction": 0.6266864734049783,
+      "residual": 2.950972799453666e-13,
+      "roots": [
+        0.6266864734049783
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.5610704778351537,
+      "wake_speed_m_s": 0.3449161759246216,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -1.3196935998576051,
+        -0.6919049642046595
+      ],
+      "reynolds_range": [
+        1063526.822355215,
+        1067094.2334881143
+      ],
+      "blade_torque_Nm": -4.177691952133678e-05,
+      "blade_force_x_N": 0.008556476615870813
+    },
+    {
+      "theta_rad": 0.5235987755982988,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.4807452823095465,
+      "residual": -3.3306690738754696e-15,
+      "roots": [
+        0.4807452823095465
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.609689624840406,
+      "wake_speed_m_s": 1.087080704609602,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        3.511890187194731,
+        5.068651604305097
+      ],
+      "reynolds_range": [
+        1153639.068958148,
+        1168831.300241369
+      ],
+      "blade_torque_Nm": 0.0003063993320516362,
+      "blade_force_x_N": 0.05268946476021393
+    },
+    {
+      "theta_rad": 0.5235987755982988,
+      "side": "downstream",
+      "inlet_m_s": 1.087080704609602,
+      "status": "converged",
+      "induction": 0.7888610963966661,
+      "residual": -4.884981308350689e-15,
+      "roots": [
+        0.7888610963966661
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.22952502809961103,
+      "wake_speed_m_s": 0.12830790974321443,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.810123563477967,
+        -0.5677241384331467
+      ],
+      "reynolds_range": [
+        1027890.6006480977,
+        1030334.9691590074
+      ],
+      "blade_torque_Nm": -4.633057639114924e-05,
+      "blade_force_x_N": 0.008950222895747411
+    },
+    {
+      "theta_rad": 0.7330382858376184,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.5709158734692784,
+      "residual": 2.220446049250313e-15,
+      "roots": [
+        0.5709158734692784
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.330160792245237,
+      "wake_speed_m_s": 0.8467422187972755,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        4.335028300716353,
+        5.517858373848619
+      ],
+      "reynolds_range": [
+        1109627.5604426758,
+        1127072.396973144
+      ],
+      "blade_torque_Nm": 0.00039123517558105727,
+      "blade_force_x_N": 0.07610613545660398
+    },
+    {
+      "theta_rad": 0.7330382858376184,
+      "side": "downstream",
+      "inlet_m_s": 0.8467422187972755,
+      "status": "converged",
+      "induction": 0.8681576185237723,
+      "residual": -2.220446049250313e-15,
+      "roots": [
+        0.8681576185237723
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.11163651062269789,
+      "wake_speed_m_s": 0.059757543750999786,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.5051087085281438,
+        -0.40266861110055496
+      ],
+      "reynolds_range": [
+        1015778.7846674027,
+        1017389.4430244488
+      ],
+      "blade_torque_Nm": -4.803547511525071e-05,
+      "blade_force_x_N": 0.008082968743538749
+    },
+    {
+      "theta_rad": 0.9424777960769379,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.6280148622259057,
+      "residual": -2.220446049250313e-16,
+      "roots": [
+        0.6280148622259057
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.1531539270996922,
+      "wake_speed_m_s": 0.708319041708895,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        4.883199122600037,
+        5.757563830476082
+      ],
+      "reynolds_range": [
+        1075955.2291285847,
+        1094795.8193346455
+      ],
+      "blade_torque_Nm": 0.0004363242314214588,
+      "blade_force_x_N": 0.09537360375260102
+    },
+    {
+      "theta_rad": 0.9424777960769379,
+      "side": "downstream",
+      "inlet_m_s": 0.708319041708895,
+      "status": "converged",
+      "induction": 0.9079853906779553,
+      "residual": -3.9968028886505635e-15,
+      "roots": [
+        0.9079853906779553
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.0651756998982091,
+      "wake_speed_m_s": 0.03415943340900033,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.345679003078751,
+        -0.2981204973505794
+      ],
+      "reynolds_range": [
+        1011183.2303185026,
+        1012325.5767918329
+      ],
+      "blade_torque_Nm": -4.829269191647542e-05,
+      "blade_force_x_N": 0.0072155747188129785
+    },
+    {
+      "theta_rad": 1.1519173063162573,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.6625376285583074,
+      "residual": -6.439293542825908e-15,
+      "roots": [
+        0.6625376285583074
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.046133351469247,
+      "wake_speed_m_s": 0.629238901724237,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.284014574255503,
+        5.892246255470839
+      ],
+      "reynolds_range": [
+        1048621.8363528876,
+        1068411.9829209486
+      ],
+      "blade_torque_Nm": 0.00046049529518072394,
+      "blade_force_x_N": 0.10963794449909285
+    },
+    {
+      "theta_rad": 1.1519173063162573,
+      "side": "downstream",
+      "inlet_m_s": 0.629238901724237,
+      "status": "converged",
+      "induction": 0.927862520897641,
+      "residual": -3.3306690738754696e-15,
+      "roots": [
+        0.927862520897641
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.045391708123523486,
+      "wake_speed_m_s": 0.023545095996984497,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.26519515061851834,
+        -0.24217594321950695
+      ],
+      "reynolds_range": [
+        1009158.677220825,
+        1010058.9687244545
+      ],
+      "blade_torque_Nm": -4.821750414505972e-05,
+      "blade_force_x_N": 0.006604418821934514
+    },
+    {
+      "theta_rad": 1.3613568165555772,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.6806445131698421,
+      "residual": -1.1162182289581324e-12,
+      "roots": [
+        0.6806445131698421
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.9900020091734896,
+      "wake_speed_m_s": 0.589060923601422,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.60784065384847,
+        5.97207005012877
+      ],
+      "reynolds_range": [
+        1024826.1115473898,
+        1045332.8396527307
+      ],
+      "blade_torque_Nm": 0.00047442475565186615,
+      "blade_force_x_N": 0.11837588160141145
+    },
+    {
+      "theta_rad": 1.3613568165555772,
+      "side": "downstream",
+      "inlet_m_s": 0.589060923601422,
+      "status": "converged",
+      "induction": 0.9362334507609386,
+      "residual": 2.9323210526399635e-12,
+      "roots": [
+        0.9362334507609386
+      ],
+      "evaluations": 41,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.03756238238963709,
+      "wake_speed_m_s": 0.0193997177225066,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.229943242905133,
+        -0.22011258773509676
+      ],
+      "reynolds_range": [
+        1008059.0400228647,
+        1008857.6397583386
+      ],
+      "blade_torque_Nm": -4.811017304621129e-05,
+      "blade_force_x_N": 0.006267384366285285
+    },
+    {
+      "theta_rad": 1.5707963267948963,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.685610393807911,
+      "residual": -2.2248869413488137e-13,
+      "roots": [
+        0.685610393807911
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.9746077791954759,
+      "wake_speed_m_s": 0.5781927916294876,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.891020554383096,
+        6.015385061871156
+      ],
+      "reynolds_range": [
+        1002528.0501963471,
+        1023615.2691590448
+      ],
+      "blade_torque_Nm": 0.00048166430654495877,
+      "blade_force_x_N": 0.12128405009097691
+    },
+    {
+      "theta_rad": 1.5707963267948963,
+      "side": "downstream",
+      "inlet_m_s": 0.5781927916294876,
+      "status": "converged",
+      "induction": 0.9366525364495557,
+      "residual": 5.166977956605479e-13,
+      "roots": [
+        0.9366525364495557
+      ],
+      "evaluations": 41,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.03662704679287859,
+      "wake_speed_m_s": 0.018912554577305108,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.22562751812884493,
+        -0.22442335877748845
+      ],
+      "reynolds_range": [
+        1007218.0433233923,
+        1008014.8193575559
+      ],
+      "blade_torque_Nm": -4.8019172705984004e-05,
+      "blade_force_x_N": 0.006176628668907021
+    },
+    {
+      "theta_rad": 1.7802358370342162,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.678308077201805,
+      "residual": -7.973621762857874e-13,
+      "roots": [
+        0.678308077201805
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.9972449606744046,
+      "wake_speed_m_s": 0.5941966044381332,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        6.026550958287078,
+        6.155692196105185
+      ],
+      "reynolds_range": [
+        980064.5582607439,
+        1001643.3045027141
+      ],
+      "blade_torque_Nm": 0.00048332499559155596,
+      "blade_force_x_N": 0.11825276845664139
+    },
+    {
+      "theta_rad": 1.7802358370342162,
+      "side": "downstream",
+      "inlet_m_s": 0.5941966044381332,
+      "status": "converged",
+      "induction": 0.9299188516532484,
+      "residual": 4.440892098500626e-16,
+      "roots": [
+        0.9299188516532484
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.0416419803827649,
+      "wake_speed_m_s": 0.021577062863079786,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.2551527666616977,
+        -0.244653270226685
+      ],
+      "reynolds_range": [
+        1006241.5320209215,
+        1007128.4261522297
+      ],
+      "blade_torque_Nm": -4.7906132250315955e-05,
+      "blade_force_x_N": 0.006323232063518482
+    },
+    {
+      "theta_rad": 1.9896753472735356,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.6574548347135286,
+      "residual": -5.551115123125783e-15,
+      "roots": [
+        0.6574548347135286
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.0618900123880612,
+      "wake_speed_m_s": 0.6406750821488276,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.998426621196548,
+        6.416781971311474
+      ],
+      "reynolds_range": [
+        955731.1287958462,
+        977726.6672484473
+      ],
+      "blade_torque_Nm": 0.00047844116620790684,
+      "blade_force_x_N": 0.1093677769873991
+    },
+    {
+      "theta_rad": 1.9896753472735356,
+      "side": "downstream",
+      "inlet_m_s": 0.6406750821488276,
+      "status": "converged",
+      "induction": 0.9146045342874528,
+      "residual": 4.440892098500626e-15,
+      "roots": [
+        0.9146045342874528
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.054710747010523565,
+      "wake_speed_m_s": 0.028575481793103007,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.3207181252870006,
+        -0.2934586693488854
+      ],
+      "reynolds_range": [
+        1004679.4278361172,
+        1005769.2845518517
+      ],
+      "blade_torque_Nm": -4.7641999483864325e-05,
+      "blade_force_x_N": 0.006725606233449127
+    },
+    {
+      "theta_rad": 2.199114857512855,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.619170805672318,
+      "residual": -6.077360836798107e-13,
+      "roots": [
+        0.619170805672318
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.1805705024158144,
+      "wake_speed_m_s": 0.7291204227991337,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.905373590582499,
+        6.682361025058656
+      ],
+      "reynolds_range": [
+        927338.1542326252,
+        949645.5395373099
+      ],
+      "blade_torque_Nm": 0.0004636022106447539,
+      "blade_force_x_N": 0.09489661443209017
+    },
+    {
+      "theta_rad": 2.199114857512855,
+      "side": "downstream",
+      "inlet_m_s": 0.7291204227991337,
+      "status": "converged",
+      "induction": 0.886208919739216,
+      "residual": -1.3100631690576847e-14,
+      "roots": [
+        0.886208919739216
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.08296740055051298,
+      "wake_speed_m_s": 0.043986326054477526,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.443585123244366,
+        -0.3835497287733911
+      ],
+      "reynolds_range": [
+        1001644.0846247021,
+        1003111.8722147288
+      ],
+      "blade_torque_Nm": -4.684965865119042e-05,
+      "blade_force_x_N": 0.0074246083125050375
+    },
+    {
+      "theta_rad": 2.4085543677521746,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.5557456943643154,
+      "residual": 0.0,
+      "roots": [
+        0.5557456943643154
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.3771883474706221,
+      "wake_speed_m_s": 0.8852271630636571,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.677316147547657,
+        6.941911235679589
+      ],
+      "reynolds_range": [
+        891633.4398893735,
+        914006.870887169
+      ],
+      "blade_torque_Nm": 0.00043037478575373727,
+      "blade_force_x_N": 0.07527344829185914
+    },
+    {
+      "theta_rad": 2.4085543677521746,
+      "side": "downstream",
+      "inlet_m_s": 0.8852271630636571,
+      "status": "converged",
+      "induction": 0.8341029382407501,
+      "residual": 3.3306690738754696e-15,
+      "roots": [
+        0.8341029382407501
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.1468565853417371,
+      "wake_speed_m_s": 0.08006997986852374,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -0.6769990939127692,
+        -0.5417272392181282
+      ],
+      "reynolds_range": [
+        994819.7490556481,
+        996982.5556575847
+      ],
+      "blade_torque_Nm": -4.4310556558796534e-05,
+      "blade_force_x_N": 0.008438762551073687
+    },
+    {
+      "theta_rad": 2.6179938779914944,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.45423680319806564,
+      "residual": -6.661338147750939e-16,
+      "roots": [
+        0.45423680319806564
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 1.6918659100859963,
+      "wake_speed_m_s": 1.1634046851003577,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        5.116461192707279,
+        7.109803166109257
+      ],
+      "reynolds_range": [
+        843824.7392126127,
+        865520.0496020899
+      ],
+      "blade_torque_Nm": 0.00035966906671920304,
+      "blade_force_x_N": 0.0512250303073041
+    },
+    {
+      "theta_rad": 2.6179938779914944,
+      "side": "downstream",
+      "inlet_m_s": 1.1634046851003577,
+      "status": "converged",
+      "induction": 0.7330574249879944,
+      "residual": -6.661338147750939e-16,
+      "roots": [
+        0.7330574249879944
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.310562242421721,
+      "wake_speed_m_s": 0.179199049000856,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -1.149166192732039,
+        -0.8100955362479885
+      ],
+      "reynolds_range": [
+        977024.6668669329,
+        980502.1939756918
+      ],
+      "blade_torque_Nm": -3.5908157983020846e-05,
+      "blade_force_x_N": 0.009520901633917363
+    },
+    {
+      "theta_rad": 2.827433388230814,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.30178446227002814,
+      "residual": -1.1002310174035301e-13,
+      "roots": [
+        0.30178446227002814
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.164468166962913,
+      "wake_speed_m_s": 1.6626931951458022,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        3.653964242856674,
+        6.795356870773341
+      ],
+      "reynolds_range": [
+        780014.3301328003,
+        798588.9596221704
+      ],
+      "blade_torque_Nm": 0.00021849476942601705,
+      "blade_force_x_N": 0.024903697002488637
+    },
+    {
+      "theta_rad": 2.827433388230814,
+      "side": "downstream",
+      "inlet_m_s": 1.6626931951458022,
+      "status": "converged",
+      "induction": 0.4991501301704042,
+      "residual": -6.661338147750939e-16,
+      "roots": [
+        0.4991501301704042
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 0.8327596703553297,
+      "wake_speed_m_s": 0.5554878418085267,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -2.2506361694004253,
+        -1.1916750957944622
+      ],
+      "reynolds_range": [
+        919632.6449140883,
+        925745.9513473856
+      ],
+      "blade_torque_Nm": -7.949137184809358e-06,
+      "blade_force_x_N": 0.009536827487675682
+    },
+    {
+      "theta_rad": 3.0368728984701336,
+      "side": "upstream",
+      "inlet_m_s": 3.1,
+      "status": "converged",
+      "induction": 0.1195354880256746,
+      "residual": 0.0,
+      "roots": [
+        0.1195354880256746
+      ],
+      "evaluations": 42,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.7294399871204087,
+      "wake_speed_m_s": 2.4380111361488295,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        0.0989738870481787,
+        4.798435981408774
+      ],
+      "reynolds_range": [
+        711891.0818502698,
+        720622.1837948043
+      ],
+      "blade_torque_Nm": 3.108412115152434e-05,
+      "blade_force_x_N": 0.004141933457059447
+    },
+    {
+      "theta_rad": 3.0368728984701336,
+      "side": "downstream",
+      "inlet_m_s": 2.4380111361488295,
+      "status": "converged",
+      "induction": 0.14633869117348933,
+      "residual": -8.881784197001252e-16,
+      "roots": [
+        0.14633869117348933
+      ],
+      "evaluations": 43,
+      "domain": [
+        0.0,
+        0.95
+      ],
+      "disk_speed_m_s": 2.081235777418418,
+      "wake_speed_m_s": 1.815550494320216,
+      "uncorrected_high_induction": false,
+      "alpha_deg": null,
+      "reynolds": null,
+      "alpha_deg_range": [
+        -3.343190650055971,
+        -0.06869238420087576
+      ],
+      "reynolds_range": [
+        782119.6733289263,
+        788193.0371592226
+      ],
+      "blade_torque_Nm": 1.9672695793834858e-06,
+      "blade_force_x_N": 0.0030344376553752593
+    }
+  ],
+  "actual_design_eligible": false,
+  "aerodynamic_validated": false,
+  "scope": "Straight-blade development calculation. No matched rotor experiment/QBlade comparison yet. Declared cell quadrature; fixed no-expansion pairing; no tip, dynamic-stall, curvature, support or pitching-moment corrections. No validated unsteady ripple.",
+  "inputs": {
+    "rotor": {
+      "radius_m": 0.0483,
+      "height_m": 0.16258,
+      "chord_m": 0.02163,
+      "blade_count": 3
+    },
+    "wind_m_s": 3.1,
+    "tsr": 3.0,
+    "rho_kg_m3": 1.225,
+    "mu_Pa_s": 2.4455900000000004e-07,
+    "reynolds_diameter": 1500000.0,
+    "polar_manifest": {
+      "dataset_doi": "10.7799/3014033",
+      "landing_url": "https://data.nlr.gov/submissions/311",
+      "archive_url": "https://data.nlr.gov/system/files/311/1768508676-NACA0021_0.zip",
+      "archive_sha256": "ba73dce1088772e014c81539905847a5d2783c92028b830125af80721c6c94ec",
+      "retrieved_date": "2026-11-10",
+      "file_sha256_lf": {
+        "cl_exp_data_Re_270k.txt": "b0328e21a30ca4903c59f6248647e924eff74d6fedc35366f8012aab26d52ebc",
+        "cd_exp_data_Re_270k.txt": "f2facefad51492b3255cc9573dcbf1eee916b68a76ed901ce3e8e8fc88b3cb8b",
+        "cl_exp_data_2000k.txt": "6826ce4d88d6b6ec4cf4be51ce96a0a0693299e7e1ca261c227147c520e207fb",
+        "cd_exp_data_2000k.txt": "a9d74fb9952095a189c0a10f8ac3d797248ee3f01f507b65d065dc8add4e1d7b"
+      },
+      "license_url": "https://data.nlr.gov/node/311/license",
+      "credit": "Bidadi, Vijayakumar, Sharma, Sprague (2026); DOE/NREL/ALLIANCE; NLR Data Catalog",
+      "scope": "Independent NACA0021 development fixture only. Not our recovered profiles. Provider labels 270k and 2000k; 2000k files are identical to the archive Sheldahl files. Do not describe all values as direct measurements. Moment data not supplied."
+    },
+    "geometry_source": "https://doi.org/10.5194/wes-4-653-2019",
+    "scope": "Source straight-rotor dimensions, independent provider polars, prescribed Re. Not an exact reproduction of the published rotor comparisons."
+  },
+  "source_code_sha256_lf": {
+    "aero/dms.py": "ca0ca477505eaea589e0c96fab57a116b90980af47557a1da46376af8ff0426d",
+    "aero/metrics.py": "6e0132e70eed20714e0673cb2a999a04326046a70484f5a9389c5f26c09fff2f",
+    "aero/momentum.py": "fb58b03c8c100693ba53481bf7b9b3f6ed12aacc3cc8ae830f22049e8fb1c895",
+    "aero/blade_element.py": "38d02503f9648fd7ce304412292e030dd3590da61f78f1e70322b0476b54b89a",
+    "aero/benchmark_polars.py": "9836d5a3a7edb84f342458a1531ff224611c3635f4bb4c77a3e792f664911083",
+    "aero/run_dms_development.py": "bf8b25ec4098f33ce233fd846f033735a6e971196484b2b244c1393ef7cd2cca"
+  }
+}

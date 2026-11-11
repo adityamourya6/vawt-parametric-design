@@ -1,5 +1,13 @@
 # Project checkpoints
 
+## 2026-11-11 - Full-rotor cell integration and search-domain controls
+
+- Added optional Gaussian force/shaft-moment integration at actual cell-node positions with exact projected cell width. Midpoint behavior remains the default and reproduces the prior coarse result.
+- Ran 36 matched quadrature cases and 12 induction-domain extensions. Finer rotor grids remain incomplete; some wider-domain trials expose source-polar coverage gaps. No failed result is promoted to a power prediction.
+- Added residual-range diagnostics and independent adaptive torque/momentum checks. A loaded-cell torque integral agrees within 0.035%; all 97 tests pass.
+- Recorded source/numerical fingerprints and explicit limitations. Accepted CAD, source polars, default closure and default search limit remain unchanged; no external aerodynamic validation claimed.
+
+
 ## 2026-11-11 - Explicit continuous-closure development experiment
 
 - Added an optional published continuous Steiros-Hultmark equation 4/6 relation while retaining the original piecewise closure as default. High-induction use explicitly flags the omitted empirical correction.

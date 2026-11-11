@@ -12,7 +12,7 @@ from aero.dms import StraightRotor, straight_dms
 from aero.momentum import MODEL, CONTINUOUS_MODEL
 
 
-def run(destination, closure_model=MODEL):
+def run(destination, closure_model=MODEL, quadrature_order=1, a_max=.95):
     out = Path(destination); out.mkdir(parents=True, exist_ok=False)
     rotor = StraightRotor(.0483, .16258, .02163, 3)
     polars = NACA0021Fixture(); rows = []
@@ -25,7 +25,8 @@ def run(destination, closure_model=MODEL):
     for name, tsr, kappa, re_d, count in cases:
         mu = rho*wind*(2*rotor.radius_m)/re_d
         result = straight_dms(rotor, polars, wind, tsr, rho=rho, mu=mu,
-            streamtubes=count, loading_factor=kappa, closure_model=closure_model)
+            streamtubes=count, loading_factor=kappa, closure_model=closure_model,
+            quadrature_order=quadrature_order,a_max=a_max)
         result['inputs'] = {'rotor': asdict(rotor), 'wind_m_s': wind, 'tsr': tsr,
             'rho_kg_m3': rho, 'mu_Pa_s': mu, 'reynolds_diameter': re_d,
             'polar_manifest': polars.manifest, 'geometry_source': 'https://doi.org/10.5194/wes-4-653-2019',
