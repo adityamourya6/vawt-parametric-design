@@ -1,5 +1,10 @@
 # Project checkpoints
 
+## 2026-11-12 - Original NASA E387 measured-reference inputs prepared
+
+- Preserved NASA TM4062 and manually checked three nearby Re200k/Mach0.06 measured rows against the original scanned Table B1 page. OCR/theoretical Table B2 values are not substituted.
+- Recorded hashes, public-use rights and explicit angle/geometry/inflow/sign matching prerequisites. No interpolation, fitting or physical validation claimed; active solver inputs unchanged.
+
 ## 2026-11-12 - Strict live monitoring for long SU2 runs
 
 - Added a live CSV reader that omits only an unfinished trailing record while preserving strict errors for complete malformed/nonfinite data. Reports rolling force flags and global iteration offset without claiming completed-run validation.
