@@ -1,0 +1,118 @@
+{
+  "batch_status": "batch_completed",
+  "iteration_offset": 1001,
+  "global_last_iteration": 2001.0,
+  "current_block_history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.604313741451,
+      "CD": 0.0190940460361,
+      "CMz": 0.07987537438589999
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.599101541006,
+          0.602024474005,
+          0.604313741451
+        ],
+        "last_window_relative_span": 0.003302699513679339,
+        "max_successive_relative_mean_change": 0.004836780629846129,
+        "passed": false
+      },
+      "CD": {
+        "window_means": [
+          0.020815613971100003,
+          0.019900017561200002,
+          0.0190940460361
+        ],
+        "last_window_relative_span": 0.039015746510274986,
+        "max_successive_relative_mean_change": 0.04795193266890295,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07984501542740001,
+          0.0798675514948,
+          0.07987537438589999
+        ],
+        "last_window_relative_span": 0.0001345994317103104,
+        "max_successive_relative_mean_change": 0.0002821403664552977,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -10.22021794,
+    "max_final_window_transition_log10_rms": -1.778280113,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "stitched_history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.604313741451,
+      "CD": 0.0190940460361,
+      "CMz": 0.07987537438589999
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.599101541006,
+          0.602024474005,
+          0.604313741451
+        ],
+        "last_window_relative_span": 0.003302699513679339,
+        "max_successive_relative_mean_change": 0.004836780629846129,
+        "passed": false
+      },
+      "CD": {
+        "window_means": [
+          0.020815613971100003,
+          0.019900017561200002,
+          0.0190940460361
+        ],
+        "last_window_relative_span": 0.039015746510274986,
+        "max_successive_relative_mean_change": 0.04795193266890295,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07984501542740001,
+          0.0798675514948,
+          0.07987537438589999
+        ],
+        "last_window_relative_span": 0.0001345994317103104,
+        "max_successive_relative_mean_change": 0.0002821403664552977,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -10.22021794,
+    "max_final_window_transition_log10_rms": -1.778280113,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "source_history_sha256": "9a7130fda7f6089eb8ea1d2b19dcf976f315c86d69726a5ec350ba569561cd4e",
+  "source_checkpoint_sha256": "a2f1e12159fb980546c50b50c002fdf764a60992a9283a0f317d39f8c7137aec",
+  "scope": "Steady checkpoint continuation; numerical initialization resets may differ from uninterrupted iteration",
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false
+}

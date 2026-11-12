@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - E387 second steady block: continued progress, no convergence pass
+
+- Continued 1,001 iterations from the prior checkpoint: 2,002 total updates. Mesh/physics/settings/one thread preserved; only restart controls differ.
+- Lift mean-window change improves 3.353% to 0.4837%, drag 12.421% to 4.7952%; moment stationarity passes. Density/transition residual and lift/drag gates still fail.
+- Preserved immutable restart input, new checkpoint, raw/local and stitched/global histories, input/source hashes and inspected joined plot. No qualified polar or CAD metrics released.
+- All 137 tests pass, including checkpoint identity, first-force continuity, unchanged physics and global-index integrity. CAD and approved rotation unchanged.
+
 ## 2026-11-11 - Immutable steady restart and offset history support
 
 - Added separate restart_input.dat and restart_flow.dat paths so continued runs cannot overwrite their source checkpoint. Recorded input identity and explicit global iteration offset.
