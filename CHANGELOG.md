@@ -1,5 +1,10 @@
 # Project checkpoints
 
+## 2026-11-12 - Strict live monitoring for long SU2 runs
+
+- Added a live CSV reader that omits only an unfinished trailing record while preserving strict errors for complete malformed/nonfinite data. Reports rolling force flags and global iteration offset without claiming completed-run validation.
+- All 143 tests pass. The longer E387 block remains active; physical eligibility is unchanged.
+
 ## 2026-11-12 - Longer continuation-cap comparison guard
 
 - Continuation reports now distinguish a positive integer iteration-cap change from physics/numerics changes; unexpected solver or CFL changes remain rejected.
