@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Versioned evaluator interface and CAD input preflight
+
+- Added an explicit supported reference API returning Cp/Cq, power, torque, numerical status and constrained cells. Unsupported geometry, fluid, polar and rotation inputs are rejected.
+- Added SI geometry/frame/integration checks, section-polar identity/qualification checks and sampled polar-coverage diagnostics for explicitly chosen rotation.
+- Preflighted all ten accepted CAD exports. Geometry checks pass; actual-CAD metrics remain null pending rotation, qualified section polars and CAD-adapter qualification.
+- Archived reference example, per-design blockers and input/source hashes. All 115 tests pass; CAD, strict solver defaults and aerodynamic eligibility unchanged.
+
 ## 2026-11-11 - Azimuthal refinement of constrained compatibility fixture
 
 - Completed 15 runs across TSR 2/2.5/3 and 72/144/288/576/1152 azimuthal cells. All pass the declared two-finest-step 0.5% numerical screen.
