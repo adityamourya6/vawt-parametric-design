@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-12 - Longer E387 block reaches 5,004 updates
+
+- Completed an unchanged-settings 2,001-update continuation; only the run cap changed. Lift stationarity passes narrowly, drag change improves to 0.7689%, but moment/residual screens fail.
+- LM_2 final-window mean worsens by 0.291 log10 orders, motivating a matched CFL-adaptation diagnostic. Added a guarded single-factor fork launcher; no main setting or repair accepted.
+- All 144 tests pass. Retained 5,004-row history, native checkpoints, identities and inspected plot. No qualified polar or CAD performance released.
+
 ## 2026-11-12 - Original NASA E387 measured-reference inputs prepared
 
 - Preserved NASA TM4062 and manually checked three nearby Re200k/Mach0.06 measured rows against the original scanned Table B1 page. OCR/theoretical Table B2 values are not substituted.
