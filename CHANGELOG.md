@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-12 - Matched CFL-adaptation sensitivity completed
+
+- Ran two 301-iteration, single-thread forks from the exact 5,004-update checkpoint, differing only in CFL_ADAPT. Mesh, binary and initial force identities verified.
+- Fixed CFL=1 passes force stationarity and lowers mean reported Re-theta residual by about 0.578 log10 orders, but both forks fail residual/overall screens. No accepted repair or polar coefficients released.
+- Archived both fork states, controlled inputs, histories, source identities and inspected common-axis plot. All 144 tests pass; main trajectory and CAD unchanged.
+
 ## 2026-11-12 - Longer E387 block reaches 5,004 updates
 
 - Completed an unchanged-settings 2,001-update continuation; only the run cap changed. Lift stationarity passes narrowly, drag change improves to 0.7689%, but moment/residual screens fail.

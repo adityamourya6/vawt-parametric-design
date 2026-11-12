@@ -54,8 +54,10 @@ def analyze(root):
             'screen':assess(history),'first_forces':{k:history[0][k] for k in ['CL','CD','CMz']},
             'final_forces':{k:history[-1][k] for k in ['CL','CD','CMz']},
             'final_window_mean_log10_rms':{k:float(np.mean([r[k] for r in history[-100:]])) for k in ['rms[Rho]','rms[LM_1]','rms[LM_2]']},
-            'executable_sha256':run_data['executable_sha256']})
+            'executable_sha256':run_data['executable_sha256'],
+            'mesh_sha256':run_data['input_sha256']['ogrid_e387.su2']})
     if rows[0]['executable_sha256']!=rows[1]['executable_sha256']:raise ValueError('Mismatched solver binaries')
+    if rows[0]['mesh_sha256']!=rows[1]['mesh_sha256']:raise ValueError('Mismatched fork meshes')
     report={'experiment':spec,'results':rows,'main_history_modified':False,
         'scope':'Lower fixed CFL can flatten forces by slowing iteration; residual and physical gates remain separate',
         'accepted_repair':False,'aerodynamic_validated':False,'actual_design_eligible':False,

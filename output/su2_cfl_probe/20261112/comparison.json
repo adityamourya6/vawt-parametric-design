@@ -1,0 +1,172 @@
+{
+  "experiment": {
+    "source_folder": "output\\su2_continuation\\20261112\\sst_lm_block4",
+    "checkpoint_sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+    "source_global_updates": 5004,
+    "iterations_per_fork": 301,
+    "threads_per_fork": 1,
+    "changed_control": "CFL_ADAPT only; fixed trial retains CFL_NUMBER=1",
+    "scope": "Short numerical sensitivity, not equal pseudo-time advance or a convergence repair",
+    "actual_design_eligible": false
+  },
+  "results": [
+    {
+      "fork": "adaptive",
+      "batch_status": "batch_completed",
+      "history_rows": 301,
+      "screen": {
+        "policy": {
+          "window": 100,
+          "required_windows": 3,
+          "force_relative_limit": 0.001,
+          "force_normalization_floor": 0.001,
+          "density_log10_rms_limit": -13.0,
+          "transition_log10_rms_limit": -6.0
+        },
+        "steady_history_screen_passed": false,
+        "physical_validation": false,
+        "qualified_polar_point": false,
+        "diagnostic_means": {
+          "CL": 0.611491770802,
+          "CD": 0.0109515530069,
+          "CMz": 0.0791552039699
+        },
+        "reason": "Force stationarity and/or residual checks failed",
+        "force_checks": {
+          "CL": {
+            "window_means": [
+              0.6128053626359999,
+              0.612159815913,
+              0.611491770802
+            ],
+            "last_window_relative_span": 0.0010988121706344436,
+            "max_successive_relative_mean_change": 0.0010924842212083493,
+            "passed": false
+          },
+          "CD": {
+            "window_means": [
+              0.0110848615659,
+              0.011015713810800003,
+              0.0109515530069
+            ],
+            "last_window_relative_span": 0.005581732559892263,
+            "max_successive_relative_mean_change": 0.006313967987593206,
+            "passed": false
+          },
+          "CMz": {
+            "window_means": [
+              0.0793655596847,
+              0.07926108712700002,
+              0.0791552039699
+            ],
+            "last_window_relative_span": 0.001331924178227125,
+            "max_successive_relative_mean_change": 0.0013376651412619484,
+            "passed": false
+          }
+        },
+        "max_final_window_density_log10_rms": -11.15448797,
+        "max_final_window_transition_log10_rms": -2.339155348,
+        "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+      },
+      "first_forces": {
+        "CL": 0.613123321,
+        "CD": 0.01112153887,
+        "CMz": 0.07941779351
+      },
+      "final_forces": {
+        "CL": 0.611154141,
+        "CD": 0.0109213733,
+        "CMz": 0.07910240055
+      },
+      "final_window_mean_log10_rms": {
+        "rms[Rho]": -11.1556717316,
+        "rms[LM_1]": -5.349046094619999,
+        "rms[LM_2]": -2.3551409676999997
+      },
+      "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+      "mesh_sha256": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1"
+    },
+    {
+      "fork": "fixed",
+      "batch_status": "batch_completed",
+      "history_rows": 301,
+      "screen": {
+        "policy": {
+          "window": 100,
+          "required_windows": 3,
+          "force_relative_limit": 0.001,
+          "force_normalization_floor": 0.001,
+          "density_log10_rms_limit": -13.0,
+          "transition_log10_rms_limit": -6.0
+        },
+        "steady_history_screen_passed": false,
+        "physical_validation": false,
+        "qualified_polar_point": false,
+        "diagnostic_means": {
+          "CL": 0.6130790042930001,
+          "CD": 0.0111167546608,
+          "CMz": 0.07940972406909999
+        },
+        "reason": "Force stationarity and/or residual checks failed",
+        "force_checks": {
+          "CL": {
+            "window_means": [
+              0.6131149514990001,
+              0.6130976256849999,
+              0.6130790042930001
+            ],
+            "last_window_relative_span": 2.7595301554243496e-05,
+            "max_successive_relative_mean_change": 3.0373560127527187e-05,
+            "passed": true
+          },
+          "CD": {
+            "window_means": [
+              0.011120487686,
+              0.0111186546282,
+              0.0111167546608
+            ],
+            "last_window_relative_span": 0.00015432021775638223,
+            "max_successive_relative_mean_change": 0.00017091025735232942,
+            "passed": true
+          },
+          "CMz": {
+            "window_means": [
+              0.0794161538504,
+              0.0794130558576,
+              0.07940972406909999
+            ],
+            "last_window_relative_span": 3.4127054737609506e-05,
+            "max_successive_relative_mean_change": 4.195693334875924e-05,
+            "passed": true
+          }
+        },
+        "max_final_window_density_log10_rms": -11.23047338,
+        "max_final_window_transition_log10_rms": -2.884324281,
+        "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+      },
+      "first_forces": {
+        "CL": 0.613123321,
+        "CD": 0.01112153887,
+        "CMz": 0.07941779351
+      },
+      "final_forces": {
+        "CL": 0.6130709869,
+        "CD": 0.01111593649,
+        "CMz": 0.07940855392
+      },
+      "final_window_mean_log10_rms": {
+        "rms[Rho]": -11.231371823,
+        "rms[LM_1]": -5.37254857741,
+        "rms[LM_2]": -2.9334486163799998
+      },
+      "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+      "mesh_sha256": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1"
+    }
+  ],
+  "main_history_modified": false,
+  "scope": "Lower fixed CFL can flatten forces by slowing iteration; residual and physical gates remain separate",
+  "accepted_repair": false,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "source_sha256": "6ed63f6303ebeaf8648f74f6ecdee85ae19a533d2a15af8d2dc00fe9edcb3c16"
+}
