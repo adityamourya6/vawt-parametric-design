@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "kind": "solver_neutral_2D_static_section_pilot",
+  "motion_policy": {
+    "schema_version": 1,
+    "policy_id": "rounded_le_first_plus_y_v1",
+    "motion_sign_relative_to_positive_CAD_phase": -1,
+    "angular_axis": [
+      0,
+      1,
+      0
+    ],
+    "positive_CAD_phase_axis": [
+      0,
+      -1,
+      0
+    ],
+    "leading_edge_convention": "Exported rounded/farthest side leading edge; preserved sharp anchor trailing edge",
+    "approval_basis": "User confirmed rounded-leading-edge-first rotation and authorized recording it in evaluator inputs",
+    "approval_scope": "Operating rotation choice only; no approval of wind, TSR, turbulence, transition or aerodynamic accuracy",
+    "cad_geometry_changed": false
+  },
+  "source_geometry": "output\\aero_foundation\\20261109\\accepted_sections\\doe1105base.json",
+  "source_geometry_sha256_lf": "386f1942cd0c4304139c12f7c22dd295b91194bd3fb748254268261329cfdcd1",
+  "station_index": 8,
+  "shape_id": "d772ab960d1c489ef2087d01e246d3d38457de6a1e16696595520e3af3dd1c15",
+  "actual_chord_m": 0.09800753390642503,
+  "units": "Nondimensional section similarity: c=1, U=1, rho=1, mu=1/Re; not prescribed physical air properties",
+  "angle_convention": "Positive alpha: relative velocity has positive exported normal component; matches blade_element atan2",
+  "cases": [
+    {
+      "angle_deg": -20.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        0.9396926207859084,
+        -0.3420201433256687,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          0.9396926207859084,
+          -0.3420201433256687,
+          0.0
+        ],
+        "lift": [
+          0.3420201433256687,
+          0.9396926207859084,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    },
+    {
+      "angle_deg": 0.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "lift": [
+          -0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    },
+    {
+      "angle_deg": 10.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        0.984807753012208,
+        0.17364817766693033,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          0.984807753012208,
+          0.17364817766693033,
+          0.0
+        ],
+        "lift": [
+          -0.17364817766693033,
+          0.984807753012208,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    },
+    {
+      "angle_deg": 20.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        0.9396926207859084,
+        0.3420201433256687,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          0.9396926207859084,
+          0.3420201433256687,
+          0.0
+        ],
+        "lift": [
+          -0.3420201433256687,
+          0.9396926207859084,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    },
+    {
+      "angle_deg": 30.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        0.8660254037844387,
+        0.49999999999999994,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          0.8660254037844387,
+          0.49999999999999994,
+          0.0
+        ],
+        "lift": [
+          -0.49999999999999994,
+          0.8660254037844387,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    },
+    {
+      "angle_deg": 40.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        0.766044443118978,
+        0.6427876096865393,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          0.766044443118978,
+          0.6427876096865393,
+          0.0
+        ],
+        "lift": [
+          -0.6427876096865393,
+          0.766044443118978,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    },
+    {
+      "angle_deg": 50.0,
+      "reynolds": 100000.0,
+      "chord": 1.0,
+      "density": 1.0,
+      "velocity": [
+        0.6427876096865394,
+        0.766044443118978,
+        0.0
+      ],
+      "dynamic_viscosity": 1e-05,
+      "reference_area_per_unit_span": 1.0,
+      "force_projection": {
+        "drag": [
+          0.6427876096865394,
+          0.766044443118978,
+          0.0
+        ],
+        "lift": [
+          -0.766044443118978,
+          0.6427876096865394,
+          0.0
+        ]
+      },
+      "status": "prepared_not_run",
+      "cl": null,
+      "cd": null,
+      "cm": null
+    }
+  ],
+  "initial_model_candidates": [
+    "laminar unsteady sensitivity",
+    "transition-capable URANS after backend/version verification"
+  ],
+  "model_scope": "Model candidates are unapproved assumptions; fully turbulent SST alone does not establish low-Re transition accuracy",
+  "verification_plan": {
+    "mesh_sizes_relative": [
+      1.0,
+      0.70710678,
+      0.5
+    ],
+    "time_steps_convective": [
+      0.01,
+      0.005,
+      0.0025
+    ],
+    "farfield_radius_chords": [
+      20.0,
+      30.0
+    ],
+    "required_checks": [
+      "valid boundary labels and positive Jacobians",
+      "geometry tessellation sensitivity",
+      "wall resolution from solved y+; initial target <=1",
+      "mass imbalance",
+      "iterative residuals plus force-history convergence",
+      "statistical averaging for shedding; no steady convergence assumed",
+      "mesh/time/domain sensitivity of mean Cl,Cd,Cm",
+      "transition/turbulence assumption sensitivity",
+      "independent known-airfoil backend benchmark before custom-polar release"
+    ]
+  },
+  "mesh_status": "Geometry seed only; no mesh or wall-resolution acceptance implied",
+  "solver_status": "not_run_no_qualified_backend",
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "source_sha256_lf": {
+    "aero\\operating_policy.json": "936423d8ad348c1d28e8eb4d11ed5c10ab3af221617216491d6deccbc0732992",
+    "aero\\section_cfd_pilot.py": "4ea8631677dbfe590fd0e440c7ab30f92a0c2ff46c9a111df3c4e2c01a7bd410"
+  }
+}

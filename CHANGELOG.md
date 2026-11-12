@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Approved rounded-edge-first rotation and section-CFD pilot
+
+- Recorded user-approved opposite-CAD rotation (motion sign -1, angular axis +Y) without changing geometry or geometric sign conventions. Recomputed baseline coverage; wind/TSR inputs remain provisional.
+- Prepared unchanged midspan section, seven Re100k angle cases, force projections and mesh/time/domain verification plan. No solver-specific flow case or coefficients claimed.
+- Generated Gmsh 4.15.2 mesh: 31,384 nodes, 46,678 surface elements, positive scaled Jacobians and independent area checks. Wall/mesh/flow qualification remains pending.
+- Local solver discovery found no usable CFD backend in inspected routes. All 122 tests pass; CAD and aerodynamic eligibility unchanged.
+
 ## 2026-11-11 - Actual baseline orientation and broad-angle XFOIL feasibility
 
 - Audited all 17 baseline strip orientations and both signed-motion coverage campaigns. Rounded-edge-first opposite CAD phase remains a diagnostic recommendation, not approved rotation.
