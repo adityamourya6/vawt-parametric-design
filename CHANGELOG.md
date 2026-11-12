@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Extended E387 convergence experiment and wall/mass probes
+
+- Completed 1,001 one-thread SST-LM iterations on unchanged benchmark mesh/physics. All force-stationarity and transition/density residual screens fail; no converged polar coefficient released.
+- Added three-window convergence assessment and inspected full-history visual. Final checkpoint wall-output probe reports max y+ 0.3514; signed mass-flow output established, normalized balance acceptance pending.
+- Retained final and shared first-checkpoint continuation inputs, corrected output-route evidence and source hashes. Finer-mesh/physical comparison remains gated by baseline convergence.
+- All 132 tests pass; CAD, approved rotation and actual-design eligibility unchanged.
+
 ## 2026-11-11 - E387 low-Re transition backend startup qualification
 
 - Selected supplied E387 Re200k/Mach0.06/2-degree benchmark and ran SST-LM and SA-LM for 21 startup iterations at one thread. Both export finite force and transition residual histories.
