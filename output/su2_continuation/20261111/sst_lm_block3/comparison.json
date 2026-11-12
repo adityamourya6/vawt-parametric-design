@@ -1,0 +1,134 @@
+{
+  "prior_iterations": 2002,
+  "continued_iterations": 1001,
+  "total_iterations": 3003,
+  "iteration_offset": 2002,
+  "changed_config_fields": {},
+  "same_mesh": true,
+  "checkpoint_input_matches_previous_output": true,
+  "prior_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.604313741451,
+      "CD": 0.0190940460361,
+      "CMz": 0.07987537438589999
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.599101541006,
+          0.602024474005,
+          0.604313741451
+        ],
+        "last_window_relative_span": 0.003302699513679339,
+        "max_successive_relative_mean_change": 0.004836780629846129,
+        "passed": false
+      },
+      "CD": {
+        "window_means": [
+          0.020815613971100003,
+          0.019900017561200002,
+          0.0190940460361
+        ],
+        "last_window_relative_span": 0.039015746510274986,
+        "max_successive_relative_mean_change": 0.04795193266890295,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07984501542740001,
+          0.0798675514948,
+          0.07987537438589999
+        ],
+        "last_window_relative_span": 0.0001345994317103104,
+        "max_successive_relative_mean_change": 0.0002821403664552977,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -10.22021794,
+    "max_final_window_transition_log10_rms": -1.778280113,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "continued_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.615956259852,
+      "CD": 0.014454304122999998,
+      "CMz": 0.08051081346530001
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.614378903276,
+          0.6152319118530001,
+          0.615956259852
+        ],
+        "last_window_relative_span": 0.0010606503133142892,
+        "max_successive_relative_mean_change": 0.0013848525172957264,
+        "passed": false
+      },
+      "CD": {
+        "window_means": [
+          0.015110660117200001,
+          0.014770321545499999,
+          0.014454304122999998
+        ],
+        "last_window_relative_span": 0.020838431060870986,
+        "max_successive_relative_mean_change": 0.023545828896629366,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.0804082988805,
+          0.08046666882720001,
+          0.08051081346530001
+        ],
+        "last_window_relative_span": 0.000458281793611591,
+        "max_successive_relative_mean_change": 0.0007249951178939452,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -10.05790826,
+    "max_final_window_transition_log10_rms": -2.646095989,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "restart_first_force_difference": {
+    "CL": 4.109000000251939e-07,
+    "CD": -1.788500000009241e-07,
+    "CMz": -2.7799999940958386e-09
+  },
+  "residual_final_window_mean_change_log10": {
+    "rms[Rho]": -0.5186915744999983,
+    "rms[LM_1]": -0.29597151058000026,
+    "rms[LM_2]": -0.8653408238999993
+  },
+  "source_sha256": {
+    "aero/su2_backend.py": "3441eb8c941bdfe811a2ecb398450e69b6d3a6f4f40add9ce09acd95642fec1e",
+    "aero/continue_e387.py": "55898767548599901a643208fb49df537320955b7c88a7bca23883a885a99716",
+    "aero/su2_continuation_report.py": "1352f5fe108250d66096b7969ac0eaa492b50306b16457cf2273566d044763f6"
+  },
+  "actual_design_eligible": false,
+  "aerodynamic_validated": false
+}

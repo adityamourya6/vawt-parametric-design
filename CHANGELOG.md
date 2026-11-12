@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - E387 third block and normalized boundary mass diagnostic
+
+- Completed 3,003 main iterations with identical case settings/mesh/one thread. Lift/drag mean-window changes improve to 0.1385%/2.3546%; overall convergence still fails.
+- Mean density and transition residuals improve, but intermittent density spikes remain in the worst-window screen. No samples or thresholds changed to promote acceptance.
+- Added a closed-boundary momentum-flux audit and independent final-checkpoint probe. Normalized far-field imbalance is 5.1084e-8 at exported precision; physical/force gates remain false.
+- All 139 tests pass; archived new checkpoint, lineage, histories and inspected plot. CAD and approved rotation unchanged.
+
 ## 2026-11-11 - E387 second steady block: continued progress, no convergence pass
 
 - Continued 1,001 iterations from the prior checkpoint: 2,002 total updates. Mesh/physics/settings/one thread preserved; only restart controls differ.
