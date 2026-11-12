@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Isolated QBlade TSR 2 cell match
+
+- Archived isolated native histories; reproduced kinematics and linear-Re polar lookup within export precision.
+- Added explicit arc-width and classical/Buhl reference options; original defaults unchanged.
+- Matched 34 interior upstream loading states closely. Full replay remains incomplete at near-zero downstream inlet; no clipping or partial power released.
+- All 105 tests pass. Downstream wake and boundary iteration conventions remain unresolved; no aerodynamic acceptance or CAD changes.
+
 ## 2026-11-11 - Native QBlade matched-input reference route established
 
 - Launched the user-supplied QBlade CE 2.0.9.7b, exported the supplied Sandia sample's full-angle multi-Re tables and created a separate straight-blade comparison project without overwriting the supplied project or changing accepted CAD.

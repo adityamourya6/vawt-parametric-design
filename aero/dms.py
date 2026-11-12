@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import brentq
 from aero.blade_element import relative_velocity, section_load, shaft_torque
 from aero.metrics import mean_performance
-from aero.momentum import actuator_state, MODEL, CONTINUOUS_MODEL
+from aero.momentum import actuator_state, MODEL, CONTINUOUS_MODEL, CLASSICAL_BUHL_MODEL
 from aero.polars import PolarUnavailable
 
 
@@ -74,7 +74,7 @@ class StraightRotor:
 
 def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
                  streamtubes=30, loading_factor=1., a_max=.95, closure_model=MODEL,
-                 quadrature_order=1):
+                 quadrature_order=1, loading_area_policy='projected'):
     """Tangent chord opposite positive motion, +Y span; wind +X; blade-only.
 
     loading_factor multiplies both mean actuator loading and mean torque.
@@ -82,6 +82,8 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
     The default 1 is the direct blade-passage duty factor; the cited paper uses 4.
     """
     rotor.validate()
+    if loading_area_policy not in ('projected', 'arc'):
+        raise ValueError('Unknown loading area policy')
     if not np.all(np.isfinite([wind_m_s, tsr, rho, mu, loading_factor])) or min(wind_m_s, tsr, rho, mu, loading_factor) <= 0:
         raise ValueError('Positive finite operating inputs required')
     if type(streamtubes) is not int or streamtubes < 4:
@@ -95,8 +97,10 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
     identity = {'model': 'straight_dms_development_v1', 'closure': closure_model,
         'streamtubes': streamtubes, 'loading_factor': loading_factor, 'a_max': a_max,
         'quadrature_order': quadrature_order,
-        'cell_area_policy': 'midpoint_projected_width' if quadrature_order==1 else 'exact_projected_width',
-        'closure_scope': 'Uncorrected continuous relation; omits empirical high-induction wake-unsteadiness correction' if closure_model == CONTINUOUS_MODEL else 'Published piecewise empirical correction; branch jump retained'}
+        'cell_area_policy': ('arc_width_reference' if loading_area_policy == 'arc' else
+            ('midpoint_projected_width' if quadrature_order==1 else 'exact_projected_width')),
+        'closure_scope': ('Classical/Buhl F=1 reference experiment; negative classical wake rejected' if closure_model == CLASSICAL_BUHL_MODEL else
+            ('Uncorrected continuous relation; omits empirical high-induction wake-unsteadiness correction' if closure_model == CONTINUOUS_MODEL else 'Published piecewise empirical correction; branch jump retained'))}
     theta = (np.arange(streamtubes)+.5)*np.pi/streamtubes
     cells = []; torque = 0.; thrust = 0.
     for angle in theta:
@@ -124,6 +128,7 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
                 # Mean blade passage N*dtheta/(2*pi), projected cell area
                 # R*sin(theta)*dtheta per unit height; dtheta cancels.
                 projected=np.sin(angle)*(1. if quadrature_order==1 else np.sin(half)/half)
+                if loading_area_policy == 'arc': projected = 1.
                 return loading_factor*rotor.blade_count*result['force_per_span_N_m'][0]/(
                     np.pi*rho*rotor.radius_m*projected*inlet**2)
             root = solve_induction(loading, a_max=a_max, closure_model=closure_model)
@@ -148,6 +153,11 @@ def straight_dms(rotor, polars, wind_m_s, tsr, rho=1.225, mu=1.81e-5,
                 'blade_torque_Nm': q,
                 'blade_force_x_N': float(force[0])})
             inlet = wake
+            if side == 'upstream' and inlet <= 0:
+                cell['wake_status'] = 'nonpositive_classical_wake'
+                return {**identity, 'status': 'incomplete', 'metrics': None,
+                    'cells': cells, 'reason': 'Nonpositive paired wake; no clipping or partial performance released',
+                    'actual_design_eligible': False, 'aerodynamic_validated': False}
     metrics = mean_performance(torque, omega, wind_m_s, rho,
         2*rotor.radius_m*rotor.height_m, rotor.radius_m, 'straight_rotor_diameter_times_active_height')
     return {**identity, 'status': 'converged',
