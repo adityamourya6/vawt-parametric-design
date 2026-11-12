@@ -17,6 +17,17 @@ def options(path):
     return result
 
 
+def changed_options(previous,current):
+    changed={k:{'old':previous.get(k),'new':current.get(k)} for k in previous.keys()|current.keys() if previous.get(k)!=current.get(k)}
+    if set(changed)-{'RESTART_SOL','SOLUTION_FILENAME','RESTART_FILENAME','ITER'}:
+        raise ValueError('Unexpected physics/numerics changes between blocks')
+    if 'ITER' in changed:
+        for value in changed['ITER'].values():
+            if not isinstance(value,str) or not re.fullmatch(r'[1-9]\d*',value):
+                raise ValueError('Iteration caps must be positive integers')
+    return changed
+
+
 def report(previous,current):
     previous=Path(previous);current=Path(current)
     old=read_history(previous/'history.csv');new=read_history(current/'history.csv')
@@ -24,9 +35,7 @@ def report(previous,current):
     offset=int(global_old[-1]['Inner_Iter'])+1
     prior=assess(old);now=assess(new)
     a=options(previous/'case.cfg');b=options(current/'case.cfg')
-    changed={k:{'old':a.get(k),'new':b.get(k)} for k in a.keys()|b.keys() if a.get(k)!=b.get(k)}
-    if set(changed)-{'RESTART_SOL','SOLUTION_FILENAME','RESTART_FILENAME'}:
-        raise ValueError('Unexpected physics/numerics changes between blocks')
+    changed=changed_options(a,b)
     comparison={'prior_iterations':len(global_old),'continued_iterations':len(new),
         'total_iterations':len(global_old)+len(new),'iteration_offset':offset,'changed_config_fields':changed,
         'same_mesh':binary_hash(previous/'ogrid_e387.su2')==binary_hash(current/'ogrid_e387.su2'),

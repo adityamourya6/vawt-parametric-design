@@ -1,5 +1,10 @@
 # Project checkpoints
 
+## 2026-11-12 - Longer continuation-cap comparison guard
+
+- Continuation reports now distinguish a positive integer iteration-cap change from physics/numerics changes; unexpected solver or CFL changes remain rejected.
+- Added cap validation and guard tests. All 141 tests pass. The 2,001-iteration continuation is running with no model/mesh/numerical changes; no acceptance claimed yet.
+
 ## 2026-11-11 - E387 third block and normalized boundary mass diagnostic
 
 - Completed 3,003 main iterations with identical case settings/mesh/one thread. Lift/drag mean-window changes improve to 0.1385%/2.3546%; overall convergence still fails.
