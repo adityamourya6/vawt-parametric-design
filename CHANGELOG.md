@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-11 - Immutable steady restart and offset history support
+
+- Added separate restart_input.dat and restart_flow.dat paths so continued runs cannot overwrite their source checkpoint. Recorded input identity and explicit global iteration offset.
+- Added consecutive-history stitching without changing raw local histories; steady restart does not claim bitwise continuity of pseudo-time/CFL state.
+- All 135 tests pass, including restart input/output separation and offset rejection. Extended continuation is running; no convergence or aerodynamic acceptance claimed by this code step.
+
 ## 2026-11-11 - Extended E387 convergence experiment and wall/mass probes
 
 - Completed 1,001 one-thread SST-LM iterations on unchanged benchmark mesh/physics. All force-stationarity and transition/density residual screens fail; no converged polar coefficient released.
