@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Azimuthal refinement of constrained compatibility fixture
+
+- Completed 15 runs across TSR 2/2.5/3 and 72/144/288/576/1152 azimuthal cells. All pass the declared two-finest-step 0.5% numerical screen.
+- Final refinement changes are 0.002651%, 0.000446%, and 0.000702%; constrained states remain about 12-13% and are explicitly retained. No physical validation promoted.
+- Archived cell-level states, source identities, numerical report and inspected plot. Strict solver defaults, reference inputs and accepted CAD unchanged.
+- All 111 tests pass, including wake pairing, mean-wake normalization, torque integration and gate separation.
+
 ## 2026-11-11 - QBlade compatibility extended to TSR 2.5 and 3
 
 - Parameterized the straight-fixture compatibility replay and archived all three TSRs without fitting. Cp differences are -0.00373%, -0.29324%, and -0.21574%.
