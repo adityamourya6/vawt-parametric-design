@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,9 +24,11 @@ def run(executable,config,mesh,destination,iterations=None,timeout_s=120.,thread
     out=Path(destination);out.mkdir(parents=True,exist_ok=False)
     text=Path(config).read_text()
     if iterations is not None:
-        import re
         text=re.sub(r'^ITER\s*=.*$',f'ITER= {iterations}',text,flags=re.MULTILINE)
-    text+='\nHISTORY_OUTPUT= (ITER, RMS_RES, AERO_COEFF)\n'
+    for key,value in [('HISTORY_OUTPUT','(ITER, RMS_RES, AERO_COEFF)'),('CONV_FILENAME','history')]:
+        pattern=rf'^{key}\s*=.*$'
+        if re.search(pattern,text,re.MULTILINE):text=re.sub(pattern,f'{key}= {value}',text,flags=re.MULTILINE)
+        else:text+=f'\n{key}= {value}\n'
     (out/'case.cfg').write_text(text)
     shutil.copyfile(mesh,out/Path(mesh).name)
     command=[str(Path(executable).resolve()),'case.cfg','-t',str(threads)]

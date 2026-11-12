@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-11 - E387 low-Re transition backend startup qualification
+
+- Selected supplied E387 Re200k/Mach0.06/2-degree benchmark and ran SST-LM and SA-LM for 21 startup iterations at one thread. Both export finite force and transition residual histories.
+- Documented tutorial reference execution as two MPI ranks; no exact match or converged/physical polar validation claimed for single-thread OMP startup.
+- Batch output configuration now replaces existing history options and records thread count. All 128 tests pass; source/mesh provenance and null qualified metrics retained.
+
 ## 2026-11-11 - SU2 serial regression discrepancy resolved
 
 - Controlled one/two-thread comparison at exact official iteration index isolates thread count as the observed cause. One thread matches all four published values within 4.34e-7; two threads reproduce prior mismatch.

@@ -1,0 +1,121 @@
+{
+  "benchmark": "Eppler E387 supplied transition tutorial",
+  "release_bundle": "v8.6.0",
+  "conditions": {
+    "Re": 200000.0,
+    "Mach": 0.06,
+    "angle_deg": 2.0,
+    "freestream_turbulence_intensity_fraction": 0.001
+  },
+  "reference_input_sources": {
+    "ogrid_e387.su2": {
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/v8.6.0/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387/ogrid_e387.su2",
+      "sha256": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1"
+    },
+    "transitional_SST_LM_model_ConfigFile.cfg": {
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/v8.6.0/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387/transitional_SST_LM_model_ConfigFile.cfg",
+      "sha256": "304bd63b0e6c6a1c6a3033442eb96eebebbe69eeef1e2634089883a96e9960be"
+    },
+    "transitional_SA_LM_model_ConfigFile.cfg": {
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/v8.6.0/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387/transitional_SA_LM_model_ConfigFile.cfg",
+      "sha256": "22d0d7c4c95383f9393fb7ec3cfb906ff94ce1c98c54cbb8d6d3a36ed43a43e8"
+    }
+  },
+  "harness_source": {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/TestCases/tutorials.py",
+    "sha256": "36297ad0632921de88938358dfec449b5efee9bff46abd879e356253f4650e49"
+  },
+  "runs": [
+    {
+      "case": "sst_lm_21",
+      "batch_status": "batch_completed",
+      "threads": 1,
+      "last_iteration": 20.0,
+      "transition_residual_fields": [
+        "rms[LM_1]",
+        "rms[LM_2]"
+      ],
+      "final_diagnostic_history": {
+        "Time_Iter": 0.0,
+        "Outer_Iter": 0.0,
+        "Inner_Iter": 20.0,
+        "rms[Rho]": -6.534841888,
+        "rms[RhoU]": -6.569001016,
+        "rms[RhoV]": -6.627147974,
+        "rms[RhoE]": -6.137437332,
+        "rms[k]": -12.8303445,
+        "rms[w]": 1.195255144,
+        "rms[LM_1]": -5.081973095,
+        "rms[LM_2]": -0.7883643023,
+        "RefForce": 0.001789260784,
+        "CD": 0.1904768709,
+        "CL": 1.0895556,
+        "CSF": 0.0,
+        "CMx": 0.0,
+        "CMy": 0.0,
+        "CMz": -0.08788961295,
+        "CFx": 0.1523358954,
+        "CFy": 1.095539419,
+        "CFz": 0.0,
+        "CEff": 5.720146466,
+        "Buffet": 0.00085499164
+      },
+      "converged_polar_point": false,
+      "qualified_cl": null,
+      "qualified_cd": null,
+      "comparison_scope": "Published tutorials.py defaults to mpirun -n 2; this single-thread OMP startup is not a matching execution mode"
+    },
+    {
+      "case": "sa_lm_21",
+      "batch_status": "batch_completed",
+      "threads": 1,
+      "last_iteration": 20.0,
+      "transition_residual_fields": [
+        "rms[LM_1]",
+        "rms[LM_2]"
+      ],
+      "final_diagnostic_history": {
+        "Time_Iter": 0.0,
+        "Outer_Iter": 0.0,
+        "Inner_Iter": 20.0,
+        "rms[Rho]": -6.53182651,
+        "rms[RhoU]": -6.593880549,
+        "rms[RhoV]": -6.645501965,
+        "rms[RhoE]": -6.134380968,
+        "rms[nu]": -12.23293781,
+        "rms[LM_1]": -5.084475852,
+        "rms[LM_2]": -0.746891436,
+        "RefForce": 0.001789260784,
+        "CD": 0.04492941916,
+        "CL": 0.9051842057,
+        "CSF": 0.0,
+        "CMx": 0.0,
+        "CMy": 0.0,
+        "CMz": -0.3168588259,
+        "CFx": 0.01331157617,
+        "CFy": 0.906200806,
+        "CFz": 0.0,
+        "CEff": 20.14680409,
+        "Buffet": 0.00085499164
+      },
+      "converged_polar_point": false,
+      "qualified_cl": null,
+      "qualified_cd": null,
+      "comparison_scope": "Published tutorials.py defaults to mpirun -n 2; this single-thread OMP startup is not a matching execution mode"
+    }
+  ],
+  "transition_backend_execution_verified": true,
+  "physical_benchmark_passed": false,
+  "actual_design_eligible": false,
+  "next_required": [
+    "converged force/transition histories at original tutorial conditions",
+    "appropriate measured or independently verified E387 comparison",
+    "mesh and farfield sensitivity",
+    "wall resolution and transition-location checks",
+    "model/inflow sensitivity before transferring to custom profiles"
+  ],
+  "source_sha256": {
+    "aero/su2_backend.py": "e184515708b65f6bb68e6fcecdf317bbf356455d6fe119bc63606a57dcf6c549",
+    "aero/su2_low_re.py": "140cc8d5b592d7315cc65891d32f4aeb59ee6ee814900b8caa2d48b6f83a3d49"
+  }
+}
