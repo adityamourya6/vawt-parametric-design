@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Actual baseline orientation and broad-angle XFOIL feasibility
+
+- Audited all 17 baseline strip orientations and both signed-motion coverage campaigns. Rounded-edge-first opposite CAD phase remains a diagnostic recommendation, not approved rotation.
+- Ran unchanged midspan section at Re100k and eight angles with 160/240 panels: 2/8 and 4/8 saved convergences; both fail at 20 through 50 degrees.
+- Retained failed points, source/solver identities and raw evidence. Panel differences prevent qualification; no broad-angle polar or actual-CAD power released.
+- Added an inspected section/convergence visual and report. All 120 tests pass. CAD, geometric signs and physical eligibility unchanged.
+
 ## 2026-11-11 - Horizontal-strip CAD DMS adapter controlled verification
 
 - Added station-frame/shape-aware strip evaluation with shared angular speed, local quarter-chord radii and horizontal dY integration. Strict induction and null-on-failure behavior retained.

@@ -1,0 +1,25 @@
+PLOP
+G
+
+LOAD foil.dat
+PPAR
+N 160
+
+
+PANE
+PSAV paneled.dat
+OPER
+VISC 100000
+MACH 0
+VPAR
+N 9
+XTR 1 1
+
+ITER 400
+PACC
+polar.txt
+
+ALFA 40.000
+PACC
+
+QUIT

@@ -1,0 +1,884 @@
+
+ ===================================================
+  XFOIL Version 6.99
+  Copyright (C) 2000   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ File  xfoil.def  not found
+
+   QUIT    Exit program
+
+  .OPER    Direct operating point(s)
+  .MDES    Complex mapping design routine
+  .QDES    Surface speed design routine
+  .GDES    Geometry design routine
+
+   SAVE f  Write airfoil to labeled coordinate file
+   PSAV f  Write airfoil to plain coordinate file
+   ISAV f  Write airfoil to ISES coordinate file
+   MSAV f  Write airfoil to MSES coordinate file
+   REVE    Reverse written-airfoil node ordering
+
+   LOAD f  Read buffer airfoil from coordinate file
+   NACA i  Set NACA 4,5-digit airfoil and buffer airfoil
+   INTE    Set buffer airfoil by interpolating two airfoils
+   NORM    Buffer airfoil normalization toggle
+   XYCM rr Change CM reference location, currently  0.25000 0.00000
+
+   BEND    Display structural properties of current airfoil
+
+   PCOP    Set current-airfoil panel nodes directly from buffer airfoil points
+   PANE    Set current-airfoil panel nodes ( 160 ) based on curvature
+  .PPAR    Show/change paneling
+
+  .PLOP    Plotting options
+
+   WDEF f  Write  current-settings file
+   RDEF f  Reread current-settings file
+   NAME s  Specify new airfoil name
+   NINC    Increment name version number
+
+   Z       Zoom    | (available in all menus)
+   U       Unzoom  | 
+
+ XFOIL   c>   ...............................................
+
+  G raphics-enable flag:        T
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>   ...............................................
+
+  G raphics-enable flag:        F
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>  
+ XFOIL   c>  
+ Labeled airfoil file.  Name:  foil_d772ab960d1c489e                           
+
+ Number of input coordinate points: 201
+ Counterclockwise ordering
+ Max thickness =     0.142374  at x =   0.263
+ Max camber    =     0.089064  at x =   0.538
+
+  LE  x,y  =  -0.00000   0.00000  |   Chord =   1.00000
+  TE  x,y  =   1.00000   0.00000  |
+
+ Current airfoil nodes set from buffer airfoil nodes ( 201 )
+
+ XFOIL   c>  
+    Present paneling parameters...
+  N  i   Number of panel nodes       160
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.150
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+
+Change what ? (<cr> if nothing else)   c>  
+Change what ? (<cr> if nothing else)   c>  
+ Sharp trailing edge
+
+ Maximum panel corner angle = 26.112   at  i,x,y  =  79   0.0000   0.0004
+
+    Present paneling parameters...
+  N  i   Number of panel nodes       160
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.150
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+
+Change what ? (<cr> if nothing else)   c>  
+ XFOIL   c>  
+ Sharp trailing edge
+
+ Paneling parameters used...
+   Number of panel nodes       160
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.150
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+ XFOIL   c>  
+.OPERi   c>  
+ M  =    0.0000
+ Re =    100000
+
+.OPERv   c>  
+.OPERv   c>  
+ Xtr/c     =  1.0000    top    side
+ Xtr/c     =  1.0000    bottom side
+ Ncrit     =    9.00   ( 0.070 % turb. level )
+ Vacc      =  0.0100
+
+ Klag  =  5.6000     Uxwt  =    1.00
+ A     =  6.7000     B     =  0.7500       KCt = 0.01485
+ CtiniK=  1.8000     CtiniX=  3.3000
+
+..VPAR   c>  
+..VPAR   c>  
+..VPAR   c>  
+.OPERv   c>  
+.OPERv   c>  
+ Polar  1 newly created for accumulation
+ Airfoil archived with polar: foil_d772ab960d1c489e                           
+
+Enter  polar save filename  OR  <return> for no file   s>  
+ New polar save file available
+
+Enter  polar dump filename  OR  <return> for no file   s>  
+ Polar dump file will NOT be written
+
+ Polar accumulation enabled
+
+.OPERva   c>   Calculating unit vorticity distributions ...
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Initializing BL ...
+    side            1  ...
+ MRCHUE: Inverse mode at  15     Hk =   3.800
+ MRCHUE: Convergence failed at  16  side 1    Res =  0.4092E+01
+ MRCHUE: Convergence failed at  17  side 1    Res =  0.2874E+01
+ MRCHUE: Inverse mode at  18     Hk =   5.184
+ MRCHUE: Convergence failed at  19  side 1    Res =  0.1381E+01
+ MRCHUE: Inverse mode at  20     Hk =   6.681
+ MRCHUE: Inverse mode at  21     Hk =   8.138
+ MRCHUE: Inverse mode at  22     Hk =   9.616
+ MRCHUE: Inverse mode at  23     Hk =   8.060
+ MRCHUE: Inverse mode at  24     Hk =   3.366
+ MRCHUE: Inverse mode at  79     Hk =   2.500
+ MRCHUE: Inverse mode at  80     Hk =   2.500
+ MRCHUE: Inverse mode at  81     Hk =   2.500
+ MRCHUE: Inverse mode at  82     Hk =   2.500
+ MRCHUE: Inverse mode at  83     Hk =   2.500
+ MRCHUE: Inverse mode at  84     Hk =   2.500
+ MRCHUE: Inverse mode at  85     Hk =   2.500
+ MRCHUE: Inverse mode at  86     Hk =   2.500
+ MRCHUE: Inverse mode at  87     Hk =   2.500
+ MRCHUE: Convergence failed at  88  side 1    Res =  0.4562E+01
+ MRCHUE: Inverse mode at  89     Hk =   2.500
+ MRCHUE: Convergence failed at  90  side 1    Res =  0.4177E+01
+ MRCHUE: Inverse mode at  91     Hk =   2.500
+ MRCHUE: Convergence failed at  92  side 1    Res =  0.7955E+01
+    side            2  ...
+ MRCHUE: Inverse mode at  70     Hk =   2.500
+
+ MRCHDU: Convergence failed at  16  side 1    Res =  0.2156E+01
+ MRCHDU: Convergence failed at  17  side 1    Res =  0.3200E+01
+ MRCHDU: Convergence failed at  18  side 1    Res =  0.7092E+01
+ MRCHDU: Convergence failed at  19  side 1    Res =  0.7815E+01
+ MRCHDU: Convergence failed at  20  side 1    Res =  0.6351E+01
+ MRCHDU: Convergence failed at  21  side 1    Res =  0.3730E+01
+ MRCHDU: Convergence failed at  22  side 1    Res =  0.3977E+01
+ MRCHDU: Convergence failed at  23  side 1    Res =  0.7341E+01
+ MRCHDU: Convergence failed at  24  side 1    Res =  0.2584E+02
+ MRCHDU: Convergence failed at  25  side 1    Res =  0.9078E+01
+ MRCHDU: Convergence failed at  26  side 1    Res =  0.2520E+02
+ MRCHDU: Convergence failed at  27  side 1    Res =  0.2928E+02
+ MRCHDU: Convergence failed at  28  side 1    Res =  0.2473E+03
+ MRCHDU: Convergence failed at  29  side 1    Res =  0.1315E+03
+ MRCHDU: Convergence failed at  30  side 1    Res =  0.2457E+02
+ MRCHDU: Convergence failed at  31  side 1    Res =  0.2246E+03
+ MRCHDU: Convergence failed at  32  side 1    Res =  0.2518E+03
+ MRCHDU: Convergence failed at  33  side 1    Res =  0.2145E+03
+ MRCHDU: Convergence failed at  34  side 1    Res =  0.2233E+03
+ MRCHDU: Convergence failed at  35  side 1    Res =  0.2327E+03
+ MRCHDU: Convergence failed at  36  side 1    Res =  0.2497E+03
+ MRCHDU: Convergence failed at  37  side 1    Res =  0.2843E+03
+ MRCHDU: Convergence failed at  38  side 1    Res =  0.2824E+03
+ MRCHDU: Convergence failed at  39  side 1    Res =  0.2039E+02
+ MRCHDU: Convergence failed at  40  side 1    Res =  0.1921E+02
+ MRCHDU: Convergence failed at  41  side 1    Res =  0.8390E+03
+ MRCHDU: Convergence failed at  42  side 1    Res =  0.1483E+02
+ MRCHDU: Convergence failed at  43  side 1    Res =  0.2863E+02
+ MRCHDU: Convergence failed at  44  side 1    Res =  0.3770E+02
+ MRCHDU: Convergence failed at  45  side 1    Res =  0.3307E+02
+ MRCHDU: Convergence failed at  46  side 1    Res =  0.1823E+03
+ MRCHDU: Convergence failed at  47  side 1    Res =  0.3763E+02
+ MRCHDU: Convergence failed at  48  side 1    Res =  0.7982E+02
+ MRCHDU: Convergence failed at  49  side 1    Res =  0.9603E+02
+ MRCHDU: Convergence failed at  50  side 1    Res =  0.1049E+03
+ MRCHDU: Convergence failed at  51  side 1    Res =  0.1346E+03
+ MRCHDU: Convergence failed at  52  side 1    Res =  0.1882E+02
+ MRCHDU: Convergence failed at  53  side 1    Res =  0.1817E+02
+ MRCHDU: Convergence failed at  54  side 1    Res =  0.2937E+02
+ MRCHDU: Convergence failed at  55  side 1    Res =  0.2751E+02
+ MRCHDU: Convergence failed at  56  side 1    Res =  0.2978E+02
+ MRCHDU: Convergence failed at  57  side 1    Res =  0.2424E+02
+ MRCHDU: Convergence failed at  58  side 1    Res =  0.3046E+02
+ MRCHDU: Convergence failed at  59  side 1    Res =  0.2735E+02
+ MRCHDU: Convergence failed at  60  side 1    Res =  0.3121E+02
+ MRCHDU: Convergence failed at  61  side 1    Res =  0.5939E+02
+ MRCHDU: Convergence failed at  62  side 1    Res =  0.4715E+02
+ MRCHDU: Convergence failed at  63  side 1    Res =  0.6834E+02
+ MRCHDU: Convergence failed at  64  side 1    Res =  0.2234E+03
+ MRCHDU: Convergence failed at  65  side 1    Res =  0.7421E+02
+ MRCHDU: Convergence failed at  66  side 1    Res =  0.4693E+02
+ MRCHDU: Convergence failed at  67  side 1    Res =  0.3404E+02
+ MRCHDU: Convergence failed at  68  side 1    Res =  0.2773E+02
+ MRCHDU: Convergence failed at  69  side 1    Res =  0.2330E+02
+ MRCHDU: Convergence failed at  70  side 1    Res =  0.2007E+02
+ MRCHDU: Convergence failed at  71  side 1    Res =  0.1772E+02
+ MRCHDU: Convergence failed at  72  side 1    Res =  0.1603E+02
+ MRCHDU: Convergence failed at  73  side 1    Res =  0.1460E+02
+ MRCHDU: Convergence failed at  74  side 1    Res =  0.1344E+02
+ MRCHDU: Convergence failed at  75  side 1    Res =  0.1246E+02
+ MRCHDU: Convergence failed at  76  side 1    Res =  0.1186E+02
+ MRCHDU: Convergence failed at  77  side 1    Res =  0.1100E+02
+ MRCHDU: Convergence failed at  78  side 1    Res =  0.1034E+02
+ MRCHDU: Convergence failed at  79  side 1    Res =  0.1003E+02
+ MRCHDU: Convergence failed at  80  side 1    Res =  0.9902E+01
+ MRCHDU: Convergence failed at  81  side 1    Res =  0.9777E+01
+ MRCHDU: Convergence failed at  82  side 1    Res =  0.9659E+01
+ MRCHDU: Convergence failed at  83  side 1    Res =  0.9549E+01
+ MRCHDU: Convergence failed at  84  side 1    Res =  0.9441E+01
+ MRCHDU: Convergence failed at  85  side 1    Res =  0.9337E+01
+ MRCHDU: Convergence failed at  86  side 1    Res =  0.9238E+01
+ MRCHDU: Convergence failed at  87  side 1    Res =  0.9143E+01
+ MRCHDU: Convergence failed at  88  side 1    Res =  0.7215E+01
+ MRCHDU: Convergence failed at  89  side 1    Res =  0.7167E+01
+ MRCHDU: Convergence failed at  90  side 1    Res =  0.1391E+02
+ MRCHDU: Convergence failed at  91  side 1    Res =  0.1266E+02
+ MRCHDU: Convergence failed at  92  side 1    Res =  0.5732E+01
+ Side 1  free  transition at x/c =  0.1011   28
+ Side 2 forced transition at x/c =  1.0000   70
+
+   1   rms: 0.5367E+02   max: 0.1131E+04   C at   92  2   RLX: 0.001
+       a = 10.000      CL = 14.8309
+      Cm = -3.7457     CD =  0.00100   =>   CDf =  0.00558    CDp = -0.00458
+
+ MRCHDU: Convergence failed at  88  side 2    Res =  0.1035E+01
+ MRCHDU: Convergence failed at  89  side 2    Res =  0.7791E+00
+ MRCHDU: Convergence failed at  90  side 2    Res =  0.8502E+00
+ MRCHDU: Convergence failed at  91  side 2    Res =  0.4821E+00
+ MRCHDU: Convergence failed at  92  side 2    Res =  0.5872E+00
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   2   rms: 0.3148E+01   max: -.2965E+01   U at   92  1   RLX: 0.039
+       a = 10.000      CL = 14.0714
+      Cm = -3.5487     CD =  0.00144   =>   CDf =  0.03292    CDp = -0.03147
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   3   rms: 0.3043E+01   max: -.2834E+01   U at   92  1   RLX: 0.041
+       a = 10.000      CL = 13.3664
+      Cm = -3.3466     CD =  0.00152   =>   CDf =  0.03133    CDp = -0.02981
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   4   rms: 0.2940E+01   max: -.2701E+01   U at   92  1   RLX: 0.044
+       a = 10.000      CL = 12.6660
+      Cm = -3.1468     CD =  0.00161   =>   CDf =  0.02974    CDp = -0.02813
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   5   rms: 0.2842E+01   max: -.2566E+01   U at   92  1   RLX: 0.046
+       a = 10.000      CL = 11.9705
+      Cm = -2.9496     CD =  0.00171   =>   CDf =  0.02813    CDp = -0.02642
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   6   rms: 0.2753E+01   max: 0.2844E+01   C at   73  2   RLX: 0.049
+       a = 10.000      CL = 11.2799
+      Cm = -2.7553     CD =  0.00183   =>   CDf =  0.02652    CDp = -0.02469
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   7   rms: 0.2683E+01   max: 0.3335E+01   C at   73  2   RLX: 0.052
+       a = 10.000      CL = 10.5939
+      Cm = -2.5644     CD =  0.00197   =>   CDf =  0.02490    CDp = -0.02293
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+
+   8   rms: 0.2645E+01   max: 0.3829E+01   C at   73  2   RLX: 0.055
+       a = 10.000      CL =  9.9120
+      Cm = -2.3772     CD =  0.00216   =>   CDf =  0.02329    CDp = -0.02113
+
+ Side 1 forced transition at x/c =  1.0000   92
+ Side 2 forced transition at x/c =  1.0000   70
+ idif Ue xi dudx           1  0.25266904      8.75544548E-03   28.858501    
+ Uenew xinew           2  6.21300377E-03  2.15291977E-04
+
+   9   rms: 0.2652E+01   max: 0.4256E+01   D at   72  2   RLX: 0.058
+       a = 10.000      CL =  9.2332
+      Cm = -2.1946     CD =  0.00243   =>   CDf =  0.02345    CDp = -0.02102
+
+ Side 1 forced transition at x/c =  1.0000   91
+ Side 2 forced transition at x/c =  1.0000   71
+
+  10   rms: 0.2810E+01   max: -.1181E+02   D at    2  2   RLX: 0.042
+       a = 10.000      CL =  8.7623
+      Cm = -2.0724     CD =  0.00272   =>   CDf =  0.02025    CDp = -0.01753
+
+ Side 1 forced transition at x/c =  1.0000   91
+ Side 2 forced transition at x/c =  1.0000   71
+
+  11   rms: 0.2801E+01   max: 0.5955E+01   D at   74  2   RLX: 0.063
+       a = 10.000      CL =  8.0824
+      Cm = -1.8970     CD =  0.00324   =>   CDf =  0.01921    CDp = -0.01598
+
+ Side 1  free  transition at x/c =  0.9758   89
+ Side 2 forced transition at x/c =  1.0000   71
+
+  12   rms: 0.1622E+01   max: -.2130E+01   U at   91  1   RLX: 0.100
+       a = 10.000      CL =  7.4723
+      Cm = -1.7249     CD =  0.00443   =>   CDf =  0.01786    CDp = -0.01343
+
+ Side 1  free  transition at x/c =  0.9542   87
+ Side 2 forced transition at x/c =  1.0000   71
+
+  13   rms: 0.1945E+01   max: -.2927E+01   C at   72  2   RLX: 0.070
+       a = 10.000      CL =  6.9647
+      Cm = -1.5856     CD =  0.00483   =>   CDf =  0.01596    CDp = -0.01113
+
+ Side 1  free  transition at x/c =  0.9254   85
+ Side 2 forced transition at x/c =  1.0000   71
+
+  14   rms: 0.1713E+01   max: -.1998E+01   C at   72  2   RLX: 0.090
+       a = 10.000      CL =  6.4094
+      Cm = -1.4261     CD =  0.00607   =>   CDf =  0.01490    CDp = -0.00882
+
+ Side 1  free  transition at x/c =  0.8634   80
+ Side 2 forced transition at x/c =  1.0000   71
+
+  15   rms: 0.3374E+01   max: 0.8695E+01   D at   77  2   RLX: 0.070
+       a = 10.000      CL =  5.6886
+      Cm = -1.2394     CD =  0.01043   =>   CDf =  0.01371    CDp = -0.00328
+
+ Side 1  free  transition at x/c =  0.8419   79
+ Side 2 forced transition at x/c =  1.0000   71
+
+  16   rms: 0.1504E+01   max: -.1424E+01   C at   72  2   RLX: 0.106
+       a = 10.000      CL =  5.2565
+      Cm = -1.1003     CD =  0.01185   =>   CDf =  0.01313    CDp = -0.00127
+
+ Side 1  free  transition at x/c =  0.7876   75
+ Side 2 forced transition at x/c =  1.0000   71
+
+  17   rms: 0.1599E+01   max: 0.2144E+01   D at   80  2   RLX: 0.118
+       a = 10.000      CL =  4.6485
+      Cm = -0.9357     CD =  0.01418   =>   CDf =  0.01222    CDp =  0.00196
+
+ Side 1  free  transition at x/c =  0.7327   71
+ Side 2 forced transition at x/c =  1.0000   71
+ idif Ue xi dudx           1  0.29504126      8.55553150E-03   34.485439    
+ Uenew xinew           2  1.44747775E-02  4.19735909E-04
+
+  18   rms: 0.1593E+01   max: 0.2584E+01   D at   81  2   RLX: 0.114
+       a = 10.000      CL =  4.1121
+      Cm = -0.7964     CD =  0.01860   =>   CDf =  0.01202    CDp =  0.00658
+
+ Side 1  free  transition at x/c =  0.6503   64
+ Side 2 forced transition at x/c =  1.0000   72
+
+  19   rms: 0.1855E+01   max: -.6636E+01   C at   67  1   RLX: 0.053
+       a = 10.000      CL =  3.8495
+      Cm = -0.7173     CD =  0.02076   =>   CDf =  0.01129    CDp =  0.00947
+
+ Side 1  free  transition at x/c =  0.5752   59
+ Side 2 forced transition at x/c =  1.0000   72
+
+  20   rms: 0.2178E+01   max: -.8415E+01   D at   62  1   RLX: 0.053
+       a = 10.000      CL =  3.6346
+      Cm = -0.6581     CD =  0.02139   =>   CDf =  0.01204    CDp =  0.00935
+
+ Side 1  free  transition at x/c =  0.0581   23
+ Side 2 forced transition at x/c =  1.0000   72
+
+  21   rms: 0.3597E+01   max: 0.7367E+02   C at   23  1   RLX: 0.020
+       a = 10.000      CL =  3.5740
+      Cm = -0.6520     CD =  0.02421   =>   CDf =  0.02007    CDp =  0.00414
+
+ Side 1  free  transition at x/c =  0.0465   22
+ Side 2 forced transition at x/c =  1.0000   72
+
+  22   rms: 0.1506E+01   max: 0.2032E+02   C at   22  1   RLX: 0.074
+       a = 10.000      CL =  3.3812
+      Cm = -0.6073     CD =  0.02574   =>   CDf =  0.02010    CDp =  0.00564
+
+ Side 1  free  transition at x/c =  0.0368   21
+ Side 2 forced transition at x/c =  1.0000   72
+
+  23   rms: 0.8703E+00   max: 0.1375E+01   D at   86  2   RLX: 0.249
+       a = 10.000      CL =  2.8137
+      Cm = -0.4802     CD =  0.03023   =>   CDf =  0.01894    CDp =  0.01129
+
+ MRCHDU: Convergence failed at  21  side 1    Res =  0.6800E+01
+ MRCHDU: Convergence failed at  22  side 1    Res =  0.2438E+01
+ MRCHDU: Convergence failed at  23  side 1    Res =  0.2410E+01
+ MRCHDU: Convergence failed at  24  side 1    Res =  0.2105E+01
+ MRCHDU: Convergence failed at  25  side 1    Res =  0.2263E+01
+ MRCHDU: Convergence failed at  26  side 1    Res =  0.3355E+01
+ MRCHDU: Convergence failed at  27  side 1    Res =  0.1085E+02
+ MRCHDU: Convergence failed at  28  side 1    Res =  0.1116E+02
+ MRCHDU: Convergence failed at  29  side 1    Res =  0.4087E+01
+ MRCHDU: Convergence failed at  30  side 1    Res =  0.3004E+02
+ MRCHDU: Convergence failed at  31  side 1    Res =  0.2491E+02
+ MRCHDU: Convergence failed at  32  side 1    Res =  0.1044E+02
+ MRCHDU: Convergence failed at  33  side 1    Res =  0.1771E+01
+ MRCHDU: Convergence failed at  34  side 1    Res =  0.1745E+01
+ MRCHDU: Convergence failed at  35  side 1    Res =  0.5403E+02
+ MRCHDU: Convergence failed at  36  side 1    Res =  0.1413E+02
+ MRCHDU: Convergence failed at  37  side 1    Res =  0.1269E+02
+ MRCHDU: Convergence failed at  38  side 1    Res =  0.1301E+02
+ MRCHDU: Convergence failed at  39  side 1    Res =  0.2574E+02
+ MRCHDU: Convergence failed at  40  side 1    Res =  0.4374E+02
+ MRCHDU: Convergence failed at  41  side 1    Res =  0.2464E+01
+ MRCHDU: Convergence failed at  42  side 1    Res =  0.1492E+02
+ MRCHDU: Convergence failed at  43  side 1    Res =  0.1068E+02
+ MRCHDU: Convergence failed at  44  side 1    Res =  0.6654E+01
+ MRCHDU: Convergence failed at  45  side 1    Res =  0.6437E+01
+ MRCHDU: Convergence failed at  46  side 1    Res =  0.6649E+01
+ MRCHDU: Convergence failed at  47  side 1    Res =  0.6885E+01
+ MRCHDU: Convergence failed at  48  side 1    Res =  0.7131E+01
+ MRCHDU: Convergence failed at  49  side 1    Res =  0.7419E+01
+ MRCHDU: Convergence failed at  50  side 1    Res =  0.7745E+01
+ MRCHDU: Convergence failed at  51  side 1    Res =  0.8111E+01
+ MRCHDU: Convergence failed at  52  side 1    Res =  0.3654E+01
+ MRCHDU: Convergence failed at  53  side 1    Res =  0.3955E+01
+ MRCHDU: Convergence failed at  54  side 1    Res =  0.4263E+01
+ MRCHDU: Convergence failed at  55  side 1    Res =  0.4604E+01
+ MRCHDU: Convergence failed at  56  side 1    Res =  0.4987E+01
+ MRCHDU: Convergence failed at  57  side 1    Res =  0.5415E+01
+ MRCHDU: Convergence failed at  58  side 1    Res =  0.5930E+01
+ MRCHDU: Convergence failed at  59  side 1    Res =  0.7524E+01
+ MRCHDU: Convergence failed at  60  side 1    Res =  0.4689E+02
+ MRCHDU: Convergence failed at  61  side 1    Res =  0.7729E+02
+ MRCHDU: Convergence failed at  62  side 1    Res =  0.8899E+01
+ MRCHDU: Convergence failed at  63  side 1    Res =  0.9377E+01
+ MRCHDU: Convergence failed at  64  side 1    Res =  0.4328E+02
+ MRCHDU: Convergence failed at  65  side 1    Res =  0.6565E+02
+ MRCHDU: Convergence failed at  66  side 1    Res =  0.6770E+02
+ MRCHDU: Convergence failed at  67  side 1    Res =  0.7014E+02
+ MRCHDU: Convergence failed at  68  side 1    Res =  0.3710E+02
+ MRCHDU: Convergence failed at  69  side 1    Res =  0.3553E+02
+ MRCHDU: Convergence failed at  70  side 1    Res =  0.5150E+02
+ MRCHDU: Convergence failed at  71  side 1    Res =  0.2591E+03
+ MRCHDU: Convergence failed at  72  side 1    Res =  0.4696E+02
+ MRCHDU: Convergence failed at  73  side 1    Res =  0.4523E+02
+ MRCHDU: Convergence failed at  74  side 1    Res =  0.2379E+02
+ MRCHDU: Convergence failed at  75  side 1    Res =  0.3252E+02
+ MRCHDU: Convergence failed at  76  side 1    Res =  0.5389E+02
+ MRCHDU: Convergence failed at  77  side 1    Res =  0.7451E+02
+ MRCHDU: Convergence failed at  78  side 1    Res =  0.3326E+02
+ MRCHDU: Convergence failed at  79  side 1    Res =  0.6442E+02
+ MRCHDU: Convergence failed at  80  side 1    Res =  0.5805E+02
+ MRCHDU: Convergence failed at  81  side 1    Res =  0.2558E+02
+ MRCHDU: Convergence failed at  82  side 1    Res =  0.5218E+02
+ MRCHDU: Convergence failed at  83  side 1    Res =  0.1189E+03
+ MRCHDU: Convergence failed at  84  side 1    Res =  0.4520E+02
+ MRCHDU: Convergence failed at  85  side 1    Res =  0.1073E+03
+ MRCHDU: Convergence failed at  86  side 1    Res =  0.5332E+02
+ MRCHDU: Convergence failed at  87  side 1    Res =  0.3272E+03
+ MRCHDU: Convergence failed at  88  side 1    Res =  0.3747E+02
+ MRCHDU: Convergence failed at  89  side 1    Res =  0.4628E+02
+ MRCHDU: Convergence failed at  90  side 1    Res =  0.5940E+02
+ Side 1  free  transition at x/c =  0.0328   20
+ Side 2 forced transition at x/c =  1.0000   72
+
+  24   rms: 0.1720E+01   max: 0.7584E+01   D at   90  1   RLX: 0.198
+       a = 10.000      CL =  3.4165
+      Cm = -0.8166     CD =  0.01311   =>   CDf =  0.00266    CDp =  0.01045
+
+ MRCHDU: Convergence failed at  28  side 1    Res =  0.4416E+00
+ MRCHDU: Convergence failed at  29  side 1    Res =  0.4537E+00
+ MRCHDU: Convergence failed at  30  side 1    Res =  0.4623E+00
+ MRCHDU: Convergence failed at  31  side 1    Res =  0.4683E+00
+ MRCHDU: Convergence failed at  32  side 1    Res =  0.4856E+00
+ MRCHDU: Convergence failed at  33  side 1    Res =  0.4907E+00
+ MRCHDU: Convergence failed at  34  side 1    Res =  0.4930E+00
+ MRCHDU: Convergence failed at  35  side 1    Res =  0.4914E+00
+ MRCHDU: Convergence failed at  36  side 1    Res =  0.4870E+00
+ MRCHDU: Convergence failed at  37  side 1    Res =  0.4773E+00
+ MRCHDU: Convergence failed at  38  side 1    Res =  0.4626E+00
+ MRCHDU: Convergence failed at  39  side 1    Res =  0.4409E+00
+ MRCHDU: Convergence failed at  40  side 1    Res =  0.4120E+00
+ MRCHDU: Convergence failed at  41  side 1    Res =  0.3764E+00
+ MRCHDU: Convergence failed at  42  side 1    Res =  0.3303E+00
+ MRCHDU: Convergence failed at  43  side 1    Res =  0.2645E+00
+ MRCHDU: Convergence failed at  44  side 1    Res =  0.1537E+00
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.2023E+01
+ MRCHDU: Convergence failed at  82  side 2    Res =  0.4366E+01
+ MRCHDU: Convergence failed at  83  side 2    Res =  0.2949E+01
+ MRCHDU: Convergence failed at  84  side 2    Res =  0.2105E+01
+ MRCHDU: Convergence failed at  85  side 2    Res =  0.1930E+01
+ Side 1  free  transition at x/c =  0.0336   21
+ Side 2 forced transition at x/c =  1.0000   72
+
+  25   rms: 0.1616E+01   max: -.5007E+01   T at   21  1   RLX: 0.100
+       a = 10.000      CL =  2.5173
+      Cm = -0.6010     CD =  0.06768   =>   CDf =  0.00386    CDp =  0.06382
+
+ MRCHDU: Convergence failed at  45  side 1    Res =  0.2576E+00
+ MRCHDU: Convergence failed at  46  side 1    Res =  0.1102E+01
+ MRCHDU: Convergence failed at  47  side 1    Res =  0.4944E+00
+ MRCHDU: Convergence failed at  48  side 1    Res =  0.4301E+00
+ MRCHDU: Convergence failed at  49  side 1    Res =  0.3446E+00
+ MRCHDU: Convergence failed at  50  side 1    Res =  0.2218E+00
+ Side 1  free  transition at x/c =  0.0362   21
+ Side 2  free  transition at x/c =  0.3647   29
+ idif Ue xi dudx           1  0.31801069      8.73255730E-03   36.416672    
+ Uenew xinew           2  2.25482211E-02  6.19173050E-04
+
+  26   rms: 0.1642E+01   max: 0.1577E+02   C at   29  2   RLX: 0.095
+       a = 10.000      CL =  2.0016
+      Cm = -0.4677     CD =  0.08856   =>   CDf =  0.00447    CDp =  0.08409
+
+ Side 1  free  transition at x/c =  0.0360   20
+ Side 2  free  transition at x/c =  0.2866   25
+
+  27   rms: 0.9429E+00   max: 0.4913E+01   T at   25  2   RLX: 0.297
+       a = 10.000      CL =  1.4451
+      Cm = -0.3492     CD =  0.09559   =>   CDf =  0.00482    CDp =  0.09077
+
+ MRCHDU: Convergence failed at  25  side 2    Res =  0.1052E+02
+ MRCHDU: Convergence failed at  26  side 2    Res =  0.1356E+02
+ MRCHDU: Convergence failed at  27  side 2    Res =  0.1682E+02
+ MRCHDU: Convergence failed at  28  side 2    Res =  0.2076E+02
+ MRCHDU: Convergence failed at  29  side 2    Res =  0.3089E+02
+ MRCHDU: Convergence failed at  30  side 2    Res =  0.2204E+03
+ MRCHDU: Convergence failed at  31  side 2    Res =  0.2042E+03
+ MRCHDU: Convergence failed at  32  side 2    Res =  0.1635E+03
+ MRCHDU: Convergence failed at  33  side 2    Res =  0.1574E+03
+ MRCHDU: Convergence failed at  34  side 2    Res =  0.1909E+02
+ MRCHDU: Convergence failed at  35  side 2    Res =  0.1265E+02
+ MRCHDU: Convergence failed at  36  side 2    Res =  0.1049E+02
+ MRCHDU: Convergence failed at  37  side 2    Res =  0.8662E+01
+ MRCHDU: Convergence failed at  38  side 2    Res =  0.8145E+01
+ MRCHDU: Convergence failed at  39  side 2    Res =  0.7858E+01
+ MRCHDU: Convergence failed at  40  side 2    Res =  0.7546E+01
+ MRCHDU: Convergence failed at  41  side 2    Res =  0.7312E+01
+ MRCHDU: Convergence failed at  42  side 2    Res =  0.7061E+01
+ MRCHDU: Convergence failed at  43  side 2    Res =  0.6884E+01
+ MRCHDU: Convergence failed at  44  side 2    Res =  0.6672E+01
+ MRCHDU: Convergence failed at  45  side 2    Res =  0.6472E+01
+ MRCHDU: Convergence failed at  46  side 2    Res =  0.5919E+01
+ MRCHDU: Convergence failed at  47  side 2    Res =  0.6163E+01
+ MRCHDU: Convergence failed at  48  side 2    Res =  0.6041E+01
+ MRCHDU: Convergence failed at  49  side 2    Res =  0.5918E+01
+ MRCHDU: Convergence failed at  50  side 2    Res =  0.5888E+01
+ MRCHDU: Convergence failed at  51  side 2    Res =  0.5849E+01
+ MRCHDU: Convergence failed at  52  side 2    Res =  0.5840E+01
+ MRCHDU: Convergence failed at  53  side 2    Res =  0.5919E+01
+ MRCHDU: Convergence failed at  54  side 2    Res =  0.6130E+01
+ Side 1  free  transition at x/c =  0.0376   20
+ Side 2  free  transition at x/c =  0.2438   22
+
+  28   rms: 0.9216E+00   max: 0.3418E+01   T at   22  2   RLX: 0.202
+       a = 10.000      CL =  1.0740
+      Cm = -0.2799     CD =  0.12384   =>   CDf =  0.00301    CDp =  0.12082
+
+ MRCHDU: Convergence failed at  55  side 2    Res =  0.6681E+00
+ MRCHDU: Convergence failed at  56  side 2    Res =  0.5461E+00
+ MRCHDU: Convergence failed at  57  side 2    Res =  0.5774E+00
+ MRCHDU: Convergence failed at  58  side 2    Res =  0.6386E+00
+ MRCHDU: Convergence failed at  59  side 2    Res =  0.7180E+00
+ MRCHDU: Convergence failed at  60  side 2    Res =  0.8057E+00
+ MRCHDU: Convergence failed at  61  side 2    Res =  0.9171E+00
+ MRCHDU: Convergence failed at  62  side 2    Res =  0.1022E+01
+ MRCHDU: Convergence failed at  63  side 2    Res =  0.1133E+01
+ MRCHDU: Convergence failed at  64  side 2    Res =  0.1251E+01
+ MRCHDU: Convergence failed at  65  side 2    Res =  0.1374E+01
+ MRCHDU: Convergence failed at  66  side 2    Res =  0.1499E+01
+ MRCHDU: Convergence failed at  67  side 2    Res =  0.1646E+01
+ MRCHDU: Convergence failed at  68  side 2    Res =  0.1780E+01
+ MRCHDU: Convergence failed at  69  side 2    Res =  0.1926E+01
+ MRCHDU: Convergence failed at  70  side 2    Res =  0.2085E+01
+ MRCHDU: Convergence failed at  71  side 2    Res =  0.2807E+01
+ MRCHDU: Convergence failed at  72  side 2    Res =  0.3180E+01
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.2772E+01
+ Side 1  free  transition at x/c =  0.0419   20
+ Side 2  free  transition at x/c =  0.2329   21
+ idif Ue xi dudx           1  0.32320264      8.79728794E-03   36.738895    
+ Uenew xinew           2  1.44877750E-02  3.94344330E-04
+
+  29   rms: 0.1982E+01   max: -.8655E+01   D at   30  1   RLX: 0.058
+       a = 10.000      CL =  1.0793
+      Cm = -0.3347     CD =  0.20821   =>   CDf =  0.00206    CDp =  0.20615
+
+ MRCHDU: Convergence failed at  21  side 1    Res =  0.1145E+01
+ MRCHDU: Convergence failed at  22  side 1    Res =  0.2284E+01
+ Side 1  free  transition at x/c =  0.0803   22
+ Side 2  free  transition at x/c =  0.2229   22
+
+  30   rms: 0.1755E+02   max: -.1393E+03   D at   25  1   RLX: 0.004
+       a = 10.000      CL =  1.0684
+      Cm = -0.3173     CD =  0.23493   =>   CDf =  0.00347    CDp =  0.23146
+
+ MRCHDU: Convergence failed at  23  side 1    Res =  0.1365E+02
+ MRCHDU: Convergence failed at  24  side 1    Res =  0.6337E+01
+ MRCHDU: Convergence failed at  25  side 1    Res =  0.2731E+01
+ MRCHDU: Convergence failed at  26  side 1    Res =  0.3080E+01
+ MRCHDU: Convergence failed at  27  side 1    Res =  0.4575E+01
+ MRCHDU: Convergence failed at  28  side 1    Res =  0.4505E+01
+ MRCHDU: Convergence failed at  29  side 1    Res =  0.2926E+01
+ MRCHDU: Convergence failed at  30  side 1    Res =  0.3562E+01
+ MRCHDU: Convergence failed at  31  side 1    Res =  0.4338E+01
+ MRCHDU: Convergence failed at  32  side 1    Res =  0.5240E+01
+ MRCHDU: Convergence failed at  33  side 1    Res =  0.6255E+01
+ MRCHDU: Convergence failed at  34  side 1    Res =  0.7361E+01
+ MRCHDU: Convergence failed at  35  side 1    Res =  0.8538E+01
+ MRCHDU: Convergence failed at  36  side 1    Res =  0.9984E+01
+ MRCHDU: Convergence failed at  37  side 1    Res =  0.1161E+02
+ MRCHDU: Convergence failed at  38  side 1    Res =  0.1435E+02
+ MRCHDU: Convergence failed at  39  side 1    Res =  0.1649E+02
+ MRCHDU: Convergence failed at  40  side 1    Res =  0.1859E+02
+ MRCHDU: Convergence failed at  41  side 1    Res =  0.2104E+02
+ MRCHDU: Convergence failed at  42  side 1    Res =  0.2415E+02
+ MRCHDU: Convergence failed at  43  side 1    Res =  0.2804E+02
+ MRCHDU: Convergence failed at  44  side 1    Res =  0.7245E+01
+ MRCHDU: Convergence failed at  45  side 1    Res =  0.7920E+01
+ MRCHDU: Convergence failed at  46  side 1    Res =  0.1264E+02
+ MRCHDU: Convergence failed at  47  side 1    Res =  0.5180E+02
+ MRCHDU: Convergence failed at  48  side 1    Res =  0.2276E+02
+ MRCHDU: Convergence failed at  49  side 1    Res =  0.1139E+02
+ MRCHDU: Convergence failed at  50  side 1    Res =  0.2969E+01
+ MRCHDU: Convergence failed at  51  side 1    Res =  0.1839E+01
+ MRCHDU: Convergence failed at  52  side 1    Res =  0.3191E+01
+ MRCHDU: Convergence failed at  53  side 1    Res =  0.1146E+03
+ MRCHDU: Convergence failed at  54  side 1    Res =  0.3062E+01
+ MRCHDU: Convergence failed at  55  side 1    Res =  0.1646E+01
+ MRCHDU: Convergence failed at  56  side 1    Res =  0.1493E+01
+ MRCHDU: Convergence failed at  57  side 1    Res =  0.2435E+01
+ MRCHDU: Convergence failed at  58  side 1    Res =  0.6330E+01
+ MRCHDU: Convergence failed at  59  side 1    Res =  0.9507E+01
+ MRCHDU: Convergence failed at  60  side 1    Res =  0.3023E+01
+ MRCHDU: Convergence failed at  61  side 1    Res =  0.1927E+01
+ MRCHDU: Convergence failed at  62  side 1    Res =  0.1577E+01
+ MRCHDU: Convergence failed at  63  side 1    Res =  0.2034E+01
+ MRCHDU: Convergence failed at  64  side 1    Res =  0.2759E+01
+ MRCHDU: Convergence failed at  65  side 1    Res =  0.4356E+01
+ MRCHDU: Convergence failed at  66  side 1    Res =  0.1028E+02
+ MRCHDU: Convergence failed at  67  side 1    Res =  0.2899E+02
+ MRCHDU: Convergence failed at  68  side 1    Res =  0.6579E+01
+ MRCHDU: Convergence failed at  69  side 1    Res =  0.3832E+01
+ MRCHDU: Convergence failed at  70  side 1    Res =  0.2778E+01
+ MRCHDU: Convergence failed at  71  side 1    Res =  0.2239E+01
+ MRCHDU: Convergence failed at  72  side 1    Res =  0.1906E+01
+ MRCHDU: Convergence failed at  73  side 1    Res =  0.1814E+01
+ MRCHDU: Convergence failed at  74  side 1    Res =  0.2030E+01
+ MRCHDU: Convergence failed at  75  side 1    Res =  0.2362E+01
+ MRCHDU: Convergence failed at  76  side 1    Res =  0.2762E+01
+ MRCHDU: Convergence failed at  77  side 1    Res =  0.3329E+01
+ MRCHDU: Convergence failed at  78  side 1    Res =  0.4206E+01
+ MRCHDU: Convergence failed at  79  side 1    Res =  0.5750E+01
+ MRCHDU: Convergence failed at  80  side 1    Res =  0.8927E+01
+ MRCHDU: Convergence failed at  81  side 1    Res =  0.1957E+02
+ MRCHDU: Convergence failed at  82  side 1    Res =  0.8313E+02
+ MRCHDU: Convergence failed at  83  side 1    Res =  0.1437E+02
+ MRCHDU: Convergence failed at  84  side 1    Res =  0.7949E+01
+ MRCHDU: Convergence failed at  85  side 1    Res =  0.5588E+01
+ MRCHDU: Convergence failed at  86  side 1    Res =  0.4346E+01
+ MRCHDU: Convergence failed at  87  side 1    Res =  0.3634E+01
+ Side 1 forced transition at x/c =  1.0000   88
+ Side 2  free  transition at x/c =  0.2235   22
+
+  31   rms: 0.1087E+01   max: -.4147E+01   T at   22  2   RLX: 0.121
+       a = 10.000      CL =  1.9153
+      Cm = -0.4987     CD =  0.12985   =>   CDf =  0.01414    CDp =  0.11572
+
+ Side 1  free  transition at x/c =  0.0461   21
+ Side 2  free  transition at x/c =  0.2301   21
+ idif Ue xi dudx           1  0.32465407      8.84175301E-03   36.718292    
+ Uenew xinew           2  1.61123313E-02  4.38809395E-04
+
+  32   rms: 0.9593E+00   max: -.3675E+01   D at   92  2   RLX: 0.136
+       a = 10.000      CL =  1.7673
+      Cm = -0.4519     CD =  0.09721   =>   CDf =  0.01433    CDp =  0.08288
+
+ Side 1  free  transition at x/c =  0.0438   19
+ Side 2  free  transition at x/c =  0.2251   22
+
+  33   rms: 0.2049E+01   max: 0.8141E+01   T at   22  2   RLX: 0.064
+       a = 10.000      CL =  1.6547
+      Cm = -0.4377     CD =  0.08276   =>   CDf =  0.01382    CDp =  0.06893
+
+ Side 1  free  transition at x/c =  0.0518   20
+ Side 2  free  transition at x/c =  0.2179   21
+
+  34   rms: 0.2424E+01   max: -.1297E+02   C at   20  1   RLX: 0.039
+       a = 10.000      CL =  1.6011
+      Cm = -0.4337     CD =  0.07073   =>   CDf =  0.01353    CDp =  0.05720
+
+ Side 1  free  transition at x/c =  0.0638   21
+ Side 2  free  transition at x/c =  0.2143   21
+
+  35   rms: 0.3206E+01   max: -.3437E+02   C at   21  1   RLX: 0.015
+       a = 10.000      CL =  1.5895
+      Cm = -0.4321     CD =  0.06592   =>   CDf =  0.01339    CDp =  0.05253
+
+ Side 1  free  transition at x/c =  0.0673   21
+ Side 2  free  transition at x/c =  0.2151   21
+
+  36   rms: 0.2747E+01   max: 0.1595E+02   C at   21  1   RLX: 0.048
+       a = 10.000      CL =  1.5663
+      Cm = -0.4260     CD =  0.04793   =>   CDf =  0.01333    CDp =  0.03460
+
+ Side 1  free  transition at x/c =  0.0632   21
+ Side 2  free  transition at x/c =  0.2201   21
+
+  37   rms: 0.3105E+02   max: -.4509E+03   C at   21  1   RLX: 0.001
+       a = 10.000      CL =  1.5652
+      Cm = -0.4264     CD =  0.05144   =>   CDf =  0.01349    CDp =  0.03795
+
+ Side 1  free  transition at x/c =  0.0673   21
+ Side 2  free  transition at x/c =  0.2212   21
+
+  38   rms: 0.5871E+02   max: 0.1034E+04   C at   21  1   RLX: 0.001
+       a = 10.000      CL =  1.5682
+      Cm = -0.4247     CD =  0.05453   =>   CDf =  0.01349    CDp =  0.04104
+
+ Side 1  free  transition at x/c =  0.0601   21
+ Side 2  free  transition at x/c =  0.2199   21
+
+  39   rms: 0.1187E+02   max: -.7741E+02   C at   21  1   RLX: 0.006
+       a = 10.000      CL =  1.5631
+      Cm = -0.4262     CD =  0.04728   =>   CDf =  0.01349    CDp =  0.03378
+
+ Side 1  free  transition at x/c =  0.0692   21
+ Side 2  free  transition at x/c =  0.2235   22
+
+  40   rms: 0.9654E+01   max: 0.1801E+03   C at   21  1   RLX: 0.008
+       a = 10.000      CL =  1.5651
+      Cm = -0.4243     CD =  0.04579   =>   CDf =  0.01359    CDp =  0.03220
+
+ Side 1  free  transition at x/c =  0.0615   21
+ Side 2  free  transition at x/c =  0.2240   22
+
+  41   rms: 0.4207E+01   max: 0.8888E+02   C at   21  1   RLX: 0.017
+       a = 10.000      CL =  1.5697
+      Cm = -0.4207     CD =  0.04519   =>   CDf =  0.01369    CDp =  0.03151
+
+ Side 1  free  transition at x/c =  0.0526   20
+ Side 2  free  transition at x/c =  0.2251   22
+
+  42   rms: 0.1072E+01   max: 0.5997E+01   C at   20  1   RLX: 0.156
+       a = 10.000      CL =  1.6169
+      Cm = -0.3905     CD =  0.03614   =>   CDf =  0.01366    CDp =  0.02248
+
+ MRCHDU: Convergence failed at  20  side 1    Res =  0.1452E+02
+ MRCHDU: Convergence failed at  21  side 1    Res =  0.6358E+01
+ Side 1  free  transition at x/c =  0.0382   19
+ Side 2  free  transition at x/c =  0.2362   22
+
+  43   rms: 0.7326E+01   max: 0.2987E+02   T at   22  2   RLX: 0.025
+       a = 10.000      CL =  1.6173
+      Cm = -0.3758     CD =  0.05136   =>   CDf =  0.01292    CDp =  0.03843
+
+ Side 1  free  transition at x/c =  0.0378   20
+ Side 2  free  transition at x/c =  0.2306   21
+
+  44   rms: 0.1126E+01   max: -.4847E+01   D at   72  2   RLX: 0.103
+       a = 10.000      CL =  1.5867
+      Cm = -0.3569     CD =  0.04466   =>   CDf =  0.01315    CDp =  0.03151
+
+ Side 1  free  transition at x/c =  0.0377   20
+ Side 2  free  transition at x/c =  0.2341   21
+
+  45   rms: 0.9944E+00   max: -.3988E+01   D at   72  2   RLX: 0.125
+       a = 10.000      CL =  1.5523
+      Cm = -0.3317     CD =  0.04102   =>   CDf =  0.01292    CDp =  0.02810
+
+ Side 1  free  transition at x/c =  0.0378   20
+ Side 2  free  transition at x/c =  0.2383   22
+
+  46   rms: 0.7679E+00   max: -.2667E+01   D at   72  2   RLX: 0.187
+       a = 10.000      CL =  1.4710
+      Cm = -0.2901     CD =  0.04046   =>   CDf =  0.01263    CDp =  0.02784
+
+ Side 1  free  transition at x/c =  0.0383   20
+ Side 2  free  transition at x/c =  0.2406   22
+
+  47   rms: 0.6716E+00   max: 0.2417E+01   D at   84  1   RLX: 0.272
+       a = 10.000      CL =  1.3498
+      Cm = -0.2420     CD =  0.04447   =>   CDf =  0.01196    CDp =  0.03251
+
+ Side 1  free  transition at x/c =  0.0390   20
+ Side 2  free  transition at x/c =  0.2406   22
+
+  48   rms: 0.5067E+00   max: 0.1916E+01   D at   79  1   RLX: 0.450
+       a = 10.000      CL =  1.2091
+      Cm = -0.1904     CD =  0.05463   =>   CDf =  0.01129    CDp =  0.04334
+
+ Side 1  free  transition at x/c =  0.0400   20
+ Side 2  free  transition at x/c =  0.2404   22
+
+  49   rms: 0.3064E+00   max: 0.1254E+01   D at   73  1   RLX: 0.610
+       a = 10.000      CL =  1.1069
+      Cm = -0.1566     CD =  0.06684   =>   CDf =  0.01066    CDp =  0.05618
+
+ Side 1  free  transition at x/c =  0.0409   20
+ Side 2  free  transition at x/c =  0.2397   22
+
+  50   rms: 0.1268E+00   max: 0.6032E+00   D at   67  1
+       a = 10.000      CL =  1.0372
+      Cm = -0.1357     CD =  0.07727   =>   CDf =  0.01036    CDp =  0.06691
+
+ Side 1  free  transition at x/c =  0.0416   20
+ Side 2  free  transition at x/c =  0.2379   22
+
+  51   rms: 0.2278E-01   max: 0.1581E+00   D at   64  1
+       a = 10.000      CL =  1.0301
+      Cm = -0.1355     CD =  0.07659   =>   CDf =  0.01016    CDp =  0.06643
+
+ Side 1  free  transition at x/c =  0.0417   20
+ Side 2  free  transition at x/c =  0.2368   21
+
+  52   rms: 0.3933E-02   max: 0.3248E-01   D at   23  2
+       a = 10.000      CL =  1.0294
+      Cm = -0.1355     CD =  0.07626   =>   CDf =  0.01013    CDp =  0.06613
+
+ Side 1  free  transition at x/c =  0.0417   20
+ Side 2  free  transition at x/c =  0.2366   21
+
+  53   rms: 0.7525E-04   max: 0.7117E-03   D at   89  2
+       a = 10.000      CL =  1.0294
+      Cm = -0.1355     CD =  0.07624   =>   CDf =  0.01011    CDp =  0.06613
+ plradd ia,ip,cpol            1          88  2.90908265E-05
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+ Polar accumulation disabled
+
+.OPERv   c>  
+ XFOIL   c>  
