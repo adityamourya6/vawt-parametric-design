@@ -1,0 +1,92 @@
+{
+  "comparisons": [
+    {
+      "tsr": 2.0,
+      "native_cp": 0.38910589,
+      "replay_cp": 0.389091388831131,
+      "cp_relative_error_percent": -0.003726792434066706,
+      "native_curve_index_numerically_assigned": 0,
+      "curve_identity_scope": "TSR2 isolated export verified; other curve identities inferred by unique minimum RMS permutation, not separate native exports",
+      "native_iteration_limit_samples": 0,
+      "native_iteration_limit_theta_deg": [],
+      "max_disk_error_m_s": 0.00039230992548855426,
+      "max_disk_error_excluding_native_iteration_limit_m_s": 0.00039230992548855426,
+      "constrained_replay_cells": 9,
+      "benchmark_validation_passed": false
+    },
+    {
+      "tsr": 2.5,
+      "native_cp": 0.52093297,
+      "replay_cp": 0.5194053793482182,
+      "cp_relative_error_percent": -0.2932413073762352,
+      "native_curve_index_numerically_assigned": 1,
+      "curve_identity_scope": "TSR2 isolated export verified; other curve identities inferred by unique minimum RMS permutation, not separate native exports",
+      "native_iteration_limit_samples": 6,
+      "native_iteration_limit_theta_deg": [
+        197.5,
+        202.5,
+        207.5,
+        212.5,
+        217.5,
+        222.5
+      ],
+      "max_disk_error_m_s": 0.1816364394402571,
+      "max_disk_error_excluding_native_iteration_limit_m_s": 0.0002458489556573795,
+      "constrained_replay_cells": 9,
+      "benchmark_validation_passed": false
+    },
+    {
+      "tsr": 3.0,
+      "native_cp": 0.44431511,
+      "replay_cp": 0.44335653166398,
+      "cp_relative_error_percent": -0.21574290732989665,
+      "native_curve_index_numerically_assigned": 2,
+      "curve_identity_scope": "TSR2 isolated export verified; other curve identities inferred by unique minimum RMS permutation, not separate native exports",
+      "native_iteration_limit_samples": 6,
+      "native_iteration_limit_theta_deg": [
+        187.5,
+        192.5,
+        197.5,
+        202.5,
+        207.5,
+        212.5
+      ],
+      "max_disk_error_m_s": 0.24122617574407879,
+      "max_disk_error_excluding_native_iteration_limit_m_s": 0.00034157697283254684,
+      "constrained_replay_cells": 10,
+      "benchmark_validation_passed": false
+    }
+  ],
+  "speed_rms_assignment_matrix_m_s": [
+    [
+      0.00010447076391229161,
+      0.6445531548361951,
+      0.9292433166725812
+    ],
+    [
+      0.6534985058091997,
+      0.03048036081727178,
+      0.3789740647320113
+    ],
+    [
+      0.9401925650378314,
+      0.38891140906801763,
+      0.03266591952268906
+    ]
+  ],
+  "best_curve_permutation": [
+    0,
+    1,
+    2
+  ],
+  "best_assignment_total_rms": 0.06325075110387313,
+  "runner_up_assignment_total_rms": 0.7679899445639412,
+  "native_text_sha256_lf": {
+    "streamwise_velocity.txt": "3a60976f63f22fa17706e91365625ab4de0fc46ef2d36cd076df1c3ae4e7d62f",
+    "iterations.txt": "6be92763925b90aceb0cde82724d77f9e15fe8560fb04637d4e20da2f36bfe90",
+    "cp_curve.txt": "2fe3bdfb298c7e1928418a0f709a191c820293b9dd155eb817e02f41e9b76336"
+  },
+  "replay_source_sha256_lf": "5d7e03740810c2606953d3ea9998e3da092ffa9493670eca1f689865cc1d5845",
+  "benchmark_validation_passed": false,
+  "actual_design_eligible": false
+}

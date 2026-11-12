@@ -12,27 +12,32 @@ from aero.qblade_reference import read_graph, QBladePolar
 from aero.momentum import actuator_state, CLASSICAL_BUHL_MODEL
 
 
-def compatibility_replay():
+def compatibility_replay(tsr=2., azimuth_cells=72):
     """Independent fixed-point roots with explicit inferred QBlade limits.
 
     Straight fixture only. Boundary states are labelled constrained, never
     misrepresented as residual-qualified solutions or aerodynamic validation.
     """
+    if not np.isfinite(tsr) or tsr<=0:raise ValueError('Positive finite TSR required')
+    if type(azimuth_cells) is not int or azimuth_cells<8 or azimuth_cells%2:
+        raise ValueError('Even azimuth cell count >= 8 required')
     polar=QBladePolar(REFERENCE/'vendor_export/Polars/NACA_0021_MultiRePolar.plr')
-    theta=np.radians(np.arange(2.5,360,5)); cells=[]; wakes=[]; torques=[]
+    theta=(np.arange(azimuth_cells)+.5)*2*np.pi/azimuth_cells
+    half=azimuth_cells//2; orbital=tsr*3.1
+    cells=[]; wakes=[]; torques=[]
     mean_wake=None
     for j,angle in enumerate(theta):
-        upstream=j<36
-        if j==36:mean_wake=float(np.mean(wakes))
-        inlet=3.1 if upstream else wakes[71-j]
+        upstream=j<half
+        if j==half:mean_wake=float(np.mean(wakes))
+        inlet=3.1 if upstream else wakes[azimuth_cells-1-j]
         reference=3.1 if upstream else mean_wake
         if reference is None or reference<=0:
             return {'status':'incomplete','cp':None,'cells':cells,'reason':'Nonpositive loading reference'}
         def state(a):
             velocity=inlet*(1-a)
             if velocity<=0:velocity=.01
-            al=float(np.arctan2(velocity*np.sin(angle),6.2+velocity*np.cos(angle)))
-            w=float(np.hypot(velocity*np.sin(angle),6.2+velocity*np.cos(angle)))
+            al=float(np.arctan2(velocity*np.sin(angle),orbital+velocity*np.cos(angle)))
+            w=float(np.hypot(velocity*np.sin(angle),orbital+velocity*np.cos(angle)))
             p=polar.lookup(float(np.degrees(al)),w*.02163/1.9964e-7)
             fx=.5*1.225*.02163*w*w*(p['cl']*np.sin(angle-al)+p['cd']*np.cos(angle-al))
             q=.5*1.225*.02163*w*w*.04830*(p['cl']*np.sin(al)-p['cd']*np.cos(al))
@@ -50,11 +55,14 @@ def compatibility_replay():
             'loading_reference_m_s':reference,'disk_m_s':velocity,'torque_per_height_N':q})
         torques.append(q)
         if upstream:wakes.append(3.1*(1-2*a))
-    cp=float(3*np.mean(torques)*.16258*(6.2/.04830)/(.5*1.225*3.1**3*(2*.04830*.16258)))
-    native=read_graph(ROOT/'tsr2_induction.txt')['curves'][0]
-    native_disk=3.1*(1-native[:,1])
+    cp=float(3*np.mean(torques)*.16258*(orbital/.04830)/(.5*1.225*3.1**3*(2*.04830*.16258)))
+    error={}
+    if tsr==2 and azimuth_cells==72:
+        native=read_graph(ROOT/'tsr2_induction.txt')['curves'][0]
+        native_disk=3.1*(1-native[:,1])
+        error['max_native_disk_error_m_s']=float(max(abs(np.array([c['disk_m_s'] for c in cells])-native_disk)))
     return {'status':'completed_reference_experiment','cp':cp,'cells':cells,
-        'max_native_disk_error_m_s':float(max(abs(np.array([c['disk_m_s'] for c in cells])-native_disk))),
+        'tsr':float(tsr),'azimuth_cells':azimuth_cells,**error,
         'constrained_cells':sum(c['status']!='residual_root' for c in cells),
         'scope':'Independent straight-fixture replay with inferred limits; not residual-only solver acceptance',
         'actual_design_eligible':False,'benchmark_validation_passed':False}

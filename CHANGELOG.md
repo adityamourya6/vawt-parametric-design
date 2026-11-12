@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - QBlade compatibility extended to TSR 2.5 and 3
+
+- Parameterized the straight-fixture compatibility replay and archived all three TSRs without fitting. Cp differences are -0.00373%, -0.29324%, and -0.21574%.
+- Preserved six native downstream iteration-limit flags each at TSR 2.5 and 3. Outside those cells, disk-speed errors remain below 0.00035 m/s.
+- Recorded permutation-based curve identity evidence, per-cell results and source/input hashes. Native higher-TSR Cp remains unqualified; no aerodynamic gate promoted.
+- All 109 tests pass. Strict solver defaults, native references and accepted CAD unchanged.
+
 ## 2026-11-11 - Downstream QBlade convention and complete TSR 2 compatibility replay
 
 - Identified distinct paired-wake kinematics and mean-upstream-wake loading normalization; 29 interior downstream native cells agree within Ct residual 7.86e-5.
