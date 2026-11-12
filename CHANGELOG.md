@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Working SU2 backend and section mesh import
+
+- Installed official SU2 8.6.0 Windows OpenMP outside the project; verified version, batch launch and supplied incompressible NACA0012 force export. No usable Fluent executable found in inspected tree.
+- Converted actual-section mesh to SU2 and completed five viscous smoke iterations with force histories. Preserved initial config failure and corrected moment reference; no converged custom coefficients claimed.
+- Exact supplied serial-regression values differ from the two-thread Windows run at iteration 20. Recorded discrepancy explicitly; numerical/physical benchmark gates remain false.
+- Added batch adapter, release/input identities and failure/finite-history checks. All 124 tests pass; no solver binaries, restart files or CAD changes committed.
+
 ## 2026-11-11 - Approved rounded-edge-first rotation and section-CFD pilot
 
 - Recorded user-approved opposite-CAD rotation (motion sign -1, angular axis +Y) without changing geometry or geometric sign conventions. Recomputed baseline coverage; wind/TSR inputs remain provisional.

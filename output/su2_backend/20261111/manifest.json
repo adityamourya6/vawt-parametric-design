@@ -1,0 +1,48 @@
+{
+  "solver": "SU2 8.6.0 Windows OpenMP",
+  "binary_source": "https://github.com/su2code/SU2/releases/download/v8.6.0/SU2_v8.6.0_win64-omp.zip",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "archive_sha256": "4bc28b656def415b4d22c8274af2473dd719aa5ebfa6bc1c95c08b1bac26508c",
+  "reference_inputs": {
+    "reference.cfg": {
+      "source": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/TestCases/incomp_euler/naca0012/incomp_NACA0012.cfg",
+      "sha256": "938de39294f64287df00ce5ba49f973b008836cd22cb95ac2235d4c2a395992c"
+    },
+    "mesh_NACA0012_5deg_6814.su2": {
+      "source": "https://raw.githubusercontent.com/su2code/TestCases/v8.6.0/incomp_euler/naca0012/mesh_NACA0012_5deg_6814.su2",
+      "sha256": "26d0d1dcfdfb26436a5527262170fb4b402ce6231b95acf93a8fc4d05d98f090"
+    },
+    "serial_regression.py": {
+      "source": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/TestCases/serial_regression.py",
+      "sha256": "475d377b1b720707f249244734c60bff0c07faf04f51831430cb32dcdf897fb5"
+    }
+  },
+  "official_serial_regression_at_inner_iteration_20": {
+    "expected": [
+      -6.814482,
+      -6.001232,
+      0.53176,
+      0.008476
+    ],
+    "observed_2_thread_run": [
+      -6.668262762,
+      -5.851160274,
+      0.5315322208,
+      0.008486580013
+    ],
+    "absolute_differences": [
+      0.14621923799999959,
+      0.15007172600000018,
+      0.00022777920000005558,
+      1.0580013e-05
+    ],
+    "exact_regression_match_claimed": false
+  },
+  "batch_route_verified": true,
+  "custom_mesh_import_and_finite_iteration_force_export_verified": true,
+  "numerical_benchmark_qualified": false,
+  "aerodynamic_validated": false,
+  "source_sha256": "32274e67dd135365821f7e600fb77c61f42408efdb67dd2c1e5d84185c4832e3",
+  "custom_mesh_conversion": "Gmsh 4.15.2 read archived section.msh and wrote section.su2 preserving physical names",
+  "fluent_discovery": "No executable found in inspected ANSYS Student tree"
+}
