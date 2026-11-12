@@ -1,0 +1,56 @@
+{
+  "expected": [
+    -6.814482,
+    -6.001232,
+    0.53176,
+    0.008476
+  ],
+  "fields": [
+    "rms[P]",
+    "rms[U]",
+    "CL",
+    "CD"
+  ],
+  "results": [
+    {
+      "threads": 1,
+      "iteration": 20,
+      "observed": [
+        -6.814481566,
+        -6.001232348,
+        0.5317603427,
+        0.008475911442
+      ],
+      "absolute_errors": [
+        4.339999994940058e-07,
+        3.480000003719397e-07,
+        3.42700000044438e-07,
+        8.855799999915592e-08
+      ],
+      "passes_absolute_1e_minus5_screen": true
+    },
+    {
+      "threads": 2,
+      "iteration": 20,
+      "observed": [
+        -6.668262762,
+        -5.851160274,
+        0.5315322208,
+        0.008486580013
+      ],
+      "absolute_errors": [
+        0.14621923799999959,
+        0.15007172600000018,
+        0.00022777920000005558,
+        1.0580013e-05
+      ],
+      "passes_absolute_1e_minus5_screen": false
+    }
+  ],
+  "reference_source": "https://github.com/su2code/SU2/blob/v8.6.0/TestCases/serial_regression.py",
+  "iteration_policy": "ITER=21 produces history index 20, matching official TestCase.adjust_iter test_iter+1",
+  "serial_regression_passed": true,
+  "physical_validation": false,
+  "low_re_transition_qualified": false,
+  "source_sha256": "b54c16934cc311a6c0bcb72b842f42a53b08da202d4253bd631c1aa97ecdec1b"
+}

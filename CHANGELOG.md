@@ -1,5 +1,11 @@
 # Project checkpoints
 
+## 2026-11-11 - SU2 serial regression discrepancy resolved
+
+- Controlled one/two-thread comparison at exact official iteration index isolates thread count as the observed cause. One thread matches all four published values within 4.34e-7; two threads reproduce prior mismatch.
+- Qualification runs now default to one thread. Preserved both runs and numerical comparison; physical/low-Re transition gates remain false.
+- All 126 tests pass; CAD and operating policy unchanged.
+
 ## 2026-11-11 - Preserve solver evidence bytes in Git
 
 - Disabled text newline conversion for the SU2 evidence archive so recorded binary-byte input hashes survive checkout. Native mesh trailing whitespace is preserved as solver output.
