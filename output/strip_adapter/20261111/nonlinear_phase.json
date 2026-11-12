@@ -1,0 +1,3204 @@
+{
+  "geometry": {
+    "units": "SI",
+    "model": "horizontal_strip_geometry_v1",
+    "rotation_axis": [
+      0,
+      -1,
+      0
+    ],
+    "blade_count": 3,
+    "active_blade_height_m": 0.16258,
+    "stations": [
+      {
+        "height_m": 0.0,
+        "height_integration_weight_m": 0.040645,
+        "shape": {
+          "shape_id": "synthetic_naca0021",
+          "chord_m": 0.02163
+        },
+        "quarter_chord_m": [
+          0.0,
+          0.0,
+          0.0483
+        ],
+        "strip_frame": {
+          "chord": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "span": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "height_m": 0.08129,
+        "height_integration_weight_m": 0.08129,
+        "shape": {
+          "shape_id": "synthetic_naca0021",
+          "chord_m": 0.02163
+        },
+        "quarter_chord_m": [
+          -0.014273625981742701,
+          0.08129,
+          0.04614275242476677
+        ],
+        "strip_frame": {
+          "chord": [
+            0.955336489125606,
+            0.0,
+            0.29552020666133955
+          ],
+          "normal": [
+            0.29552020666133955,
+            0.0,
+            -0.955336489125606
+          ],
+          "span": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "height_m": 0.16258,
+        "height_integration_weight_m": 0.040645,
+        "shape": {
+          "shape_id": "synthetic_naca0021",
+          "chord_m": 0.02163
+        },
+        "quarter_chord_m": [
+          -0.045017487852217035,
+          0.16258,
+          0.01750187954122334
+        ],
+        "strip_frame": {
+          "chord": [
+            0.3623577544766736,
+            0.0,
+            0.9320390859672263
+          ],
+          "normal": [
+            0.9320390859672263,
+            0.0,
+            -0.3623577544766736
+          ],
+          "span": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "reference_geometry": {
+      "radius_m": 0.0483,
+      "area_m2": 0.015705228,
+      "definition": "synthetic_straight_diameter_times_height"
+    }
+  },
+  "result": {
+    "model": "horizontal_strip_dms_development_v1",
+    "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+    "streamtubes": 15,
+    "a_max": 0.95,
+    "motion_sign": 1,
+    "area_policy": "midpoint_projected_quarter_chord_width",
+    "integration": "horizontal_dY",
+    "pitching_moment_policy": "omitted_to_match_straight_development_fixture",
+    "actual_design_eligible": false,
+    "aerodynamic_validated": false,
+    "status": "converged",
+    "metrics": {
+      "mean_torque_about_minus_y_Nm": 0.00045106287400159144,
+      "signed_omega_rad_s": 192.54658385093168,
+      "signed_tsr_relative_to_positive_CAD_phase": 3.0,
+      "mean_power_W": 0.08685061549098966,
+      "cp": 0.3030661837899608,
+      "cq_about_minus_y": 0.10102206126332025,
+      "cp_minus_signed_tsr_cq": 5.551115123125783e-17,
+      "reference": {
+        "wind_m_s": 3.1,
+        "rho_kg_m3": 1.225,
+        "area_m2": 0.015705228,
+        "radius_m": 0.0483,
+        "definition": "synthetic_straight_diameter_times_height"
+      },
+      "scope": "Algebraic mean metrics only; no induction, aerodynamic or unsteady-ripple validation"
+    },
+    "mean_thrust_N": 0.11910752316919654,
+    "cells": [
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.10471975511965977,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.17190654869330405,
+        "residual": 1.1102230246251565e-16,
+        "roots": [
+          0.17190654869330405
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 1.2968650796251695,
+        "reynolds": 1284545.487670307,
+        "disk_m_s": 2.5670896990507575,
+        "wake_m_s": 2.190524237545312,
+        "quarter_chord_m": [
+          -0.005048724775827659,
+          0.0,
+          0.0480354075462876
+        ],
+        "force_per_height_N_m": [
+          0.03442720167050239,
+          0.0,
+          -0.270109372183114
+        ],
+        "torque_per_height_N": -0.00029001678339667363,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.10471975511965977,
+        "side": "downstream",
+        "inlet_m_s": 2.190524237545312,
+        "status": "converged",
+        "induction": 0.2688095097447768,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.2688095097447768
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.8805569226391867,
+        "reynolds": 1180332.6329244622,
+        "disk_m_s": 1.6016904911667056,
+        "wake_m_s": 1.2623569407900233,
+        "quarter_chord_m": [
+          0.005048724775827659,
+          0.0,
+          0.0480354075462876
+        ],
+        "force_per_height_N_m": [
+          0.023976261178331494,
+          0.0,
+          0.15866118361327408
+        ],
+        "torque_per_height_N": -0.0003506728284669088,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.3141592653589793,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.33806646510938576,
+        "residual": 2.220446049250313e-16,
+        "roots": [
+          0.33806646510938576
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 3.2255894872446267,
+        "reynolds": 1220985.111748909,
+        "disk_m_s": 2.0519939581609044,
+        "wake_m_s": 1.5335515922919087,
+        "quarter_chord_m": [
+          -0.01492552082830996,
+          0.0,
+          0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.16499771862086673,
+          0.0,
+          -0.5707241289162943
+        ],
+        "torque_per_height_N": 0.0009390147642446903,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.3141592653589793,
+        "side": "downstream",
+        "inlet_m_s": 1.5335515922919087,
+        "status": "converged",
+        "induction": 0.6089192381884819,
+        "residual": -3.930189507173054e-14,
+        "roots": [
+          0.6089192381884819
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.07568358197983,
+        "reynolds": 1069596.0032447148,
+        "disk_m_s": 0.5997425249907863,
+        "wake_m_s": 0.37276111240117293,
+        "quarter_chord_m": [
+          0.01492552082830996,
+          0.0,
+          0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.05433121491860496,
+          0.0,
+          0.15047351960430616
+        ],
+        "torque_per_height_N": -0.0002498646531882351,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.5235987755982988,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.4777832808205458,
+        "residual": -3.177458296477198e-13,
+        "roots": [
+          0.4777832808205458
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 4.325284849273043,
+        "reynolds": 1162818.4631102881,
+        "disk_m_s": 1.6188718294563083,
+        "wake_m_s": 1.0954730984352608,
+        "quarter_chord_m": [
+          -0.024149999999999994,
+          0.0,
+          0.04182902700278839
+        ],
+        "force_per_height_N_m": [
+          0.3237028818003291,
+          0.0,
+          -0.6390839489647105
+        ],
+        "torque_per_height_N": 0.001893700783791372,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.5235987755982988,
+        "side": "downstream",
+        "inlet_m_s": 1.0954730984352608,
+        "status": "converged",
+        "induction": 0.7857000536371233,
+        "residual": 5.995204332975845e-15,
+        "roots": [
+          0.7857000536371233
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.7076516583444231,
+        "reynolds": 1029714.6394522254,
+        "disk_m_s": 0.2347598262366508,
+        "wake_m_s": 0.1314665504760952,
+        "quarter_chord_m": [
+          0.024149999999999994,
+          0.0,
+          0.04182902700278839
+        ],
+        "force_per_height_N_m": [
+          0.05577116496087492,
+          0.0,
+          0.08483399386268965
+        ],
+        "torque_per_height_N": -0.00028411261334144837,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.7330382858376184,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.5695230686862138,
+        "residual": -6.661338147750939e-16,
+        "roots": [
+          0.5695230686862138
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 4.958739626607527,
+        "reynolds": 1119244.726826059,
+        "disk_m_s": 1.334478487072737,
+        "wake_m_s": 0.8502445830183157,
+        "quarter_chord_m": [
+          -0.03231900828713286,
+          0.0,
+          0.03589389507055814
+        ],
+        "force_per_height_N_m": [
+          0.4685111995083278,
+          0.0,
+          -0.5955062014382783
+        ],
+        "torque_per_height_N": 0.0024294780247894818,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.7330382858376184,
+        "side": "downstream",
+        "inlet_m_s": 0.8502445830183157,
+        "status": "converged",
+        "induction": 0.8671722881176857,
+        "residual": -1.0880185641326534e-14,
+        "roots": [
+          0.8671722881176857
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.4613941093243824,
+        "reynolds": 1016734.8253673058,
+        "disk_m_s": 0.11293604250265535,
+        "wake_m_s": 0.060485067832978204,
+        "quarter_chord_m": [
+          0.032319008287132855,
+          0.0,
+          0.035893895070558145
+        ],
+        "force_per_height_N_m": [
+          0.05015414853959824,
+          0.0,
+          0.04656389566288738
+        ],
+        "torque_per_height_N": -0.0002953288152234793,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.9424777960769379,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6279520036911291,
+        "residual": 6.88338275267597e-14,
+        "roots": [
+          0.6279520036911291
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.34244026622874,
+        "reynolds": 1085774.705841722,
+        "disk_m_s": 1.1533487885574998,
+        "wake_m_s": 0.7084660886454022,
+        "quarter_chord_m": [
+          -0.039075520828309965,
+          0.0,
+          0.028390027685726453
+        ],
+        "force_per_height_N_m": [
+          0.5876786760169577,
+          0.0,
+          -0.49579922256605413
+        ],
+        "torque_per_height_N": 0.0026893989656072426,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.9424777960769379,
+        "side": "downstream",
+        "inlet_m_s": 0.7084660886454022,
+        "status": "converged",
+        "induction": 0.9079512347036863,
+        "residual": -1.1102230246251565e-15,
+        "roots": [
+          0.9079512347036863
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.32370052553340634,
+        "reynolds": 1011777.8690598109,
+        "disk_m_s": 0.06521342871411798,
+        "wake_m_s": 0.03417981944609078,
+        "quarter_chord_m": [
+          0.039075520828309965,
+          0.0,
+          0.028390027685726453
+        ],
+        "force_per_height_N_m": [
+          0.04447932501094654,
+          0.0,
+          0.02471415754183458
+        ],
+        "torque_per_height_N": -0.0002970506907231065,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.1519173063162573,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.662870148019151,
+        "residual": -3.774758283725532e-15,
+        "roots": [
+          0.662870148019151
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.606979699525527,
+        "reynolds": 1058729.6461481508,
+        "disk_m_s": 1.0451025411406318,
+        "wake_m_s": 0.6284931763226262,
+        "quarter_chord_m": [
+          -0.04412424560413762,
+          0.0,
+          0.019645379860561158
+        ],
+        "force_per_height_N_m": [
+          0.6757049357191801,
+          0.0,
+          -0.3650931920337633
+        ],
+        "torque_per_height_N": 0.0028349815378369975,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.1519173063162573,
+        "side": "downstream",
+        "inlet_m_s": 0.6284931763226262,
+        "status": "converged",
+        "induction": 0.9280704651952016,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.9280704651952016
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.2539317505107599,
+        "reynolds": 1009610.7979773824,
+        "disk_m_s": 0.045207221800876614,
+        "wake_m_s": 0.023446872205627477,
+        "quarter_chord_m": [
+          0.04412424560413762,
+          0.0,
+          0.019645379860561158
+        ],
+        "force_per_height_N_m": [
+          0.040611872171149886,
+          0.0,
+          0.011360036155921086
+        ],
+        "torque_per_height_N": -0.00029658263023504675,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.3613568165555772,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6811152517833157,
+        "residual": 1.1011191958232303e-12,
+        "roots": [
+          0.6811152517833157
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.808377454177898,
+        "reynolds": 1035191.5570695159,
+        "disk_m_s": 0.9885427194717215,
+        "wake_m_s": 0.5880279287354523,
+        "quarter_chord_m": [
+          -0.047244529115442815,
+          0.0,
+          0.010042134666497771
+        ],
+        "force_per_height_N_m": [
+          0.7295929635247429,
+          0.0,
+          -0.2168803051494532
+        ],
+        "torque_per_height_N": 0.0029197370997547994,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.3613568165555772,
+        "side": "downstream",
+        "inlet_m_s": 0.5880279287354523,
+        "status": "converged",
+        "induction": 0.9365110239901477,
+        "residual": 7.811529201262601e-13,
+        "roots": [
+          0.9365110239901477
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.2247893871057645,
+        "reynolds": 1008457.4339833441,
+        "disk_m_s": 0.037333291060608245,
+        "wake_m_s": 0.01927863595823154,
+        "quarter_chord_m": [
+          0.047244529115442815,
+          0.0,
+          0.010042134666497771
+        ],
+        "force_per_height_N_m": [
+          0.038499117561346476,
+          0.0,
+          0.001919748120127352
+        ],
+        "torque_per_height_N": -0.00029591572713669726,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.5707963267948963,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6861169497931723,
+        "residual": -3.643751966819764e-13,
+        "roots": [
+          0.6861169497931723
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.972992586991352,
+        "reynolds": 1013108.8063411064,
+        "disk_m_s": 0.973037455641166,
+        "wake_m_s": 0.5770877611784424,
+        "quarter_chord_m": [
+          -0.0483,
+          0.0,
+          2.9575220199408582e-18
+        ],
+        "force_per_height_N_m": [
+          0.7475251702044206,
+          0.0,
+          -0.0613668395783777
+        ],
+        "torque_per_height_N": 0.002964018351635641,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.5707963267948963,
+        "side": "downstream",
+        "inlet_m_s": 0.5770877611784424,
+        "status": "converged",
+        "induction": 0.9369452496469927,
+        "residual": 8.881784197001252e-16,
+        "roots": [
+          0.9369452496469927
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.22418014314044,
+        "reynolds": 1007616.4084811393,
+        "disk_m_s": 0.03638812471288261,
+        "wake_m_s": 0.01878634655239446,
+        "quarter_chord_m": [
+          0.0483,
+          0.0,
+          1.3682276437819871e-17
+        ],
+        "force_per_height_N_m": [
+          0.03793042182337173,
+          0.0,
+          -0.006115059941775544
+        ],
+        "torque_per_height_N": -0.0002953573951877593,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.7802358370342162,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6787708631191447,
+        "residual": -7.416289804496046e-13,
+        "roots": [
+          0.6787708631191447
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.1142815051836745,
+        "reynolds": 990813.1908119493,
+        "disk_m_s": 0.9958103243306514,
+        "wake_m_s": 0.5931782271229337,
+        "quarter_chord_m": [
+          -0.047244529115442815,
+          0.0,
+          -0.010042134666497787
+        ],
+        "force_per_height_N_m": [
+          0.7288331834232906,
+          0.0,
+          0.09195263819088
+        ],
+        "torque_per_height_N": 0.002974781885098158,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.7802358370342162,
+        "side": "downstream",
+        "inlet_m_s": 0.5931782271229337,
+        "status": "converged",
+        "induction": 0.9301920214699368,
+        "residual": -6.439293542825908e-15,
+        "roots": [
+          0.9301920214699368
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.24976628716634758,
+        "reynolds": 1006685.4830120523,
+        "disk_m_s": 0.04140857294349868,
+        "wake_m_s": 0.021453084710175103,
+        "quarter_chord_m": [
+          0.047244529115442815,
+          0.0,
+          -0.010042134666497777
+        ],
+        "force_per_height_N_m": [
+          0.038845048479111334,
+          0.0,
+          -0.014493903948235862
+        ],
+        "torque_per_height_N": -0.00029467045912499006,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.9896753472735356,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6577639578760499,
+        "residual": -1.1102230246251565e-15,
+        "roots": [
+          0.6577639578760499
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.236930400141148,
+        "reynolds": 966576.6993285565,
+        "disk_m_s": 1.0609317305842454,
+        "wake_m_s": 0.639977558652877,
+        "quarter_chord_m": [
+          -0.044124245604137635,
+          0.0,
+          -0.019645379860561134
+        ],
+        "force_per_height_N_m": [
+          0.6740345575563479,
+          0.0,
+          0.23333158642366256
+        ],
+        "torque_per_height_N": 0.0029460846957789586,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.9896753472735356,
+        "side": "downstream",
+        "inlet_m_s": 0.639977558652877,
+        "status": "converged",
+        "induction": 0.914800299937944,
+        "residual": -9.103828801926284e-15,
+        "roots": [
+          0.914800299937944
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.3076134937424224,
+        "reynolds": 1005220.3420310136,
+        "disk_m_s": 0.05452589604367198,
+        "wake_m_s": 0.028476022301353876,
+        "quarter_chord_m": [
+          0.04412424560413763,
+          0.0,
+          -0.019645379860561144
+        ],
+        "force_per_height_N_m": [
+          0.04136439137516285,
+          0.0,
+          -0.02505820210943138
+        ],
+        "torque_per_height_N": -0.0002930550830086763,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.199114857512855,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6191026228886217,
+        "residual": 8.881784197001252e-15,
+        "roots": [
+          0.6191026228886217
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.3339802091702255,
+        "reynolds": 938138.929506116,
+        "disk_m_s": 1.1807818690452727,
+        "wake_m_s": 0.7292816726704165,
+        "quarter_chord_m": [
+          -0.039075520828309965,
+          0.0,
+          -0.02839002768572645
+        ],
+        "force_per_height_N_m": [
+          0.584736966654695,
+          0.0,
+          0.35172070848328685
+        ],
+        "torque_per_height_N": 0.002857028802107883,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.199114857512855,
+        "side": "downstream",
+        "inlet_m_s": 0.7292816726704165,
+        "status": "converged",
+        "induction": 0.8861679865659146,
+        "residual": 1.4876988529977098e-14,
+        "roots": [
+          0.8861679865659146
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.4159432456315801,
+        "reynolds": 1002348.3753654764,
+        "disk_m_s": 0.08301560116065115,
+        "wake_m_s": 0.044012835416528825,
+        "quarter_chord_m": [
+          0.039075520828309965,
+          0.0,
+          -0.02839002768572645
+        ],
+        "force_per_height_N_m": [
+          0.04576870304523664,
+          0.0,
+          -0.040627109052323446
+        ],
+        "torque_per_height_N": -0.00028815069937402444,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.4085543677521746,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.5547547614148992,
+        "residual": 1.5232259897857148e-13,
+        "roots": [
+          0.5547547614148992
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.368996648696259,
+        "reynolds": 902042.9317449138,
+        "disk_m_s": 1.3802602396138124,
+        "wake_m_s": 0.8877671732342608,
+        "quarter_chord_m": [
+          -0.03231900828713286,
+          0.0,
+          -0.03589389507055814
+        ],
+        "force_per_height_N_m": [
+          0.4634964602051443,
+          0.0,
+          0.43261107341614335
+        ],
+        "torque_per_height_N": 0.0026551324413367945,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.4085543677521746,
+        "side": "downstream",
+        "inlet_m_s": 0.8877671732342608,
+        "status": "converged",
+        "induction": 0.833306003200079,
+        "residual": 1.9984014443252818e-15,
+        "roots": [
+          0.833306003200079
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.6173323743106647,
+        "reynolds": 995751.289872751,
+        "disk_m_s": 0.1479854583341868,
+        "wake_m_s": 0.08072054423859121,
+        "quarter_chord_m": [
+          0.03231900828713286,
+          0.0,
+          -0.03589389507055814
+        ],
+        "force_per_height_N_m": [
+          0.05224315204134777,
+          0.0,
+          -0.06644386940377774
+        ],
+        "torque_per_height_N": -0.00027218974836251404,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.6179938779914944,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.4508511751611738,
+        "residual": -6.661338147750939e-16,
+        "roots": [
+          0.4508511751611738
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.207498783544801,
+        "reynolds": 852877.485246701,
+        "disk_m_s": 1.7023613570003613,
+        "wake_m_s": 1.1733535362862064,
+        "quarter_chord_m": [
+          -0.02414999999999998,
+          0.0,
+          -0.0418290270027884
+        ],
+        "force_per_height_N_m": [
+          0.3144484783604126,
+          0.0,
+          0.45277773571843205
+        ],
+        "torque_per_height_N": 0.002218491574723298,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.6179938779914944,
+        "side": "downstream",
+        "inlet_m_s": 1.1733535362862064,
+        "status": "converged",
+        "induction": 0.7295273573919374,
+        "residual": 0.0,
+        "roots": [
+          0.7295273573919374
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.0072686148832408,
+        "reynolds": 977982.0742391738,
+        "disk_m_s": 0.3173600316728455,
+        "wake_m_s": 0.1834952366127429,
+        "quarter_chord_m": [
+          0.024149999999999998,
+          0.0,
+          -0.04182902700278839
+        ],
+        "force_per_height_N_m": [
+          0.059400563916452376,
+          0.0,
+          -0.11190391404302527
+        ],
+        "torque_per_height_N": -0.0002178117320969157,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.827433388230814,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.29150715156608226,
+        "residual": 0.0,
+        "roots": [
+          0.29150715156608226
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.376740475713026,
+        "reynolds": 784746.9790244991,
+        "disk_m_s": 2.1963278301451448,
+        "wake_m_s": 1.7005928519109448,
+        "quarter_chord_m": [
+          -0.014925520828309965,
+          0.0,
+          -0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.14998105956847813,
+          0.0,
+          0.37157790889616293
+        ],
+        "torque_per_height_N": 0.0013435405937632233,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.827433388230814,
+        "side": "downstream",
+        "inlet_m_s": 1.7005928519109448,
+        "status": "converged",
+        "induction": 0.48050293213359524,
+        "residual": -3.1086244689504383e-15,
+        "roots": [
+          0.48050293213359524
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.8483251248551071,
+        "reynolds": 917052.85270401,
+        "disk_m_s": 0.883453000202303,
+        "wake_m_s": 0.596724924366839,
+        "quarter_chord_m": [
+          0.014925520828309965,
+          0.0,
+          -0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.06037181941012583,
+          0.0,
+          -0.18759204011958375
+        ],
+        "torque_per_height_N": -2.6667210326295626e-05,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 3.0368728984701336,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.08657395221415198,
+        "residual": -5.356270982304068e-13,
+        "roots": [
+          0.08657395221415198
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 2.6136965841864463,
+        "reynolds": 703228.8958396709,
+        "disk_m_s": 2.831620748136129,
+        "wake_m_s": 2.6060083092973385,
+        "quarter_chord_m": [
+          -0.005048724775827654,
+          0.0,
+          -0.04803540754628761
+        ],
+        "force_per_height_N_m": [
+          0.019263734341516684,
+          0.0,
+          0.1598966190416629
+        ],
+        "torque_per_height_N": 0.00011806730783145089,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 0,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 3.0368728984701336,
+        "side": "downstream",
+        "inlet_m_s": 2.6060083092973385,
+        "status": "converged",
+        "induction": 0.09958235906778833,
+        "residual": -9.43689570931383e-16,
+        "roots": [
+          0.09958235906778833
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -2.0164702024251135,
+        "reynolds": 755237.9361889599,
+        "disk_m_s": 2.346495854107251,
+        "wake_m_s": 2.1339882681426245,
+        "quarter_chord_m": [
+          0.005048724775827654,
+          0.0,
+          -0.04803540754628761
+        ],
+        "force_per_height_N_m": [
+          0.015404652875627629,
+          0.0,
+          -0.144971623519861
+        ],
+        "torque_per_height_N": 8.046951533183136e-06,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.10471975511965977,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.1719065486933041,
+        "residual": -1.1102230246251565e-16,
+        "roots": [
+          0.1719065486933041
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 1.2968650796251695,
+        "reynolds": 1284545.487670307,
+        "disk_m_s": 2.5670896990507575,
+        "wake_m_s": 2.190524237545312,
+        "quarter_chord_m": [
+          -0.005048724775827656,
+          0.08129,
+          0.0480354075462876
+        ],
+        "force_per_height_N_m": [
+          0.03442720167050237,
+          0.0,
+          -0.270109372183114
+        ],
+        "torque_per_height_N": -0.00029001678339667385,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.10471975511965977,
+        "side": "downstream",
+        "inlet_m_s": 2.190524237545312,
+        "status": "converged",
+        "induction": 0.26880950974477724,
+        "residual": 3.3306690738754696e-16,
+        "roots": [
+          0.26880950974477724
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.8805569226391885,
+        "reynolds": 1180332.6329244622,
+        "disk_m_s": 1.6016904911667045,
+        "wake_m_s": 1.2623569407900221,
+        "quarter_chord_m": [
+          0.005048724775827664,
+          0.08129,
+          0.04803540754628761
+        ],
+        "force_per_height_N_m": [
+          0.023976261178331543,
+          0.0,
+          0.15866118361327441
+        ],
+        "torque_per_height_N": -0.0003506728284669088,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.3141592653589793,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.33806646510938565,
+        "residual": 3.3306690738754696e-16,
+        "roots": [
+          0.33806646510938565
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 3.2255894872446276,
+        "reynolds": 1220985.1117489089,
+        "disk_m_s": 2.0519939581609044,
+        "wake_m_s": 1.533551592291909,
+        "quarter_chord_m": [
+          -0.014925520828309956,
+          0.08129,
+          0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.16499771862086673,
+          0.0,
+          -0.5707241289162943
+        ],
+        "torque_per_height_N": 0.0009390147642446868,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.3141592653589793,
+        "side": "downstream",
+        "inlet_m_s": 1.533551592291909,
+        "status": "converged",
+        "induction": 0.6089192381884825,
+        "residual": -3.952393967665557e-14,
+        "roots": [
+          0.6089192381884825
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.0756835819798303,
+        "reynolds": 1069596.0032447148,
+        "disk_m_s": 0.5997425249907855,
+        "wake_m_s": 0.3727611124011723,
+        "quarter_chord_m": [
+          0.014925520828309965,
+          0.08129,
+          0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.054331214918605,
+          0.0,
+          0.15047351960430616
+        ],
+        "torque_per_height_N": -0.00024986465318823595,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.5235987755982988,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.47778328082054555,
+        "residual": -3.1863400806741993e-13,
+        "roots": [
+          0.47778328082054555
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 4.325284849273044,
+        "reynolds": 1162818.4631102881,
+        "disk_m_s": 1.618871829456309,
+        "wake_m_s": 1.0954730984352612,
+        "quarter_chord_m": [
+          -0.02414999999999999,
+          0.08129,
+          0.04182902700278839
+        ],
+        "force_per_height_N_m": [
+          0.32370288180032886,
+          0.0,
+          -0.6390839489647102
+        ],
+        "torque_per_height_N": 0.001893700783791372,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.5235987755982988,
+        "side": "downstream",
+        "inlet_m_s": 1.0954730984352612,
+        "status": "converged",
+        "induction": 0.7857000536371247,
+        "residual": 1.5543122344752192e-15,
+        "roots": [
+          0.7857000536371247
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.7076516583444233,
+        "reynolds": 1029714.6394522252,
+        "disk_m_s": 0.2347598262366493,
+        "wake_m_s": 0.13146655047609426,
+        "quarter_chord_m": [
+          0.024149999999999994,
+          0.08129,
+          0.04182902700278839
+        ],
+        "force_per_height_N_m": [
+          0.05577116496087491,
+          0.0,
+          0.08483399386268961
+        ],
+        "torque_per_height_N": -0.0002841126133414488,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.7330382858376184,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.5695230686862139,
+        "residual": 4.440892098500626e-16,
+        "roots": [
+          0.5695230686862139
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 4.9587396266075325,
+        "reynolds": 1119244.726826059,
+        "disk_m_s": 1.3344784870727369,
+        "wake_m_s": 0.8502445830183154,
+        "quarter_chord_m": [
+          -0.032319008287132855,
+          0.08129,
+          0.035893895070558145
+        ],
+        "force_per_height_N_m": [
+          0.46851119950832837,
+          0.0,
+          -0.5955062014382788
+        ],
+        "torque_per_height_N": 0.0024294780247894714,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.7330382858376184,
+        "side": "downstream",
+        "inlet_m_s": 0.8502445830183154,
+        "status": "converged",
+        "induction": 0.8671722881176837,
+        "residual": -4.884981308350689e-15,
+        "roots": [
+          0.8671722881176837
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.4613941093243824,
+        "reynolds": 1016734.8253673058,
+        "disk_m_s": 0.112936042502657,
+        "wake_m_s": 0.06048506783297916,
+        "quarter_chord_m": [
+          0.032319008287132855,
+          0.08129,
+          0.035893895070558145
+        ],
+        "force_per_height_N_m": [
+          0.050154148539598244,
+          0.0,
+          0.046563895662887385
+        ],
+        "torque_per_height_N": -0.0002953288152234793,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.9424777960769379,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6279520036911291,
+        "residual": 6.972200594645983e-14,
+        "roots": [
+          0.6279520036911291
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.3424402662287465,
+        "reynolds": 1085774.7058417215,
+        "disk_m_s": 1.1533487885574998,
+        "wake_m_s": 0.7084660886454022,
+        "quarter_chord_m": [
+          -0.03907552082830996,
+          0.08129,
+          0.028390027685726456
+        ],
+        "force_per_height_N_m": [
+          0.5876786760169581,
+          0.0,
+          -0.4957992225660543
+        ],
+        "torque_per_height_N": 0.0026893989656072287,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.9424777960769379,
+        "side": "downstream",
+        "inlet_m_s": 0.7084660886454022,
+        "status": "converged",
+        "induction": 0.9079512347036877,
+        "residual": -2.6867397195928788e-14,
+        "roots": [
+          0.9079512347036877
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.3237005255334009,
+        "reynolds": 1011777.8690598105,
+        "disk_m_s": 0.06521342871411703,
+        "wake_m_s": 0.03417981944609027,
+        "quarter_chord_m": [
+          0.039075520828309965,
+          0.08129,
+          0.028390027685726453
+        ],
+        "force_per_height_N_m": [
+          0.04447932501094598,
+          0.0,
+          0.024714157541834175
+        ],
+        "torque_per_height_N": -0.0002970506907231063,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.1519173063162573,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6628701480191508,
+        "residual": -3.552713678800501e-15,
+        "roots": [
+          0.6628701480191508
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.606979699525529,
+        "reynolds": 1058729.6461481508,
+        "disk_m_s": 1.0451025411406325,
+        "wake_m_s": 0.6284931763226268,
+        "quarter_chord_m": [
+          -0.04412424560413762,
+          0.08129,
+          0.01964537986056116
+        ],
+        "force_per_height_N_m": [
+          0.6757049357191802,
+          0.0,
+          -0.3650931920337635
+        ],
+        "torque_per_height_N": 0.0028349815378370044,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.1519173063162573,
+        "side": "downstream",
+        "inlet_m_s": 0.6284931763226268,
+        "status": "converged",
+        "induction": 0.9280704651952024,
+        "residual": 9.103828801926284e-15,
+        "roots": [
+          0.9280704651952024
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.25393175051076267,
+        "reynolds": 1009610.7979773824,
+        "disk_m_s": 0.04520722180087616,
+        "wake_m_s": 0.023446872205627238,
+        "quarter_chord_m": [
+          0.04412424560413762,
+          0.08129,
+          0.019645379860561158
+        ],
+        "force_per_height_N_m": [
+          0.040611872171150205,
+          0.0,
+          0.01136003615592122
+        ],
+        "torque_per_height_N": -0.0002965826302350471,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.3613568165555772,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6811152517833156,
+        "residual": 1.1013412404281553e-12,
+        "roots": [
+          0.6811152517833156
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.808377454177897,
+        "reynolds": 1035191.5570695159,
+        "disk_m_s": 0.9885427194717218,
+        "wake_m_s": 0.5880279287354525,
+        "quarter_chord_m": [
+          -0.047244529115442815,
+          0.08129,
+          0.010042134666497775
+        ],
+        "force_per_height_N_m": [
+          0.7295929635247429,
+          0.0,
+          -0.2168803051494532
+        ],
+        "torque_per_height_N": 0.002919737099754797,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.3613568165555772,
+        "side": "downstream",
+        "inlet_m_s": 0.5880279287354525,
+        "status": "converged",
+        "induction": 0.9365110239901471,
+        "residual": 7.740474927686591e-13,
+        "roots": [
+          0.9365110239901471
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.2247893871057631,
+        "reynolds": 1008457.4339833441,
+        "disk_m_s": 0.03733329106060865,
+        "wake_m_s": 0.019278635958231757,
+        "quarter_chord_m": [
+          0.047244529115442815,
+          0.08129,
+          0.010042134666497768
+        ],
+        "force_per_height_N_m": [
+          0.03849911756134631,
+          0.0,
+          0.0019197481201273152
+        ],
+        "torque_per_height_N": -0.0002959157271366972,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.5707963267948963,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6861169497931723,
+        "residual": -3.645972412869014e-13,
+        "roots": [
+          0.6861169497931723
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.972992586991351,
+        "reynolds": 1013108.8063411064,
+        "disk_m_s": 0.973037455641166,
+        "wake_m_s": 0.5770877611784424,
+        "quarter_chord_m": [
+          -0.0483,
+          0.08129,
+          5.893904413060148e-18
+        ],
+        "force_per_height_N_m": [
+          0.7475251702044203,
+          0.0,
+          -0.06136683957837772
+        ],
+        "torque_per_height_N": 0.0029640183516356396,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.5707963267948963,
+        "side": "downstream",
+        "inlet_m_s": 0.5770877611784424,
+        "status": "converged",
+        "induction": 0.9369452496469923,
+        "residual": -4.440892098500626e-16,
+        "roots": [
+          0.9369452496469923
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.22418014314043963,
+        "reynolds": 1007616.4084811393,
+        "disk_m_s": 0.036388124712882795,
+        "wake_m_s": 0.01878634655239456,
+        "quarter_chord_m": [
+          0.0483,
+          0.08129,
+          1.1209442911382962e-17
+        ],
+        "force_per_height_N_m": [
+          0.03793042182337169,
+          0.0,
+          -0.006115059941775545
+        ],
+        "torque_per_height_N": -0.00029535739518775925,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.7802358370342162,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6787708631191448,
+        "residual": -7.427392034742297e-13,
+        "roots": [
+          0.6787708631191448
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.114281505183674,
+        "reynolds": 990813.190811949,
+        "disk_m_s": 0.9958103243306511,
+        "wake_m_s": 0.5931782271229336,
+        "quarter_chord_m": [
+          -0.04724452911544281,
+          0.08129,
+          -0.010042134666497783
+        ],
+        "force_per_height_N_m": [
+          0.7288331834232904,
+          0.0,
+          0.09195263819087993
+        ],
+        "torque_per_height_N": 0.0029747818850981572,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.7802358370342162,
+        "side": "downstream",
+        "inlet_m_s": 0.5931782271229336,
+        "status": "converged",
+        "induction": 0.9301920214699374,
+        "residual": -6.661338147750939e-16,
+        "roots": [
+          0.9301920214699374
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.24976628716634897,
+        "reynolds": 1006685.4830120523,
+        "disk_m_s": 0.04140857294349834,
+        "wake_m_s": 0.021453084710174927,
+        "quarter_chord_m": [
+          0.047244529115442815,
+          0.08129,
+          -0.01004213466649778
+        ],
+        "force_per_height_N_m": [
+          0.03884504847911148,
+          0.0,
+          -0.014493903948235898
+        ],
+        "torque_per_height_N": -0.00029467045912499017,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.9896753472735356,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6577639578760498,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.6577639578760498
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.236930400141152,
+        "reynolds": 966576.6993285562,
+        "disk_m_s": 1.0609317305842456,
+        "wake_m_s": 0.6399775586528773,
+        "quarter_chord_m": [
+          -0.04412424560413763,
+          0.08129,
+          -0.01964537986056113
+        ],
+        "force_per_height_N_m": [
+          0.6740345575563484,
+          0.0,
+          0.2333315864236626
+        ],
+        "torque_per_height_N": 0.0029460846957789655,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.9896753472735356,
+        "side": "downstream",
+        "inlet_m_s": 0.6399775586528773,
+        "status": "converged",
+        "induction": 0.9148002999379438,
+        "residual": 1.9984014443252818e-15,
+        "roots": [
+          0.9148002999379438
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.3076134937424251,
+        "reynolds": 1005220.3420310139,
+        "disk_m_s": 0.054525896043672153,
+        "wake_m_s": 0.028476022301353966,
+        "quarter_chord_m": [
+          0.04412424560413763,
+          0.08129,
+          -0.019645379860561148
+        ],
+        "force_per_height_N_m": [
+          0.041364391375163144,
+          0.0,
+          -0.025058202109431514
+        ],
+        "torque_per_height_N": -0.0002930550830086765,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.199114857512855,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6191026228886215,
+        "residual": 8.881784197001252e-15,
+        "roots": [
+          0.6191026228886215
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.3339802091702255,
+        "reynolds": 938138.929506116,
+        "disk_m_s": 1.1807818690452734,
+        "wake_m_s": 0.7292816726704171,
+        "quarter_chord_m": [
+          -0.039075520828309965,
+          0.08129,
+          -0.028390027685726446
+        ],
+        "force_per_height_N_m": [
+          0.584736966654695,
+          0.0,
+          0.35172070848328674
+        ],
+        "torque_per_height_N": 0.002857028802107883,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.199114857512855,
+        "side": "downstream",
+        "inlet_m_s": 0.7292816726704171,
+        "status": "converged",
+        "induction": 0.8861679865659154,
+        "residual": 1.021405182655144e-14,
+        "roots": [
+          0.8861679865659154
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.4159432456315801,
+        "reynolds": 1002348.3753654764,
+        "disk_m_s": 0.08301560116065057,
+        "wake_m_s": 0.04401283541652849,
+        "quarter_chord_m": [
+          0.03907552082830997,
+          0.08129,
+          -0.02839002768572644
+        ],
+        "force_per_height_N_m": [
+          0.04576870304523664,
+          0.0,
+          -0.04062710905232343
+        ],
+        "torque_per_height_N": -0.00028815069937402466,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.4085543677521746,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.5547547614148994,
+        "residual": 1.5187850976872141e-13,
+        "roots": [
+          0.5547547614148994
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.368996648696257,
+        "reynolds": 902042.9317449137,
+        "disk_m_s": 1.3802602396138117,
+        "wake_m_s": 0.8877671732342601,
+        "quarter_chord_m": [
+          -0.03231900828713287,
+          0.08129,
+          -0.035893895070558124
+        ],
+        "force_per_height_N_m": [
+          0.46349646020514396,
+          0.0,
+          0.4326110734161428
+        ],
+        "torque_per_height_N": 0.002655132441336791,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.4085543677521746,
+        "side": "downstream",
+        "inlet_m_s": 0.8877671732342601,
+        "status": "converged",
+        "induction": 0.8333060032000779,
+        "residual": -7.771561172376096e-15,
+        "roots": [
+          0.8333060032000779
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.6173323743106592,
+        "reynolds": 995751.289872751,
+        "disk_m_s": 0.1479854583341877,
+        "wake_m_s": 0.08072054423859173,
+        "quarter_chord_m": [
+          0.03231900828713285,
+          0.08129,
+          -0.035893895070558145
+        ],
+        "force_per_height_N_m": [
+          0.052243152041347295,
+          0.0,
+          -0.06644386940377722
+        ],
+        "torque_per_height_N": -0.0002721897483625136,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.6179938779914944,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.45085117516117335,
+        "residual": -8.881784197001252e-16,
+        "roots": [
+          0.45085117516117335
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.207498783544798,
+        "reynolds": 852877.485246701,
+        "disk_m_s": 1.7023613570003626,
+        "wake_m_s": 1.1733535362862075,
+        "quarter_chord_m": [
+          -0.024149999999999974,
+          0.08129,
+          -0.041829027002788406
+        ],
+        "force_per_height_N_m": [
+          0.3144484783604124,
+          0.0,
+          0.4527777357184319
+        ],
+        "torque_per_height_N": 0.002218491574723298,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.6179938779914944,
+        "side": "downstream",
+        "inlet_m_s": 1.1733535362862075,
+        "status": "converged",
+        "induction": 0.7295273573919373,
+        "residual": -2.886579864025407e-15,
+        "roots": [
+          0.7295273573919373
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.0072686148832408,
+        "reynolds": 977982.0742391738,
+        "disk_m_s": 0.31736003167284593,
+        "wake_m_s": 0.18349523661274314,
+        "quarter_chord_m": [
+          0.024149999999999987,
+          0.08129,
+          -0.0418290270027884
+        ],
+        "force_per_height_N_m": [
+          0.05940056391645235,
+          0.0,
+          -0.1119039140430253
+        ],
+        "torque_per_height_N": -0.00021781173209691612,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.827433388230814,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.29150715156608203,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.29150715156608203
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.376740475713028,
+        "reynolds": 784746.9790244988,
+        "disk_m_s": 2.1963278301451457,
+        "wake_m_s": 1.700592851910946,
+        "quarter_chord_m": [
+          -0.014925520828309958,
+          0.08129,
+          -0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.14998105956847801,
+          0.0,
+          0.3715779088961628
+        ],
+        "torque_per_height_N": 0.0013435405937632225,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.827433388230814,
+        "side": "downstream",
+        "inlet_m_s": 1.700592851910946,
+        "status": "converged",
+        "induction": 0.48050293213359585,
+        "residual": -3.1086244689504383e-15,
+        "roots": [
+          0.48050293213359585
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.8483251248551102,
+        "reynolds": 917052.8527040099,
+        "disk_m_s": 0.8834530002023024,
+        "wake_m_s": 0.5967249243668384,
+        "quarter_chord_m": [
+          0.014925520828309972,
+          0.08129,
+          -0.04593602973705591
+        ],
+        "force_per_height_N_m": [
+          0.06037181941012593,
+          0.0,
+          -0.18759204011958394
+        ],
+        "torque_per_height_N": -2.6667210326295626e-05,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 3.0368728984701336,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.08657395221415175,
+        "residual": -5.357381205328693e-13,
+        "roots": [
+          0.08657395221415175
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 2.6136965841864446,
+        "reynolds": 703228.8958396708,
+        "disk_m_s": 2.8316207481361295,
+        "wake_m_s": 2.6060083092973394,
+        "quarter_chord_m": [
+          -0.005048724775827647,
+          0.08129,
+          -0.04803540754628761
+        ],
+        "force_per_height_N_m": [
+          0.019263734341516632,
+          0.0,
+          0.1598966190416628
+        ],
+        "torque_per_height_N": 0.00011806730783145002,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 1,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 3.0368728984701336,
+        "side": "downstream",
+        "inlet_m_s": 2.6060083092973394,
+        "status": "converged",
+        "induction": 0.0995823590677886,
+        "residual": -8.326672684688674e-16,
+        "roots": [
+          0.0995823590677886
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -2.0164702024251167,
+        "reynolds": 755237.9361889597,
+        "disk_m_s": 2.346495854107251,
+        "wake_m_s": 2.1339882681426237,
+        "quarter_chord_m": [
+          0.005048724775827661,
+          0.08129,
+          -0.0480354075462876
+        ],
+        "force_per_height_N_m": [
+          0.015404652875627674,
+          0.0,
+          -0.14497162351986112
+        ],
+        "torque_per_height_N": 8.046951533183678e-06,
+        "height_weight_m": 0.08129
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.10471975511965977,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.17190654869330385,
+        "residual": -3.3306690738754696e-16,
+        "roots": [
+          0.17190654869330385
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 1.296865079625167,
+        "reynolds": 1284545.4876703075,
+        "disk_m_s": 2.5670896990507583,
+        "wake_m_s": 2.1905242375453127,
+        "quarter_chord_m": [
+          -0.005048724775827649,
+          0.16258,
+          0.04803540754628761
+        ],
+        "force_per_height_N_m": [
+          0.03442720167050232,
+          0.0,
+          -0.2701093721831137
+        ],
+        "torque_per_height_N": -0.0002900167833966747,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.10471975511965977,
+        "side": "downstream",
+        "inlet_m_s": 2.1905242375453127,
+        "status": "converged",
+        "induction": 0.2688095097447775,
+        "residual": -1.1102230246251565e-16,
+        "roots": [
+          0.2688095097447775
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.8805569226391889,
+        "reynolds": 1180332.6329244622,
+        "disk_m_s": 1.6016904911667045,
+        "wake_m_s": 1.2623569407900217,
+        "quarter_chord_m": [
+          0.00504872477582767,
+          0.16258,
+          0.0480354075462876
+        ],
+        "force_per_height_N_m": [
+          0.02397626117833156,
+          0.0,
+          0.15866118361327441
+        ],
+        "torque_per_height_N": -0.0003506728284669086,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.3141592653589793,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.3380664651093851,
+        "residual": 2.220446049250313e-16,
+        "roots": [
+          0.3380664651093851
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 3.2255894872446245,
+        "reynolds": 1220985.111748909,
+        "disk_m_s": 2.051993958160906,
+        "wake_m_s": 1.533551592291911,
+        "quarter_chord_m": [
+          -0.014925520828309948,
+          0.16258,
+          0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.16499771862086648,
+          0.0,
+          -0.5707241289162938
+        ],
+        "torque_per_height_N": 0.0009390147642446868,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.3141592653589793,
+        "side": "downstream",
+        "inlet_m_s": 1.533551592291911,
+        "status": "converged",
+        "induction": 0.6089192381884814,
+        "residual": -3.885780586188048e-14,
+        "roots": [
+          0.6089192381884814
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.0756835819798323,
+        "reynolds": 1069596.0032447153,
+        "disk_m_s": 0.599742524990788,
+        "wake_m_s": 0.37276111240117416,
+        "quarter_chord_m": [
+          0.014925520828309974,
+          0.16258,
+          0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.054331214918605125,
+          0.0,
+          0.15047351960430655
+        ],
+        "torque_per_height_N": -0.00024986465318823465,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.5235987755982988,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.4777832808205456,
+        "residual": -3.184119634624949e-13,
+        "roots": [
+          0.4777832808205456
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 4.325284849273043,
+        "reynolds": 1162818.4631102881,
+        "disk_m_s": 1.618871829456309,
+        "wake_m_s": 1.0954730984352612,
+        "quarter_chord_m": [
+          -0.02414999999999998,
+          0.16258,
+          0.0418290270027884
+        ],
+        "force_per_height_N_m": [
+          0.3237028818003289,
+          0.0,
+          -0.6390839489647107
+        ],
+        "torque_per_height_N": 0.0018937007837913702,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.5235987755982988,
+        "side": "downstream",
+        "inlet_m_s": 1.0954730984352612,
+        "status": "converged",
+        "induction": 0.7857000536371243,
+        "residual": -5.773159728050814e-15,
+        "roots": [
+          0.7857000536371243
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.7076516583444178,
+        "reynolds": 1029714.6394522254,
+        "disk_m_s": 0.2347598262366498,
+        "wake_m_s": 0.13146655047609457,
+        "quarter_chord_m": [
+          0.024150000000000005,
+          0.16258,
+          0.041829027002788385
+        ],
+        "force_per_height_N_m": [
+          0.0557711649608746,
+          0.0,
+          0.08483399386268904
+        ],
+        "torque_per_height_N": -0.00028411261334144837,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.7330382858376184,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.5695230686862138,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.5695230686862138
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 4.9587396266075325,
+        "reynolds": 1119244.726826059,
+        "disk_m_s": 1.334478487072737,
+        "wake_m_s": 0.8502445830183157,
+        "quarter_chord_m": [
+          -0.03231900828713285,
+          0.16258,
+          0.035893895070558145
+        ],
+        "force_per_height_N_m": [
+          0.468511199508328,
+          0.0,
+          -0.5955062014382787
+        ],
+        "torque_per_height_N": 0.002429478024789475,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.7330382858376184,
+        "side": "downstream",
+        "inlet_m_s": 0.8502445830183157,
+        "status": "converged",
+        "induction": 0.8671722881176872,
+        "residual": 4.440892098500626e-16,
+        "roots": [
+          0.8671722881176872
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.46139410932438807,
+        "reynolds": 1016734.8253673053,
+        "disk_m_s": 0.11293604250265403,
+        "wake_m_s": 0.06048506783297745,
+        "quarter_chord_m": [
+          0.03231900828713286,
+          0.16258,
+          0.03589389507055813
+        ],
+        "force_per_height_N_m": [
+          0.05015414853959869,
+          0.0,
+          0.04656389566288785
+        ],
+        "torque_per_height_N": -0.0002953288152234791,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.9424777960769379,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6279520036911292,
+        "residual": 6.861178292183467e-14,
+        "roots": [
+          0.6279520036911292
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.34244026622874,
+        "reynolds": 1085774.705841722,
+        "disk_m_s": 1.1533487885574993,
+        "wake_m_s": 0.7084660886454021,
+        "quarter_chord_m": [
+          -0.03907552082830996,
+          0.16258,
+          0.028390027685726467
+        ],
+        "force_per_height_N_m": [
+          0.5876786760169577,
+          0.0,
+          -0.49579922256605424
+        ],
+        "torque_per_height_N": 0.0026893989656072356,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 0.9424777960769379,
+        "side": "downstream",
+        "inlet_m_s": 0.7084660886454021,
+        "status": "converged",
+        "induction": 0.9079512347036864,
+        "residual": 0.0,
+        "roots": [
+          0.9079512347036864
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.3237005255334064,
+        "reynolds": 1011777.8690598105,
+        "disk_m_s": 0.0652134287141179,
+        "wake_m_s": 0.03417981944609074,
+        "quarter_chord_m": [
+          0.03907552082830997,
+          0.16258,
+          0.028390027685726443
+        ],
+        "force_per_height_N_m": [
+          0.044479325010946556,
+          0.0,
+          0.02471415754183458
+        ],
+        "torque_per_height_N": -0.0002970506907231061,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.1519173063162573,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.662870148019151,
+        "residual": -5.10702591327572e-15,
+        "roots": [
+          0.662870148019151
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.606979699525524,
+        "reynolds": 1058729.6461481508,
+        "disk_m_s": 1.0451025411406318,
+        "wake_m_s": 0.6284931763226262,
+        "quarter_chord_m": [
+          -0.04412424560413762,
+          0.16258,
+          0.019645379860561172
+        ],
+        "force_per_height_N_m": [
+          0.6757049357191793,
+          0.0,
+          -0.3650931920337633
+        ],
+        "torque_per_height_N": 0.0028349815378370044,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.1519173063162573,
+        "side": "downstream",
+        "inlet_m_s": 0.6284931763226262,
+        "status": "converged",
+        "induction": 0.9280704651952003,
+        "residual": 2.886579864025407e-15,
+        "roots": [
+          0.9280704651952003
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.2539317505107599,
+        "reynolds": 1009610.7979773824,
+        "disk_m_s": 0.04520722180087745,
+        "wake_m_s": 0.02344687220562793,
+        "quarter_chord_m": [
+          0.04412424560413763,
+          0.16258,
+          0.019645379860561148
+        ],
+        "force_per_height_N_m": [
+          0.040611872171149886,
+          0.0,
+          0.011360036155921073
+        ],
+        "torque_per_height_N": -0.00029658263023504675,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.3613568165555772,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6811152517833156,
+        "residual": 1.1017853296380054e-12,
+        "roots": [
+          0.6811152517833156
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.808377454177899,
+        "reynolds": 1035191.5570695164,
+        "disk_m_s": 0.9885427194717218,
+        "wake_m_s": 0.5880279287354525,
+        "quarter_chord_m": [
+          -0.047244529115442815,
+          0.16258,
+          0.010042134666497783
+        ],
+        "force_per_height_N_m": [
+          0.7295929635247431,
+          0.0,
+          -0.21688030514945347
+        ],
+        "torque_per_height_N": 0.0029197370997548003,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.3613568165555772,
+        "side": "downstream",
+        "inlet_m_s": 0.5880279287354525,
+        "status": "converged",
+        "induction": 0.9365110239901474,
+        "residual": 7.811529201262601e-13,
+        "roots": [
+          0.9365110239901474
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.2247893871057645,
+        "reynolds": 1008457.4339833441,
+        "disk_m_s": 0.03733329106060845,
+        "wake_m_s": 0.019278635958231653,
+        "quarter_chord_m": [
+          0.047244529115442815,
+          0.16258,
+          0.010042134666497761
+        ],
+        "force_per_height_N_m": [
+          0.038499117561346476,
+          0.0,
+          0.0019197481201273451
+        ],
+        "torque_per_height_N": -0.0002959157271366972,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.5707963267948963,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6861169497931724,
+        "residual": -3.6481928589182644e-13,
+        "roots": [
+          0.6861169497931724
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.972992586991351,
+        "reynolds": 1013108.8063411063,
+        "disk_m_s": 0.9730374556411656,
+        "wake_m_s": 0.5770877611784422,
+        "quarter_chord_m": [
+          -0.0483,
+          0.16258,
+          1.5771173027443602e-17
+        ],
+        "force_per_height_N_m": [
+          0.7475251702044203,
+          0.0,
+          -0.061366839578377845
+        ],
+        "torque_per_height_N": 0.0029640183516356383,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.5707963267948963,
+        "side": "downstream",
+        "inlet_m_s": 0.5770877611784422,
+        "status": "converged",
+        "induction": 0.9369452496469931,
+        "residual": 2.220446049250313e-16,
+        "roots": [
+          0.9369452496469931
+        ],
+        "evaluations": 41,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.22418014314043994,
+        "reynolds": 1007616.4084811393,
+        "disk_m_s": 0.03638812471288234,
+        "wake_m_s": 0.018786346552394317,
+        "quarter_chord_m": [
+          0.0483,
+          0.16258,
+          -8.832279123536376e-18
+        ],
+        "force_per_height_N_m": [
+          0.03793042182337172,
+          0.0,
+          -0.006115059941775563
+        ],
+        "torque_per_height_N": -0.00029535739518775936,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.7802358370342162,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6787708631191448,
+        "residual": -7.425171588693047e-13,
+        "roots": [
+          0.6787708631191448
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.114281505183674,
+        "reynolds": 990813.190811949,
+        "disk_m_s": 0.9958103243306511,
+        "wake_m_s": 0.5931782271229336,
+        "quarter_chord_m": [
+          -0.047244529115442815,
+          0.16258,
+          -0.010042134666497775
+        ],
+        "force_per_height_N_m": [
+          0.7288331834232905,
+          0.0,
+          0.0919526381908798
+        ],
+        "torque_per_height_N": 0.0029747818850981572,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.7802358370342162,
+        "side": "downstream",
+        "inlet_m_s": 0.5931782271229336,
+        "status": "converged",
+        "induction": 0.9301920214699371,
+        "residual": 2.220446049250313e-16,
+        "roots": [
+          0.9301920214699371
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.24976628716634897,
+        "reynolds": 1006685.4830120523,
+        "disk_m_s": 0.04140857294349854,
+        "wake_m_s": 0.021453084710175027,
+        "quarter_chord_m": [
+          0.04724452911544281,
+          0.16258,
+          -0.010042134666497799
+        ],
+        "force_per_height_N_m": [
+          0.03884504847911148,
+          0.0,
+          -0.014493903948235914
+        ],
+        "torque_per_height_N": -0.0002946704591249901,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.9896753472735356,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6577639578760497,
+        "residual": 8.881784197001252e-16,
+        "roots": [
+          0.6577639578760497
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.236930400141156,
+        "reynolds": 966576.6993285561,
+        "disk_m_s": 1.060931730584246,
+        "wake_m_s": 0.6399775586528775,
+        "quarter_chord_m": [
+          -0.044124245604137635,
+          0.16258,
+          -0.01964537986056112
+        ],
+        "force_per_height_N_m": [
+          0.6740345575563487,
+          0.0,
+          0.23333158642366253
+        ],
+        "torque_per_height_N": 0.0029460846957789655,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 1.9896753472735356,
+        "side": "downstream",
+        "inlet_m_s": 0.6399775586528775,
+        "status": "converged",
+        "induction": 0.9148002999379442,
+        "residual": -1.354472090042691e-14,
+        "roots": [
+          0.9148002999379442
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.3076134937424224,
+        "reynolds": 1005220.3420310136,
+        "disk_m_s": 0.05452589604367188,
+        "wake_m_s": 0.02847602230135382,
+        "quarter_chord_m": [
+          0.04412424560413763,
+          0.16258,
+          -0.019645379860561144
+        ],
+        "force_per_height_N_m": [
+          0.04136439137516284,
+          0.0,
+          -0.025058202109431372
+        ],
+        "torque_per_height_N": -0.0002930550830086764,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.199114857512855,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.6191026228886215,
+        "residual": 8.215650382226158e-15,
+        "roots": [
+          0.6191026228886215
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.333980209170222,
+        "reynolds": 938138.929506116,
+        "disk_m_s": 1.1807818690452734,
+        "wake_m_s": 0.7292816726704171,
+        "quarter_chord_m": [
+          -0.03907552082830997,
+          0.16258,
+          -0.028390027685726443
+        ],
+        "force_per_height_N_m": [
+          0.5847369666546948,
+          0.0,
+          0.3517207084832865
+        ],
+        "torque_per_height_N": 0.002857028802107883,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.199114857512855,
+        "side": "downstream",
+        "inlet_m_s": 0.7292816726704171,
+        "status": "converged",
+        "induction": 0.8861679865659151,
+        "residual": -1.0436096431476471e-14,
+        "roots": [
+          0.8861679865659151
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.4159432456315745,
+        "reynolds": 1002348.3753654764,
+        "disk_m_s": 0.08301560116065082,
+        "wake_m_s": 0.04401283541652864,
+        "quarter_chord_m": [
+          0.03907552082830996,
+          0.16258,
+          -0.02839002768572646
+        ],
+        "force_per_height_N_m": [
+          0.045768703045236066,
+          0.0,
+          -0.04062710905232306
+        ],
+        "torque_per_height_N": -0.00028815069937402466,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.4085543677521746,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.5547547614148994,
+        "residual": 1.5276668818842154e-13,
+        "roots": [
+          0.5547547614148994
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.368996648696261,
+        "reynolds": 902042.9317449138,
+        "disk_m_s": 1.3802602396138117,
+        "wake_m_s": 0.8877671732342601,
+        "quarter_chord_m": [
+          -0.03231900828713287,
+          0.16258,
+          -0.035893895070558124
+        ],
+        "force_per_height_N_m": [
+          0.46349646020514434,
+          0.0,
+          0.4326110734161431
+        ],
+        "torque_per_height_N": 0.0026551324413367963,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.4085543677521746,
+        "side": "downstream",
+        "inlet_m_s": 0.8877671732342601,
+        "status": "converged",
+        "induction": 0.8333060032000772,
+        "residual": 7.993605777301127e-15,
+        "roots": [
+          0.8333060032000772
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -0.6173323743106647,
+        "reynolds": 995751.289872751,
+        "disk_m_s": 0.14798545833418827,
+        "wake_m_s": 0.08072054423859208,
+        "quarter_chord_m": [
+          0.032319008287132855,
+          0.16258,
+          -0.035893895070558145
+        ],
+        "force_per_height_N_m": [
+          0.052243152041347767,
+          0.0,
+          -0.06644386940377774
+        ],
+        "torque_per_height_N": -0.0002721897483625136,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.6179938779914944,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.4508511751611741,
+        "residual": -8.881784197001252e-16,
+        "roots": [
+          0.4508511751611741
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 6.207498783544796,
+        "reynolds": 852877.4852467013,
+        "disk_m_s": 1.7023613570003602,
+        "wake_m_s": 1.173353536286205,
+        "quarter_chord_m": [
+          -0.02414999999999999,
+          0.16258,
+          -0.04182902700278839
+        ],
+        "force_per_height_N_m": [
+          0.3144484783604126,
+          0.0,
+          0.4527777357184317
+        ],
+        "torque_per_height_N": 0.0022184915747232997,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.6179938779914944,
+        "side": "downstream",
+        "inlet_m_s": 1.173353536286205,
+        "status": "converged",
+        "induction": 0.7295273573919392,
+        "residual": -4.440892098500626e-16,
+        "roots": [
+          0.7295273573919392
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.0072686148832406,
+        "reynolds": 977982.074239174,
+        "disk_m_s": 0.31736003167284305,
+        "wake_m_s": 0.18349523661274128,
+        "quarter_chord_m": [
+          0.02414999999999999,
+          0.16258,
+          -0.0418290270027884
+        ],
+        "force_per_height_N_m": [
+          0.059400563916452355,
+          0.0,
+          -0.11190391404302533
+        ],
+        "torque_per_height_N": -0.00021781173209691656,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.827433388230814,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.2915071515660828,
+        "residual": -2.220446049250313e-16,
+        "roots": [
+          0.2915071515660828
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 5.376740475713025,
+        "reynolds": 784746.9790244993,
+        "disk_m_s": 2.1963278301451434,
+        "wake_m_s": 1.700592851910943,
+        "quarter_chord_m": [
+          -0.014925520828309979,
+          0.16258,
+          -0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.14998105956847824,
+          0.0,
+          0.3715779088961629
+        ],
+        "torque_per_height_N": 0.0013435405937632242,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 2.827433388230814,
+        "side": "downstream",
+        "inlet_m_s": 1.700592851910943,
+        "status": "converged",
+        "induction": 0.48050293213359674,
+        "residual": -4.218847493575595e-15,
+        "roots": [
+          0.48050293213359674
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -1.8483251248551062,
+        "reynolds": 917052.8527040103,
+        "disk_m_s": 0.8834530002022994,
+        "wake_m_s": 0.596724924366836,
+        "quarter_chord_m": [
+          0.014925520828309955,
+          0.16258,
+          -0.04593602973705592
+        ],
+        "force_per_height_N_m": [
+          0.06037181941012575,
+          0.0,
+          -0.18759204011958378
+        ],
+        "torque_per_height_N": -2.6667210326297795e-05,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 3.0368728984701336,
+        "side": "upstream",
+        "inlet_m_s": 3.1,
+        "status": "converged",
+        "induction": 0.08657395221415252,
+        "residual": -5.358491428353318e-13,
+        "roots": [
+          0.08657395221415252
+        ],
+        "evaluations": 42,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": 2.6136965841864526,
+        "reynolds": 703228.8958396709,
+        "disk_m_s": 2.8316207481361273,
+        "wake_m_s": 2.6060083092973354,
+        "quarter_chord_m": [
+          -0.005048724775827665,
+          0.16258,
+          -0.0480354075462876
+        ],
+        "force_per_height_N_m": [
+          0.01926373434151678,
+          0.0,
+          0.15989661904166333
+        ],
+        "torque_per_height_N": 0.00011806730783145154,
+        "height_weight_m": 0.040645
+      },
+      {
+        "station_index": 2,
+        "shape_id": "synthetic_naca0021",
+        "theta_rad": 3.0368728984701336,
+        "side": "downstream",
+        "inlet_m_s": 2.6060083092973354,
+        "status": "converged",
+        "induction": 0.09958235906778765,
+        "residual": -8.326672684688674e-16,
+        "roots": [
+          0.09958235906778765
+        ],
+        "evaluations": 43,
+        "domain": [
+          0.0,
+          0.95
+        ],
+        "alpha_deg": -2.016470202425104,
+        "reynolds": 755237.93618896,
+        "disk_m_s": 2.34649585410725,
+        "wake_m_s": 2.133988268142625,
+        "quarter_chord_m": [
+          0.005048724775827642,
+          0.16258,
+          -0.04803540754628761
+        ],
+        "force_per_height_N_m": [
+          0.0154046528756275,
+          0.0,
+          -0.14497162351986043
+        ],
+        "torque_per_height_N": 8.046951533181726e-06,
+        "height_weight_m": 0.040645
+      }
+    ],
+    "scope": "Synthetic/diagnostic horizontal-strip calculation; supplied polar providers, no actual-design eligibility"
+  }
+}

@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Horizontal-strip CAD DMS adapter controlled verification
+
+- Added station-frame/shape-aware strip evaluation with shared angular speed, local quarter-chord radii and horizontal dY integration. Strict induction and null-on-failure behavior retained.
+- Straight and nonlinear spanwise phase fixtures reproduce strict straight Cp and cell inductions to numerical precision. Variable radius/chord test matches independently solved strip sums.
+- Archived controlled geometry/results and source hashes. All 118 tests pass, including polar-failure and invalid-radius checks.
+- Actual-CAD eligibility remains false pending section polars, rotation and physical applicability; this is software consistency, not aerodynamic validation. CAD and existing solver defaults unchanged.
+
 ## 2026-11-11 - Versioned evaluator interface and CAD input preflight
 
 - Added an explicit supported reference API returning Cp/Cq, power, torque, numerical status and constrained cells. Unsupported geometry, fluid, polar and rotation inputs are rejected.
