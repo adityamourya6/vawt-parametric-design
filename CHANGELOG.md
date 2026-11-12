@@ -1,5 +1,12 @@
 # Project checkpoints
 
+## 2026-11-11 - Downstream QBlade convention and complete TSR 2 compatibility replay
+
+- Identified distinct paired-wake kinematics and mean-upstream-wake loading normalization; 29 interior downstream native cells agree within Ct residual 7.86e-5.
+- Implemented an explicit diagnostic compatibility replay with conditional nonpositive disk-speed floor and inferred induction limits. Independent 72-cell Cp differs from QBlade by 0.00373%; nine constrained cells remain labelled.
+- Independent integration of native force histories reproduces Cp within 1.51e-8. Archived full cell evidence and a report; strict solver defaults and CAD unchanged.
+- All 107 tests pass. Agreement is limited to the straight TSR 2 fixture; no aerodynamic or actual-design acceptance.
+
 ## 2026-11-11 - Isolated QBlade TSR 2 cell match
 
 - Archived isolated native histories; reproduced kinematics and linear-Re polar lookup within export precision.
