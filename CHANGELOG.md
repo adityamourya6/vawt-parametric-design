@@ -1,5 +1,10 @@
 # Project checkpoints
 
+## 2026-11-11 - Preserve solver evidence bytes in Git
+
+- Disabled text newline conversion for the SU2 evidence archive so recorded binary-byte input hashes survive checkout. Native mesh trailing whitespace is preserved as solver output.
+- Verified every indexed solver input against its recorded SHA-256; no numerical inputs or working-file content changed.
+
 ## 2026-11-11 - Working SU2 backend and section mesh import
 
 - Installed official SU2 8.6.0 Windows OpenMP outside the project; verified version, batch launch and supplied incompressible NACA0012 force export. No usable Fluent executable found in inspected tree.
