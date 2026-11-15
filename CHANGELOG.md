@@ -569,3 +569,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Completed 301 updates from the identical fixed-step control checkpoint with NUM_METHOD_GRAD as the only changed case option. WLS affects reconstruction and viscous/source gradients; other physical/numerical settings are held fixed.
 - All inner linear targets are met, but drag drift remains 0.3795%, worst density log RMS -11.005 and worst transition log RMS -3.454. The nonlinear history screen still fails; no general method-accuracy verdict or polar promotion is made.
 - Passed 29 focused SU2 tests, inspected the matched history chart, and retained exact inputs, checkpoints and run logs. Next localize the residual concentration and inspect corresponding mesh metrics.
+
+
+## 2026-11-15 - Residual hotspots localized downstream with mesh screen
+
+- Exported a separate one-update WLS probe and verified pointwise residual RMS against history to less than 5e-9 log units. About 99.2% of transition-Reynolds squared residual lies downstream of X=1.2; its maximum is near X=4.96.
+- Normalized the consistently clockwise quad winding before corner-quality checks. All 146,672 quads have positive normalized corner metrics; minimum 0.71968. Dominant hotspot cells are geometrically regular under this screen, which does not establish CFD mesh independence.
+- Retained lossless compressed volume evidence and source hashes, inspected residual maps, and passed 31 focused SU2 tests. Global and actual-design release gates remain closed; next assess regional transport/state evolution alongside force drift.
