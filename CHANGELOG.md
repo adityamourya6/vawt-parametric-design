@@ -536,3 +536,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Two 40-update single-thread runs from the identical archived checkpoint have identical saved force/residual histories and solution fields. A 20+20 split reproduces the continuous tail to history precision; transition fields match exactly and the largest field relative L2 difference is approximately 6.15e-18.
 - Added a pinned executable/mesh/input campaign, source-defined LM field mapping and binary-layout checks, and archived input/output states. This is short fixed-CFL numerical reproducibility only, not adaptive restart or aerodynamic validation.
+
+
+## 2026-11-15 - Coupled linear effort isolated at fixed CFL
+
+- Matched 101-update cap-five/cap-ten forks at fixed CFL 25.393 show the flow solve reaches both caps, while turbulence/transition use three iterations. Flow linear residual improves from about -2.96 to -5.45 but the outer transition residual is essentially unchanged. The active flow cap is not established as the transition-stall cause.
+- Added explicit diagnostic history groups without changing legacy wrapper defaults, archived all-system histories and immutable inputs, and passed 25 focused SU2 tests. No converged polar or rotor performance was released.

@@ -41,3 +41,25 @@ class RestartTests(unittest.TestCase):
     def test_invalid_continuation_controls_do_not_launch(self):
         for kwargs in [{'iteration_offset':1},{'iteration_offset':-1},{'iterations':0},{'threads':True}]:
             with self.assertRaises(ValueError):run('missing','missing','missing','missing',**kwargs)
+
+    def test_diagnostic_history_groups_are_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            for name,data in [('solver.exe',b'fake tool'),('case.cfg',b'ITER= 10\n'),('mesh.su2',b'mesh')]:
+                (root/name).write_bytes(data)
+            def fake_run(command,**kwargs):
+                out=Path(kwargs['cwd'])
+                self.assertIn('HISTORY_OUTPUT= (ITER, RMS_RES, AERO_COEFF, LINSOL, CFL_NUMBER)',
+                              (out/'case.cfg').read_text())
+                kwargs['stdout'].write('Release 8.6.0 "Harrier"\nExit Success (SU2_CFD)\n')
+                (out/'history.csv').write_text('Inner_Iter,CL,CD\n0,.5,.01\n')
+                return SimpleNamespace(returncode=0)
+            with patch('aero.su2_backend.subprocess.run',side_effect=fake_run):
+                result=run(root/'solver.exe',root/'case.cfg',root/'mesh.su2',root/'run',
+                           history_fields=('ITER','RMS_RES','AERO_COEFF','LINSOL','CFL_NUMBER'))
+            self.assertEqual(result['status'],'batch_completed')
+
+    def test_invalid_history_request_is_rejected_before_output_creation(self):
+        for fields in [(), 'ITER', ('ITER, BAD',), (None,)]:
+            with self.assertRaises(ValueError):
+                run('missing','missing','missing','missing',history_fields=fields)

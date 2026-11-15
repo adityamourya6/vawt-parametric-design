@@ -20,16 +20,20 @@ def read_history(path):
 
 
 def run(executable,config,mesh,destination,iterations=None,timeout_s=120.,threads=1,
-        restart_source=None,iteration_offset=0):
+        restart_source=None,iteration_offset=0,history_fields=None):
     if type(threads) is not int or threads<1:raise ValueError('Positive integer thread count required')
     if type(iteration_offset) is not int or iteration_offset<0:raise ValueError('Nonnegative integer iteration offset required')
     if iterations is not None and (type(iterations) is not int or iterations<1):raise ValueError('Positive integer iteration cap required')
     if iteration_offset and restart_source is None:raise ValueError('An offset requires a restart input')
+    if history_fields is None:history_fields=('ITER','RMS_RES','AERO_COEFF')
+    if not isinstance(history_fields,(list,tuple)) or not history_fields or any(
+            not isinstance(field,str) or not re.fullmatch(r'[A-Z][A-Z0-9_-]*',field) for field in history_fields):
+        raise ValueError('Nonempty history field names required')
     out=Path(destination);out.mkdir(parents=True,exist_ok=False)
     text=Path(config).read_text()
     if iterations is not None:
         text=re.sub(r'^ITER\s*=.*$',f'ITER= {iterations}',text,flags=re.MULTILINE)
-    for key,value in [('HISTORY_OUTPUT','(ITER, RMS_RES, AERO_COEFF)'),('CONV_FILENAME','history')]:
+    for key,value in [('HISTORY_OUTPUT','('+', '.join(history_fields)+')'),('CONV_FILENAME','history')]:
         pattern=rf'^{key}\s*=.*$'
         if re.search(pattern,text,re.MULTILINE):text=re.sub(pattern,f'{key}= {value}',text,flags=re.MULTILINE)
         else:text+=f'\n{key}= {value}\n'
