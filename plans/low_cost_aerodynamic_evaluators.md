@@ -1,13 +1,13 @@
 # Low-cost aerodynamic evaluator implementation plan
 
-Status: proposed implementation plan. This is the next evaluator tier after parametric geometry, ahead of full CFD. The separate CFD plan remains a later verification tier.
+Status: active scope updated by user decision on 2026-11-15. Prioritize credible actual-section polars, DMS mean-power evaluation, a demonstrated 3D unsteady-wake route for helix/ripple, and selected CFD verification. AC is deferred and is not a required implementation or optimization gate. Some infrastructure below is already implemented; consult CURRENT_PROJECT_STATUS.md for evidence and outstanding qualification.
 
 ## Evaluator stack
 
 | Evaluator | Purpose | Eligible output |
 |---|---|---|
 | Corrected double-multiple-streamtube (DMS/DMST) | Fast blade-element/momentum screening | Mean torque, power, Cp, operating trends; documented steady azimuthal-load diagnostics |
-| Actuator cylinder (AC) | A separate induced-flow model for matched designs | Second mean-performance estimate and evaluator-disagreement diagnostics |
+| Actuator cylinder (AC), deferred | Optional future independent mean-performance estimate | No current implementation, sampling budget or release dependency |
 | 3D lifting-line/free-vortex-wake (LLFVW), initially through a proven QBlade route | Resolve the helical geometry and unsteady wake more directly | Time-dependent torque/forces, mean performance and assessed torque ripple |
 | Fluent CFD and structural analysis | Later verification of selected candidates | Higher-cost flow/load and structural evidence, under their own validation gates |
 
@@ -105,9 +105,9 @@ Select and version the high-loading closure explicitly. Do not use classical for
 
 Release first on a published straight-bladed benchmark and matched QBlade DMS cases, then on default/C03 and a four-blade control. A converged implementation is not yet validated for the entire recovered profile/helix family.
 
-## 5. Actuator cylinder second
+## 5. Actuator cylinder: deferred optional extension
 
-Create `aero/actuator_cylinder.py` with a separately implemented published AC loading/induction formulation. Discretize loading around the actuator circumference, solve its coupled induced velocities and use the same geometry, polar and force contracts.
+Do not implement or schedule AC in the current scope. If later authorized because uncertainty or disagreement warrants it, create `aero/actuator_cylinder.py` with a separately implemented published AC loading/induction formulation. The following requirements apply only to that future extension: discretize loading around the actuator circumference, solve its coupled induced velocities and use the same geometry, polar and force contracts.
 
 Record the exact AC variant, discretization, high-loading treatment and any spanwise-strip approximation. Verify its induced-flow operator and numerical convergence independently before comparing outputs against DMS/QBlade. Agreement is useful evidence; disagreement is a diagnostic, not proof that one model is correct. Do not average the two predictions automatically or fit weights without benchmark data.
 
@@ -136,7 +136,7 @@ Earlier-plan nominal screening conditions, still to be frozen for this six-param
 - rho = 1.225 kg/m^3; mu = 1.81e-5 Pa s, nominal air properties.
 - 24 operating points per design per steady evaluator.
 
-For ten accepted designs, the initial matched sweep is **240 DMS + 240 AC = 480 steady operating evaluations**, plus benchmark/refinement work. Runtime is measured in the pilot; prior illustrative seconds-per-run estimates are not guarantees. Start with a small operating subset before releasing the full grid.
+For ten accepted designs, the provisional initial steady sweep is **240 DMS operating evaluations**, plus benchmark/refinement work. No AC cases are scheduled. Runtime is measured in the pilot; prior illustrative seconds-per-run estimates are not guarantees. Start with a small operating subset before releasing the full grid.
 
 Proposed unsteady promotion uses six points per selected design (three winds, TSR 1.5 and 2). Do not send all designs to expensive CFD. Expand a boundary-limited TSR sweep consistently if needed; do not cherry-pick per-design operating ranges.
 
@@ -149,9 +149,11 @@ Only eligible benchmark/development data can calibrate or combine predictions. K
 1. Aerodynamic station/frame extractor + polar schema/cache + unit/sign tests. Validate the actual section family and identify a usable polar backend.
 2. Shared blade-element/metrics kernel and one benchmark polar/geometry fixture.
 3. Corrected DMS pilot, convergence and matched-reference comparisons; default and C03 mean-performance curves.
-4. Independent AC implementation and comparison on identical inputs, including a four-blade control.
+4. Demonstrate the installed unsteady solver's helical-VAWT geometry/polar import, execution and torque-history export before promising automated wake evaluation. AC is deferred.
 5. Demonstrated LLFVW route for unsteady histories, helix sensitivity and ripple.
 6. Matched ten-design screening, uncertainty/applicability report and then optimizer integration. Full CFD remains a later verification tier.
+
+The optimizer uses DMS for eligible mean-performance data. If torque ripple is an optimization objective, qualified unsteady results must enter the search or a documented second-stage search; checking finalists alone is verification, not ripple optimization. Remove the previous three-model fusion requirement. Use benchmark error, polar/correction sensitivity, unsteady comparisons and selected CFD evidence to assess uncertainty; do not invent AC predictions or disagreement labels.
 
 Every successful project milestone gets checks, a changelog entry, commit and push. Do not alter accepted CAD or claim aerodynamic validation from geometric checks alone.
 

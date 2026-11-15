@@ -583,3 +583,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Compared paired one-update volume exports separated by exactly 100 unchanged fixed-step updates. Downstream transition-Reynolds RMS falls 46.6%; its squared-residual centroid shifts from X=8.04 to 18.93, supporting an evolving downstream concentration rather than a fixed dominant bad cell.
 - Near-airfoil transition states still change about 1.5%, and drag endpoint change is -0.2539%. These are finite-interval diagnostics, not the existing three-window acceptance statistic or errors against an exact solution. No release gate was relaxed.
 - Verified initial-probe alignment, immutable committed baseline identity and lossless endpoint exports; 33 focused SU2 tests pass and the regional plot was inspected. Further regional/near-wall/force stabilization and independent mesh/domain/physical validation remain required.
+
+
+## 2026-11-15 - User approved DMS plus unsteady-wake scope; AC deferred
+
+- Updated active plans to prioritize credible actual-section polars, DMS mean power, a demonstrated unsteady wake route for helix/torque histories, and selected CFD verification. AC is optional future work and is not a current gate.
+- Removed the active AC case budget and three-evaluator fusion requirement. The provisional ten-design steady sweep is 240 DMS operating evaluations. Ripple optimization requires qualified unsteady labels during a search or refinement stage.
+- This scope decision does not qualify the existing aerodynamic data; resume regional, near-airfoil and force stabilization at the saved WLS checkpoint.

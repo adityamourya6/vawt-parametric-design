@@ -2,6 +2,8 @@
 
 Updated 2026-11-15. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
 
+Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
+
 ## Completed evidence
 
 - Parametric mathematical/native blade generation and ten supported rotor geometries have recorded finite-design geometry checks (CHANGELOG, 2026-11-09 milestones). This does not validate physical performance.
@@ -32,7 +34,7 @@ The controlled 100-update regional comparison is retained under output/su2_linea
 3. Numerical diagnosis: select one hypothesis based on that evidence. Record linear iterations/residuals for all relevant systems and CFL in history; compare matched starts, force trends, equation residuals and wall time. A bounded failed experiment may complete an investigation milestone but does not qualify coefficients.
 4. Experimental validation: separately match a selected NASA E387 condition, contour/chord, inflow/transition assumptions and coefficient conventions. Quantify mesh/domain sensitivity and compare with measurement uncertainty. Do not calibrate numerical controls to force agreement.
 5. Actual sections: demonstrate a credible route over representative shapes and required Reynolds/angle coverage. XFOIL successes at a few angles do not establish separated-flow accuracy. Preserve extrapolation/uncertainty provenance.
-6. Rotor evaluators: qualify DMS applicability, independently implement AC and assess a 3D wake route. Independent-strip mean invariance to spanwise phase cannot justify removing twist parameters.
+6. Rotor evaluators: qualify DMS applicability and demonstrate/qualify the 3D wake route. AC is deferred. Independent-strip mean invariance to spanwise phase cannot justify removing twist parameters.
 7. Optimization: release sampling, sensitivity and Bayesian optimization only on eligible data; retain the agreed ten-design final CFD budget, with operating cases counted separately.
 
 ## Version control and scope
