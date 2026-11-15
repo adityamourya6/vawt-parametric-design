@@ -555,3 +555,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Repeated the matched 21-update CFL-100 prefix with cap 40. Flow uses 26 iterations and reaches its linear tolerance at every update; outer transition residual differences from cap 20 are below 2.6e-8 log units. The flow cap is not supported as the observed transition-stall cause in this prefix.
 - Verified matching case options and source fingerprints with 27 focused SU2 tests. Selected resolved fixed CFL 25.393 for the next bounded longer-window assessment; physical/aerodynamic gates remain closed.
+
+
+## 2026-11-15 - Resolved-inner-solve continuation rejects nonlinear acceptance
+
+- Completed 301 fixed-CFL continuation updates, 402 in the fixed-step series. All flow, turbulence and transition inner solves reach their configured targets; drag window drift remains 0.3957%, density log RMS about -11.207 and worst transition log RMS about -3.585. The unchanged outer screen fails.
+- Transition state fields change by approximately 4.33% and 5.06% relative L2 across the block. Recorded state evolution, hashes, full histories and inspected chart; no coefficient or actual-design eligibility was promoted.
+- Updated the current roadmap with verified pushed milestones and the unresolved nonlinear gate. Further work must test a distinct hypothesis rather than continue the same schedule indefinitely.

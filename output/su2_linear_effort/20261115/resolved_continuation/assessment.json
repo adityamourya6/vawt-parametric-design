@@ -1,0 +1,71 @@
+{
+  "history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.61164745694,
+      "CD": 0.0109671734675,
+      "CMz": 0.0791754320192
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.612499054323,
+          0.612078806135,
+          0.61164745694
+        ],
+        "last_window_relative_span": 0.0007057204196670118,
+        "max_successive_relative_mean_change": 0.0007052251915800893,
+        "passed": true
+      },
+      "CD": {
+        "window_means": [
+          0.011052244505799997,
+          0.011008843812499997,
+          0.0109671734675
+        ],
+        "last_window_relative_span": 0.003666365825174207,
+        "max_successive_relative_mean_change": 0.003957327148021581,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07931520841079999,
+          0.07924608765789999,
+          0.0791754320192
+        ],
+        "last_window_relative_span": 0.0008830484181387845,
+        "max_successive_relative_mean_change": 0.0008923934722939135,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -11.2071237,
+    "max_final_window_transition_log10_rms": -3.585251472,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "flow_linear_target_miss_count": 0,
+  "transition_linear_target_miss_count": 0,
+  "turbulence_linear_target_miss_count": 0,
+  "maximum_flow_linear_iterations": 12.0,
+  "source_preserved": true,
+  "source_preserved_history": true,
+  "fixed_series_updates": 402,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "qualified_coefficients": null,
+  "state_change_relative_l2": {
+    "Density": 3.333393491715883e-06,
+    "LM_gamma": 0.0433089179788126,
+    "LM_Re_t": 0.05061659753799765
+  }
+}
