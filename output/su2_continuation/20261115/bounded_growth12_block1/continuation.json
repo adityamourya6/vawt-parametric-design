@@ -1,0 +1,118 @@
+{
+  "batch_status": "batch_completed",
+  "iteration_offset": 301,
+  "global_last_iteration": 1301.0,
+  "current_block_history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.607980846117,
+      "CD": 0.010705156264900002,
+      "CMz": 0.07862562141860002
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.6088941429879999,
+          0.608440104523,
+          0.607980846117
+        ],
+        "last_window_relative_span": 0.0007519305960373002,
+        "max_successive_relative_mean_change": 0.000755383017299281,
+        "passed": true
+      },
+      "CD": {
+        "window_means": [
+          0.010757649244400001,
+          0.010730667856100001,
+          0.010705156264900002
+        ],
+        "last_window_relative_span": 0.0022912603415629835,
+        "max_successive_relative_mean_change": 0.0025204105042788373,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07875758190740002,
+          0.07869158601550001,
+          0.07862562141860002
+        ],
+        "last_window_relative_span": 0.0008299556661380883,
+        "max_successive_relative_mean_change": 0.0008393687796583717,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -11.19705356,
+    "max_final_window_transition_log10_rms": -2.549270754,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "stitched_history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.607980846117,
+      "CD": 0.010705156264900002,
+      "CMz": 0.07862562141860002
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.6088941429879999,
+          0.608440104523,
+          0.607980846117
+        ],
+        "last_window_relative_span": 0.0007519305960373002,
+        "max_successive_relative_mean_change": 0.000755383017299281,
+        "passed": true
+      },
+      "CD": {
+        "window_means": [
+          0.010757649244400001,
+          0.010730667856100001,
+          0.010705156264900002
+        ],
+        "last_window_relative_span": 0.0022912603415629835,
+        "max_successive_relative_mean_change": 0.0025204105042788373,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07875758190740002,
+          0.07869158601550001,
+          0.07862562141860002
+        ],
+        "last_window_relative_span": 0.0008299556661380883,
+        "max_successive_relative_mean_change": 0.0008393687796583717,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -11.19705356,
+    "max_final_window_transition_log10_rms": -2.549270754,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "source_history_sha256": "55ef09ea4ea3c31e06879f768db65e0f26058e8cd6be9e39fcd849ec04084e12",
+  "source_checkpoint_sha256": "080c7148ef0061372520d4c60e1391b5013769631bac1a9bf9e090ad9d852d4a",
+  "scope": "Steady checkpoint continuation; numerical initialization resets may differ from uninterrupted iteration",
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false
+}

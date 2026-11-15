@@ -1,0 +1,118 @@
+{
+  "run": {
+    "status": "batch_completed",
+    "exit_code": 0,
+    "timed_out": false,
+    "force_history_exported": true,
+    "threads": 1,
+    "history_rows": 301,
+    "final_history": {
+      "Time_Iter": 0.0,
+      "Outer_Iter": 0.0,
+      "Inner_Iter": 300.0,
+      "rms[Rho]": -11.15448797,
+      "rms[RhoU]": -9.589138254,
+      "rms[RhoV]": -10.21246778,
+      "rms[RhoE]": -10.80258792,
+      "rms[k]": -12.99213747,
+      "rms[w]": -6.103865717,
+      "rms[LM_1]": -5.348381523,
+      "rms[LM_2]": -2.340630584,
+      "RefForce": 0.001789260784,
+      "CD": 0.0109213733,
+      "CL": 0.611154141,
+      "CSF": 0.0,
+      "CMx": 0.0,
+      "CMy": 0.0,
+      "CMz": 0.07910240055,
+      "CFx": -0.01041425164,
+      "CFy": 0.6111629929,
+      "CFz": 0.0,
+      "CEff": 55.95945897,
+      "Buffet": 0.002390236486
+    },
+    "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+    "version_banner_verified": true,
+    "restart": {
+      "source": "output\\su2_continuation\\20261112\\sst_lm_block4\\restart_flow.dat",
+      "copied_input": "restart_input.dat",
+      "sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+      "iteration_offset": 5004,
+      "scope": "Steady state restart; pseudo-time/CFL initialization is not assumed bitwise continuous"
+    },
+    "iteration_offset": 5004,
+    "metrics": null,
+    "aerodynamic_validated": false,
+    "actual_design_eligible": false,
+    "scope": "Batch/import/force export evidence only; finite histories do not establish convergence or physical validity",
+    "input_sha256": {
+      "case.cfg": "d42707d0ef5e9fe48eb5594f680553003d09bd866329ae77d716384479ed2272",
+      "ogrid_e387.su2": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1",
+      "restart_input.dat": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435"
+    }
+  },
+  "source_checkpoint_sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+  "source_history_sha256": "028f5b7f840d40210399a3a33b09f0c3cc71babc165ed2d402a05ceeaaf4e5a2",
+  "source_global_updates": 5004,
+  "growth_factor": 1.2,
+  "changed_solver_control": "CFL_ADAPT_PARAM factor-up only",
+  "diagnostic_output_added": "AVG_CFL screen field",
+  "iterations": 301,
+  "steady_history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.611491770802,
+      "CD": 0.0109515530069,
+      "CMz": 0.0791552039699
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.6128053626359999,
+          0.612159815913,
+          0.611491770802
+        ],
+        "last_window_relative_span": 0.0010988121706344436,
+        "max_successive_relative_mean_change": 0.0010924842212083493,
+        "passed": false
+      },
+      "CD": {
+        "window_means": [
+          0.0110848615659,
+          0.011015713810800003,
+          0.0109515530069
+        ],
+        "last_window_relative_span": 0.005581732559892263,
+        "max_successive_relative_mean_change": 0.006313967987593206,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.0793655596847,
+          0.07926108712700002,
+          0.0791552039699
+        ],
+        "last_window_relative_span": 0.001331924178227125,
+        "max_successive_relative_mean_change": 0.0013376651412619484,
+        "passed": false
+      }
+    },
+    "max_final_window_density_log10_rms": -11.15448797,
+    "max_final_window_transition_log10_rms": -2.339155348,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "main_checkpoint_modified": false
+}

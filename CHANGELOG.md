@@ -503,3 +503,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Prioritized an aerodynamic station/frame contract and credible polars for the actual recovered section shapes, followed by a shared force/torque kernel, DMS and AC benchmarks, and LLFVW assessment for helix effects and ripple.
 - Documented the matched 24-point steady sweep: ten designs produce 240 DMS plus 240 AC operating evaluations after pilot release. No solver implementation, polar generation or aerodynamic case has yet been executed.
 - Separated steady azimuthal diagnostics from validated transient ripple and documented geometry-dependent support-loss/applicability requirements before optimization.
+
+## 2026-11-15 - Bounded-CFL E387 restart diagnostic
+
+- Compared the archived E387 transition case with a bounded adaptive schedule (CFL minimum 1, maximum 40, growth factor 1.2) from the identical 5,004-update restart. The average CFL rose to about 25.4 and remained there over the 301-update pilot; the unchanged numerical gate failed.
+- Continued the bounded run for 1,001 updates from its saved restart. Transition log10 RMS improved only from about -2.523 to -2.549; density remained near -11.2 and drag mean drift remained above the existing 0.1% criterion. No qualified polar or design metric was promoted.
+- Preserved both isolated runs and provenance under `output/su2_cfl_bounded/20261115/` and `output/su2_continuation/20261115/`. The next diagnostic should isolate linear-solver iteration effort with the bounded CFL schedule fixed.
+- Tested `LINEAR_SOLVER_ITER=10` against 5 from the same 5,004-update restart with the bounded CFL schedule fixed. The displayed transition solve remained at two iterations in both forks, showing the cap was not binding; the cap-10 run reached CFL about 40 but had worse force stationarity and still failed all residual qualification.

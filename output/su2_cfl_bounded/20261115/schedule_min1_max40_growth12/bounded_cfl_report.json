@@ -1,0 +1,125 @@
+{
+  "run": {
+    "status": "batch_completed",
+    "exit_code": 0,
+    "timed_out": false,
+    "force_history_exported": true,
+    "threads": 1,
+    "history_rows": 301,
+    "final_history": {
+      "Time_Iter": 0.0,
+      "Outer_Iter": 0.0,
+      "Inner_Iter": 300.0,
+      "rms[Rho]": -11.2104372,
+      "rms[RhoU]": -9.585924951,
+      "rms[RhoV]": -10.21590041,
+      "rms[RhoE]": -10.87371363,
+      "rms[k]": -13.07074965,
+      "rms[w]": -6.24772792,
+      "rms[LM_1]": -5.367166058,
+      "rms[LM_2]": -2.527312308,
+      "RefForce": 0.001789260784,
+      "CD": 0.01100065339,
+      "CL": 0.6119993553,
+      "CSF": 0.0,
+      "CMx": 0.0,
+      "CMy": 0.0,
+      "CMz": 0.07923348007,
+      "CFx": -0.01036451739,
+      "CFy": 0.6120104591,
+      "CFz": 0.0,
+      "CEff": 55.63300046,
+      "Buffet": 0.002390236486
+    },
+    "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+    "version_banner_verified": true,
+    "restart": {
+      "source": "output\\su2_continuation\\20261112\\sst_lm_block4\\restart_flow.dat",
+      "copied_input": "restart_input.dat",
+      "sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+      "iteration_offset": 5004,
+      "scope": "Steady state restart; pseudo-time/CFL initialization is not assumed bitwise continuous"
+    },
+    "iteration_offset": 5004,
+    "metrics": null,
+    "aerodynamic_validated": false,
+    "actual_design_eligible": false,
+    "scope": "Batch/import/force export evidence only; finite histories do not establish convergence or physical validity",
+    "input_sha256": {
+      "case.cfg": "a6ff304212cbf215c1cec70b764a576aaab49e9330db432650cd1bec3797e9e5",
+      "ogrid_e387.su2": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1",
+      "restart_input.dat": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435"
+    }
+  },
+  "source_checkpoint_sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+  "source_history_sha256": "028f5b7f840d40210399a3a33b09f0c3cc71babc165ed2d402a05ceeaaf4e5a2",
+  "source_global_updates": 5004,
+  "adaptive_schedule": {
+    "factor_down": 0.1,
+    "factor_up": 1.2,
+    "minimum_cfl": 1.0,
+    "maximum_cfl": 40.0,
+    "acceptable_linear_residual": 0.001,
+    "start_iteration": 0
+  },
+  "changed_solver_control": "CFL_ADAPT_PARAM bounded schedule; output field added",
+  "diagnostic_output_added": "AVG_CFL screen field",
+  "iterations": 301,
+  "steady_history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.612210761064,
+      "CD": 0.0110219010075,
+      "CMz": 0.07926849390339999
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.6130096148680001,
+          0.6126267265009999,
+          0.612210761064
+        ],
+        "last_window_relative_span": 0.0006841501761125381,
+        "max_successive_relative_mean_change": 0.0006794480977057992,
+        "passed": true
+      },
+      "CD": {
+        "window_means": [
+          0.0111085561304,
+          0.011065794129600001,
+          0.0110219010075
+        ],
+        "last_window_relative_span": 0.003873942432520893,
+        "max_successive_relative_mean_change": 0.003982354955840561,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.07939934678979998,
+          0.0793371574815,
+          0.07926849390339999
+        ],
+        "last_window_relative_span": 0.0008743485158739404,
+        "max_successive_relative_mean_change": 0.0008662152479355202,
+        "passed": true
+      }
+    },
+    "max_final_window_density_log10_rms": -11.20738497,
+    "max_final_window_transition_log10_rms": -2.52349397,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "main_checkpoint_modified": false
+}
