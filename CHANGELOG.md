@@ -510,3 +510,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Continued the bounded run for 1,001 updates from its saved restart. Transition log10 RMS improved only from about -2.523 to -2.549; density remained near -11.2 and drag mean drift remained above the existing 0.1% criterion. No qualified polar or design metric was promoted.
 - Preserved both isolated runs and provenance under `output/su2_cfl_bounded/20261115/` and `output/su2_continuation/20261115/`. The next diagnostic should isolate linear-solver iteration effort with the bounded CFL schedule fixed.
 - Tested `LINEAR_SOLVER_ITER=10` against 5 from the same 5,004-update restart with the bounded CFL schedule fixed. The displayed transition solve remained at two iterations in both forks, showing the cap was not binding; the cap-10 run reached CFL about 40 but had worse force stationarity and still failed all residual qualification.
+
+## 2026-11-15 - E387 transition residual stall audited
+
+- Audited the bounded-CFL, continuation, and matched linear-iteration histories. The saved LM_2 history residual is the dominant stall, density residual also misses the existing project screen, and the transition linear-solver iteration cap was not binding.
+- Recorded that the current force/residual thresholds are local screening policy whose benchmark and uncertainty rationale still needs validation. No threshold was relaxed and no failed run was promoted to a polar.
+- Added byte-preserving Git attributes for bounded-CFL solver evidence and retained the exact mesh hash recorded by the run manifests.
