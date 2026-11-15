@@ -542,3 +542,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Matched 101-update cap-five/cap-ten forks at fixed CFL 25.393 show the flow solve reaches both caps, while turbulence/transition use three iterations. Flow linear residual improves from about -2.96 to -5.45 but the outer transition residual is essentially unchanged. The active flow cap is not established as the transition-stall cause.
 - Added explicit diagnostic history groups without changing legacy wrapper defaults, archived all-system histories and immutable inputs, and passed 25 focused SU2 tests. No converged polar or rotor performance was released.
+
+
+## 2026-11-15 - Fixed-step transition pilot and scalar CFL source audit
+
+- Compared fixed CFL 25.393 and 100 at cap 20 from matched starts. The lower-CFL flow solve reaches its linear target in 12 iterations; the higher-CFL solve hits cap 20 throughout. Transition residual decay is not a sustained high-CFL success, and drag keeps drifting.
+- Recorded a version-pinned source hypothesis: LM local CFL initializes from the configured value while the inspected adaptive loop updates flow/turbulence/species; scalar time steps use the scalar/flow CFL ratio. Runtime defect and binary/source identity are not asserted.
+- Preserved failures and source excerpts, inspected a four-panel chart, and passed 26 focused SU2 tests. The next short high-CFL follow-up changes only linear cap; no polar qualification is claimed.

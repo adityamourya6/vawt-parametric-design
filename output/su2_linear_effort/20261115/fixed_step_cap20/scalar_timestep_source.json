@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CSolver.cpp",
+    "sha256": "b9393d14a1c651d6cceeac7177507b13b2f23e3bbb576171aa65b6840514b400",
+    "excerpts": [
+      {
+        "start": 1900,
+        "end": 1935,
+        "text": "}\n\n\nvoid CSolver::AdaptCFLNumber(CGeometry **geometry,\n                             CSolver   ***solver_container,\n                             CConfig   *config) {\n  SU2_ZONE_SCOPED\n\n  if (config->GetCFL_Adapt() != YES) return;\n\n  /* Adapt the CFL number on all multigrid levels using an\n   exponential progression with under-relaxation approach. */\n\n  vector<su2double> MGFactor(config->GetnMGLevels()+1,1.0);\n  const su2double CFLFactorDecrease = config->GetCFL_AdaptParam(0);\n  const su2double CFLFactorIncrease = config->GetCFL_AdaptParam(1);\n  const su2double CFLMin            = config->GetCFL_AdaptParam(2);\n  const su2double CFLMax            = config->GetCFL_AdaptParam(3);\n  const su2double acceptableLinTol  = config->GetCFL_AdaptParam(4);\n  const su2double startingIter      = config->GetCFL_AdaptParam(5);\n  const bool fullComms              = (config->GetComm_Level() == COMM_FULL);\n\n  /* Number of iterations considered to check for stagnation. */\n  const auto Res_Count = min(100ul, config->GetnInner_Iter()-1);\n\n  static bool reduceCFL, resetCFL, canIncrease;\n\n  for (unsigned short iMesh = 0; iMesh <= config->GetnMGLevels(); iMesh++) {\n\n    /* Store the mean flow, and turbulence solvers more clearly. */\n\n    CSolver *solverFlow = solver_container[iMesh][FLOW_SOL];\n    CSolver *solverTurb = solver_container[iMesh][TURB_SOL];\n    CSolver *solverSpecies = solver_container[iMesh][SPECIES_SOL];\n\n    /* Compute the reduction factor for CFLs on the coarse levels. */"
+      },
+      {
+        "start": 2040,
+        "end": 2046,
+        "text": "\n    /* Loop over all points on this grid and apply CFL adaption. */\n\n    su2double myCFLMin = 1e30, myCFLMax = 0.0, myCFLSum = 0.0;\n    const su2double CFLTurbReduction = config->GetCFLRedCoeff_Turb();\n    const su2double CFLSpeciesReduction = config->GetCFLRedCoeff_Species();\n"
+      },
+      {
+        "start": 2104,
+        "end": 2115,
+        "text": "\n      /* Apply the adjustment to the CFL and store local values. */\n\n      CFL *= CFLFactor;\n      solverFlow->GetNodes()->SetLocalCFL(iPoint, CFL);\n      if ((iMesh == MESH_0) && solverTurb) {\n        solverTurb->GetNodes()->SetLocalCFL(iPoint, CFL * CFLTurbReduction);\n      }\n      if ((iMesh == MESH_0) && solverSpecies) {\n        solverSpecies->GetNodes()->SetLocalCFL(iPoint, CFL * CFLSpeciesReduction);\n      }\n"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CScalarSolver.inl",
+    "sha256": "828fb7f64ef58a14d0a0d21011787d082de2d3827a1bba06c753ec367079fb58",
+    "excerpts": [
+      {
+        "start": 465,
+        "end": 478,
+        "text": "template <class VariableType>\nvoid CScalarSolver<VariableType>::SetTime_Step(CGeometry *geometry, CSolver **solver_container, CConfig *config,\n                                               unsigned short iMesh, unsigned long Iteration) {\n  SU2_ZONE_SCOPED\n\n  const auto flowNodes = solver_container[FLOW_SOL]->GetNodes();\n\n  SU2_OMP_FOR_STAT(omp_chunk_size)\n  for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n    su2double dt = nodes->GetLocalCFL(iPoint) / flowNodes->GetLocalCFL(iPoint) * flowNodes->GetDelta_Time(iPoint);\n    nodes->SetDelta_Time(iPoint, dt);\n  }\n  END_SU2_OMP_FOR\n}"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CTransLMSolver.cpp",
+    "sha256": "b825ea691051515f4c8e779ca201e568f094a0feca823e9c7455f67b16ccbbd8",
+    "excerpts": [
+      {
+        "start": 169,
+        "end": 179,
+        "text": "    }\n  }\n\n   const su2double CFL = config->GetCFL(MGLevel)*config->GetCFLRedCoeff_Turb();\n  for (iPoint = 0; iPoint < nPoint; iPoint++) {\n    nodes->SetLocalCFL(iPoint, CFL);\n  }\n  Min_CFL_Local = CFL;\n  Max_CFL_Local = CFL;\n  Avg_CFL_Local = CFL;\n"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/integration/CIntegration.cpp",
+    "sha256": "b00c94749cc04fbefcf4f780316a94e76b619f600f0fd07c161132bc67b1e755",
+    "excerpts": [
+      {
+        "start": 230,
+        "end": 274,
+        "text": "  geometry->nodes->SetVolume_nM1();\n  geometry->nodes->SetVolume_n();\n\n  if (config->GetGrid_Movement()) {\n    geometry->nodes->SetCoord_n1();\n    geometry->nodes->SetCoord_n();\n  }\n\n  if ((iMesh==MESH_0) && config->GetDeform_Mesh()) mesh_solver->SetDualTime_Mesh();\n\n  }\n  END_SU2_OMP_PARALLEL\n}\n\nvoid CIntegration::SetDualTime_Solver(const CGeometry *geometry, CSolver *solver, const CConfig *config, unsigned short iMesh) {\n  SU2_ZONE_SCOPED\n\n  SU2_OMP_PARALLEL\n  {\n  /*--- Store old solution ---*/\n  solver->GetNodes()->Set_Solution_time_n1();\n  solver->GetNodes()->Set_Solution_time_n();\n\n  SU2_OMP_SAFE_GLOBAL_ACCESS(solver->ResetCFLAdapt();)\n\n  SU2_OMP_FOR_STAT(roundUpDiv(geometry->GetnPoint(), omp_get_num_threads()))\n  for (auto iPoint = 0ul; iPoint < geometry->GetnPoint(); iPoint++) {\n\n    /*--- Initialize the underrelaxation ---*/\n    solver->GetNodes()->SetUnderRelaxation(iPoint, 1.0);\n\n    /*--- Initialize the local CFL number ---*/\n    solver->GetNodes()->SetLocalCFL(iPoint, config->GetCFL(iMesh));\n  }\n  END_SU2_OMP_FOR\n\n  }\n  END_SU2_OMP_PARALLEL\n}"
+      }
+    ]
+  }
+]
