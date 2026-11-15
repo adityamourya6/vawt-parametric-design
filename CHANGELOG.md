@@ -516,3 +516,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Audited the bounded-CFL, continuation, and matched linear-iteration histories. The saved LM_2 history residual is the dominant stall, density residual also misses the existing project screen, and the transition linear-solver iteration cap was not binding.
 - Recorded that the current force/residual thresholds are local screening policy whose benchmark and uncertainty rationale still needs validation. No threshold was relaxed and no failed run was promoted to a polar.
 - Added byte-preserving Git attributes for bounded-CFL solver evidence and retained the exact mesh hash recorded by the run manifests.
+
+
+## 2026-11-15 - E387 NASA benchmark setup audit
+
+- Audited the SU2 tutorial case against the preserved NASA TM 4062 near-2-degree measurements and the SU2 transition V&V/setup references. Logged the close Re/Mach match plus unresolved incidence, chord scaling, turbulence/viscosity-ratio, gradient-scheme, airfoil-geometry and mesh-sensitivity differences.
+- Compared the latest unconverged diagnostic means with the nearest NASA measured point for triage only; no coefficients were qualified and no solver input or convergence gate was changed.
+- Recorded the ordered setup-matching and validation work before another numerical-parameter sweep.
