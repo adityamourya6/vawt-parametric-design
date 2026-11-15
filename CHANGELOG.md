@@ -530,3 +530,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Replayed both archived bounded-CFL logs: 31 displayed samples each; update-50 CFL is 25.393 for cap five and 39.993 for cap ten. Corrected the contradictory report and limited the cap inference to sampled transition solves.
 - Withdrew the unverified aerodynamic-chord/Reynolds-error inference from the X extent and separated numerical diagnosis from experimental matching.
 - Added plans/CURRENT_PROJECT_STATUS.md and an executable log replay with hash-bound JSON evidence. Preserved the untracked historical handoff and unrelated work. No new CFD or physical validation was performed.
+
+
+## 2026-11-15 - Fixed-CFL E387 repeatability and restart comparison
+
+- Two 40-update single-thread runs from the identical archived checkpoint have identical saved force/residual histories and solution fields. A 20+20 split reproduces the continuous tail to history precision; transition fields match exactly and the largest field relative L2 difference is approximately 6.15e-18.
+- Added a pinned executable/mesh/input campaign, source-defined LM field mapping and binary-layout checks, and archived input/output states. This is short fixed-CFL numerical reproducibility only, not adaptive restart or aerodynamic validation.

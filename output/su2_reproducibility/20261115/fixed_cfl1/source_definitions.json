@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/CFlowOutput.cpp",
+    "sha256": "fc2c8f6915952e543a7f02b42bb757d1006762d896b2a488f6136ab05bd85411",
+    "matches": [
+      {
+        "line": 1056,
+        "text": "AddHistoryOutput(\"RMS_INTERMITTENCY\", \"rms[LM_1]\",  ScreenOutputFormat::FIXED, \"RMS_RES\", \"Root-mean square residual of intermittency (LM model).\", HistoryFieldType::RESIDUAL);"
+      },
+      {
+        "line": 1058,
+        "text": "AddHistoryOutput(\"RMS_RE_THETA_T\", \"rms[LM_2]\",  ScreenOutputFormat::FIXED, \"RMS_RES\", \"Root-mean square residual of momentum thickness Reynolds number (LM model).\", HistoryFieldType::RESIDUAL);"
+      },
+      {
+        "line": 1224,
+        "text": "AddHistoryOutput(\"LINSOL_ITER_TURB\", \"LinSolIterTurb\", ScreenOutputFormat::INTEGER, \"LINSOL\", \"Number of iterations of the linear solver for turbulence solver.\");"
+      },
+      {
+        "line": 1225,
+        "text": "AddHistoryOutput(\"LINSOL_RESIDUAL_TURB\", \"LinSolResTurb\", ScreenOutputFormat::FIXED, \"LINSOL\", \"Residual of the linear solver for turbulence solver.\");"
+      },
+      {
+        "line": 1229,
+        "text": "AddHistoryOutput(\"LINSOL_ITER_TRANS\", \"LinSolIterTrans\", ScreenOutputFormat::INTEGER, \"LINSOL\", \"Number of iterations of the linear solver for transition solver.\");"
+      },
+      {
+        "line": 1230,
+        "text": "AddHistoryOutput(\"LINSOL_RESIDUAL_TRANS\", \"LinSolResTrans\", ScreenOutputFormat::FIXED, \"LINSOL\", \"Residual of the linear solver for transition solver.\");"
+      },
+      {
+        "line": 1235,
+        "text": "AddHistoryOutput(\"LINSOL_ITER_SPECIES\", \"LinSolIterSpecies\", ScreenOutputFormat::INTEGER, \"LINSOL\", \"Number of iterations of the linear solver for species solver.\");"
+      },
+      {
+        "line": 1236,
+        "text": "AddHistoryOutput(\"LINSOL_RESIDUAL_SPECIES\", \"LinSolResSpecies\", ScreenOutputFormat::FIXED, \"LINSOL\", \"Residual of the linear solver for species solver.\");"
+      },
+      {
+        "line": 1240,
+        "text": "AddHistoryOutput(\"LINSOL_ITER_FLAMELET\", \"LinSolIterSpecies\", ScreenOutputFormat::INTEGER, \"LINSOL\", \"Number of iterations of the linear solver for flamelet solver.\");"
+      },
+      {
+        "line": 1241,
+        "text": "AddHistoryOutput(\"LINSOL_RESIDUAL_FLAMELET\", \"LinSolResSpecies\", ScreenOutputFormat::FIXED, \"LINSOL\", \"Residual of the linear solver for flamelet solver.\");"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/filewriter/CSU2BinaryFileWriter.cpp",
+    "sha256": "34ea7cb68495b877d25bf756782197ab1ba473379ea7a1b78f7d18f6eb5e1b33",
+    "matches": [
+      {
+        "line": 60,
+        "text": "int var_buf[SU2_RESTART_HEADER_SIZE] = {SU2_RESTART_MAGIC_NUMBER, nVar, (int)nPoint_Global,"
+      },
+      {
+        "line": 74,
+        "text": "fixed length of 33 for the string length to match with CGNS. This is"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/CFlowCompOutput.cpp",
+    "sha256": "4b8bc323df943d2aab441a561777ac3f8a8e57d994a6c17a91c9d68eb94c7b29",
+    "matches": [
+      {
+        "line": 162,
+        "text": "AddHistoryOutput(\"LINSOL_ITER\", \"Linear_Solver_Iterations\", ScreenOutputFormat::INTEGER, \"LINSOL\", \"Number of iterations of the linear solver.\");"
+      },
+      {
+        "line": 163,
+        "text": "AddHistoryOutput(\"LINSOL_RESIDUAL\", \"LinSolRes\", ScreenOutputFormat::FIXED, \"LINSOL\", \"Residual of the linear solver.\");"
+      }
+    ]
+  }
+]

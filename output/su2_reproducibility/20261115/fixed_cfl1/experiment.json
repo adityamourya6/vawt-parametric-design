@@ -1,0 +1,19 @@
+{
+  "source_checkpoint_sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1",
+  "fixed_cfl": 1,
+  "threads": 1,
+  "full_updates": 40,
+  "split_updates": [
+    20,
+    20
+  ],
+  "history_alignment": "full local rows 20..39 versus split second-leg rows 0..19",
+  "tolerances": {
+    "force_absolute": 1e-10,
+    "residual_log10_absolute": 1e-06,
+    "restart_field_relative_l2": 1e-09
+  },
+  "tolerance_scope": "Strict numerical reproducibility screen, not aerodynamic error bounds"
+}

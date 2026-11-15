@@ -1,0 +1,52 @@
+{
+  "status": "batch_completed",
+  "exit_code": 0,
+  "timed_out": false,
+  "force_history_exported": true,
+  "threads": 1,
+  "history_rows": 20,
+  "final_history": {
+    "Time_Iter": 0.0,
+    "Outer_Iter": 0.0,
+    "Inner_Iter": 19.0,
+    "rms[Rho]": -11.1950185,
+    "rms[RhoU]": -9.578207177,
+    "rms[RhoV]": -10.24667798,
+    "rms[RhoE]": -10.85249568,
+    "rms[k]": -13.20346059,
+    "rms[w]": -6.634704661,
+    "rms[LM_1]": -5.339682222,
+    "rms[LM_2]": -2.511605685,
+    "RefForce": 0.001789260784,
+    "CD": 0.01112119156,
+    "CL": 0.6131203955,
+    "CSF": 0.0,
+    "CMx": 0.0,
+    "CMy": 0.0,
+    "CMz": 0.07941731543,
+    "CFx": -0.01028317639,
+    "CFy": 0.6131350231,
+    "CFz": 0.0,
+    "CEff": 55.1308187,
+    "Buffet": 0.002390236486
+  },
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "version_banner_verified": true,
+  "restart": {
+    "source": "output\\su2_continuation\\20261112\\sst_lm_block4\\restart_flow.dat",
+    "copied_input": "restart_input.dat",
+    "sha256": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435",
+    "iteration_offset": 5004,
+    "scope": "Steady state restart; pseudo-time/CFL initialization is not assumed bitwise continuous"
+  },
+  "iteration_offset": 5004,
+  "metrics": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "scope": "Batch/import/force export evidence only; finite histories do not establish convergence or physical validity",
+  "input_sha256": {
+    "case.cfg": "c492d877afbdb86af75f2eae165aded5ff931b2d6c8917cdec1a1a305eab1e30",
+    "ogrid_e387.su2": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1",
+    "restart_input.dat": "a9e76086193be6123b2ad02337ff6659f972e3a992ab9cb0d5d03d7020f31435"
+  }
+}
