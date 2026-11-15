@@ -549,3 +549,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Compared fixed CFL 25.393 and 100 at cap 20 from matched starts. The lower-CFL flow solve reaches its linear target in 12 iterations; the higher-CFL solve hits cap 20 throughout. Transition residual decay is not a sustained high-CFL success, and drag keeps drifting.
 - Recorded a version-pinned source hypothesis: LM local CFL initializes from the configured value while the inspected adaptive loop updates flow/turbulence/species; scalar time steps use the scalar/flow CFL ratio. Runtime defect and binary/source identity are not asserted.
 - Preserved failures and source excerpts, inspected a four-panel chart, and passed 26 focused SU2 tests. The next short high-CFL follow-up changes only linear cap; no polar qualification is claimed.
+
+
+## 2026-11-15 - High-CFL linear target resolved without curing outer behavior
+
+- Repeated the matched 21-update CFL-100 prefix with cap 40. Flow uses 26 iterations and reaches its linear tolerance at every update; outer transition residual differences from cap 20 are below 2.6e-8 log units. The flow cap is not supported as the observed transition-stall cause in this prefix.
+- Verified matching case options and source fingerprints with 27 focused SU2 tests. Selected resolved fixed CFL 25.393 for the next bounded longer-window assessment; physical/aerodynamic gates remain closed.
