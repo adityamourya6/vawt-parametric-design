@@ -562,3 +562,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Completed 301 fixed-CFL continuation updates, 402 in the fixed-step series. All flow, turbulence and transition inner solves reach their configured targets; drag window drift remains 0.3957%, density log RMS about -11.207 and worst transition log RMS about -3.585. The unchanged outer screen fails.
 - Transition state fields change by approximately 4.33% and 5.06% relative L2 across the block. Recorded state evolution, hashes, full histories and inspected chart; no coefficient or actual-design eligibility was promoted.
 - Updated the current roadmap with verified pushed milestones and the unresolved nonlinear gate. Further work must test a distinct hypothesis rather than continue the same schedule indefinitely.
+
+
+## 2026-11-15 - Matched weighted-least-squares gradient sensitivity
+
+- Completed 301 updates from the identical fixed-step control checkpoint with NUM_METHOD_GRAD as the only changed case option. WLS affects reconstruction and viscous/source gradients; other physical/numerical settings are held fixed.
+- All inner linear targets are met, but drag drift remains 0.3795%, worst density log RMS -11.005 and worst transition log RMS -3.454. The nonlinear history screen still fails; no general method-accuracy verdict or polar promotion is made.
+- Passed 29 focused SU2 tests, inspected the matched history chart, and retained exact inputs, checkpoints and run logs. Next localize the residual concentration and inspect corresponding mesh metrics.
