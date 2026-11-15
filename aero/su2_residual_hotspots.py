@@ -122,22 +122,23 @@ def analyze(folder):
     return stats
 
 
-def campaign(destination):
+def campaign(destination,source=SOURCE,iteration_offset=5406):
     root=Path(destination);root.mkdir(parents=True,exist_ok=False)
     if binary_hash(EXECUTABLE)!=EXPECTED_BINARY:raise ValueError('Executable identity differs')
-    checkpoint=SOURCE/'restart_flow.dat';digest=binary_hash(checkpoint)
-    text=(SOURCE/'case.cfg').read_text()
+    source=Path(source)
+    checkpoint=source/'restart_flow.dat';digest=binary_hash(checkpoint)
+    text=(source/'case.cfg').read_text()
     for key,value in [('OUTPUT_FILES','(RESTART, PARAVIEW_ASCII)'),
                       ('VOLUME_OUTPUT','(COORDINATES, SOLUTION, RESIDUAL)')]:
         text,n=re.subn(rf'^{key}\s*=.*$',f'{key}= {value}',text,flags=re.MULTILINE)
         if n!=1:raise ValueError(key)
     config=root/'input.cfg';config.write_text(text)
-    spec={'source':str(SOURCE),'checkpoint_sha256':digest,'extra_updates':1,
+    spec={'source':str(source),'checkpoint_sha256':digest,'extra_updates':1,
           'purpose':'Locate pointwise algebraic residuals without modifying accepted/source runs',
           'warning':'LinSysRes fields are not assumed equal to history RMS normalization'}
     (root/'experiment.json').write_text(json.dumps(spec,indent=2)+'\n')
-    result=run(EXECUTABLE,config,SOURCE/'ogrid_e387.su2',root/'probe',iterations=1,
-               threads=1,timeout_s=180,restart_source=checkpoint,iteration_offset=5406,
+    result=run(EXECUTABLE,config,source/'ogrid_e387.su2',root/'probe',iterations=1,
+               threads=1,timeout_s=180,restart_source=checkpoint,iteration_offset=iteration_offset,
                history_fields=HISTORY)
     if result['status']!='batch_completed' or result['history_rows']!=1:
         raise RuntimeError('Output probe incomplete')
@@ -150,6 +151,7 @@ def campaign(destination):
     print(json.dumps({'fields':stats['field_names'],'mesh_quality':{k:stats[k] for k in [
         'minimum_scaled_corner_jacobian','nonpositive_scaled_corner_cells','maximum_edge_length_ratio']},
         'hotspots':{k:v['top_points'][0] for k,v in stats['residual_fields'].items()}},indent=2),flush=True)
+    return stats
 
 
 if __name__=='__main__':

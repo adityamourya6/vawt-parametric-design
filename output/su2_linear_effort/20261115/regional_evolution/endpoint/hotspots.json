@@ -1,0 +1,451 @@
+{
+  "mesh_nodes": 147496,
+  "mesh_quads": 146672,
+  "minimum_scaled_corner_jacobian": 0.7196759103699754,
+  "nonpositive_scaled_corner_cells": 0,
+  "maximum_edge_length_ratio": 583.6143182406788,
+  "edge_length_ratio_percentiles": {
+    "50": 8.846501823783075,
+    "95": 128.06259732728495,
+    "99": 298.7784819597991
+  },
+  "field_names": [
+    "Density",
+    "Momentum",
+    "Energy",
+    "Turb_Kin_Energy",
+    "Omega",
+    "LM_gamma",
+    "LM_Re_t",
+    "Residual_Density",
+    "Residual_Momentum",
+    "Residual_Energy",
+    "Residual_TKE",
+    "Residual_Omega",
+    "Residual_LM_intermittency",
+    "Residual_LM_RE_THETA_T"
+  ],
+  "residual_fields": {
+    "Residual_Density": {
+      "max_absolute": 3.995856e-10,
+      "export_log10_rms": -11.126372979191316,
+      "history_log10_rms": -11.12637298,
+      "export_minus_history_log10_rms": 8.086828984232852e-10,
+      "top_1_percent_squared_residual_share": 0.5357270921830357,
+      "near_airfoil_box_squared_residual_share": 0.16391325035572007,
+      "downstream_x_gt_1p2_squared_residual_share": 0.6220088639514365,
+      "downstream_abs_y_lt_1_squared_residual_share": 0.4695603420341981,
+      "top_points": [
+        {
+          "output_point_index": 104528,
+          "mesh_node": 104528,
+          "xy": [
+            1.761809,
+            -0.0125402
+          ],
+          "signed_residual": -3.995856e-10,
+          "nearest_wall_node_distance": 0.7676851737363073,
+          "incident_cell_min_scaled_corner_jacobian": 0.996738444678499,
+          "incident_cell_max_edge_length_ratio": 9.224294015636923
+        },
+        {
+          "output_point_index": 105351,
+          "mesh_node": 105351,
+          "xy": [
+            1.854797,
+            0.0005714675
+          ],
+          "signed_residual": -3.634601e-10,
+          "nearest_wall_node_distance": 0.8605575785055624,
+          "incident_cell_min_scaled_corner_jacobian": 0.9998176919481452,
+          "incident_cell_max_edge_length_ratio": 9.954943736519464
+        },
+        {
+          "output_point_index": 105350,
+          "mesh_node": 105350,
+          "xy": [
+            1.856157,
+            -0.009852158
+          ],
+          "signed_residual": -3.505978e-10,
+          "nearest_wall_node_distance": 0.8619831635289975,
+          "incident_cell_min_scaled_corner_jacobian": 0.9998248851432932,
+          "incident_cell_max_edge_length_ratio": 9.895850125221516
+        },
+        {
+          "output_point_index": 106173,
+          "mesh_node": 106173,
+          "xy": [
+            1.959203,
+            0.001634937
+          ],
+          "signed_residual": -3.109561e-10,
+          "nearest_wall_node_distance": 0.9649639285655456,
+          "incident_cell_min_scaled_corner_jacobian": 0.9996250356619875,
+          "incident_cell_max_edge_length_ratio": 10.627257070018953
+        },
+        {
+          "output_point_index": 127572,
+          "mesh_node": 127572,
+          "xy": [
+            10.15609,
+            0.2002145
+          ],
+          "signed_residual": -3.060814e-10,
+          "nearest_wall_node_distance": 9.16402086771058,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999899023824845,
+          "incident_cell_max_edge_length_ratio": 9.058629770793234
+        },
+        {
+          "output_point_index": 126749,
+          "mesh_node": 126749,
+          "xy": [
+            9.513594,
+            0.1839564
+          ],
+          "signed_residual": -2.990589e-10,
+          "nearest_wall_node_distance": 8.52132351694464,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999893395672064,
+          "incident_cell_max_edge_length_ratio": 9.151073847029473
+        },
+        {
+          "output_point_index": 128395,
+          "mesh_node": 128395,
+          "xy": [
+            10.84397,
+            0.2176167
+          ],
+          "signed_residual": -2.904833e-10,
+          "nearest_wall_node_distance": 9.852116970687439,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999903881346279,
+          "incident_cell_max_edge_length_ratio": 8.994558739258979
+        },
+        {
+          "output_point_index": 105353,
+          "mesh_node": 105353,
+          "xy": [
+            1.851954,
+            0.02132124
+          ],
+          "signed_residual": 2.811261e-10,
+          "nearest_wall_node_distance": 0.8579604141711497,
+          "incident_cell_min_scaled_corner_jacobian": 0.999806208598298,
+          "incident_cell_max_edge_length_ratio": 10.073682892915828
+        },
+        {
+          "output_point_index": 125926,
+          "mesh_node": 125926,
+          "xy": [
+            8.912366,
+            0.1689452
+          ],
+          "signed_residual": -2.716375e-10,
+          "nearest_wall_node_distance": 7.919912033735475,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999891171353487,
+          "incident_cell_max_edge_length_ratio": 9.261032906464967
+        },
+        {
+          "output_point_index": 129218,
+          "mesh_node": 129218,
+          "xy": [
+            11.58242,
+            0.2361113
+          ],
+          "signed_residual": -2.576275e-10,
+          "nearest_wall_node_distance": 10.590795381574997,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999907267661123,
+          "incident_cell_max_edge_length_ratio": 8.997681115440393
+        }
+      ]
+    },
+    "Residual_LM_intermittency": {
+      "max_absolute": 3.61119e-05,
+      "export_log10_rms": -6.352422746258837,
+      "history_log10_rms": -6.352422745,
+      "export_minus_history_log10_rms": -1.2588365905230603e-09,
+      "top_1_percent_squared_residual_share": 0.9958600224462915,
+      "near_airfoil_box_squared_residual_share": 0.004535943398305204,
+      "downstream_x_gt_1p2_squared_residual_share": 0.9954628119658998,
+      "downstream_abs_y_lt_1_squared_residual_share": 0.6936073831436577,
+      "top_points": [
+        {
+          "output_point_index": 144032,
+          "mesh_node": 144032,
+          "xy": [
+            40.14812,
+            1.0563
+          ],
+          "signed_residual": 3.61119e-05,
+          "nearest_wall_node_distance": 39.1681053719283,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999900604100567,
+          "incident_cell_max_edge_length_ratio": 9.497494869540233
+        },
+        {
+          "output_point_index": 144855,
+          "mesh_node": 144855,
+          "xy": [
+            43.11917,
+            1.136141
+          ],
+          "signed_residual": 3.607597e-05,
+          "nearest_wall_node_distance": 42.14022795154976,
+          "incident_cell_min_scaled_corner_jacobian": 0.999990251255626,
+          "incident_cell_max_edge_length_ratio": 9.5453592053265
+        },
+        {
+          "output_point_index": 143209,
+          "mesh_node": 143209,
+          "xy": [
+            37.39073,
+            0.9791264
+          ],
+          "signed_residual": 3.552833e-05,
+          "nearest_wall_node_distance": 36.40963719015214,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999900604100567,
+          "incident_cell_max_edge_length_ratio": 9.449813671777667
+        },
+        {
+          "output_point_index": 145678,
+          "mesh_node": 145678,
+          "xy": [
+            46.32034,
+            1.219521
+          ],
+          "signed_residual": 3.541124e-05,
+          "nearest_wall_node_distance": 45.34248243725811,
+          "incident_cell_min_scaled_corner_jacobian": 0.999991278295988,
+          "incident_cell_max_edge_length_ratio": 9.590162190682465
+        },
+        {
+          "output_point_index": 142386,
+          "mesh_node": 142386,
+          "xy": [
+            34.8311,
+            0.9048151
+          ],
+          "signed_residual": 3.42086e-05,
+          "nearest_wall_node_distance": 33.84893508016547,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999905790454172,
+          "incident_cell_max_edge_length_ratio": 9.406309135179262
+        },
+        {
+          "output_point_index": 141563,
+          "mesh_node": 141563,
+          "xy": [
+            32.45424,
+            0.8340417
+          ],
+          "signed_residual": 3.217078e-05,
+          "nearest_wall_node_distance": 31.471033583289753,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999912785731512,
+          "incident_cell_max_edge_length_ratio": 9.368902898313246
+        },
+        {
+          "output_point_index": 140740,
+          "mesh_node": 140740,
+          "xy": [
+            30.24634,
+            0.7673813
+          ],
+          "signed_residual": 2.953036e-05,
+          "nearest_wall_node_distance": 29.262143798176705,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999918198693398,
+          "incident_cell_max_edge_length_ratio": 9.336974899120163
+        },
+        {
+          "output_point_index": 139917,
+          "mesh_node": 139917,
+          "xy": [
+            28.19486,
+            0.7051229
+          ],
+          "signed_residual": 2.649503e-05,
+          "nearest_wall_node_distance": 27.209738203732154,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999918307181319,
+          "incident_cell_max_edge_length_ratio": 9.309102574301676
+        },
+        {
+          "output_point_index": 139919,
+          "mesh_node": 139919,
+          "xy": [
+            28.17801,
+            1.145751
+          ],
+          "signed_residual": 2.445367e-05,
+          "nearest_wall_node_distance": 27.20787263163117,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999919878395241,
+          "incident_cell_max_edge_length_ratio": 9.309306168354317
+        },
+        {
+          "output_point_index": 139096,
+          "mesh_node": 139096,
+          "xy": [
+            26.27268,
+            1.057922
+          ],
+          "signed_residual": 2.439851e-05,
+          "nearest_wall_node_distance": 25.300535559572623,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999915800738636,
+          "incident_cell_max_edge_length_ratio": 9.284154096630742
+        }
+      ]
+    },
+    "Residual_LM_RE_THETA_T": {
+      "max_absolute": 0.01561991,
+      "export_log10_rms": -3.7381475139977867,
+      "history_log10_rms": -3.738147494,
+      "export_minus_history_log10_rms": -1.9997786537828688e-08,
+      "top_1_percent_squared_residual_share": 0.9757767116213952,
+      "near_airfoil_box_squared_residual_share": 0.016747453392515696,
+      "downstream_x_gt_1p2_squared_residual_share": 0.9809531046150458,
+      "downstream_abs_y_lt_1_squared_residual_share": 0.791150024470352,
+      "top_points": [
+        {
+          "output_point_index": 145678,
+          "mesh_node": 145678,
+          "xy": [
+            46.32034,
+            1.219521
+          ],
+          "signed_residual": -0.01561991,
+          "nearest_wall_node_distance": 45.34248243725811,
+          "incident_cell_min_scaled_corner_jacobian": 0.999991278295988,
+          "incident_cell_max_edge_length_ratio": 9.590162190682465
+        },
+        {
+          "output_point_index": 144855,
+          "mesh_node": 144855,
+          "xy": [
+            43.11917,
+            1.136141
+          ],
+          "signed_residual": -0.01405087,
+          "nearest_wall_node_distance": 42.14022795154976,
+          "incident_cell_min_scaled_corner_jacobian": 0.999990251255626,
+          "incident_cell_max_edge_length_ratio": 9.5453592053265
+        },
+        {
+          "output_point_index": 130041,
+          "mesh_node": 130041,
+          "xy": [
+            12.3769,
+            0.2560022
+          ],
+          "signed_residual": -0.01329691,
+          "nearest_wall_node_distance": 11.385521423553197,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999912190792717,
+          "incident_cell_max_edge_length_ratio": 9.040579734861964
+        },
+        {
+          "output_point_index": 130864,
+          "mesh_node": 130864,
+          "xy": [
+            13.23225,
+            0.2777082
+          ],
+          "signed_residual": -0.01320402,
+          "nearest_wall_node_distance": 12.241143322483213,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999910236954004,
+          "incident_cell_max_edge_length_ratio": 9.08162694431177
+        },
+        {
+          "output_point_index": 144032,
+          "mesh_node": 144032,
+          "xy": [
+            40.14812,
+            1.0563
+          ],
+          "signed_residual": -0.01259517,
+          "nearest_wall_node_distance": 39.1681053719283,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999900604100567,
+          "incident_cell_max_edge_length_ratio": 9.497494869540233
+        },
+        {
+          "output_point_index": 129218,
+          "mesh_node": 129218,
+          "xy": [
+            11.58242,
+            0.2361113
+          ],
+          "signed_residual": -0.01242822,
+          "nearest_wall_node_distance": 10.590795381574997,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999907267661123,
+          "incident_cell_max_edge_length_ratio": 8.997681115440393
+        },
+        {
+          "output_point_index": 131687,
+          "mesh_node": 131687,
+          "xy": [
+            14.15292,
+            0.3014925
+          ],
+          "signed_residual": -0.01222185,
+          "nearest_wall_node_distance": 13.162116094212571,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999909770091818,
+          "incident_cell_max_edge_length_ratio": 9.115252447735747
+        },
+        {
+          "output_point_index": 143209,
+          "mesh_node": 143209,
+          "xy": [
+            37.39073,
+            0.9791264
+          ],
+          "signed_residual": -0.01132919,
+          "nearest_wall_node_distance": 36.40963719015214,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999900604100567,
+          "incident_cell_max_edge_length_ratio": 9.449813671777667
+        },
+        {
+          "output_point_index": 128395,
+          "mesh_node": 128395,
+          "xy": [
+            10.84397,
+            0.2176167
+          ],
+          "signed_residual": -0.01077259,
+          "nearest_wall_node_distance": 9.852116970687439,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999903881346279,
+          "incident_cell_max_edge_length_ratio": 8.994558739258979
+        },
+        {
+          "output_point_index": 132510,
+          "mesh_node": 132510,
+          "xy": [
+            15.14356,
+            0.3275444
+          ],
+          "signed_residual": -0.01064637,
+          "nearest_wall_node_distance": 14.153093128379398,
+          "incident_cell_min_scaled_corner_jacobian": 0.9999909252692977,
+          "incident_cell_max_edge_length_ratio": 9.142110647563007
+        }
+      ]
+    }
+  },
+  "near_airfoil_box": {
+    "x": [
+      -0.2,
+      1.2
+    ],
+    "y": [
+      -0.25,
+      0.25
+    ]
+  },
+  "downstream_halfspace": {
+    "x_greater_than": 1.2
+  },
+  "downstream_corridor": {
+    "x_greater_than": 1.2,
+    "absolute_y_less_than": 1.0
+  },
+  "share_definition": "sum(residual^2 in region) / sum(residual^2 on all exported points), unweighted",
+  "scope": "Geometric corner/edge screens and pointwise LinSysRes export only; no CFD mesh-independence acceptance",
+  "aerodynamic_validated": false,
+  "cfd_mesh_accepted": false,
+  "input_clockwise_cells": 146672,
+  "input_counterclockwise_cells": 0,
+  "input_zero_signed_area_cells": 0,
+  "corner_metric_convention": "Winding-normalized corner cross/(adjacent edge lengths); convex CW and CCW are positive"
+}

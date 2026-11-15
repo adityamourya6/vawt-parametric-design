@@ -1,0 +1,123 @@
+{
+  "regions": {
+    "near_airfoil": {
+      "point_count": 85414,
+      "residual_rms": {
+        "Residual_Density": {
+          "initial": 4.1003760442770294e-12,
+          "final": 3.977037105743884e-12,
+          "final_over_initial": 0.9699200909376856
+        },
+        "Residual_LM_intermittency": {
+          "initial": 4.4445948676258714e-08,
+          "final": 3.931304269567816e-08,
+          "final_over_initial": 0.8845135241016387
+        },
+        "Residual_LM_RE_THETA_T": {
+          "initial": 3.753428761247937e-05,
+          "final": 3.10779573199438e-05,
+          "final_over_initial": 0.8279884685918756
+        }
+      },
+      "state_relative_l2_change": {
+        "Density": 1.5985097557907069e-06,
+        "LM_gamma": 0.015365324242537231,
+        "LM_Re_t": 0.015832269382427315
+      }
+    },
+    "downstream": {
+      "point_count": 20805,
+      "residual_rms": {
+        "Residual_Density": {
+          "initial": 1.6652661106473386e-11,
+          "final": 1.5697538934588653e-11,
+          "final_over_initial": 0.9426444719088501
+        },
+        "Residual_LM_intermittency": {
+          "initial": 1.4295199856855724e-06,
+          "final": 1.1800381152825283e-06,
+          "final_over_initial": 0.8254785711978717
+        },
+        "Residual_LM_RE_THETA_T": {
+          "initial": 0.0009032865393111133,
+          "final": 0.0004819287887146707,
+          "final_over_initial": 0.5335281416705391
+        }
+      },
+      "state_relative_l2_change": {
+        "Density": 1.5488931183019694e-07,
+        "LM_gamma": 0.0023253701903147143,
+        "LM_Re_t": 0.0018671468599892997
+      }
+    },
+    "full_domain": {
+      "point_count": 147496,
+      "residual_rms": {
+        "Residual_Density": {
+          "initial": 7.858658685655655e-12,
+          "final": 7.475272361625895e-12,
+          "final_over_initial": 0.9512147887616558
+        },
+        "Residual_LM_intermittency": {
+          "initial": 5.379542560340683e-07,
+          "final": 4.441986698691627e-07,
+          "final_over_initial": 0.8257182927483557
+        },
+        "Residual_LM_RE_THETA_T": {
+          "initial": 0.0003406216241975684,
+          "final": 0.00018274793826091325,
+          "final_over_initial": 0.5365130258286691
+        }
+      },
+      "state_relative_l2_change": {
+        "Density": 1.2207933620781886e-06,
+        "LM_gamma": 0.009513380762672498,
+        "LM_Re_t": 0.011738867041950254
+      }
+    }
+  },
+  "squared_residual_centroids_xy": {
+    "Residual_LM_intermittency": {
+      "initial": [
+        21.02536353658978,
+        0.6141043612737244
+      ],
+      "final": [
+        26.338577170307794,
+        0.7360065067553063
+      ]
+    },
+    "Residual_LM_RE_THETA_T": {
+      "initial": [
+        8.042652523988137,
+        0.06466535997801484
+      ],
+      "final": [
+        18.93030913129398,
+        0.4518426113126542
+      ]
+    }
+  },
+  "normalization": "Unweighted RMS within each fixed region; state changes relative to initial regional L2 norm",
+  "force_changes": {
+    "CL": {
+      "initial": 0.61150305,
+      "final": 0.61121067,
+      "relative_change": -0.00047813334700471565
+    },
+    "CD": {
+      "initial": 0.01091937093,
+      "final": 0.01089164773,
+      "relative_change": -0.0025389008375777864
+    },
+    "CMz": {
+      "initial": 0.07920895248,
+      "final": 0.07919094879,
+      "relative_change": -0.00022729362573693923
+    }
+  },
+  "source_preserved": true,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "qualified_coefficients": null
+}

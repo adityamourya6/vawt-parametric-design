@@ -576,3 +576,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Exported a separate one-update WLS probe and verified pointwise residual RMS against history to less than 5e-9 log units. About 99.2% of transition-Reynolds squared residual lies downstream of X=1.2; its maximum is near X=4.96.
 - Normalized the consistently clockwise quad winding before corner-quality checks. All 146,672 quads have positive normalized corner metrics; minimum 0.71968. Dominant hotspot cells are geometrically regular under this screen, which does not establish CFD mesh independence.
 - Retained lossless compressed volume evidence and source hashes, inspected residual maps, and passed 31 focused SU2 tests. Global and actual-design release gates remain closed; next assess regional transport/state evolution alongside force drift.
+
+
+## 2026-11-15 - Regional transition transport evolution quantified
+
+- Compared paired one-update volume exports separated by exactly 100 unchanged fixed-step updates. Downstream transition-Reynolds RMS falls 46.6%; its squared-residual centroid shifts from X=8.04 to 18.93, supporting an evolving downstream concentration rather than a fixed dominant bad cell.
+- Near-airfoil transition states still change about 1.5%, and drag endpoint change is -0.2539%. These are finite-interval diagnostics, not the existing three-window acceptance statistic or errors against an exact solution. No release gate was relaxed.
+- Verified initial-probe alignment, immutable committed baseline identity and lossless endpoint exports; 33 focused SU2 tests pass and the regional plot was inspected. Further regional/near-wall/force stabilization and independent mesh/domain/physical validation remain required.
