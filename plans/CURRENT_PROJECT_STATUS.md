@@ -1,0 +1,32 @@
+# Current project status and release sequence
+
+Updated 2026-11-15. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
+
+## Completed evidence
+
+- Parametric mathematical/native blade generation and ten supported rotor geometries have recorded finite-design geometry checks (CHANGELOG, 2026-11-09 milestones). This does not validate physical performance.
+- SI section/frame export, polar identity contracts, force/torque kernels, a development DMS implementation and horizontal-strip adapter exist.
+- Straight-fixture QBlade compatibility and azimuthal refinement are documented in output/qblade_refinement/20261111/REPORT.md. Constrained states and model applicability limits remain explicit.
+- Rounded-leading-edge-first motion is approved in aero/operating_policy.json. Earlier reports that say approval is pending are historical.
+- SU2 runs and restart artifacts exist. E387 results fail the current local convergence screen. No actual-section polar family or CAD performance ranking is qualified.
+
+## Corrections established by source evidence
+
+- At displayed update 50, cap-five average CFL is 25.393 and cap-ten average CFL is 39.993. The old statement that both reached 39.993 was incorrect.
+- Both logs display two transition linear iterations at the sampled updates. This establishes a nonbinding transition cap at those samples only; other coupled systems and intermediate iterations were not established.
+- The mesh airfoil X extent is not a verified aerodynamic chord. The previously inferred 0.6% chord Reynolds discrepancy is withdrawn pending chord/scaling recovery.
+- Existing force/residual screens remain unchanged. Their failure cannot be overridden by software tests or near experimental coefficient values.
+
+## Ordered milestones and acceptance
+
+1. Evidence/status repair: correct contradictions, produce machine-readable replay of the CFL observations, inspect the diff and checkpoint only the intended files.
+2. Reproducibility: retain the same executable, physical inputs and mesh; document effective settings and transition restart fields. Run duplicate short continuations and a continuous-versus-split comparison with fixed CFL, one thread and matched total update count. Record raw histories, input/output hashes, alignment conventions, field/force differences and numerical tolerances. Restart differences must be characterized before interpreting parameter sensitivity. A failed reproducibility check blocks promotion, not investigation.
+3. Numerical diagnosis: select one hypothesis based on that evidence. Record linear iterations/residuals for all relevant systems and CFL in history; compare matched starts, force trends, equation residuals and wall time. A bounded failed experiment may complete an investigation milestone but does not qualify coefficients.
+4. Experimental validation: separately match a selected NASA E387 condition, contour/chord, inflow/transition assumptions and coefficient conventions. Quantify mesh/domain sensitivity and compare with measurement uncertainty. Do not calibrate numerical controls to force agreement.
+5. Actual sections: demonstrate a credible route over representative shapes and required Reynolds/angle coverage. XFOIL successes at a few angles do not establish separated-flow accuracy. Preserve extrapolation/uncertainty provenance.
+6. Rotor evaluators: qualify DMS applicability, independently implement AC and assess a 3D wake route. Independent-strip mean invariance to spanwise phase cannot justify removing twist parameters.
+7. Optimization: release sampling, sensitivity and Bayesian optimization only on eligible data; retain the agreed ten-design final CFD budget, with operating cases counted separately.
+
+## Version control and scope
+
+Commit/push each completed milestone, verify remote identity, and tag major verified baselines. Stage explicit paths only: unrelated tracked deletions and untracked artifacts exist. Do not restore, stage or delete them as part of this work. If environment permissions prevent a checkpoint, report that limitation and retain the prepared evidence. No new aerodynamic or physical validation is claimed by this status repair.

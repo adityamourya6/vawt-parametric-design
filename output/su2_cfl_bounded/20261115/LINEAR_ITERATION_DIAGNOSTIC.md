@@ -13,8 +13,10 @@ as an observational field. The paired cap-5 run is
 
 The transition linear solver reports **2 iterations at every displayed
 sample** in both forks. Thus a cap of 5 was not binding in this short run, and
-raising it to 10 did not increase actual transition linear-solver work. The
-adaptive CFL reached about 39.993 by update 50 under both settings.
+raising it to 10 did not increase reported transition linear-solver iterations
+at those samples. By update 50, average CFL was about 25.393 with cap 5 and
+39.993 with cap 10. The logs do not establish that the cap was inactive for
+every other coupled equation system or at every unsampled iteration.
 
 The cap-10 fork ends with maximum final-window transition log10 RMS -2.3348
 and density log10 RMS -11.1530. Its maximum successive force-window changes

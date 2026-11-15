@@ -523,3 +523,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Audited the SU2 tutorial case against the preserved NASA TM 4062 near-2-degree measurements and the SU2 transition V&V/setup references. Logged the close Re/Mach match plus unresolved incidence, chord scaling, turbulence/viscosity-ratio, gradient-scheme, airfoil-geometry and mesh-sensitivity differences.
 - Compared the latest unconverged diagnostic means with the nearest NASA measured point for triage only; no coefficients were qualified and no solver input or convergence gate was changed.
 - Recorded the ordered setup-matching and validation work before another numerical-parameter sweep.
+
+
+## 2026-11-15 - Evidence-based project status repair
+
+- Replayed both archived bounded-CFL logs: 31 displayed samples each; update-50 CFL is 25.393 for cap five and 39.993 for cap ten. Corrected the contradictory report and limited the cap inference to sampled transition solves.
+- Withdrew the unverified aerodynamic-chord/Reynolds-error inference from the X extent and separated numerical diagnosis from experimental matching.
+- Added plans/CURRENT_PROJECT_STATUS.md and an executable log replay with hash-bound JSON evidence. Preserved the untracked historical handoff and unrelated work. No new CFD or physical validation was performed.
