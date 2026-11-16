@@ -6,6 +6,8 @@ Approved evaluator scope: credible section polars -> qualified DMS mean-power ev
 
 Latest result (2026-11-16): the301-update unchanged-CFL2 continuation in output/e387_acceleration_continuation/20261116/block01 completes but FAILS every force/residual history criterion. The endpoint is finite and all inner targets pass; substantial wall evolution remains. There are still no qualified actual-section polars or optimization labels. Next distinguish startup/initialization evolution from persistent nonlinear/low-Mach conditioning through a bounded matched-start investigation supported by solver/source evidence; no cause is established by this result. Preserve the original gates and avoid further inner-cap changes without new evidence. See that folder's REPORT.md for the current decision; the entries below preserve the investigation history.
 
+Source audit now recorded in output/e387_lowmach_audit/20261116: tagged v8.6.0 defaults disable LOW_MACH_PREC; the inspected implicit path changes the pseudo-time diagonal when enabled. One100-update NO/YES matched-start comparison from checkpoint702 is declared, retaining CFL2 and all physical settings. This tests a conditioning hypothesis, not an established cause. No CFD or release follows from this audit alone.
+
 ## Completed evidence
 
 - Parametric mathematical/native blade generation and ten supported rotor geometries have recorded finite-design geometry checks (CHANGELOG, 2026-11-09 milestones). This does not validate physical performance.

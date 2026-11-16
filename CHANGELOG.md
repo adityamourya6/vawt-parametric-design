@@ -681,3 +681,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Completed301 unchanged-CFL2 updates from protected checkpoint401; effective case differs only in ITER. Full history, wall fields, compressed mesh and native restart inputs/outputs retained.
 - Original three100-window screen FAILS all force/residual checks; worst final density logRMS -6.28283 and transition -0.62065. All inner targets/sign checks pass but wall Cp/Cf change132.03%/35.44%; no physical coefficients released.
 - Four focused acceleration/continuation tests pass; source/input/mesh hashes and full policy/endpoint/wall replay checked, figure inspected. Next diagnose startup/initialization versus persistent nonlinear conditioning with a declared matched-start study; cause not established.
+
+
+## 2026-11-16 - Pinned low-Mach preconditioner source audit
+
+- Archived v8.6.0 source URLs, hashes and excerpts: LOW_MACH_PREC default false, inspected implicit diagonal activation and exact local-Mach parameter formula. Case identity and source assertions checked.
+- Declared one100-update matched NO/YES trial from checkpoint702 at unchanged CFL2 and physical inputs. No cause or aerodynamic qualification inferred from the audit; original gates unchanged.
