@@ -667,3 +667,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - After scaling checkpoint7345034 was pushed and verified, compared saved301/401 native states with exact coordinate order, source/config lineage and audited nodal-area mapping. No new CFD or inputs changed.
 - Near-airfoil area-weighted velocity/intermittency/transition-Re changes are6.92%/5.67%/8.29%; wall Cp changes61.24% and Cf14.83%. These are changes between unqualified states, not experimental errors. Near-wall convergence cannot be inferred from remote raw RMS dominance.
 - 63 focused SU2/E387 checks pass; guarded replay reproduces the report exactly and figure inspected. Next bounded acceleration/initialization hypothesis must keep controls and existing gates. No polar promotion; AC deferred.
+
+
+## 2026-11-16 - Conservative fixed-CFL2 acceleration trial completed
+
+- Reused the immutable exact-start CFL1 control and ran one100-update CFL2 fork; effective configs differ only in CFL_NUMBER. All inner targets, finite-state and recorded sign checks pass.
+- Candidate50/control100 force histories agree closely at nominal sum(CFL)=100; that is not physical-time or fixed-accuracy equivalence. Histories remain oscillatory/insufficient for qualification; no solver repair or polar promoted.
+- 65 focused SU2/E387 tests pass and plot inspected; source/control hashes preserved. After checkpoint, run a separate301-update unchanged-CFL2 block against existing acceptance criteria, with wall/state diagnostics. AC deferred.

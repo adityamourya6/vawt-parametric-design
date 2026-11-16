@@ -1,0 +1,20 @@
+{
+  "source": "output\\e387_measured_convergence\\20261115\\block01",
+  "control": "output\\e387_cfl_comparison\\20261115\\matched100\\cfl1",
+  "source_restart_sha256": "e0388afca0d42c682cc41a010c6be9ca2cc6f435be6d16d2ad06b31edb7da597",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "mesh_points": 175775,
+  "control_case_sha256": "b6a21cae0921aedb9fa88f99e0dfe11f0d05d06559b136f7da860803e460e7b6",
+  "control_history_sha256": "780acf45f4b3947868b52d70d65287fe5260f509404fa27c328428417122c15e",
+  "candidate_cfl": 2.0,
+  "control_cfl": 1.0,
+  "source_completed_updates": 301,
+  "candidate_updates": 100,
+  "threads": 1,
+  "linear_cap": 20,
+  "timeout_seconds": 600,
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "hypothesis": "Unsettled wall/region states and similar CFL-budget force progress motivate one conservative acceleration candidate, not calibration to measurements",
+  "diagnostics": "Finite/sign checks, full force/residual/linear histories, wall states, equal-update and nominal-budget comparisons",
+  "limits": "Control reused from exact immutable prior run; timings not a fresh simultaneous speed benchmark. Original convergence policy remains unchanged."
+}
