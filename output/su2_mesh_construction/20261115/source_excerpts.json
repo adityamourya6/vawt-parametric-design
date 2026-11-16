@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/geometry/CPhysicalGeometry.cpp",
+    "sha256": "07f35c1fb0813e722dd1802bd692115f3a96198cd2e0da3790559452bb0a429f",
+    "excerpts": [
+      {
+        "first_line": 4331,
+        "last_line": 4340,
+        "text": "            AxiFactor = 1.0;\n\n          WettedArea += AxiFactor * GeometryToolbox::Norm(nDim, Normal);\n\n          if (Normal[0] < 0) PositiveXArea -= Normal[0];\n          if (Normal[1] < 0) PositiveYArea -= Normal[1];\n          if ((nDim == 3) && (Normal[2] < 0)) PositiveZArea -= Normal[2];\n\n          if (CoordX < MinCoordX) MinCoordX = CoordX;\n          if (CoordX > MaxCoordX) MaxCoordX = CoordX;"
+      },
+      {
+        "first_line": 4374,
+        "last_line": 4388,
+        "text": "  if (config->GetRefArea() == 0.0) {\n    if (D3)\n      config->SetRefArea(TotalPositiveZArea);\n    else\n      config->SetRefArea(TotalPositiveYArea);\n\n    if (rank == MASTER_NODE) {\n      if (D3)\n        cout << \"Reference area = \" << TotalPositiveZArea << A << \".\\n\";\n      else\n        cout << \"Reference length = \" << TotalPositiveYArea << L << \".\\n\";\n    }\n  }\n\n  /*--- Set a semi-span value if no value is provided ---*/"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CEulerSolver.cpp",
+    "sha256": "a02047d187aeb4dcd5dffadbce9c21243ace41df79f806e58091b99b3465dc20",
+    "excerpts": [
+      {
+        "first_line": 1471,
+        "last_line": 1478,
+        "text": "  DynamicPressureRef = 0.5 * Density_Inf * RefVel2;\n\n  if (DynamicPressureRef < EPS) {\n    DynamicPressureRef = 1.0;\n  }\n\n  AeroCoeffForceRef =  DynamicPressureRef * config.GetRefArea();\n"
+      }
+    ]
+  }
+]

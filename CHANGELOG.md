@@ -603,3 +603,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Transcribed and visually checked all 57 Table I design/measured coordinates at the reported span station, preserving PDF/table hashes and five-place precision. Design/measured trailing-edge gaps are 0.00166c/0.00245c.
 - Added replayable nominal-coordinate mesh overlay and explicit matching limitations; source/coordinate-contract test passes, overlay inspected. No fitted chord, automatic rescaling, CFD change or aerodynamic validation claimed.
+
+
+## 2026-11-15 - Tutorial E387 cap/chord and coefficient references audited
+
+- Reconstructed the discrete nine-segment straight cap and sampled nose-to-midpoint chord: gap/chord=0.000432889, substantially below NASA finite-edge table values. Original continuous geometry and intended scaling remain unproven.
+- Pinned SU2 source and dual-normal replay explain auto force area=0.994034 separately from Reynolds/moment lengths=1. Preserved source inventory/excerpts, measurements and inspected construction/TE zoom.
+- 40 focused SU2/E387 tests pass, including analytic chord, frame/scale/reversal checks and mesh/log replay. No solver/CAD changes or aerodynamic qualification. Next prepare a separate matched reference geometry rather than silently changing the tutorial.
