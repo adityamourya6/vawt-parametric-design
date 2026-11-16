@@ -1,0 +1,24 @@
+{
+  "selected_pilot": "pilot16",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "template_sha256": "304bd63b0e6c6a1c6a3033442eb96eebebbe69eeef1e2634089883a96e9960be",
+  "settings_overrides": {
+    "MESH_FILENAME": "mesh.su2",
+    "AOA": "2.04",
+    "REF_AREA": "1.0",
+    "REF_LENGTH": "1.0",
+    "REYNOLDS_LENGTH": "1.0",
+    "FREESTREAM_TURBULENCEINTENSITY": "0.0006",
+    "FREESTREAM_TURB2LAMVISCRATIO": "1.0",
+    "CFL_NUMBER": "1.0",
+    "CFL_ADAPT": "NO",
+    "LINEAR_SOLVER_ITER": "20",
+    "NUM_METHOD_GRAD": "WEIGHTED_LEAST_SQUARES",
+    "OUTPUT_FILES": "(SURFACE_PARAVIEW_ASCII)"
+  },
+  "iterations": 1,
+  "threads": 1,
+  "purpose": "Mesh import, preprocessing and finite history export only",
+  "conditions_scope": "Nominal Re200k/Mach0.06/alpha2.04 startup. Tu0.06% and viscosity ratio1 are explicit hypotheses; incident turbulence/decay and experimental matching remain unqualified.",
+  "reference_scope": "Nominal Table I chord=1, area per unit span=1, moment origin=(.25,0). Dimensional density is solver-scaled; tunnel pressure matching is not claimed."
+}

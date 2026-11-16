@@ -624,3 +624,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Selected pilot16 passes declared geometry/quality targets: 252226 cells, min normalized corner quality 0.2021, first height about 1e-5, sampled wall/reference distance 2.03e-6 chord. No CFD/polar qualification.
 - Detected local 801-point export linearization error about 1.3e-4 chord despite small area error; used a refined evaluation of the unchanged PCHIP equation. Preserved 16 meshing attempts, failed evidence, corrected winding checks, tool/input identities and compressed native meshes.
 - 47 focused SU2/E387 checks pass; final mesh figure inspected. Next perform bounded solver import, then convergence/mesh/domain/inflow/physical qualification. CAD and tutorial preserved; AC deferred.
+
+
+## 2026-11-15 - Pinned SU2 import of measured-reference mesh verified
+
+- After mesh checkpoint 0959498 was pushed and verified, pilot16 completed a fresh one-update SU2 8.6.0 run with both marker groups and finite history/wall export. Export coordinates agree with mesh to about 5e-8.
+- Recorded explicit nominal reference/inflow assumptions, routine boundary-line reorientation, nonapplicable diagnostic warnings and unconverged startup y+ about 1.414. No polar, physical or CAD-performance qualification.
+- 49 focused SU2/E387 checks pass; gated importer refuses ineligible meshes. Next run a bounded convergence block with restart and complete residual/force/wall diagnostics, then qualify mesh/domain/inflow and experimental comparison.
