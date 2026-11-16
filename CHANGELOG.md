@@ -631,3 +631,11 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - After mesh checkpoint 0959498 was pushed and verified, pilot16 completed a fresh one-update SU2 8.6.0 run with both marker groups and finite history/wall export. Export coordinates agree with mesh to about 5e-8.
 - Recorded explicit nominal reference/inflow assumptions, routine boundary-line reorientation, nonapplicable diagnostic warnings and unconverged startup y+ about 1.414. No polar, physical or CAD-performance qualification.
 - 49 focused SU2/E387 checks pass; gated importer refuses ineligible meshes. Next run a bounded convergence block with restart and complete residual/force/wall diagnostics, then qualify mesh/domain/inflow and experimental comparison.
+
+
+## 2026-11-15 - First measured-reference convergence block and restart load checked
+
+- Completed 301 fresh fixed-CFL=1 updates on pilot16 with unchanged physics/mesh and exact first-history alignment to the import probe. Retained complete histories, wall export and finite 175775-point ten-field native checkpoint.
+- Existing force/residual screen fails; transition residual grows late despite zero inner target misses. Endpoint max y+ about 0.788 does not qualify the unconverged wall solution. No polar/CAD performance released.
+- Isolated one-update restart probe loads the preserved endpoint and completes; source hash unchanged. Main count301 remains separate from probe count302; continuous-trajectory equivalence not claimed.
+- 52 focused SU2/E387 checks pass and history/wall figures inspected. Next diagnose numerical stability with a controlled continuation comparison; no acceptance criteria relaxed and AC remains deferred.
