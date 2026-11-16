@@ -8,6 +8,8 @@ Latest result (2026-11-16): the301-update unchanged-CFL2 continuation in output/
 
 Source audit now recorded in output/e387_lowmach_audit/20261116: tagged v8.6.0 defaults disable LOW_MACH_PREC; the inspected implicit path changes the pseudo-time diagonal when enabled. One100-update NO/YES matched-start comparison from checkpoint702 is declared, retaining CFL2 and all physical settings. This tests a conditioning hypothesis, not an established cause. No CFD or release follows from this audit alone.
 
+Matched low-Mach trial completed in output/e387_lowmach_comparison/20261116/matched100: both100-update branches finite, paired only LOW_MACH_PREC. Control meets100/100 flow inner targets; ON misses100/100 at cap20, despite lower density RMS. Neither qualifies force/transition convergence. Next five-update ON cap80 probe from the same702 start will test target recovery without changing physics or tolerance. Do not declare a preconditioner cure or physical cause.
+
 ## Completed evidence
 
 - Parametric mathematical/native blade generation and ten supported rotor geometries have recorded finite-design geometry checks (CHANGELOG, 2026-11-09 milestones). This does not validate physical performance.

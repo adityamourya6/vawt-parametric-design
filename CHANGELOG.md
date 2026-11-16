@@ -687,3 +687,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Archived v8.6.0 source URLs, hashes and excerpts: LOW_MACH_PREC default false, inspected implicit diagonal activation and exact local-Mach parameter formula. Case identity and source assertions checked.
 - Declared one100-update matched NO/YES trial from checkpoint702 at unchanged CFL2 and physical inputs. No cause or aerodynamic qualification inferred from the audit; original gates unchanged.
+
+
+## 2026-11-16 - Matched low-Mach preconditioning trial retained
+
+- Ran100-update NO/YES forks from identical702-update checkpoint; only LOW_MACH_PREC differs. Full finite states, histories, wall exports and compressed inputs retained.
+- OFF flow targets pass100/100; ON misses100/100 at cap20. Lower ON density RMS does not overcome force/transition failures and under-solved flow systems. No setting/polar promoted; source preserved.
+- Two focused identity/option/history/checkpoint/wall replay tests pass and comparison figure inspected. Next bounded five-update ON cap80 probe tests inner-target recovery before longer runs.
