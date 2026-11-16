@@ -1,8 +1,10 @@
 # Current project status and release sequence
 
-Updated 2026-11-15. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
+Updated 2026-11-16. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
+
+Latest result (2026-11-16): the301-update unchanged-CFL2 continuation in output/e387_acceleration_continuation/20261116/block01 completes but FAILS every force/residual history criterion. The endpoint is finite and all inner targets pass; substantial wall evolution remains. There are still no qualified actual-section polars or optimization labels. Next distinguish startup/initialization evolution from persistent nonlinear/low-Mach conditioning through a bounded matched-start investigation supported by solver/source evidence; no cause is established by this result. Preserve the original gates and avoid further inner-cap changes without new evidence. See that folder's REPORT.md for the current decision; the entries below preserve the investigation history.
 
 ## Completed evidence
 

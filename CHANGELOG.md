@@ -674,3 +674,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Reused the immutable exact-start CFL1 control and ran one100-update CFL2 fork; effective configs differ only in CFL_NUMBER. All inner targets, finite-state and recorded sign checks pass.
 - Candidate50/control100 force histories agree closely at nominal sum(CFL)=100; that is not physical-time or fixed-accuracy equivalence. Histories remain oscillatory/insufficient for qualification; no solver repair or polar promoted.
 - 65 focused SU2/E387 tests pass and plot inspected; source/control hashes preserved. After checkpoint, run a separate301-update unchanged-CFL2 block against existing acceptance criteria, with wall/state diagnostics. AC deferred.
+
+
+## 2026-11-16 - Bounded CFL2 continuation assessed; qualification remains blocked
+
+- Completed301 unchanged-CFL2 updates from protected checkpoint401; effective case differs only in ITER. Full history, wall fields, compressed mesh and native restart inputs/outputs retained.
+- Original three100-window screen FAILS all force/residual checks; worst final density logRMS -6.28283 and transition -0.62065. All inner targets/sign checks pass but wall Cp/Cf change132.03%/35.44%; no physical coefficients released.
+- Four focused acceleration/continuation tests pass; source/input/mesh hashes and full policy/endpoint/wall replay checked, figure inspected. Next diagnose startup/initialization versus persistent nonlinear conditioning with a declared matched-start study; cause not established.

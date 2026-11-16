@@ -1,0 +1,22 @@
+{
+  "source": "output\\e387_acceleration\\20261116\\cfl2\\cfl2",
+  "source_sha256": {
+    "case.cfg": "6b756a61afa7b37d408d69da4e1a54fe9d572ef1a10aa56a348336420f866ecb",
+    "history.csv": "00e43f96d600ccd730c07afd08aba343ef51f766a33e4b8c2ea1656ed4b0f9ff",
+    "restart_flow.dat": "f8b88e0cf099552de44cbf83a72eb859ad663d02f24da70476e8b0c36bca8ae3",
+    "surface_flow.vtk": "dde14266958e6ba7a5a37bb70f2c035a433ecfb1142c3fc66e55df12dbdae592",
+    "run.json": "e416e04779be4dc1d08fc2e218a0f405dd3f22b2d0c106330e4f08766cc23191"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "mesh_points": 175775,
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "source_completed_updates": 401,
+  "updates": 301,
+  "cfl": 2.0,
+  "threads": 1,
+  "linear_cap": 20,
+  "timeout_seconds": 1200,
+  "hypothesis": "Continue conservative CFL2 candidate long enough to apply unchanged three100-window history policy; test stationarity without changing physics/numerics.",
+  "acceptance": "Existing aero.su2_convergence.assess, plus recorded finite/sign/linear diagnostics; never sufficient alone for physical qualification.",
+  "failure": "Retain nonfinite/solver-failed evidence and reject promotion. Do not relax gates or tune to experimental forces."
+}
