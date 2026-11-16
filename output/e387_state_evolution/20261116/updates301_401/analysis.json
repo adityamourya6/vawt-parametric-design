@@ -1,0 +1,747 @@
+{
+  "initial_update_count": 301,
+  "final_update_count": 401,
+  "continuation_updates": 100,
+  "initial_restart": {
+    "point_count": 175775,
+    "field_names": [
+      "x",
+      "y",
+      "Density",
+      "Momentum_x",
+      "Momentum_y",
+      "Energy",
+      "Turb_Kin_Energy",
+      "Omega",
+      "LM_gamma",
+      "LM_Re_t"
+    ],
+    "all_field_values_finite": true,
+    "field_ranges": {
+      "x": [
+        -29.5,
+        30.5
+      ],
+      "y": [
+        -30.0,
+        30.0
+      ],
+      "Density": [
+        0.9812313363889271,
+        1.028305077876741
+      ],
+      "Momentum_x": [
+        -0.008953745911314504,
+        0.07867493923373818
+      ],
+      "Momentum_y": [
+        -0.03901849924090895,
+        0.043014828134051455
+      ],
+      "Energy": [
+        1.7404361180523202,
+        1.8574622878226332
+      ],
+      "Turb_Kin_Energy": [
+        1e-10,
+        2.3492214278547276e-09
+      ],
+      "Omega": [
+        0.005998480836277794,
+        2433127.633242224
+      ],
+      "LM_gamma": [
+        0.13598136194854354,
+        1.018293779255447
+      ],
+      "LM_Re_t": [
+        770.0522503112957,
+        1447.819968688577
+      ]
+    },
+    "sha256": "e0388afca0d42c682cc41a010c6be9ca2cc6f435be6d16d2ad06b31edb7da597",
+    "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+  },
+  "final_restart": {
+    "point_count": 175775,
+    "field_names": [
+      "x",
+      "y",
+      "Density",
+      "Momentum_x",
+      "Momentum_y",
+      "Energy",
+      "Turb_Kin_Energy",
+      "Omega",
+      "LM_gamma",
+      "LM_Re_t"
+    ],
+    "all_field_values_finite": true,
+    "field_ranges": {
+      "x": [
+        -29.5,
+        30.5
+      ],
+      "y": [
+        -30.0,
+        30.0
+      ],
+      "Density": [
+        0.9746588180448694,
+        1.0221269648295488
+      ],
+      "Momentum_x": [
+        -0.00029406462362216353,
+        0.09076674374922139
+      ],
+      "Momentum_y": [
+        -0.035052271265119825,
+        0.0463031453444046
+      ],
+      "Energy": [
+        1.723974556135693,
+        1.8429045409320541
+      ],
+      "Turb_Kin_Energy": [
+        1e-10,
+        2.5729064874683813e-09
+      ],
+      "Omega": [
+        0.005858141306767898,
+        2443271.084654496
+      ],
+      "LM_gamma": [
+        0.11356205038994571,
+        1.0112997365965055
+      ],
+      "LM_Re_t": [
+        634.4218699962559,
+        1539.109172282908
+      ]
+    },
+    "sha256": "6c1033af7b74bc278341fc4f30522a584ce1daf2c6c02171e3a6023f96fad686",
+    "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "coordinate_order_identical": true,
+  "maximum_native_coordinate_map_distance": 0.0,
+  "config_differences": {
+    "ITER": {
+      "initial": "301",
+      "final": "100"
+    },
+    "RESTART_SOL": {
+      "initial": "NO",
+      "final": "YES"
+    },
+    "SOLUTION_FILENAME": {
+      "initial": "restart_flow",
+      "final": "restart_input"
+    }
+  },
+  "region_counts": {
+    "near_airfoil": 173616,
+    "upstream": 615,
+    "downstream": 1236,
+    "other": 308
+  },
+  "region_area_fractions": {
+    "near_airfoil": 0.00022834139898763483,
+    "upstream": 0.48538393783422606,
+    "downstream": 0.48635356012622855,
+    "other": 0.028034160640557648
+  },
+  "state_changes": {
+    "Density": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.005526121591070384,
+            "absolute_rms_change": 0.0055294440364843005,
+            "initial_mean": 1.0005618384526336,
+            "final_mean": 0.9997181341656156
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.005966158193948207,
+            "absolute_rms_change": 0.005968858859128433,
+            "initial_mean": 1.0004382790450563,
+            "final_mean": 0.9995221145467706
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.0012388828840718992,
+            "absolute_rms_change": 0.0012392405443707505,
+            "initial_mean": 1.0002882686285075,
+            "final_mean": 0.9998671219578231
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.0001244307516220678,
+            "absolute_rms_change": 0.00012443088744318838,
+            "initial_mean": 1.000001090449644,
+            "final_mean": 1.0000417153815315
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.0010527337644973204,
+            "absolute_rms_change": 0.001052558732549173,
+            "initial_mean": 0.999833633048942,
+            "final_mean": 1.0005243334237588
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.00010462892105657224,
+            "absolute_rms_change": 0.00010462854846238579,
+            "initial_mean": 0.9999964380023033,
+            "final_mean": 1.000058543770681
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.002298897161860806,
+            "absolute_rms_change": 0.0022981452094231756,
+            "initial_mean": 0.9996710714798229,
+            "final_mean": 0.999362622803625
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.00034105483974136046,
+            "absolute_rms_change": 0.00034104697517779893,
+            "initial_mean": 0.999976902217638,
+            "final_mean": 0.9999672795225341
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          1.0,
+          0.0001507692307662831
+        ],
+        "absolute": 0.04097991921080979
+      }
+    },
+    "Velocity": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.07040355364037774,
+            "absolute_rms_change": 0.004060856999219031,
+            "initial_mean": [
+              0.05554148420037633,
+              5.7007140704941586e-05
+            ],
+            "final_mean": [
+              0.05512104607854214,
+              -0.00016605255084365097
+            ]
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.06922575901626887,
+            "absolute_rms_change": 0.004094716626767398,
+            "initial_mean": [
+              0.05843007654502633,
+              0.00046519004679160405
+            ],
+            "final_mean": [
+              0.05812080205614179,
+              -0.0008169886055438112
+            ]
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.01211601197190154,
+            "absolute_rms_change": 0.0007231115158886542,
+            "initial_mean": [
+              0.059631519536025274,
+              0.002109666148944904
+            ],
+            "final_mean": [
+              0.059429906110709974,
+              0.0021803612914446805
+            ]
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.0022662498223596835,
+            "absolute_rms_change": 0.00013597288298812743,
+            "initial_mean": [
+              0.059961009497667944,
+              0.0021356435054606486
+            ],
+            "final_mean": [
+              0.05991107997660757,
+              0.0021561501104657176
+            ]
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.004161717981018246,
+            "absolute_rms_change": 0.0002490511309785329,
+            "initial_mean": [
+              0.05979765620966633,
+              0.002219791032725895
+            ],
+            "final_mean": [
+              0.05983252164286955,
+              0.0022204082802155835
+            ]
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.0015853071160174465,
+            "absolute_rms_change": 9.511269504230803e-05,
+            "initial_mean": [
+              0.05995840556458274,
+              0.002133210363303854
+            ],
+            "final_mean": [
+              0.060020427781419125,
+              0.0021458569392274612
+            ]
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.02929414772206125,
+            "absolute_rms_change": 0.0017903750617156034,
+            "initial_mean": [
+              0.06084808677767376,
+              0.0009995442856397241
+            ],
+            "final_mean": [
+              0.061221964117533445,
+              0.00035501863775150685
+            ]
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.005707896028774147,
+            "absolute_rms_change": 0.00034269445339787924,
+            "initial_mean": [
+              0.059998272979130705,
+              0.002059333205820623
+            ],
+            "final_mean": [
+              0.060101807388856086,
+              0.0020338918254342417
+            ]
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          0.9987703359955022,
+          0.002127711295211567
+        ],
+        "absolute": 0.02714406479107466
+      }
+    },
+    "Total_energy_density": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.0077423007875344636,
+            "absolute_rms_change": 0.013851401734836096,
+            "initial_mean": 1.7889175629526082,
+            "final_mean": 1.7868008645417235
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.008350208344836258,
+            "absolute_rms_change": 0.014935392885664278,
+            "initial_mean": 1.788575344926675,
+            "final_mean": 1.7862892612386467
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.0017459605626017629,
+            "absolute_rms_change": 0.0031221586548084196,
+            "initial_mean": 1.78821689808678,
+            "final_mean": 1.7871518566196167
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.00017387398440238717,
+            "absolute_rms_change": 0.0003108026968240037,
+            "initial_mean": 1.7875169610000639,
+            "final_mean": 1.7876156649071155
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.0014730794669992225,
+            "absolute_rms_change": 0.0026325244237705193,
+            "initial_mean": 1.787088830944158,
+            "final_mean": 1.7888192114861214
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.00014757638850777772,
+            "absolute_rms_change": 0.0002637935565173969,
+            "initial_mean": 1.7875051604976422,
+            "final_mean": 1.7876642942646277
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.0032043148329371604,
+            "absolute_rms_change": 0.005725365593743042,
+            "initial_mean": 1.7867611273498405,
+            "final_mean": 1.7860175269913374
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.00047599905841760545,
+            "absolute_rms_change": 0.0008508287997633241,
+            "initial_mean": 1.7874588655251697,
+            "final_mean": 1.7874411164764161
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          1.0,
+          0.0001507692307662831
+        ],
+        "absolute": 0.10267410389674936
+      }
+    },
+    "TKE": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.030922772824793242,
+            "absolute_rms_change": 5.7546200637078075e-11,
+            "initial_mean": 1.8096807621360458e-09,
+            "final_mean": 1.7932992309473165e-09
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.013487105921098582,
+            "absolute_rms_change": 2.6301229196156393e-11,
+            "initial_mean": 1.9499385726696882e-09,
+            "final_mean": 1.9684727505152036e-09
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.018888906923371068,
+            "absolute_rms_change": 3.4971105717224005e-11,
+            "initial_mean": 1.8505027531367518e-09,
+            "final_mean": 1.8355454002144237e-09
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.01804694186622366,
+            "absolute_rms_change": 3.2910280763321655e-11,
+            "initial_mean": 1.8230500644070987e-09,
+            "final_mean": 1.7973953996041041e-09
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.01637490420967445,
+            "absolute_rms_change": 3.0920659608386546e-11,
+            "initial_mean": 1.8871745677315313e-09,
+            "final_mean": 1.8790262182065806e-09
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.02357908420608579,
+            "absolute_rms_change": 4.248248926190439e-11,
+            "initial_mean": 1.8015573726821799e-09,
+            "final_mean": 1.7601679785504986e-09
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.026135922441091922,
+            "absolute_rms_change": 5.048941880606236e-11,
+            "initial_mean": 1.9313621727538817e-09,
+            "final_mean": 1.9663904422590813e-09
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.024224573826316067,
+            "absolute_rms_change": 4.396856495291852e-11,
+            "initial_mean": 1.8146093752880588e-09,
+            "final_mean": 1.7777658758772164e-09
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          1.000061051,
+          -0.00098
+        ],
+        "absolute": 5.340151283915233e-10
+      }
+    },
+    "Omega": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.004083830337212856,
+            "absolute_rms_change": 1149.868893845216,
+            "initial_mean": 37955.09080610154,
+            "final_mean": 38022.833630194495
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.002350643048677194,
+            "absolute_rms_change": 22.74442350957345,
+            "initial_mean": 51.774046647738444,
+            "final_mean": 51.95943002389941
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.09327014982833197,
+            "absolute_rms_change": 0.0005785666936752982,
+            "initial_mean": 0.006199990668966272,
+            "final_mean": 0.006261731312056802
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.017023792430848474,
+            "absolute_rms_change": 0.00010400778135574642,
+            "initial_mean": 0.006108016586660336,
+            "final_mean": 0.006028807017312761
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.0379890912902642,
+            "absolute_rms_change": 0.00023970474216799056,
+            "initial_mean": 0.006306603275457073,
+            "final_mean": 0.006311943315730514
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.02181005386064523,
+            "absolute_rms_change": 0.00013178129839152078,
+            "initial_mean": 0.006041817286747601,
+            "final_mean": 0.005913873051809528
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.3726533968160296,
+            "absolute_rms_change": 0.002473050716556671,
+            "initial_mean": 0.006626574972369238,
+            "final_mean": 0.00814388550975932
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.0517501099965275,
+            "absolute_rms_change": 0.00031495071471891706,
+            "initial_mean": 0.006084487022913084,
+            "final_mean": 0.005991905482653673
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          1.0,
+          0.0001507692307662831
+        ],
+        "absolute": 67985.38422957389
+      }
+    },
+    "LM_gamma": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.04043213743359722,
+            "absolute_rms_change": 0.038354399605049785,
+            "initial_mean": 0.9303393341841957,
+            "final_mean": 0.9118279708734864
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.056700917500676094,
+            "absolute_rms_change": 0.05600990751033676,
+            "initial_mean": 0.987665289472772,
+            "final_mean": 0.9458287422956663
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.005273000178063251,
+            "absolute_rms_change": 0.005272809508423832,
+            "initial_mean": 0.9999634201931077,
+            "final_mean": 0.9976215878758677
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.0007666370010620953,
+            "absolute_rms_change": 0.0007666356004828986,
+            "initial_mean": 0.9999981719481267,
+            "final_mean": 0.9998588580738246
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.012515708293332166,
+            "absolute_rms_change": 0.012508947442267632,
+            "initial_mean": 0.9994580122038377,
+            "final_mean": 0.9945837112685828
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.002111831904791557,
+            "absolute_rms_change": 0.002111809367242692,
+            "initial_mean": 0.9999893108260892,
+            "final_mean": 0.9994952173955292
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.0577720381501707,
+            "absolute_rms_change": 0.05735096960360204,
+            "initial_mean": 0.9926469181132972,
+            "final_mean": 0.9511598905321466
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.009647667060199906,
+            "absolute_rms_change": 0.009645712626865012,
+            "initial_mean": 0.9997959772684493,
+            "final_mean": 0.9970492302402245
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          1.009315025444803,
+          0.002125820673182247
+        ],
+        "absolute": 0.2612122005162464
+      }
+    },
+    "LM_Re_t": {
+      "regions": {
+        "near_airfoil": {
+          "point_weighted": {
+            "relative_l2_change": 0.008599468582777494,
+            "absolute_rms_change": 10.299576084909324,
+            "initial_mean": 1197.62445278493,
+            "final_mean": 1194.9374692879323
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.08292502333300514,
+            "absolute_rms_change": 96.41176613874377,
+            "initial_mean": 1159.2069353628574,
+            "final_mean": 1131.3748019248962
+          }
+        },
+        "upstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.1030392043810392,
+            "absolute_rms_change": 121.19523493776072,
+            "initial_mean": 1173.3201512202115,
+            "final_mean": 1165.68991632756
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.022491439929715272,
+            "absolute_rms_change": 27.08162617918616,
+            "initial_mean": 1204.0339281830588,
+            "final_mean": 1209.5417949505784
+          }
+        },
+        "downstream": {
+          "point_weighted": {
+            "relative_l2_change": 0.08915259112614109,
+            "absolute_rms_change": 108.08521370873088,
+            "initial_mean": 1211.1402289775604,
+            "final_mean": 1199.8461184118446
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.022566159727258037,
+            "absolute_rms_change": 27.20564561743506,
+            "initial_mean": 1205.5411085786207,
+            "final_mean": 1199.7755730337476
+          }
+        },
+        "other": {
+          "point_weighted": {
+            "relative_l2_change": 0.13137900279494422,
+            "absolute_rms_change": 154.73917166452682,
+            "initial_mean": 1164.6694422227788,
+            "final_mean": 1176.3447295489132
+          },
+          "area_weighted": {
+            "relative_l2_change": 0.050641501986810014,
+            "absolute_rms_change": 60.7498692770597,
+            "initial_mean": 1198.2532653397188,
+            "final_mean": 1223.476870152581
+          }
+        }
+      },
+      "global_max_change": {
+        "xy": [
+          1.264345404071739,
+          0.7141757834698631
+        ],
+        "absolute": 591.6502776529029
+      }
+    }
+  },
+  "wall_changes": {
+    "wall_point_count": 2354,
+    "fields": {
+      "Pressure_Coefficient": {
+        "max_absolute_change": 22.816468999999998,
+        "relative_l2_change": 0.6123830309361252,
+        "initial_range": [
+          -10.06182,
+          15.944
+        ],
+        "final_range": [
+          -13.61429,
+          12.61735
+        ]
+      },
+      "Skin_Friction_Coefficient": {
+        "max_absolute_change": 0.11673920000000002,
+        "relative_l2_change": 0.14834732390139274,
+        "initial_range": [
+          -0.1413069,
+          0.3073967
+        ],
+        "final_range": [
+          -0.1285415,
+          0.3934975
+        ]
+      },
+      "LM_gamma": {
+        "max_absolute_change": 0.08699500000000004,
+        "relative_l2_change": 0.18676424535048952,
+        "initial_range": [
+          0.1716687,
+          0.9498527
+        ],
+        "final_range": [
+          0.1372516,
+          0.8789606
+        ]
+      },
+      "LM_gamma_eff": {
+        "max_absolute_change": 0.08699500000000004,
+        "relative_l2_change": 0.18676424535048952,
+        "initial_range": [
+          0.1716687,
+          0.9498527
+        ],
+        "final_range": [
+          0.1372516,
+          0.8789606
+        ]
+      },
+      "Y_Plus": {
+        "max_absolute_change": 0.20363559999999997,
+        "relative_l2_change": 0.07884733601116237,
+        "initial_range": [
+          0.07516368,
+          0.7877112
+        ],
+        "final_range": [
+          0.03001228,
+          0.8856523
+        ]
+      }
+    },
+    "scope": "Wall-field stability observations only; no fitted transition criterion or universal error tolerance"
+  },
+  "source_surface_sha256": {
+    "initial": "be6005340a1ca2a1778f4667e831873ace72bda410534ff74a7b9a7f07a79ae7",
+    "final": "184a1b07584b5c94871c855067c10a64eff89e54ac9864e92ae060821fd77329"
+  },
+  "source_states_preserved": true,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Observed change between saved steady pseudo-iteration states, not physical transient time or error against truth. Regional nodal areas are assigned, not clipped. No release tolerance adopted."
+}

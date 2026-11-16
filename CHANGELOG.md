@@ -660,3 +660,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Audited pinned SU2 source for raw RHS/RMS and median-dual geometry; reconstructed positive nodal areas with exact primal/dual total conservation and >11-order area range. No new CFD, input or mesh changes.
 - Area-weighted residual-per-area measure is 99.95% near-airfoil for density and 99.96% for intermittency, versus remote dominance in raw RMS; transition-Re near share is 16.50%. Raw shares stay correct, but an outer-only diagnosis is unsupported. No convergence threshold or polar gate relaxed.
 - 61 focused SU2/E387 tests pass; analytic partitions, weighting, conservation and source identities retained; norm figure inspected. Next compare saved301/401 regional states on identical coordinates. AC deferred.
+
+
+## 2026-11-16 - Saved-state regional and wall evolution verified
+
+- After scaling checkpoint7345034 was pushed and verified, compared saved301/401 native states with exact coordinate order, source/config lineage and audited nodal-area mapping. No new CFD or inputs changed.
+- Near-airfoil area-weighted velocity/intermittency/transition-Re changes are6.92%/5.67%/8.29%; wall Cp changes61.24% and Cf14.83%. These are changes between unqualified states, not experimental errors. Near-wall convergence cannot be inferred from remote raw RMS dominance.
+- 63 focused SU2/E387 checks pass; guarded replay reproduces the report exactly and figure inspected. Next bounded acceleration/initialization hypothesis must keep controls and existing gates. No polar promotion; AC deferred.
