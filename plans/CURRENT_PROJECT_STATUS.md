@@ -16,6 +16,8 @@ The matched checkpoint-policy check in output/e387_checkpoint_policy/20261116/ma
 
 Automatic history guarding is verified in output/e387_checkpoint_policy/20261116/guarded3:37 backend tests pass and the guarded three-update replay exactly matches prior native/wall/history outputs. The completed continuation above enforces the five-consecutive-miss/nonfinite stop rule automatically and retains failure metadata.
 
+Shared scalar-step source trace is recorded in output/e387_scalar_step_audit/20261116. Both SST and LM use the configured scalar factor; the shown inherited step scales their dt relative to flow dt. Current factor1 and fixed flow CFL2 are verified. A matched100-update factor1/2 trial from1309 is declared with no other setting/physics changes or relaxed gates. This is a numerical sensitivity hypothesis, not an identified cause or qualified point.
+
 ## Earlier numerical investigations
 
 The entries below preserve the investigation history and its then-current next steps; the current decision above takes precedence.

@@ -1,0 +1,9 @@
+# Shared scalar pseudo-time step: source path and bounded test
+
+Pinned v8.6.0 source shows that SST and LM inherit the scalar step through CTurbSolver. Both constructors initialize their local CFL as configured flow CFL times CFL_REDUCTION_TURB. The inherited step assigns dt_scalar=(local_scalar_CFL/local_flow_CFL)*dt_flow; the implicit scalar diagonal uses V/dt. The current case fixes flow CFL2, disables adaptation and uses factor1. This is a shared SST/LM control, not an LM-only setting.
+
+The shown within-branch relation implies scalar dt=dt_flow for factor1 and2*dt_flow for factor2. Actual local flow steps still evolve with the solution; scalar steps are not directly exported by the current history fields, and matched iteration counts do not mean equal physical time. The source trace does not prove a cause, identical converged roots or binary/source equivalence.
+
+Slow late wall evolution with every inner target satisfied motivates one conservative numerical sensitivity test:100 updates each from the identical1,309-update state at factors1/2, retaining all other settings, physical inputs and original gates. A100-record branch cannot pass the three100-window screen. Inspect complete force/residual/inner histories, finite/sign endpoints and wall changes; do not select a favorable endpoint as a polar or tune to experimental forces. Use the automatic five-consecutive-inner-miss/nonfinite guard and900-second bound per branch. Executable acceptance and behavior of factor2 remain to be tested.
+
+audit.json preserves tagged source URLs, hashes, class-chain/constructor/time-step excerpts, current case/checkpoint identities and the predeclared trial. Prior CScalarSolver and CTransLMSolver hashes match the earlier pinned audit. Class-chain, both constructor expressions, inherited step formula and current control-policy checks pass. This completes source-path investigation only; no new CFD or physical/polar promotion occurs in this audit.

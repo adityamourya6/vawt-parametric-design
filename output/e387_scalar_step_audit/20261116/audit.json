@@ -1,0 +1,116 @@
+{
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+      "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+      "excerpts": [
+        {
+          "first_line": 1945,
+          "last_line": 1953,
+          "text": "  /* DESCRIPTION: Reduction factor of the CFL coefficient in the adjoint problem */\n  addDoubleOption(\"CFL_REDUCTION_ADJFLOW\", CFLRedCoeff_AdjFlow, 0.8);\n  /* DESCRIPTION: Reduction factor of the CFL coefficient in the level set problem */\n  addDoubleOption(\"CFL_REDUCTION_TURB\", CFLRedCoeff_Turb, 1.0);\n  /* DESCRIPTION: Reduction factor of the CFL coefficient in the turbulent adjoint problem */\n  addDoubleOption(\"CFL_REDUCTION_ADJTURB\", CFLRedCoeff_AdjTurb, 1.0);\n  /*!\\brief CFL_REDUCTION_SPECIES \\n DESCRIPTION: Reduction factor of the CFL coefficient in the species problem \\n DEFAULT: 1.0 */\n  addDoubleOption(\"CFL_REDUCTION_SPECIES\", CFLRedCoeff_Species, 1.0);\n  /* DESCRIPTION: External iteration offset due to restart */"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CTurbSolver.hpp",
+      "sha256": "d3b13accada61a4f043da96004d3e368f684b42a5d76addb26a8442fa42e7268",
+      "excerpts": [
+        {
+          "first_line": 34,
+          "last_line": 43,
+          "text": "/*!\n * \\class CTurbSolver\n * \\brief Main class for defining the turbulence model solver.\n * \\ingroup Turbulence_Model\n * \\author A. Bueno.\n */\nclass CTurbSolver : public CScalarSolver<CTurbVariable> {\nprotected:\n\n  vector<su2activematrix> Inlet_TurbVars;  /*!< \\brief Turbulence variables at inlet profiles */"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CTurbSSTSolver.hpp",
+      "sha256": "053467587b2b4c84d2820b6ffe9101afa9b87d0ee50024fee07b5908414f77ec",
+      "excerpts": [
+        {
+          "first_line": 33,
+          "last_line": 43,
+          "text": " * \\class CTurbSSTSolver\n * \\brief Main class for defining the turbulence model solver.\n * \\ingroup Turbulence_Model\n * \\author A. Campos, F. Palacios, T. Economon\n */\nclass CTurbSSTSolver final : public CTurbSolver {\nprivate:\n  su2double constants[11] = {0.0}; /*!< \\brief Constants for the model. */\n  SST_ParsedOptions sstParsedOptions;\n\n  /*!"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CTransLMSolver.hpp",
+      "sha256": "e40412f7a8d8f0e93076a585ae33a8d348ff04f951f20b730e91e695949c31ce",
+      "excerpts": [
+        {
+          "first_line": 34,
+          "last_line": 45,
+          "text": " * \\class CTransLMSolver\n * \\brief Main class for defining the transition model solver.\n * \\ingroup Turbulence_Model\n * \\author A. Aranake, S. Kang.\n */\n\nclass CTransLMSolver final : public CTurbSolver {\nprivate:\n\n  LM_ParsedOptions options;\n  TURB_FAMILY TurbFamily;\n"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CTurbSSTSolver.cpp",
+      "sha256": "2eb254bc64b5937229b8802d560d3176896301f9263ddb0de5b81517d56591a1",
+      "excerpts": [
+        {
+          "first_line": 189,
+          "last_line": 202,
+          "text": "\n  /*--- Store the initial CFL number for all grid points. ---*/\n\n  const su2double CFL = config->GetCFL(MGLevel)*config->GetCFLRedCoeff_Turb();\n  for (iPoint = 0; iPoint < nPoint; iPoint++) {\n    nodes->SetLocalCFL(iPoint, CFL);\n  }\n  Min_CFL_Local = CFL;\n  Max_CFL_Local = CFL;\n  Avg_CFL_Local = CFL;\n\n  /*--- Add the solver name. ---*/\n  SolverName = \"SST\";\n"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CTransLMSolver.cpp",
+      "sha256": "b825ea691051515f4c8e779ca201e568f094a0feca823e9c7455f67b16ccbbd8",
+      "excerpts": [
+        {
+          "first_line": 170,
+          "last_line": 183,
+          "text": "  }\n\n   const su2double CFL = config->GetCFL(MGLevel)*config->GetCFLRedCoeff_Turb();\n  for (iPoint = 0; iPoint < nPoint; iPoint++) {\n    nodes->SetLocalCFL(iPoint, CFL);\n  }\n  Min_CFL_Local = CFL;\n  Max_CFL_Local = CFL;\n  Avg_CFL_Local = CFL;\n\n  /*--- Add the solver name. ---*/\n  SolverName = \"LM model\";\n\n}"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CScalarSolver.inl",
+      "sha256": "828fb7f64ef58a14d0a0d21011787d082de2d3827a1bba06c753ec367079fb58",
+      "excerpts": [
+        {
+          "first_line": 465,
+          "last_line": 478,
+          "text": "template <class VariableType>\nvoid CScalarSolver<VariableType>::SetTime_Step(CGeometry *geometry, CSolver **solver_container, CConfig *config,\n                                               unsigned short iMesh, unsigned long Iteration) {\n  SU2_ZONE_SCOPED\n\n  const auto flowNodes = solver_container[FLOW_SOL]->GetNodes();\n\n  SU2_OMP_FOR_STAT(omp_chunk_size)\n  for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n    su2double dt = nodes->GetLocalCFL(iPoint) / flowNodes->GetLocalCFL(iPoint) * flowNodes->GetDelta_Time(iPoint);\n    nodes->SetDelta_Time(iPoint, dt);\n  }\n  END_SU2_OMP_FOR\n}"
+        },
+        {
+          "first_line": 493,
+          "last_line": 521,
+          "text": "  /*--- Build implicit system ---*/\n\n  SU2_OMP_FOR_(schedule(static, omp_chunk_size) SU2_NOWAIT)\n  for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n    /*--- Modify matrix diagonal to improve diagonal dominance. ---*/\n    const su2double dt = nodes->GetDelta_Time(iPoint);\n\n    if (dt != 0.0) {\n      su2double Vol = geometry->nodes->GetVolume(iPoint) + geometry->nodes->GetPeriodicVolume(iPoint);\n      Jacobian.AddVal2Diag(iPoint, Vol / dt);\n    } else {\n      Jacobian.SetVal2Diag(iPoint, 1.0);\n      LinSysRes.SetBlock_Zero(iPoint);\n    }\n\n    /*--- Right hand side of the system (-Residual) and initial guess (x = 0) ---*/\n\n    for (unsigned short iVar = 0; iVar < nVar; iVar++) {\n      LinSysRes(iPoint, iVar) = -LinSysRes(iPoint, iVar);\n      LinSysSol(iPoint, iVar) = 0.0;\n\n      /*--- \"Add\" residual at (iPoint,iVar) to local residual variables. ---*/\n      ResidualReductions_PerThread(iPoint, iVar, LinSysRes(iPoint, iVar), resRMS, resMax, idxMax);\n    }\n  }\n  END_SU2_OMP_FOR\n\n  /*--- \"Add\" residuals from all threads to global residual variables. ---*/\n  ResidualReductions_FromAllThreads(geometry, config, resRMS, resMax, idxMax);"
+        }
+      ]
+    }
+  ],
+  "case": "output\\e387_checkpoint_continuation\\20261116\\block01\\run\\case.cfg",
+  "case_sha256": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+  "checkpoint_sha256": "b6f6da653f7cb02d40f1369883c536ca9cdd5c29a2ffb56410bc761066d8a530",
+  "source_completed_updates": 1309,
+  "observed_control_options": {
+    "CFL_NUMBER": "2.0",
+    "CFL_ADAPT": "NO",
+    "CFL_REDUCTION_TURB": "1.0",
+    "LOW_MACH_PREC": "YES",
+    "LINEAR_SOLVER_ITER": "80",
+    "LINEAR_SOLVER_ERROR": "1E-6"
+  },
+  "source_path": "Both SST and LM derive through CTurbSolver from CScalarSolver; constructors set local scalar CFL=flow configured CFL*r. In the shown inherited step, dt_scalar=(CFL_scalar/CFL_flow)*dt_flow.",
+  "hypothesis": "With adequate inner solves but slow wall/transition evolution, test a conservative shared scalar pseudo-step factor2 against1 from the same1309 state. No cause or eventual convergence assumed.",
+  "trial": {
+    "control_factor": 1.0,
+    "candidate_factor": 2.0,
+    "updates_each": 100,
+    "flow_cfl": 2.0,
+    "threads": 1,
+    "linear_cap": 80,
+    "linear_target": 1e-06,
+    "timeout_seconds_each": 900,
+    "stop_rule": "Automatic five-consecutive-inner-miss/nonfinite guard, solver failure, timeout or100 updates; retain failures.",
+    "decision": "Full force/residual/linear/wall histories and finite/sign states; no original gate relaxed and no100-sample branch qualifies a polar."
+  },
+  "limits": "This changes both SST and LM numerical steps, not LM alone. Source-implied within-branch scalar/flow dt ratio is not an exported runtime scalar dt or equal physical time between branches. Fixed flow CFL does not freeze evolving local dt. Tagged source is not independent binary/source equivalence or a complete call-graph proof.",
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false
+}
