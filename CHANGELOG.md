@@ -610,3 +610,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Reconstructed the discrete nine-segment straight cap and sampled nose-to-midpoint chord: gap/chord=0.000432889, substantially below NASA finite-edge table values. Original continuous geometry and intended scaling remain unproven.
 - Pinned SU2 source and dual-normal replay explain auto force area=0.994034 separately from Reynolds/moment lengths=1. Preserved source inventory/excerpts, measurements and inspected construction/TE zoom.
 - 40 focused SU2/E387 tests pass, including analytic chord, frame/scale/reversal checks and mesh/log replay. No solver/CAD changes or aerodynamic qualification. Next prepare a separate matched reference geometry rather than silently changing the tutorial.
+
+
+## 2026-11-15 - Separate NASA reference contour candidates prepared
+
+- Built design/measured Table I contours with explicit distance/centripetal PCHIP choices and preserved finite edges/printed knots. Retained all four alternatives and explicit nominal reference frame; no tutorial/CAD/solver changes.
+- Verified closure, ordered branches, noncrossing polygon thickness, knot interpolation, sampling-area refinement and export hash/replay; 43 focused SU2/E387 tests pass. Inspected full/LE/TE figure. Geometry-only milestone; no mesh/polar or aerodynamic qualification.
+- Next prepare a separately identified boundary-layer mesh; measured/distance is the proposed nominal measured-station reconstruction, with alternatives retained for sensitivity.
