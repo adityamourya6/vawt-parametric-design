@@ -728,3 +728,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Optional runner callback polls its owned child and terminates on declared history failure. Stop/error/nonfinite metadata prevent success promotion and retain raw evidence; unguarded path preserved.
 -37 focused SU2/backend tests pass, including guarded termination/success-banner rejection and nonfinite failure-record retention. Guarded E387 three-update replay exactly matches saved histories/native/wall endpoint hashes;11 guard polls, no stop.
 - Source and physical settings preserved; no aerodynamic qualification. Next continuous301-step numbered-output trial uses this automatic guard.
+
+
+## 2026-11-16 - Continuous checkpointed continuation measures late wall evolution
+
+- Completed301 serial cap80/CFL2/preconditioned updates from1008 to1309 in27.10min. Only verified output settings differ; numbered native/wall pairs retained at101/201/301 completed updates with no intermediate restarts.
+- All301 inner targets pass (flow32-50 iterations); all three native states finite/limited signs pass, final numbered/base hashes match. Original force/residual screen FAILS. Final100 wall changes: Cp3.243%, vector Cf5.219%, intermittency4.608%, y+2.647%; no physical/polar labels released.
+- Four checkpoint policy/continuation tests pass; hashes, counter mapping, original policy/targets and both actual100-update wall comparisons replayed; full/final-window plots inspected. Next source-backed investigation of slow coupled settling precedes any further long extension; no root cause or new setting inferred.

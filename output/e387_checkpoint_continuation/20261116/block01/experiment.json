@@ -1,0 +1,34 @@
+{
+  "source": "output\\e387_preconditioned_long\\20261116\\block01\\run",
+  "source_sha256": {
+    "case.cfg": "d4e7604f0d25d8a607f92ae445939e2ceabe38b8e7486cb7cc4e62844d64ffea",
+    "history.csv": "8162f08b24037827bc20837a42e6a951b3a0b56d85263e7ddee09f833a86a824",
+    "restart_flow.dat": "46e5008618af7869ee346eba5df0c3c0395a63e3f77bae27e0aa377b5604b128",
+    "surface_flow.vtk": "cc3381acf074cb05d34b265790a4b3285961f1248a9eeeec2300bd621211a9fa",
+    "run.json": "88ab8fcab26b33ed9ee57a941196e811c0c563de45e33007e152b9d849a9d190"
+  },
+  "policy_sha256": "1401b9b698f0d2b5aa568a74a956838ef0979848c67c2a16082a602f6c075402",
+  "guard_replay_sha256": "28612a3e06b07d98359f141164e3929f52806b4de5014b341969b134e4396995",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "source_completed_updates": 1008,
+  "updates": 301,
+  "threads": 1,
+  "cfl": 2.0,
+  "linear_cap": 80,
+  "linear_target": 1e-06,
+  "timeout_seconds": 5400,
+  "expected_snapshot_inner_indices": [
+    100,
+    200,
+    300
+  ],
+  "expected_snapshot_completed_updates": [
+    101,
+    201,
+    301
+  ],
+  "hypothesis": "Observed damping supports a bounded unchanged-settings continuation; retained window-end checkpoints measure actual final100 wall evolution without split restarts.",
+  "acceptance": "Original three100-window history policy unchanged; retain all inner targets and finite/sign diagnostics. Wall norms are observations, not new fitted thresholds. No physical release.",
+  "stop_rule": "Automatic guard: five consecutive complete inner-target misses or malformed/nonfinite complete history; also301 updates,5400s timeout or solver failure. Preserve failed evidence."
+}

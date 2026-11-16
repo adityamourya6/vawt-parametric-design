@@ -6,13 +6,15 @@ Approved evaluator scope: credible section polars -> qualified DMS mean-power ev
 
 ## Current numerical result - 2026-11-16
 
-The301-update serial cap80 preconditioned trial in output/e387_preconditioned_long/20261116/block01 completes from checkpoint707 to1008 in44.53min. All301 flow/turbulence/transition inner targets pass; flow needs46-61 iterations, and the native endpoint/sign checks pass. The original three-window screen FAILS all forces/residuals: final100 CL span1.86190; worst density logRMS -8.52237, intermittency -4.82393, transition-Re -1.55743. Damping is visible, but no coefficient/polar/optimization label is qualified. Initial/final wall changes cannot establish final-window wall stationarity.
+The continuous301-update numbered-checkpoint continuation in output/e387_checkpoint_continuation/20261116/block01 completes from1008 to1309 in27.10min. All301 flow/turbulence/transition inner targets pass (flow32-50 iterations). Retained native/wall pairs at completed branch updates101/201/301 are finite, pass limited signs and have verified counter/hash mapping. The automatic history guard does not trigger; no intermediate restarts occur.
 
-Next budget a bounded continuation at unchanged serial cap80 settings with retained intermediate native/wall checkpoints. Document/verify the output/restart procedure, then reapply the original history and inner-target checks. Do not extrapolate residual slopes into a convergence guarantee or restart cap/threshold sweeps without new evidence. Mesh/domain/inflow/experimental and actual-section/DMS/wake gates remain downstream. See the current trial REPORT.md.
+The original history screen still FAILS all forces/residuals: final-window relative force spans CL5.523%, CD4.678%, CMz7.670%; worst density logRMS -9.03830 and transition-Re -1.84013. Direct FINAL100 wall changes are Cp3.243%, vector Cf5.219%, intermittency4.608%, y+2.647%. Wall evolution is observed directly, not inferred from startup. No physical/polar/optimization label is released.
 
-The matched checkpoint-policy check in output/e387_checkpoint_policy/20261116/matched3 passes: numbered output preserves three-update histories/native/wall data exactly. Source plus observed counters establish frequency100 snapshots at completed updates101/201/301. Next run301 continuously from1008 with these output-only changes, retaining all previous solver/physical settings.
+Next investigate slow coupled settling using retained late states and pinned scalar time-step source before another long extension. Trace applicability to this preconditioned setup, then declare one bounded matched-start sensitivity test if supported. No new scalar step, cause, threshold or cap change is promoted. Mesh/domain/inflow/experimental and actual-section/DMS/wake gates remain downstream. See the current trial REPORT.md.
 
-Automatic history guarding is verified in output/e387_checkpoint_policy/20261116/guarded3:37 backend tests pass and the guarded three-update replay exactly matches prior native/wall/history outputs. The next continuation will enforce five consecutive inner misses/nonfinite complete history automatically, retaining failure metadata.
+The matched checkpoint-policy check in output/e387_checkpoint_policy/20261116/matched3 passes: numbered output preserves three-update histories/native/wall data exactly. Source plus observed counters establish frequency100 snapshots at completed updates101/201/301. The completed continuation above uses this verified output-only procedure.
+
+Automatic history guarding is verified in output/e387_checkpoint_policy/20261116/guarded3:37 backend tests pass and the guarded three-update replay exactly matches prior native/wall/history outputs. The completed continuation above enforces the five-consecutive-miss/nonfinite stop rule automatically and retains failure metadata.
 
 ## Earlier numerical investigations
 
