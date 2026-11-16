@@ -639,3 +639,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Existing force/residual screen fails; transition residual grows late despite zero inner target misses. Endpoint max y+ about 0.788 does not qualify the unconverged wall solution. No polar/CAD performance released.
 - Isolated one-update restart probe loads the preserved endpoint and completes; source hash unchanged. Main count301 remains separate from probe count302; continuous-trajectory equivalence not claimed.
 - 52 focused SU2/E387 checks pass and history/wall figures inspected. Next diagnose numerical stability with a controlled continuation comparison; no acceptance criteria relaxed and AC remains deferred.
+
+
+## 2026-11-15 - Matched-start measured E387 CFL sensitivity completed
+
+- Ran sequential 100-update CFL1 and CFL0.25 forks from the exact preserved 301-update endpoint; paired configs differ only in CFL_NUMBER, with physical/mesh/tool identities fixed. All inner targets pass, but density and transition-Re residuals grow in both.
+- At nominal sum(CFL)=25, force differences are at most about 0.0041%; smaller changes per update largely reflect slower advancement, not a demonstrated cure. The auxiliary budget is not physical time; no setting or polar promoted.
+- 54 focused SU2/E387 checks pass and full/budget plots inspected. Source preserved; complete histories, inputs, finite endpoints and wall exports retained. Next localize residuals on the new hybrid mesh rather than transfer the old tutorial conclusion or repeat blind CFL/cap sweeps. AC deferred.
