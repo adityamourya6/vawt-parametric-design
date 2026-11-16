@@ -1,0 +1,180 @@
+{
+  "source": "output\\e387_hybrid_residuals\\20261115\\endpoint401",
+  "source_volume_sha256": "6336ac1ad79409843e6d8ed028152f45b117e4bb8a762f8507b22488d1d80795",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "native_dual_areas_sha256": "427ce321f80baa85367afad265b4dcdee2a1b6b56cdc239f95f07eab64bb7ef8",
+  "area_definition": "Sum absolute vertex/edge-midpoint/mean-cell-center triangle areas; 2D, nonperiodic, per unit span",
+  "nodal_area_quantiles": [
+    3.3410475281072444e-11,
+    4.095970838416804e-09,
+    2.687537494456427e-07,
+    0.0031133374795548024,
+    4.452108467341821
+  ],
+  "dual_area_sum": 2825.357851455529,
+  "primal_area_sum": 2825.357851455529,
+  "nodal_area_regions": {
+    "near_airfoil": 0.00022834139898763483,
+    "upstream": 0.48538393783422606,
+    "downstream": 0.48635356012622855,
+    "other": 0.028034160640557648
+  },
+  "region_point_counts": {
+    "near_airfoil": 173616,
+    "upstream": 615,
+    "downstream": 1236,
+    "other": 308
+  },
+  "definitions": {
+    "raw_point": "sqrt(sum(R^2)/N), original raw history norm",
+    "per_area_point": "sqrt(sum((R/A)^2)/N), fine-point-weighted diagnostic",
+    "per_area_area_weighted": "sqrt(sum(R^2/A)/sum(A)), area-weighted R/A diagnostic"
+  },
+  "residuals": {
+    "Residual_Density": {
+      "raw_point": {
+        "rms": 2.2783729262143674e-06,
+        "regions": {
+          "near_airfoil": 0.02364874988788383,
+          "upstream": 0.666514044045022,
+          "downstream": 0.22862860882271527,
+          "other": 0.081208597244379
+        }
+      },
+      "per_area_point": {
+        "rms": 3.5925339334155595,
+        "regions": {
+          "near_airfoil": 0.9999999989296525,
+          "upstream": 6.932507319599919e-11,
+          "downstream": 7.835337552507248e-10,
+          "other": 2.1748832749212362e-10
+        }
+      },
+      "per_area_area_weighted": {
+        "rms": 0.0025933616169049717,
+        "regions": {
+          "near_airfoil": 0.9995149564082803,
+          "upstream": 6.494971052091237e-05,
+          "downstream": 0.00030263398753885,
+          "other": 0.00011745989365996211
+        }
+      },
+      "raw_maximum": {
+        "xy": [
+          -11.02444,
+          -1.340545
+        ],
+        "mesh_node": 124548,
+        "absolute_value": 7.919938e-05,
+        "dual_area": 3.578921772949292
+      },
+      "per_area_maximum": {
+        "xy": [
+          0.9991323,
+          0.001570546
+        ],
+        "mesh_node": 10,
+        "absolute_value": 215.6998705460533,
+        "dual_area": 1.015808676404461e-09
+      }
+    },
+    "Residual_LM_intermittency": {
+      "raw_point": {
+        "rms": 1.1248121903621798e-05,
+        "regions": {
+          "near_airfoil": 0.11254679334831001,
+          "upstream": 0.03824124114299095,
+          "downstream": 0.5272976196856702,
+          "other": 0.3219143458230288
+        }
+      },
+      "per_area_point": {
+        "rms": 41.93635563768364,
+        "regions": {
+          "near_airfoil": 0.9999999983398835,
+          "upstream": 1.8030988795401549e-12,
+          "downstream": 4.523533243424567e-10,
+          "other": 1.2059600718919593e-09
+        }
+      },
+      "per_area_area_weighted": {
+        "rms": 0.03664356637632334,
+        "regions": {
+          "near_airfoil": 0.9996135099080412,
+          "upstream": 1.3144963079591758e-06,
+          "downstream": 0.00012058498170228462,
+          "other": 0.0002645906139485392
+        }
+      },
+      "raw_maximum": {
+        "xy": [
+          4.336476,
+          3.830703
+        ],
+        "mesh_node": 124710,
+        "absolute_value": 0.0005425052,
+        "dual_area": 1.2762239457628537
+      },
+      "per_area_maximum": {
+        "xy": [
+          0.9991412,
+          0.001647186
+        ],
+        "mesh_node": 98928,
+        "absolute_value": 276.6074426355743,
+        "dual_area": 3.435339233629827e-09
+      }
+    },
+    "Residual_LM_RE_THETA_T": {
+      "raw_point": {
+        "rms": 0.728538434419728,
+        "regions": {
+          "near_airfoil": 8.619067725494863e-05,
+          "upstream": 0.5022341781110918,
+          "downstream": 0.4148745881778573,
+          "other": 0.08280504303379592
+        }
+      },
+      "per_area_point": {
+        "rms": 4337.075340522918,
+        "regions": {
+          "near_airfoil": 0.9999954455303287,
+          "upstream": 3.7540242708889283e-07,
+          "downstream": 3.6644047756787907e-06,
+          "other": 5.14662468632092e-07
+        }
+      },
+      "per_area_area_weighted": {
+        "rms": 9.749015428255255,
+        "regions": {
+          "near_airfoil": 0.16495009515437162,
+          "upstream": 0.211278930984147,
+          "downstream": 0.5444994298644941,
+          "other": 0.07927154399698744
+        }
+      },
+      "raw_maximum": {
+        "xy": [
+          -2.038394,
+          -6.868067
+        ],
+        "mesh_node": 152775,
+        "absolute_value": 43.49518,
+        "dual_area": 3.4560874797387666
+      },
+      "per_area_maximum": {
+        "xy": [
+          0.9991323,
+          0.001570546
+        ],
+        "mesh_node": 10,
+        "absolute_value": 261383.96547252996,
+        "dual_area": 1.015808676404461e-09
+      }
+    }
+  },
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "acceptance": "Existing raw history and force screens unchanged; alternative norms have no adopted release thresholds",
+  "limits": "Source-algorithm reconstruction, not direct runtime per-node volume export. Region areas assigned by node masks, not clipped geometrically. No new CFD run."
+}

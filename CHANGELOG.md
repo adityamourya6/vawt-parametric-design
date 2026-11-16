@@ -653,3 +653,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - After CFL comparison checkpoint 3dbed3f was pushed and verified, exported a separate one-update volume probe from the preserved CFL1 endpoint401. Unique mesh mapping and raw field/history RMS agreement within 4.5e-9 log units verified.
 - Transition-Re squared-residual share is 50.22% upstream, 41.49% downstream and 0.00862% near the airfoil. Density maxima are also remote; incident cells have positive regular corner metrics. Raw shares are not volume-normalized physical error or a near-wall release gate.
 - 58 focused SU2/E387 checks pass and residual maps inspected. Preserved source/checkpoint and lossless volume/mesh exports. Sparse unconverged turbulence ratios recorded without inflow matching claims. Next examine control-volume scaling and regional state evolution before another repair; no polar/physical promotion and AC remains deferred.
+
+
+## 2026-11-16 - Residual scaling and median-dual area audit completed
+
+- Audited pinned SU2 source for raw RHS/RMS and median-dual geometry; reconstructed positive nodal areas with exact primal/dual total conservation and >11-order area range. No new CFD, input or mesh changes.
+- Area-weighted residual-per-area measure is 99.95% near-airfoil for density and 99.96% for intermittency, versus remote dominance in raw RMS; transition-Re near share is 16.50%. Raw shares stay correct, but an outer-only diagnosis is unsupported. No convergence threshold or polar gate relaxed.
+- 61 focused SU2/E387 tests pass; analytic partitions, weighting, conservation and source identities retained; norm figure inspected. Next compare saved301/401 regional states on identical coordinates. AC deferred.

@@ -1,0 +1,105 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/geometry/CPhysicalGeometry.cpp",
+    "sha256": "07f35c1fb0813e722dd1802bd692115f3a96198cd2e0da3790559452bb0a429f",
+    "excerpts": [
+      {
+        "first_line": 6748,
+        "last_line": 6763,
+        "text": "void CPhysicalGeometry::SetControlVolume(CConfig* config, unsigned short action) {\n  /*--- Update values of faces of the edge ---*/\n  if (action != ALLOCATE) {\n    su2double ZeroArea[MAXNDIM] = {0.0};\n\n    SU2_OMP_FOR_STAT(1024)\n    for (auto iEdge = 0ul; iEdge < nEdge; iEdge++) edges->SetNormal(iEdge, ZeroArea);\n    END_SU2_OMP_FOR\n\n    SU2_OMP_FOR_STAT(1024)\n    for (auto iPoint = 0ul; iPoint < nPoint; iPoint++) nodes->SetVolume(iPoint, 0.0);\n    END_SU2_OMP_FOR\n  }\n\n  BEGIN_SU2_OMP_SAFE_GLOBAL_ACCESS { /*--- The following is difficult to parallelize with threads. ---*/\n"
+      },
+      {
+        "first_line": 6789,
+        "last_line": 6796,
+        "text": "      AD::SetPreaccIn(Coord, nNodes, nDim);\n\n      /*--- Compute the element median CG coordinates ---*/\n      auto Coord_Elem_CG = elem[iElem]->SetCoord_CG(nDim, Coord);\n      AD::SetPreaccOut(Coord_Elem_CG, nDim);\n\n      for (unsigned short iFace = 0; iFace < elem[iElem]->GetnFaces(); iFace++) {\n        /*--- In 2D all the faces have only one edge ---*/"
+      },
+      {
+        "first_line": 6831,
+        "last_line": 6865,
+        "text": "\n          su2double Coord_Edge_CG[MAXNDIM] = {0.0};\n          for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n            Coord_Edge_CG[iDim] = 0.5 * (Coord[face_iNode][iDim] + Coord[face_jNode][iDim]);\n          }\n\n          su2double Volume_i, Volume_j;\n\n          if (nDim == 2) {\n            /*--- Two dimensional problem ---*/\n            if (change_face_orientation)\n              edges->SetNodes_Coord(iEdge, Coord_Elem_CG, Coord_Edge_CG);\n            else\n              edges->SetNodes_Coord(iEdge, Coord_Edge_CG, Coord_Elem_CG);\n\n            Volume_i = CEdge::GetVolume(Coord[face_iNode], Coord_Edge_CG, Coord_Elem_CG);\n            Volume_j = CEdge::GetVolume(Coord[face_jNode], Coord_Edge_CG, Coord_Elem_CG);\n          } else {\n            /*--- Three dimensional problem ---*/\n            if (change_face_orientation)\n              edges->SetNodes_Coord(iEdge, Coord_FaceElem_CG, Coord_Edge_CG, Coord_Elem_CG);\n            else\n              edges->SetNodes_Coord(iEdge, Coord_Edge_CG, Coord_FaceElem_CG, Coord_Elem_CG);\n\n            Volume_i = CEdge::GetVolume(Coord[face_iNode], Coord_Edge_CG, Coord_FaceElem_CG, Coord_Elem_CG);\n            Volume_j = CEdge::GetVolume(Coord[face_jNode], Coord_Edge_CG, Coord_FaceElem_CG, Coord_Elem_CG);\n          }\n\n          nodes->AddVolume(face_iPoint, Volume_i);\n          nodes->AddVolume(face_jPoint, Volume_j);\n\n          my_DomainVolume += Volume_i + Volume_j;\n        }\n      }\n"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/include/geometry/primal_grid/CPrimalGrid.hpp",
+    "sha256": "5da86eced072a4e0ebeefcc07c224caad1ce18791521e0e082869fc8da438c14",
+    "excerpts": [
+      {
+        "first_line": 195,
+        "last_line": 205,
+        "text": "   */\n  template <class T>\n  inline su2double* SetCoord_CG(unsigned short nDim, const T& val_coord) {\n    for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n      Coord_CG[iDim] = 0.0;\n      for (unsigned short iNode = 0; iNode < GetnNodes(); iNode++)\n        Coord_CG[iDim] += val_coord[iNode][iDim] / su2double(GetnNodes());\n    }\n    return Coord_CG;\n  }\n"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/geometry/dual_grid/CEdge.cpp",
+    "sha256": "2fc69790c92b0d9250035d4e5975b92fe7c45ec72b1207f171b5b91f481741a4",
+    "excerpts": [
+      {
+        "first_line": 60,
+        "last_line": 71,
+        "text": "  constexpr unsigned long nDim = 2;\n\n  su2double vec_a[nDim] = {0.0}, vec_b[nDim] = {0.0};\n\n  Distance(nDim, coord_Elem_CG, coord_Point, vec_a);\n  Distance(nDim, coord_Edge_CG, coord_Point, vec_b);\n\n  return 0.5 * fabs(vec_a[0] * vec_b[1] - vec_a[1] * vec_b[0]);\n}\n\nvoid CEdge::SetNodes_Coord(unsigned long iEdge, const su2double* coord_Edge_CG, const su2double* coord_FaceElem_CG,\n                           const su2double* coord_Elem_CG) {"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CScalarSolver.inl",
+    "sha256": "828fb7f64ef58a14d0a0d21011787d082de2d3827a1bba06c753ec367079fb58",
+    "excerpts": [
+      {
+        "first_line": 493,
+        "last_line": 521,
+        "text": "  /*--- Build implicit system ---*/\n\n  SU2_OMP_FOR_(schedule(static, omp_chunk_size) SU2_NOWAIT)\n  for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n    /*--- Modify matrix diagonal to improve diagonal dominance. ---*/\n    const su2double dt = nodes->GetDelta_Time(iPoint);\n\n    if (dt != 0.0) {\n      su2double Vol = geometry->nodes->GetVolume(iPoint) + geometry->nodes->GetPeriodicVolume(iPoint);\n      Jacobian.AddVal2Diag(iPoint, Vol / dt);\n    } else {\n      Jacobian.SetVal2Diag(iPoint, 1.0);\n      LinSysRes.SetBlock_Zero(iPoint);\n    }\n\n    /*--- Right hand side of the system (-Residual) and initial guess (x = 0) ---*/\n\n    for (unsigned short iVar = 0; iVar < nVar; iVar++) {\n      LinSysRes(iPoint, iVar) = -LinSysRes(iPoint, iVar);\n      LinSysSol(iPoint, iVar) = 0.0;\n\n      /*--- \"Add\" residual at (iPoint,iVar) to local residual variables. ---*/\n      ResidualReductions_PerThread(iPoint, iVar, LinSysRes(iPoint, iVar), resRMS, resMax, idxMax);\n    }\n  }\n  END_SU2_OMP_FOR\n\n  /*--- \"Add\" residuals from all threads to global residual variables. ---*/\n  ResidualReductions_FromAllThreads(geometry, config, resRMS, resMax, idxMax);"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CSolver.hpp",
+    "sha256": "f9d6b7989dac3bedfec83aab60c57324554f336f042c38d347ef0eedb65b08b8",
+    "excerpts": [
+      {
+        "first_line": 4456,
+        "last_line": 4485,
+        "text": "  static inline void ResidualReductions_PerThread(unsigned long iPoint, unsigned short iVar, su2double res, su2double* resRMS, su2double* resMax,\n                                                  unsigned long* idxMax) {\n    res = fabs(res);\n    resRMS[iVar] += res * res;\n    if (res > resMax[iVar]) {\n      resMax[iVar] = res;\n      idxMax[iVar] = iPoint;\n    }\n  }\n\n  /*!\n   * \\brief \"Add\" local residual variables of all threads to compute global residual variables.\n   */\n  inline void ResidualReductions_FromAllThreads(const CGeometry* geometry, const CConfig* config, const su2double* resRMS, const su2double* resMax,\n                                                const unsigned long* idxMax){\n    SetResToZero();\n\n    SU2_OMP_CRITICAL\n    for (unsigned short iVar = 0; iVar < nVar; iVar++) {\n      Residual_RMS[iVar] += resRMS[iVar];\n      AddRes_Max(iVar, resMax[iVar], geometry->nodes->GetGlobalIndex(idxMax[iVar]), geometry->nodes->GetCoord(idxMax[iVar]));\n    }\n    END_SU2_OMP_CRITICAL\n    SU2_OMP_BARRIER\n\n    /*--- Compute the root mean square residual ---*/\n    SetResidual_RMS(geometry, config);\n  }\n\n  /*!"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CSolver.cpp",
+    "sha256": "b9393d14a1c651d6cceeac7177507b13b2f23e3bbb576171aa65b6840514b400",
+    "excerpts": [
+      {
+        "first_line": 2171,
+        "last_line": 2186,
+        "text": "    for (unsigned short iVar = 0; iVar < nVar; iVar++) rbuf_res[iVar] = Residual_RMS[iVar];\n    Global_nPointDomain = geometry->GetnPointDomain();\n  }\n\n  for (unsigned short iVar = 0; iVar < nVar; iVar++) {\n\n    if (std::isnan(SU2_TYPE::GetValue(rbuf_res[iVar]))) {\n      SU2_MPI::Error(\"SU2 has diverged (NaN detected).\", CURRENT_FUNCTION);\n    }\n\n    Residual_RMS[iVar] = max(EPS*EPS, sqrt(rbuf_res[iVar]/Global_nPointDomain));\n\n    if (log10(GetRes_RMS(iVar)) > 20.0) {\n      SU2_MPI::Error(\"SU2 has diverged (Residual > 10^20 detected).\", CURRENT_FUNCTION);\n    }\n  }"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/CFlowOutput.cpp",
+    "sha256": "fc2c8f6915952e543a7f02b42bb757d1006762d896b2a488f6136ab05bd85411",
+    "excerpts": [
+      {
+        "first_line": 1292,
+        "last_line": 1297,
+        "text": "  switch (config->GetKind_Trans_Model()) {\n    case TURB_TRANS_MODEL::LM:\n      SetHistoryOutputValue(\"RMS_INTERMITTENCY\", log10(solver[TRANS_SOL]->GetRes_RMS(0)));\n      SetHistoryOutputValue(\"RMS_RE_THETA_T\",log10(solver[TRANS_SOL]->GetRes_RMS(1)));\n      SetHistoryOutputValue(\"MAX_INTERMITTENCY\", log10(solver[TRANS_SOL]->GetRes_Max(0)));\n      SetHistoryOutputValue(\"MAX_RE_THETA_T\", log10(solver[TRANS_SOL]->GetRes_Max(1)));"
+      },
+      {
+        "first_line": 1707,
+        "last_line": 1715,
+        "text": "    case TURB_TRANS_MODEL::LM:\n      SetVolumeOutputValue(\"INTERMITTENCY\", iPoint, Node_Trans->GetSolution(iPoint, 0));\n      SetVolumeOutputValue(\"RE_THETA_T\", iPoint, Node_Trans->GetSolution(iPoint, 1));\n      SetVolumeOutputValue(\"INTERMITTENCY_SEP\", iPoint, Node_Trans->GetIntermittencySep(iPoint));\n      SetVolumeOutputValue(\"INTERMITTENCY_EFF\", iPoint, Node_Trans->GetIntermittencyEff(iPoint));\n      SetVolumeOutputValue(\"TURB_INDEX\", iPoint, Node_Turb->GetTurbIndex(iPoint));\n      SetVolumeOutputValue(\"RES_INTERMITTENCY\", iPoint, trans_solver->LinSysRes(iPoint, 0));\n      SetVolumeOutputValue(\"RES_RE_THETA_T\", iPoint, trans_solver->LinSysRes(iPoint, 1));\n      break;"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/CFlowCompOutput.cpp",
+    "sha256": "4b8bc323df943d2aab441a561777ac3f8a8e57d994a6c17a91c9d68eb94c7b29",
+    "excerpts": [
+      {
+        "first_line": 359,
+        "last_line": 370,
+        "text": "  if (config->GetKind_Solver() == MAIN_SOLVER::RANS || config->GetKind_Solver() == MAIN_SOLVER::NAVIER_STOKES){\n    SetVolumeOutputValue(\"LAMINAR_VISCOSITY\", iPoint, Node_Flow->GetLaminarViscosity(iPoint));\n  }\n\n  SetVolumeOutputValue(\"RES_DENSITY\", iPoint, solver[FLOW_SOL]->LinSysRes(iPoint, 0));\n  SetVolumeOutputValue(\"RES_MOMENTUM-X\", iPoint, solver[FLOW_SOL]->LinSysRes(iPoint, 1));\n  SetVolumeOutputValue(\"RES_MOMENTUM-Y\", iPoint, solver[FLOW_SOL]->LinSysRes(iPoint, 2));\n  if (nDim == 3){\n    SetVolumeOutputValue(\"RES_MOMENTUM-Z\", iPoint, solver[FLOW_SOL]->LinSysRes(iPoint, 3));\n    SetVolumeOutputValue(\"RES_ENERGY\", iPoint, solver[FLOW_SOL]->LinSysRes(iPoint, 4));\n  } else {\n    SetVolumeOutputValue(\"RES_ENERGY\", iPoint, solver[FLOW_SOL]->LinSysRes(iPoint, 3));"
+      }
+    ]
+  }
+]
