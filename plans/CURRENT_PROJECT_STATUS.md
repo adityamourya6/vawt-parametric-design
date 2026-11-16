@@ -12,6 +12,8 @@ Matched low-Mach trial completed in output/e387_lowmach_comparison/20261116/matc
 
 The follow-up five-update cap80 probe is retained in output/e387_lowmach_linear_probe/20261116/cap80. From the identical702-state input, preconditioning ON now meets every inner target using58-68 flow iterations. Large force excursions persist. This resolves short-interval budget sufficiency only; no setting/polar is promoted. Next longer preconditioned study must retain this tolerance, monitor target attainment, declare its computational budget and apply the full original history screen. See the probe REPORT.md for current interpretation and limits.
 
+Four-thread five-update replay in output/e387_thread_repeat/20261116/threads4 fails predeclared field/force/inner-target tolerances (4/5 flow misses). Retain one thread for the longer cap80 continuation from serial707; faster sampled compute time does not override the gate. No physical inferiority or cause is inferred from this short execution test.
+
 ## Completed evidence
 
 - Parametric mathematical/native blade generation and ten supported rotor geometries have recorded finite-design geometry checks (CHANGELOG, 2026-11-09 milestones). This does not validate physical performance.

@@ -1,0 +1,106 @@
+{
+  "thread_repeat_passed": false,
+  "state_max_scaled_differences": {
+    "Density": 6.3911832967134045e-06,
+    "Momentum_x": 3.3827145314699408e-06,
+    "Momentum_y": 1.0864391814248806e-05,
+    "Energy": 8.208218830784756e-06,
+    "Turb_Kin_Energy": 5.804215515344827e-07,
+    "Omega": 5.059108213170815e-06,
+    "LM_gamma": 3.967182448263417e-06,
+    "LM_Re_t": 2.8714240005775058e-06
+  },
+  "force_max_scaled_differences": {
+    "CL": 2.7759576369765056e-05,
+    "CD": 9.394112612919275e-06,
+    "CMz": 2.6703445870841232e-06
+  },
+  "residual_max_log_differences": {
+    "rms[Rho]": 5.620000003148107e-07,
+    "rms[LM_1]": 5.000000413701855e-09,
+    "rms[LM_2]": 8.060999999726093e-07
+  },
+  "linear_target_misses": {
+    "LinSolRes": 4,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "restart": {
+    "point_count": 175775,
+    "field_names": [
+      "x",
+      "y",
+      "Density",
+      "Momentum_x",
+      "Momentum_y",
+      "Energy",
+      "Turb_Kin_Energy",
+      "Omega",
+      "LM_gamma",
+      "LM_Re_t"
+    ],
+    "all_field_values_finite": true,
+    "field_ranges": {
+      "x": [
+        -29.5,
+        30.5
+      ],
+      "y": [
+        -30.0,
+        30.0
+      ],
+      "Density": [
+        0.7905507631813605,
+        1.4119056993997452
+      ],
+      "Momentum_x": [
+        -0.0012011346863681142,
+        0.07808326490930967
+      ],
+      "Momentum_y": [
+        -0.035590819872487925,
+        0.03568513163813006
+      ],
+      "Energy": [
+        1.280228255553265,
+        2.869542414402093
+      ],
+      "Turb_Kin_Energy": [
+        1e-10,
+        5.176775451081716e-09
+      ],
+      "Omega": [
+        0.0001,
+        2809072.8541983315
+      ],
+      "LM_gamma": [
+        0.07478450611302624,
+        1.0129714323040229
+      ],
+      "LM_Re_t": [
+        566.6743008373855,
+        1519.357665534142
+      ]
+    },
+    "sha256": "ad785f508805084c21d6ef90d487c59fbc08e10443a3a8136a174a96c0492cc6",
+    "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+  },
+  "source_preserved": {
+    "case.cfg": true,
+    "history.csv": true,
+    "restart_input.dat": true,
+    "restart_flow.dat": true,
+    "surface_flow.vtk": true,
+    "run.json": true,
+    "solver.log": true
+  },
+  "compute_seconds": {
+    "cached_serial": 65.312,
+    "four_thread": 33.204
+  },
+  "selected_threads_for_next_trial": 1,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Five-update execution reproducibility only, not bitwise equivalence or longer-trajectory guarantee. Timing is cached-vs-current diagnostic, not controlled hardware speedup at fixed physical accuracy."
+}

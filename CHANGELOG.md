@@ -701,3 +701,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Matched702-state ON cap80 probe completes five updates; only cap20->80 and bounded ITER100->5 differ. All flow/turbulence/transition targets pass; flow needs58-68 iterations and endpoint is finite.
 - Large force excursions persist with recovered inner targets. This resolves short-interval budget sufficiency, not nonlinear convergence, causality or physical validation. Original history gates remain unchanged.
 - Three focused low-Mach comparison/probe tests pass, including full matched-record/source/config/checkpoint replay and false release flags. Full inputs/outputs retained. Next separately bounded longer study must verify target attainment throughout and apply the original history policy.
+
+
+## 2026-11-16 - Four-thread replay checked before longer cap80 study
+
+- Identical five-update cap80 start/options replayed on four threads. Finite endpoint and faster recorded compute time, but4/5 flow targets missed and field/force differences exceed predeclared tolerances. Execution gate FAILS; retain one thread.
+- Source/input/config/mesh identities and declared selection logic checked by one focused test. Full evidence retained; no physical/cause inference or post-hoc threshold change.

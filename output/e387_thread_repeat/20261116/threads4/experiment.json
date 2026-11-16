@@ -1,0 +1,24 @@
+{
+  "source": "output\\e387_lowmach_linear_probe\\20261116\\cap80\\run",
+  "source_sha256": {
+    "case.cfg": "d6abff9f15b712e8b83b91d3a0ae08b4ed539a05c8befda9b47981e3f6f44a1a",
+    "history.csv": "9dcddc3292f90404c4ab8f790d6e717bcc31f634f82367c1b7891614e2851dc9",
+    "restart_input.dat": "fb4b74a0346b6b9f7d082a7ba9c467b3d3e26f58005cac80bf1e764f161e6113",
+    "restart_flow.dat": "03be97b708a2d0c9b1ed5d88bdec2126834b4806b8350c2fb681fdd0f92502a0",
+    "surface_flow.vtk": "16eaa5d15e2ed04ba42da14aa938f78e55b43a28d2b34e3f8a6c1587613257f5",
+    "run.json": "6862c407aae8cf8ce1cc1a39e1d4b568ecc0fa98fdc3e87e4bb69881abe39b2b",
+    "solver.log": "43fa4785a21b76772f3486646c30cce75846c595de2431ae5bebc3279c08afaa"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "updates": 5,
+  "threads": 4,
+  "source_initial_updates": 702,
+  "timeout_seconds": 300,
+  "state_max_scaled_tolerance": 1e-07,
+  "force_scaled_tolerance": 1e-07,
+  "residual_log_tolerance": 1e-05,
+  "hypothesis": "Check whether four-thread execution preserves the saved serial five-update result within declared floating-point tolerances before accelerating the long trial.",
+  "normalization": "State max absolute difference / max absolute serial field (floor1e-30); force per-record relative difference with0.001 floor; residual absolute log10 difference.",
+  "decision": "Use four threads only if every declared comparison passes and all recorded inner targets pass. No physical qualification follows."
+}
