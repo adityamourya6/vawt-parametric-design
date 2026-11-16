@@ -707,3 +707,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Identical five-update cap80 start/options replayed on four threads. Finite endpoint and faster recorded compute time, but4/5 flow targets missed and field/force differences exceed predeclared tolerances. Execution gate FAILS; retain one thread.
 - Source/input/config/mesh identities and declared selection logic checked by one focused test. Full evidence retained; no physical/cause inference or post-hoc threshold change.
+
+
+## 2026-11-16 - Long serial cap80 preconditioned trial assessed
+
+- Completed301 unchanged serial cap80/CFL2/preconditioned updates from707 to1008,44.53min wall time. All301 flow/turbulence/transition inner targets pass; flow effort46-61 iterations and finite native endpoint/sign checks pass.
+- Original three100-window force/residual screen FAILS despite visible damping. Final100 CL absolute span1.86190; worst density logRMS -8.52237, intermittency -4.82393, transition-Re -1.55743. No coefficients or actual-design labels released.
+- Two focused stop-rule/archived-identity/history/checkpoint/wall replay tests pass; full/final-window plots inspected, protected inputs preserved and evidence retained. Initial/final wall change is not a late-window stability test. Next bounded continuation keeps settings fixed and retains intermediate native/wall checkpoints with verified restart/output handling.

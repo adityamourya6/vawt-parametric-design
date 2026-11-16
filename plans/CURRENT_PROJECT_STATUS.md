@@ -4,7 +4,17 @@ Updated 2026-11-16. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
-Latest result (2026-11-16): the301-update unchanged-CFL2 continuation in output/e387_acceleration_continuation/20261116/block01 completes but FAILS every force/residual history criterion. The endpoint is finite and all inner targets pass; substantial wall evolution remains. There are still no qualified actual-section polars or optimization labels. Next distinguish startup/initialization evolution from persistent nonlinear/low-Mach conditioning through a bounded matched-start investigation supported by solver/source evidence; no cause is established by this result. Preserve the original gates and avoid further inner-cap changes without new evidence. See that folder's REPORT.md for the current decision; the entries below preserve the investigation history.
+## Current numerical result - 2026-11-16
+
+The301-update serial cap80 preconditioned trial in output/e387_preconditioned_long/20261116/block01 completes from checkpoint707 to1008 in44.53min. All301 flow/turbulence/transition inner targets pass; flow needs46-61 iterations, and the native endpoint/sign checks pass. The original three-window screen FAILS all forces/residuals: final100 CL span1.86190; worst density logRMS -8.52237, intermittency -4.82393, transition-Re -1.55743. Damping is visible, but no coefficient/polar/optimization label is qualified. Initial/final wall changes cannot establish final-window wall stationarity.
+
+Next budget a bounded continuation at unchanged serial cap80 settings with retained intermediate native/wall checkpoints. Document/verify the output/restart procedure, then reapply the original history and inner-target checks. Do not extrapolate residual slopes into a convergence guarantee or restart cap/threshold sweeps without new evidence. Mesh/domain/inflow/experimental and actual-section/DMS/wake gates remain downstream. See the current trial REPORT.md.
+
+## Earlier numerical investigations
+
+The entries below preserve the investigation history and its then-current next steps; the current decision above takes precedence.
+
+Earlier result (2026-11-16): the301-update unchanged-CFL2 continuation in output/e387_acceleration_continuation/20261116/block01 completes but FAILS every force/residual history criterion. The endpoint is finite and all inner targets pass; substantial wall evolution remains. There are still no qualified actual-section polars or optimization labels. Next distinguish startup/initialization evolution from persistent nonlinear/low-Mach conditioning through a bounded matched-start investigation supported by solver/source evidence; no cause is established by this result. Preserve the original gates and avoid further inner-cap changes without new evidence. See that folder's REPORT.md for the current decision; the entries below preserve the investigation history.
 
 Source audit now recorded in output/e387_lowmach_audit/20261116: tagged v8.6.0 defaults disable LOW_MACH_PREC; the inspected implicit path changes the pseudo-time diagonal when enabled. One100-update NO/YES matched-start comparison from checkpoint702 is declared, retaining CFL2 and all physical settings. This tests a conditioning hypothesis, not an established cause. No CFD or release follows from this audit alone.
 
