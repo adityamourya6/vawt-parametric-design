@@ -646,3 +646,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Ran sequential 100-update CFL1 and CFL0.25 forks from the exact preserved 301-update endpoint; paired configs differ only in CFL_NUMBER, with physical/mesh/tool identities fixed. All inner targets pass, but density and transition-Re residuals grow in both.
 - At nominal sum(CFL)=25, force differences are at most about 0.0041%; smaller changes per update largely reflect slower advancement, not a demonstrated cure. The auxiliary budget is not physical time; no setting or polar promoted.
 - 54 focused SU2/E387 checks pass and full/budget plots inspected. Source preserved; complete histories, inputs, finite endpoints and wall exports retained. Next localize residuals on the new hybrid mesh rather than transfer the old tutorial conclusion or repeat blind CFL/cap sweeps. AC deferred.
+
+
+## 2026-11-15 - New hybrid-mesh residual localization verified
+
+- After CFL comparison checkpoint 3dbed3f was pushed and verified, exported a separate one-update volume probe from the preserved CFL1 endpoint401. Unique mesh mapping and raw field/history RMS agreement within 4.5e-9 log units verified.
+- Transition-Re squared-residual share is 50.22% upstream, 41.49% downstream and 0.00862% near the airfoil. Density maxima are also remote; incident cells have positive regular corner metrics. Raw shares are not volume-normalized physical error or a near-wall release gate.
+- 58 focused SU2/E387 checks pass and residual maps inspected. Preserved source/checkpoint and lossless volume/mesh exports. Sparse unconverged turbulence ratios recorded without inflow matching claims. Next examine control-volume scaling and regional state evolution before another repair; no polar/physical promotion and AC remains deferred.
