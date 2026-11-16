@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 import shutil
 import subprocess
+import time
 
 
 def binary_hash(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -20,7 +21,8 @@ def read_history(path):
 
 
 def run(executable,config,mesh,destination,iterations=None,timeout_s=120.,threads=1,
-        restart_source=None,iteration_offset=0,history_fields=None):
+        restart_source=None,iteration_offset=0,history_fields=None,stop_condition=None):
+    if stop_condition is not None and not callable(stop_condition):raise ValueError('Callable history stop condition required')
     if type(threads) is not int or threads<1:raise ValueError('Positive integer thread count required')
     if type(iteration_offset) is not int or iteration_offset<0:raise ValueError('Nonnegative integer iteration offset required')
     if iterations is not None and (type(iterations) is not int or iterations<1):raise ValueError('Positive integer iteration cap required')
@@ -51,19 +53,38 @@ def run(executable,config,mesh,destination,iterations=None,timeout_s=120.,thread
     (out/'case.cfg').write_text(text)
     shutil.copyfile(mesh,out/Path(mesh).name)
     command=[str(Path(executable).resolve()),'case.cfg','-t',str(threads)]
-    timed_out=False;exit_code=None
+    timed_out=False;exit_code=None;stop_reason=None
     with (out/'solver.log').open('w') as log:
         try:
-            result=subprocess.run(command,cwd=out,stdout=log,stderr=subprocess.STDOUT,
-                timeout=timeout_s,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-            exit_code=result.returncode
+            if stop_condition is None:
+                result=subprocess.run(command,cwd=out,stdout=log,stderr=subprocess.STDOUT,
+                    timeout=timeout_s,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                exit_code=result.returncode
+            else:
+                start=time.monotonic()
+                with subprocess.Popen(command,cwd=out,stdout=log,stderr=subprocess.STDOUT,
+                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0)) as process:
+                    while True:
+                        remaining=timeout_s-(time.monotonic()-start)
+                        if remaining<=0:
+                            timed_out=True;process.kill();exit_code=process.wait(timeout=10);break
+                        try:
+                            exit_code=process.wait(timeout=min(2.,remaining));break
+                        except subprocess.TimeoutExpired:
+                            try:reason=stop_condition(out)
+                            except Exception as error:reason='History guard error: '+str(error)
+                            if reason:
+                                stop_reason=str(reason);process.terminate();exit_code=process.wait(timeout=10);break
         except subprocess.TimeoutExpired:timed_out=True
     log=(out/'solver.log').read_text(errors='replace')
-    rows=read_history(out/'history.csv') if (out/'history.csv').exists() else []
+    history_error=None
+    try:rows=read_history(out/'history.csv') if (out/'history.csv').exists() else []
+    except (ValueError,TypeError,AttributeError) as error:rows=[];history_error=str(error)
     forces=bool(rows) and all(key in rows[-1] for key in ['CL','CD'])
     version_ok='Release 8.6.0 "Harrier"' in log
-    summary={'status':'batch_completed' if exit_code==0 and 'Exit Success (SU2_CFD)' in log and forces and version_ok else 'failed',
+    summary={'status':'batch_completed' if exit_code==0 and not (timed_out or stop_reason or history_error) and 'Exit Success (SU2_CFD)' in log and forces and version_ok else 'failed',
         'exit_code':exit_code,'timed_out':timed_out,'force_history_exported':forces,'threads':threads,
+        'stop_reason':stop_reason,'history_error':history_error,
         'history_rows':len(rows),'final_history':rows[-1] if rows else None,
         'executable_sha256':binary_hash(executable),'version_banner_verified':version_ok,
         'restart':restart_identity,'iteration_offset':iteration_offset,

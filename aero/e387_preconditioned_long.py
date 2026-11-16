@@ -46,6 +46,11 @@ def monitor(folder):
             'last':{k:rows[-1][k] for k in ['CL','CD','CMz','rms[Rho]','rms[LM_1]','rms[LM_2]','Linear_Solver_Iterations','LinSolRes']} if rows else None}
 
 
+def history_guard(folder):
+    """Read-only callback for su2_backend.run(stop_condition=history_guard)."""
+    return 'Five consecutive complete records miss an inner target' if monitor(folder)['stop_required'] else None
+
+
 def analyze(root):
     root=Path(root); folder=root/'run'; spec=json.loads((root/'experiment.json').read_text())
     batch=json.loads((folder/'run.json').read_text())

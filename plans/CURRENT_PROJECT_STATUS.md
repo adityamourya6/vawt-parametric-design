@@ -12,6 +12,8 @@ Next budget a bounded continuation at unchanged serial cap80 settings with retai
 
 The matched checkpoint-policy check in output/e387_checkpoint_policy/20261116/matched3 passes: numbered output preserves three-update histories/native/wall data exactly. Source plus observed counters establish frequency100 snapshots at completed updates101/201/301. Next run301 continuously from1008 with these output-only changes, retaining all previous solver/physical settings.
 
+Automatic history guarding is verified in output/e387_checkpoint_policy/20261116/guarded3:37 backend tests pass and the guarded three-update replay exactly matches prior native/wall/history outputs. The next continuation will enforce five consecutive inner misses/nonfinite complete history automatically, retaining failure metadata.
+
 ## Earlier numerical investigations
 
 The entries below preserve the investigation history and its then-current next steps; the current decision above takes precedence.

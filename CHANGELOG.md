@@ -721,3 +721,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Matched serial three-update control/numbered-output runs from1008 produce exact histories/native endpoint fields/wall data and endpoint file hashes; all inner targets pass. Only output frequency/overwrite flags differ.
 - Pinned source audit and observed suffix1/2 mapping verify2/3 completed updates. Next continuous301-step output frequency100 retains states/walls at101/201/301 updates for final100 wall evolution, without split-restart assumptions.
 - Two focused identity/output-only/exact-data/counter tests pass; source preserved and all physical/polar flags remain false.
+
+
+## 2026-11-16 - Automatic history guard verified before checkpointed trial
+
+- Optional runner callback polls its owned child and terminates on declared history failure. Stop/error/nonfinite metadata prevent success promotion and retain raw evidence; unguarded path preserved.
+-37 focused SU2/backend tests pass, including guarded termination/success-banner rejection and nonfinite failure-record retention. Guarded E387 three-update replay exactly matches saved histories/native/wall endpoint hashes;11 guard polls, no stop.
+- Source and physical settings preserved; no aerodynamic qualification. Next continuous301-step numbered-output trial uses this automatic guard.
