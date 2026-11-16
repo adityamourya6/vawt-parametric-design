@@ -21,3 +21,11 @@ the production PolarFamily input contract.
 Source PDF and data hashes, rights, page and transcription provenance are
 recorded in source.json. Temporary inspection images are not part of the
 archive. The ongoing solver's physics and acceptance thresholds were unchanged.
+
+`geometry_table1.csv` separately preserves all 57 coordinate entries from Table I,
+PDF page 12 (printed page 8), at span location y/(b/2)=-0.14. Design and measured
+ordinates are separate columns; neither is silently substituted for the other.
+The design trailing-edge gap is 0.00166c; the measured gap at this table's span
+station is 0.00245c. Five printed decimal places limit geometric precision.
+`geometry_source.json` records the independent table transcription and hashes.
+These are NASA reference coordinates, not the project's blade section.

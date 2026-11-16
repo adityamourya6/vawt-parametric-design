@@ -597,3 +597,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Retained a 300-update fixed-physics interval and independent wall/volume probes separated by 300 updates. All inner targets pass; outer drag/moment/residual screens fail.
 - Wall intermittency changes 19.19% in relative L2 and near-airfoil transition states about 3.3%; remaining evolution is not downstream-only. No polar or CAD-performance qualification.
 - 35 SU2 tests pass; controls, probe alignment, source/export hashes and assessment replay checked; both figures inspected. Next recover/match benchmark definition before further qualification. AC remains deferred.
+
+
+## 2026-11-15 - NASA E387 reference geometry recovered
+
+- Transcribed and visually checked all 57 Table I design/measured coordinates at the reported span station, preserving PDF/table hashes and five-place precision. Design/measured trailing-edge gaps are 0.00166c/0.00245c.
+- Added replayable nominal-coordinate mesh overlay and explicit matching limitations; source/coordinate-contract test passes, overlay inspected. No fitted chord, automatic rescaling, CFD change or aerodynamic validation claimed.
