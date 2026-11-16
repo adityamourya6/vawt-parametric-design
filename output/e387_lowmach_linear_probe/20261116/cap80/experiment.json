@@ -1,0 +1,19 @@
+{
+  "source_completed_updates": 702,
+  "updates": 5,
+  "cap": 80,
+  "control_cap": 20,
+  "control": "output\\e387_lowmach_comparison\\20261116\\matched100\\on",
+  "control_sha256": {
+    "case.cfg": "42b7424b957739acd7917fb8004848c46347f9ec9727d838cb9f2a370af8df4c",
+    "history.csv": "6305ef71f4d0b9c0bd62f0b8358d85dc63beb500126aa7eef04acdac39aeadcf",
+    "restart_input.dat": "fb4b74a0346b6b9f7d082a7ba9c467b3d3e26f58005cac80bf1e764f161e6113",
+    "restart_flow.dat": "93effbb027ec77a7ec9db2b914012495572994ea4c749d6472680bba85d1f533"
+  },
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "threads": 1,
+  "timeout_seconds": 300,
+  "hypothesis": "All100 preconditioned cap20 flow solves miss1e-6; test whether a bounded cap80 recovers that same target over five matched-start updates.",
+  "limits": "Cap80 is a computational bound, not guaranteed sufficient. Compare only first five cap20 records. No convergence, trajectory fidelity or physical validation follows."
+}

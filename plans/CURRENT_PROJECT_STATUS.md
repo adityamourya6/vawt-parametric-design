@@ -10,6 +10,8 @@ Source audit now recorded in output/e387_lowmach_audit/20261116: tagged v8.6.0 d
 
 Matched low-Mach trial completed in output/e387_lowmach_comparison/20261116/matched100: both100-update branches finite, paired only LOW_MACH_PREC. Control meets100/100 flow inner targets; ON misses100/100 at cap20, despite lower density RMS. Neither qualifies force/transition convergence. Next five-update ON cap80 probe from the same702 start will test target recovery without changing physics or tolerance. Do not declare a preconditioner cure or physical cause.
 
+The follow-up five-update cap80 probe is retained in output/e387_lowmach_linear_probe/20261116/cap80. From the identical702-state input, preconditioning ON now meets every inner target using58-68 flow iterations. Large force excursions persist. This resolves short-interval budget sufficiency only; no setting/polar is promoted. Next longer preconditioned study must retain this tolerance, monitor target attainment, declare its computational budget and apply the full original history screen. See the probe REPORT.md for current interpretation and limits.
+
 ## Completed evidence
 
 - Parametric mathematical/native blade generation and ten supported rotor geometries have recorded finite-design geometry checks (CHANGELOG, 2026-11-09 milestones). This does not validate physical performance.

@@ -694,3 +694,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Ran100-update NO/YES forks from identical702-update checkpoint; only LOW_MACH_PREC differs. Full finite states, histories, wall exports and compressed inputs retained.
 - OFF flow targets pass100/100; ON misses100/100 at cap20. Lower ON density RMS does not overcome force/transition failures and under-solved flow systems. No setting/polar promoted; source preserved.
 - Two focused identity/option/history/checkpoint/wall replay tests pass and comparison figure inspected. Next bounded five-update ON cap80 probe tests inner-target recovery before longer runs.
+
+
+## 2026-11-16 - Five-update preconditioned linear budget probe
+
+- Matched702-state ON cap80 probe completes five updates; only cap20->80 and bounded ITER100->5 differ. All flow/turbulence/transition targets pass; flow needs58-68 iterations and endpoint is finite.
+- Large force excursions persist with recovered inner targets. This resolves short-interval budget sufficiency, not nonlinear convergence, causality or physical validation. Original history gates remain unchanged.
+- Three focused low-Mach comparison/probe tests pass, including full matched-record/source/config/checkpoint replay and false release flags. Full inputs/outputs retained. Next separately bounded longer study must verify target attainment throughout and apply the original history policy.
