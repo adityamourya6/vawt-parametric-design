@@ -617,3 +617,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Built design/measured Table I contours with explicit distance/centripetal PCHIP choices and preserved finite edges/printed knots. Retained all four alternatives and explicit nominal reference frame; no tutorial/CAD/solver changes.
 - Verified closure, ordered branches, noncrossing polygon thickness, knot interpolation, sampling-area refinement and export hash/replay; 43 focused SU2/E387 tests pass. Inspected full/LE/TE figure. Geometry-only milestone; no mesh/polar or aerodynamic qualification.
 - Next prepare a separately identified boundary-layer mesh; measured/distance is the proposed nominal measured-station reconstruction, with alternatives retained for sensitivity.
+
+
+## 2026-11-15 - Measured E387 boundary-layer mesh development milestone
+
+- Selected pilot16 passes declared geometry/quality targets: 252226 cells, min normalized corner quality 0.2021, first height about 1e-5, sampled wall/reference distance 2.03e-6 chord. No CFD/polar qualification.
+- Detected local 801-point export linearization error about 1.3e-4 chord despite small area error; used a refined evaluation of the unchanged PCHIP equation. Preserved 16 meshing attempts, failed evidence, corrected winding checks, tool/input identities and compressed native meshes.
+- 47 focused SU2/E387 checks pass; final mesh figure inspected. Next perform bounded solver import, then convergence/mesh/domain/inflow/physical qualification. CAD and tutorial preserved; AC deferred.

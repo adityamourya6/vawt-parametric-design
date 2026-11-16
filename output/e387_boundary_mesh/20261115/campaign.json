@@ -1,0 +1,716 @@
+{
+  "pilot01": {
+    "nodes": 53529,
+    "cells": 57924,
+    "triangles": 9753,
+    "quads": 48171,
+    "boundary_segments": {
+      "Airfoil": 867,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.014738748306452627,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578528510366,
+    "boundary_defined_fluid_area": 2825.3578528511134,
+    "cells_below_corner_quality_0p1": 15,
+    "corner_quality_quantiles": [
+      0.014738748306452627,
+      0.5001171305058149,
+      0.9999998774473293,
+      1.0
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 867,
+    "wall_normal_cell_height_quantiles": [
+      9.999023726416333e-06,
+      9.999999998215817e-06,
+      9.999999999994222e-06,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 1.4308593609531226e-17,
+      "wall_vertices_and_midpoints_to_reference_max": 1.4308593609531226e-17,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01498
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.0826
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot02": {
+    "nodes": 58795,
+    "cells": 63248,
+    "triangles": 9962,
+    "quads": 53286,
+    "boundary_segments": {
+      "Airfoil": 960,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.03916652171624701,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.357853244573,
+    "boundary_defined_fluid_area": 2825.3578532445545,
+    "cells_below_corner_quality_0p1": 2,
+    "corner_quality_quantiles": [
+      0.03916652171624701,
+      0.5002618050601138,
+      0.9999998184735406,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 960,
+    "wall_normal_cell_height_quantiles": [
+      9.998662514918302e-06,
+      9.999999997419195e-06,
+      1.000000000000018e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 3.490088767115533e-05,
+      "wall_vertices_and_midpoints_to_reference_max": 3.355425499820684e-05,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01497999326731438
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259867548474173
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot03": {
+    "nodes": 111931,
+    "cells": 116600,
+    "triangles": 11339,
+    "quads": 105261,
+    "boundary_segments": {
+      "Airfoil": 1905,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.05947494137061796,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578529432734,
+    "boundary_defined_fluid_area": 2825.357852943294,
+    "cells_below_corner_quality_0p1": 9,
+    "corner_quality_quantiles": [
+      0.05947494137061796,
+      0.47836691771581613,
+      0.9999999849051848,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 1905,
+    "wall_normal_cell_height_quantiles": [
+      9.999138251385265e-06,
+      9.999999999838468e-06,
+      1.0000000000003333e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 9.38047982035228e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 7.80056010365605e-06,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01497999001186881
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259943316996377
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot04": {
+    "nodes": 112561,
+    "cells": 117860,
+    "triangles": 12599,
+    "quads": 105261,
+    "boundary_segments": {
+      "Airfoil": 1905,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.046900387396566545,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.357852943273,
+    "boundary_defined_fluid_area": 2825.357852943294,
+    "cells_below_corner_quality_0p1": 26,
+    "corner_quality_quantiles": [
+      0.046900387396566545,
+      0.44589298023824064,
+      0.9999999838108533,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 1905,
+    "wall_normal_cell_height_quantiles": [
+      9.999138251385265e-06,
+      9.999999999838468e-06,
+      1.0000000000003333e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 9.38047982035228e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 7.80056010365605e-06,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01497999001186881
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259943316996377
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot05": {
+    "geometry_mesh_screen_passed": false,
+    "reason": "Folded/inconsistently embedded neighboring cells",
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot06": {
+    "nodes": 116921,
+    "cells": 126580,
+    "triangles": 21319,
+    "quads": 105261,
+    "boundary_segments": {
+      "Airfoil": 1905,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.00712987413349714,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.357852943237,
+    "boundary_defined_fluid_area": 2825.357852943294,
+    "cells_below_corner_quality_0p1": 6,
+    "corner_quality_quantiles": [
+      0.00712987413349714,
+      0.4991317342562012,
+      0.9999999661748885,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 1905,
+    "wall_normal_cell_height_quantiles": [
+      9.999138251385265e-06,
+      9.999999999838468e-06,
+      1.0000000000003333e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 9.38047982035228e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 7.80056010365605e-06,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01497999001186881
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259943316996377
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot07": {
+    "nodes": 111917,
+    "cells": 112123,
+    "triangles": 2413,
+    "quads": 109710,
+    "boundary_segments": {
+      "Airfoil": 1905,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.6139505747483907e-11,
+    "minimum_scaled_corner_jacobian": 0.05127700999558917,
+    "raw_clockwise_cells": 4,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.357852943301,
+    "boundary_defined_fluid_area": 2825.357852943294,
+    "cells_below_corner_quality_0p1": 7,
+    "corner_quality_quantiles": [
+      0.05127700999558917,
+      0.5609693300867251,
+      0.9999999888249129,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 1905,
+    "wall_normal_cell_height_quantiles": [
+      9.999138251385265e-06,
+      9.999999999838468e-06,
+      1.0000000000003333e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 9.38047982035228e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 7.80056010365605e-06,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01497999001186881
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259943316996377
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot08": {
+    "geometry_mesh_screen_passed": false,
+    "reason": "Curve loop 1 is wrong",
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot09": {
+    "geometry_mesh_screen_passed": false,
+    "reason": "Unknown curve type 211",
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot10": {
+    "geometry_mesh_screen_passed": false,
+    "reason": "Nonpositive area or corner Jacobian",
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot11": {
+    "nodes": 111369,
+    "cells": 115962,
+    "triangles": 11187,
+    "quads": 104775,
+    "boundary_segments": {
+      "Airfoil": 1905,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.2320433219101777e-09,
+    "minimum_scaled_corner_jacobian": 0.0234054237770427,
+    "raw_clockwise_cells": 104775,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578529432843,
+    "boundary_defined_fluid_area": 2825.357852943294,
+    "cells_below_corner_quality_0p1": 21,
+    "corner_quality_quantiles": [
+      0.0234054237770427,
+      0.4720430532945204,
+      0.9999999848432268,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 1905,
+    "wall_normal_cell_height_quantiles": [
+      6.80984733492096e-06,
+      9.999999919884086e-06,
+      1.0000000000000169e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 9.38047982035228e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 7.80056010365605e-06,
+      "mesh_wall_min_xy": [
+        0.0,
+        -0.01497999001186881
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259943316996377
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot12": {
+    "nodes": 111845,
+    "cells": 116484,
+    "triangles": 11278,
+    "quads": 105206,
+    "boundary_segments": {
+      "Airfoil": 1904,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.05994039720796019,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578529433294,
+    "boundary_defined_fluid_area": 2825.3578529433903,
+    "cells_below_corner_quality_0p1": 7,
+    "corner_quality_quantiles": [
+      0.05994039720796019,
+      0.47262476916152146,
+      0.99999997001804,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 1904,
+    "wall_normal_cell_height_quantiles": [
+      9.999166103534863e-06,
+      9.99999999958555e-06,
+      1.0000000000000714e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 1.351225025133354e-05,
+      "wall_vertices_and_midpoints_to_reference_max": 1.1365443518156165e-05,
+      "mesh_wall_min_xy": [
+        -4.779104435126137e-07,
+        -0.01498005529047267
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259967776153697
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot13": {
+    "nodes": 175977,
+    "cells": 252714,
+    "triangles": 155922,
+    "quads": 96792,
+    "boundary_segments": {
+      "Airfoil": 2352,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.1628366118522146,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.357852911419,
+    "boundary_defined_fluid_area": 2825.357852911608,
+    "cells_below_corner_quality_0p1": 0,
+    "corner_quality_quantiles": [
+      0.1628366118522146,
+      0.6698080533302332,
+      0.8660254037231121,
+      1.0000000000000002
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 2352,
+    "wall_normal_cell_height_quantiles": [
+      9.999274942048658e-06,
+      9.99999999979223e-06,
+      1.0000000000000612e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 1.213235987006016e-05,
+      "wall_vertices_and_midpoints_to_reference_max": 7.948050777075162e-06,
+      "mesh_wall_min_xy": [
+        2.107789756086233e-06,
+        -0.01498001423713716
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259967169568917
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot14": {
+    "nodes": 194622,
+    "cells": 271566,
+    "triangles": 156775,
+    "quads": 114791,
+    "boundary_segments": {
+      "Airfoil": 2791,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.1766393580059224,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578528942344,
+    "boundary_defined_fluid_area": 2825.3578528942753,
+    "cells_below_corner_quality_0p1": 0,
+    "corner_quality_quantiles": [
+      0.1766393580059224,
+      0.6631658324922464,
+      0.8660254037645376,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 2791,
+    "wall_normal_cell_height_quantiles": [
+      9.999548231999262e-06,
+      9.999999999895413e-06,
+      1.0000000000002176e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 1.0090381128403038e-05,
+      "wall_vertices_and_midpoints_to_reference_max": 7.334696109574399e-06,
+      "mesh_wall_min_xy": [
+        -7.867020390556329e-08,
+        -0.0149800307424138
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259979205769366
+      ],
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot15": {
+    "nodes": 237850,
+    "cells": 315854,
+    "triangles": 159899,
+    "quads": 155955,
+    "boundary_segments": {
+      "Airfoil": 3795,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.613950563906369e-11,
+    "minimum_scaled_corner_jacobian": 0.03964728993685474,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578528755866,
+    "boundary_defined_fluid_area": 2825.35785287574,
+    "cells_below_corner_quality_0p1": 2,
+    "corner_quality_quantiles": [
+      0.03964728993685474,
+      0.6482571782112008,
+      0.8660254037843891,
+      1.0000000000000004
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 3795,
+    "wall_normal_cell_height_quantiles": [
+      9.999434593354041e-06,
+      9.99999999997825e-06,
+      1.0000000000002574e-05,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 5.961605813950521e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 3.1813677936617103e-06,
+      "mesh_wall_min_xy": [
+        1.479041461716142e-06,
+        -0.01497999611123559
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.0825998394233321
+      ],
+      "reference": "Legacy 801-sample export polygon",
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": false
+  },
+  "pilot16": {
+    "nodes": 175775,
+    "cells": 252226,
+    "triangles": 155352,
+    "quads": 96874,
+    "boundary_segments": {
+      "Airfoil": 2354,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 1.6146826497392963e-11,
+    "minimum_scaled_corner_jacobian": 0.2020972621606319,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578514552332,
+    "boundary_defined_fluid_area": 2825.3578514555284,
+    "cells_below_corner_quality_0p1": 0,
+    "corner_quality_quantiles": [
+      0.2020972621606319,
+      0.6701057332687157,
+      0.8660254035250219,
+      1.0
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 2354,
+    "wall_normal_cell_height_quantiles": [
+      9.99995664027744e-06,
+      9.9999999993897e-06,
+      9.99999999999664e-06,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false,
+    "wall_geometry": {
+      "reference_vertices_and_midpoints_to_wall_max": 2.034480367241077e-06,
+      "wall_vertices_and_midpoints_to_reference_max": 1.9394577457148896e-06,
+      "mesh_wall_min_xy": [
+        4.297749018587222e-07,
+        -0.01498000789877941
+      ],
+      "mesh_wall_max_xy": [
+        1.0,
+        0.08259988204779994
+      ],
+      "reference": "PCHIP evaluated with 16001 regular parameter samples plus knots",
+      "scope": "Sampled two-way polygon distance; not a continuous Hausdorff bound or manufacturing uncertainty"
+    },
+    "development_targets": {
+      "minimum_corner_quality": 0.1,
+      "max_reference_vertex_to_wall_distance": 1e-05,
+      "max_first_wall_cell_height": 1.05e-05,
+      "scope": "Pilot development targets, not universal aerodynamic acceptance criteria"
+    },
+    "development_targets_passed": true
+  }
+}
