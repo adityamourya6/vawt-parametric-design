@@ -1,0 +1,233 @@
+{
+  "history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": {
+      "CL": 0.610057937783,
+      "CD": 0.010786216634699999,
+      "CMz": 0.0789554564011
+    },
+    "reason": "Force stationarity and/or residual checks failed",
+    "force_checks": {
+      "CL": {
+        "window_means": [
+          0.611027520603,
+          0.6105648637910001,
+          0.610057937783
+        ],
+        "last_window_relative_span": 0.0008202383232949848,
+        "max_successive_relative_mean_change": 0.0008309473192698285,
+        "passed": true
+      },
+      "CD": {
+        "window_means": [
+          0.010872272089,
+          0.0108289696757,
+          0.010786216634699999
+        ],
+        "last_window_relative_span": 0.003745451381908503,
+        "max_successive_relative_mean_change": 0.004014606304187658,
+        "passed": false
+      },
+      "CMz": {
+        "window_means": [
+          0.0791582587918,
+          0.07906109181269999,
+          0.0789554564011
+        ],
+        "last_window_relative_span": 0.0012672972149219,
+        "max_successive_relative_mean_change": 0.001337911480916032,
+        "passed": false
+      }
+    },
+    "max_final_window_density_log10_rms": -11.1702986,
+    "max_final_window_transition_log10_rms": -3.648838779,
+    "scope": "Steady numerical history only; no wall/mesh/domain/measurement validation or polar eligibility"
+  },
+  "regional_changes": {
+    "regions": {
+      "near_airfoil": {
+        "point_count": 85414,
+        "residual_rms": {
+          "Residual_Density": {
+            "initial": 3.9644455512613406e-12,
+            "final": 3.988968118663145e-12,
+            "final_over_initial": 1.006185623458494
+          },
+          "Residual_LM_intermittency": {
+            "initial": 3.92629670207998e-08,
+            "final": 2.551358801285527e-08,
+            "final_over_initial": 0.6498130413664176
+          },
+          "Residual_LM_RE_THETA_T": {
+            "initial": 3.102897184650696e-05,
+            "final": 2.0397258194201755e-05,
+            "final_over_initial": 0.6573617164984455
+          }
+        },
+        "state_relative_l2_change": {
+          "Density": 4.3385473667570655e-06,
+          "LM_gamma": 0.033621263733297845,
+          "LM_Re_t": 0.0325606477107231
+        }
+      },
+      "downstream": {
+        "point_count": 20805,
+        "residual_rms": {
+          "Residual_Density": {
+            "initial": 1.566889864941487e-11,
+            "final": 1.3791313318014241e-11,
+            "final_over_initial": 0.8801711994307433
+          },
+          "Residual_LM_intermittency": {
+            "initial": 1.1779280727367886e-06,
+            "final": 8.612308281882034e-07,
+            "final_over_initial": 0.7311404220015121
+          },
+          "Residual_LM_RE_THETA_T": {
+            "initial": 0.00048108877981073477,
+            "final": 0.000424793345125625,
+            "final_over_initial": 0.8829832724278937
+          }
+        },
+        "state_relative_l2_change": {
+          "Density": 2.9073473162347424e-07,
+          "LM_gamma": 0.005171033253529532,
+          "LM_Re_t": 0.0029936692012372972
+        }
+      },
+      "full_domain": {
+        "point_count": 147496,
+        "residual_rms": {
+          "Residual_Density": {
+            "initial": 7.449526919941345e-12,
+            "final": 6.6896601591218175e-12,
+            "final_over_initial": 0.8979979844377138
+          },
+          "Residual_LM_intermittency": {
+            "initial": 4.434054282007562e-07,
+            "final": 3.2403680110472776e-07,
+            "final_over_initial": 0.7307912364077259
+          },
+          "Residual_LM_RE_THETA_T": {
+            "initial": 0.00018242996742805358,
+            "final": 0.0001604742598751088,
+            "final_over_initial": 0.8796485694621217
+          }
+        },
+        "state_relative_l2_change": {
+          "Density": 3.3091600977118694e-06,
+          "LM_gamma": 0.02088947613711097,
+          "LM_Re_t": 0.02407977452026385
+        }
+      }
+    },
+    "squared_residual_centroids_xy": {
+      "Residual_LM_intermittency": {
+        "initial": [
+          26.38380252523219,
+          0.7371008134235376
+        ],
+        "final": [
+          21.570744630478675,
+          0.4962012698513861
+        ]
+      },
+      "Residual_LM_RE_THETA_T": {
+        "initial": [
+          18.987459148178456,
+          0.4540483536183015
+        ],
+        "final": [
+          20.605496250052955,
+          0.4664233388298355
+        ]
+      }
+    },
+    "normalization": "Unweighted RMS within each fixed region; state changes relative to initial regional L2 norm"
+  },
+  "wall_changes": {
+    "wall_point_count": 824,
+    "fields": {
+      "Pressure_Coefficient": {
+        "max_absolute_change": 0.005082399999999987,
+        "relative_l2_change": 0.003331884143479978,
+        "initial_range": [
+          -0.7957465,
+          1.025058
+        ],
+        "final_range": [
+          -0.7947073,
+          1.024885
+        ]
+      },
+      "Skin_Friction_Coefficient": {
+        "max_absolute_change": 0.0002856970000000001,
+        "relative_l2_change": 0.009207555115268561,
+        "initial_range": [
+          -0.02951225,
+          0.0467392
+        ],
+        "final_range": [
+          -0.02961247,
+          0.04669753
+        ]
+      },
+      "LM_gamma": {
+        "max_absolute_change": 0.033464240000000006,
+        "relative_l2_change": 0.19192847599410623,
+        "initial_range": [
+          0.03126026,
+          0.2924245
+        ],
+        "final_range": [
+          0.02671806,
+          0.3005774
+        ]
+      },
+      "LM_gamma_eff": {
+        "max_absolute_change": 0.033464240000000006,
+        "relative_l2_change": 0.19192847599410623,
+        "initial_range": [
+          0.03126026,
+          0.2924245
+        ],
+        "final_range": [
+          0.02671806,
+          0.3005774
+        ]
+      },
+      "Y_Plus": {
+        "max_absolute_change": 0.012767452,
+        "relative_l2_change": 0.018503828944752745,
+        "initial_range": [
+          0.02258727,
+          0.3224331
+        ],
+        "final_range": [
+          0.009819818,
+          0.3222905
+        ]
+      }
+    },
+    "scope": "Wall-field stability observations only; no fitted transition criterion or universal error tolerance"
+  },
+  "linear_target_misses": {
+    "LinSolRes": 0,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "source_preserved": true,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "qualified_coefficients": null
+}

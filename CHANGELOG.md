@@ -590,3 +590,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Updated active plans to prioritize credible actual-section polars, DMS mean power, a demonstrated unsteady wake route for helix/torque histories, and selected CFD verification. AC is optional future work and is not a current gate.
 - Removed the active AC case budget and three-evaluator fusion requirement. The provisional ten-design steady sweep is 240 DMS operating evaluations. Ripple optimization requires qualified unsteady labels during a search or refinement stage.
 - This scope decision does not qualify the existing aerodynamic data; resume regional, near-airfoil and force stabilization at the saved WLS checkpoint.
+
+
+## 2026-11-15 - E387 wall/regional stabilization assessment completed
+
+- Retained a 300-update fixed-physics interval and independent wall/volume probes separated by 300 updates. All inner targets pass; outer drag/moment/residual screens fail.
+- Wall intermittency changes 19.19% in relative L2 and near-airfoil transition states about 3.3%; remaining evolution is not downstream-only. No polar or CAD-performance qualification.
+- 35 SU2 tests pass; controls, probe alignment, source/export hashes and assessment replay checked; both figures inspected. Next recover/match benchmark definition before further qualification. AC remains deferred.

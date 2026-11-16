@@ -122,14 +122,15 @@ def analyze(folder):
     return stats
 
 
-def campaign(destination,source=SOURCE,iteration_offset=5406):
+def campaign(destination,source=SOURCE,iteration_offset=5406,surface=False):
     root=Path(destination);root.mkdir(parents=True,exist_ok=False)
     if binary_hash(EXECUTABLE)!=EXPECTED_BINARY:raise ValueError('Executable identity differs')
     source=Path(source)
     checkpoint=source/'restart_flow.dat';digest=binary_hash(checkpoint)
     text=(source/'case.cfg').read_text()
-    for key,value in [('OUTPUT_FILES','(RESTART, PARAVIEW_ASCII)'),
-                      ('VOLUME_OUTPUT','(COORDINATES, SOLUTION, RESIDUAL)')]:
+    outputs='(RESTART, PARAVIEW_ASCII, SURFACE_PARAVIEW_ASCII)' if surface else '(RESTART, PARAVIEW_ASCII)'
+    volume='(COORDINATES, SOLUTION, PRIMITIVE, RESIDUAL)' if surface else '(COORDINATES, SOLUTION, RESIDUAL)'
+    for key,value in [('OUTPUT_FILES',outputs),('VOLUME_OUTPUT',volume)]:
         text,n=re.subn(rf'^{key}\s*=.*$',f'{key}= {value}',text,flags=re.MULTILINE)
         if n!=1:raise ValueError(key)
     config=root/'input.cfg';config.write_text(text)
@@ -144,9 +145,11 @@ def campaign(destination,source=SOURCE,iteration_offset=5406):
         raise RuntimeError('Output probe incomplete')
     vtk=root/'probe/flow.vtk';raw=vtk.read_bytes()
     (root/'probe/flow.vtk.gz').write_bytes(gzip.compress(raw,mtime=0))
-    (root/'export_manifest.json').write_text(json.dumps({'vtk_sha256':binary_hash(vtk),
+    manifest={'vtk_sha256':binary_hash(vtk),
         'compressed_sha256':binary_hash(root/'probe/flow.vtk.gz'),
-        'source_preserved':binary_hash(checkpoint)==digest},indent=2)+'\n')
+        'source_preserved':binary_hash(checkpoint)==digest}
+    if surface:manifest['surface_vtk_sha256']=binary_hash(root/'probe/surface_flow.vtk')
+    (root/'export_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     stats=analyze(root)
     print(json.dumps({'fields':stats['field_names'],'mesh_quality':{k:stats[k] for k in [
         'minimum_scaled_corner_jacobian','nonpositive_scaled_corner_cells','maximum_edge_length_ratio']},
