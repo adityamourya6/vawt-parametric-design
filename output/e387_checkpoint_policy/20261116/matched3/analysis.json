@@ -1,0 +1,74 @@
+{
+  "io_policy_verified": true,
+  "histories_exactly_equal": true,
+  "endpoint_fields_exactly_equal": true,
+  "endpoint_surface_exactly_equal": true,
+  "final_numbered_copies_equal_base": true,
+  "snapshots": [
+    {
+      "local_inner_iter": 1,
+      "completed_branch_updates": 2,
+      "completed_lineage_updates": 1010,
+      "restart_file": "restart_flow_000001.dat",
+      "restart_sha256": "ee9247765b44795fa23b3c1c0fb48987c45c5fe36a5609af421a82c77c2b17c3",
+      "wall_file": "surface_flow_000001.vtk",
+      "wall_sha256": "f323647069ce8b328ee3bb8e406f90f55f87e1d46bf8134083c70f36c22c3902"
+    },
+    {
+      "local_inner_iter": 2,
+      "completed_branch_updates": 3,
+      "completed_lineage_updates": 1011,
+      "restart_file": "restart_flow_000002.dat",
+      "restart_sha256": "d744e31662b54f068bcce24437272f6b216cc9890876364c94bbbf3f7d5b170e",
+      "wall_file": "surface_flow_000002.vtk",
+      "wall_sha256": "8221fa84f795669f9df80d84c44d720ecc2cdabf039566bfc026b44e09698c06"
+    }
+  ],
+  "paired_option_differences": {
+    "WRT_RESTART_OVERWRITE": {
+      "control": null,
+      "numbered": "NO"
+    },
+    "OUTPUT_WRT_FREQ": {
+      "control": "500",
+      "numbered": "1"
+    },
+    "WRT_SURFACE_OVERWRITE": {
+      "control": null,
+      "numbered": "NO"
+    }
+  },
+  "linear_target_misses": {
+    "control": {
+      "LinSolRes": 0,
+      "LinSolResTurb": 0,
+      "LinSolResTrans": 0
+    },
+    "numbered": {
+      "LinSolRes": 0,
+      "LinSolResTurb": 0,
+      "LinSolResTrans": 0
+    }
+  },
+  "source_preserved": {
+    "case.cfg": true,
+    "history.csv": true,
+    "restart_flow.dat": true,
+    "surface_flow.vtk": true,
+    "run.json": true
+  },
+  "long_run_expected_inner_indices": [
+    100,
+    200,
+    300
+  ],
+  "long_run_expected_completed_branch_updates": [
+    101,
+    201,
+    301
+  ],
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Three-update serial I/O replay and source-path evidence only. No split-restart trajectory assumption, physical time, full-run invariance guarantee or aerodynamic qualification."
+}

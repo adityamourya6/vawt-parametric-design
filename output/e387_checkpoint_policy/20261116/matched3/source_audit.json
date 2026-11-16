@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+    "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+    "excerpts": [
+      {
+        "first_line": 1273,
+        "last_line": 1278,
+        "text": "  /*!\\brief WRT_RESTART_OVERWRITE \\n DESCRIPTION: overwrite restart files or append iteration number. \\n Options: YES, NO \\ingroup Config */\n  addBoolOption(\"WRT_RESTART_OVERWRITE\", Wrt_Restart_Overwrite, true);\n  /*!\\brief WRT_SURFACE_OVERWRITE \\n DESCRIPTION: overwrite visualisation files or append iteration number. \\n Options: YES, NO \\ingroup Config */\n  addBoolOption(\"WRT_SURFACE_OVERWRITE\", Wrt_Surface_Overwrite, true);\n  /*!\\brief WRT_VOLUME_OVERWRITE \\n DESCRIPTION: overwrite visualisation files or append iteration number. \\n Options: YES, NO \\ingroup Config */\n  addBoolOption(\"WRT_VOLUME_OVERWRITE\", Wrt_Volume_Overwrite, true);"
+      },
+      {
+        "first_line": 9028,
+        "last_line": 9033,
+        "text": "string CConfig::GetFilename_Iter(const string& filename_iter, unsigned long curInnerIter, unsigned long curOuterIter) const {\n  const auto iter = GetMultizone_Problem() ? curOuterIter : curInnerIter;\n  std::stringstream iter_ss;\n  iter_ss << filename_iter << \"_\" << std::setw(6) << std::setfill('0') << iter;\n  return iter_ss.str();\n}"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/COutput.cpp",
+    "sha256": "adb4ab29db8cc72f9263721499de28511ca8cd827d3c847afb54efb439ef9053",
+    "excerpts": [
+      {
+        "first_line": 450,
+        "last_line": 467,
+        "text": "      extension = CSU2BinaryFileWriter::fileExt;\n\n      if (fileName.empty())\n        fileName = config->GetFilename(restartFilename, \"\", curTimeIter);\n\n      if (!config->GetWrt_Restart_Overwrite())\n        filename_iter = config->GetFilename_Iter(fileName, curInnerIter, curOuterIter);\n\n      LogOutputFiles(\"SU2 binary restart\");\n      if (config->GetWrt_Restart_Compact()) {\n        /*--- If we have compact restarts, we use only the required fields. ---*/\n        volumeDataSorterCompact->SetRequiredFieldNames(requiredVolumeFieldNames);\n        fileWriter = new CSU2BinaryFileWriter(volumeDataSorterCompact);\n      } else {\n        fileWriter = new CSU2BinaryFileWriter(volumeDataSorter);\n      }\n      break;\n"
+      },
+      {
+        "first_line": 630,
+        "last_line": 648,
+        "text": "\n      extension = CParaviewFileWriter::fileExt;\n\n      if (fileName.empty())\n        fileName = config->GetFilename(surfaceFilename, \"\", curTimeIter);\n\n      if (!config->GetWrt_Surface_Overwrite())\n        filename_iter = config->GetFilename_Iter(fileName, curInnerIter, curOuterIter);\n\n      /*--- Load and sort the output data and connectivity. ---*/\n\n      surfaceDataSorter->SortConnectivity(config, geometry);\n      surfaceDataSorter->SortOutputData();\n\n      LogOutputFiles(\"Paraview ASCII surface\");\n      fileWriter = new CParaviewFileWriter(surfaceDataSorter);\n\n      break;\n"
+      },
+      {
+        "first_line": 803,
+        "last_line": 822,
+        "text": "  if (fileWriter != nullptr) {\n\n    /*--- Write data to file ---*/\n\n    fileWriter->WriteData(fileName);\n\n    su2double BandWidth = fileWriter->GetBandwidth();\n\n    /*--- Write data with iteration number to file if required ---*/\n\n    if (!filename_iter.empty()) {\n      fileWriter->WriteData(filename_iter);\n\n      /*--- Average bandwidth ---*/\n      BandWidth = (BandWidth + fileWriter->GetBandwidth()) / 2;\n    }\n\n    /*--- Compute and store the bandwidth ---*/\n\n    if (format == OUTPUT_TYPE::RESTART_BINARY) {"
+      },
+      {
+        "first_line": 2169,
+        "last_line": 2176,
+        "text": "bool COutput::WriteVolumeOutput(CConfig *config, unsigned long Iter, bool force_writing, unsigned short iFile){\n\n  if (config->GetTime_Domain()){\n\n    return ((Iter % config->GetVolumeOutputFrequency(iFile) == 0)) || force_writing;\n  }\n      return ((Iter > 0) && (Iter % config->GetVolumeOutputFrequency(iFile) == 0)) || force_writing;\n"
+      }
+    ]
+  }
+]

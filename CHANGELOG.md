@@ -714,3 +714,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Completed301 unchanged serial cap80/CFL2/preconditioned updates from707 to1008,44.53min wall time. All301 flow/turbulence/transition inner targets pass; flow effort46-61 iterations and finite native endpoint/sign checks pass.
 - Original three100-window force/residual screen FAILS despite visible damping. Final100 CL absolute span1.86190; worst density logRMS -8.52237, intermittency -4.82393, transition-Re -1.55743. No coefficients or actual-design labels released.
 - Two focused stop-rule/archived-identity/history/checkpoint/wall replay tests pass; full/final-window plots inspected, protected inputs preserved and evidence retained. Initial/final wall change is not a late-window stability test. Next bounded continuation keeps settings fixed and retains intermediate native/wall checkpoints with verified restart/output handling.
+
+
+## 2026-11-16 - Numbered checkpoint I/O verified before continuation
+
+- Matched serial three-update control/numbered-output runs from1008 produce exact histories/native endpoint fields/wall data and endpoint file hashes; all inner targets pass. Only output frequency/overwrite flags differ.
+- Pinned source audit and observed suffix1/2 mapping verify2/3 completed updates. Next continuous301-step output frequency100 retains states/walls at101/201/301 updates for final100 wall evolution, without split-restart assumptions.
+- Two focused identity/output-only/exact-data/counter tests pass; source preserved and all physical/polar flags remain false.

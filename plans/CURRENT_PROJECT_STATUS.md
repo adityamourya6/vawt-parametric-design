@@ -10,6 +10,8 @@ The301-update serial cap80 preconditioned trial in output/e387_preconditioned_lo
 
 Next budget a bounded continuation at unchanged serial cap80 settings with retained intermediate native/wall checkpoints. Document/verify the output/restart procedure, then reapply the original history and inner-target checks. Do not extrapolate residual slopes into a convergence guarantee or restart cap/threshold sweeps without new evidence. Mesh/domain/inflow/experimental and actual-section/DMS/wake gates remain downstream. See the current trial REPORT.md.
 
+The matched checkpoint-policy check in output/e387_checkpoint_policy/20261116/matched3 passes: numbered output preserves three-update histories/native/wall data exactly. Source plus observed counters establish frequency100 snapshots at completed updates101/201/301. Next run301 continuously from1008 with these output-only changes, retaining all previous solver/physical settings.
+
 ## Earlier numerical investigations
 
 The entries below preserve the investigation history and its then-current next steps; the current decision above takes precedence.
