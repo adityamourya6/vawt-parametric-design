@@ -1,0 +1,243 @@
+{
+  "status": "batch_completed",
+  "stop_reason": null,
+  "wall_seconds_including_import_output": 139.27619299999787,
+  "monitor": {
+    "complete_records": 20,
+    "longest_inner_miss_streak": 0,
+    "stop_required": false,
+    "last": {
+      "CL": 0.4207880676,
+      "CD": 0.1593302417,
+      "CMz": 0.07115153755,
+      "rms[Rho]": -8.962212489,
+      "rms[LM_1]": -5.247627297,
+      "rms[LM_2]": -1.859370823,
+      "Linear_Solver_Iterations": 40.0,
+      "LinSolRes": -6.055737182
+    }
+  },
+  "limited_numerical_checks_passed": true,
+  "qualified_coefficients": null,
+  "linear_target_misses": {
+    "LinSolRes": 0,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "flow_iteration_range": [
+    39.0,
+    40.0
+  ],
+  "diagnostics": {
+    "updates": 20,
+    "diagnostic_window": 10,
+    "fields": {
+      "CL": {
+        "first_window_mean": 0.41624097885000005,
+        "last_window_mean": 0.41936706976,
+        "last_minus_first_mean": 0.0031260909099999346,
+        "minimum": 0.4145851,
+        "maximum": 0.4207880676
+      },
+      "CD": {
+        "first_window_mean": 0.16175933035999998,
+        "last_window_mean": 0.16007109006,
+        "last_minus_first_mean": -0.0016882402999999768,
+        "minimum": 0.1593302417,
+        "maximum": 0.162524055
+      },
+      "CMz": {
+        "first_window_mean": 0.070106974409,
+        "last_window_mean": 0.07081368347800002,
+        "last_minus_first_mean": 0.0007067090690000138,
+        "minimum": 0.06971015389,
+        "maximum": 0.07115153755
+      },
+      "rms[Rho]": {
+        "first_window_mean": -8.958454383300001,
+        "last_window_mean": -8.9590770582,
+        "last_minus_first_mean": -0.0006226748999988985,
+        "minimum": -9.04235889,
+        "maximum": -8.929653583
+      },
+      "rms[LM_1]": {
+        "first_window_mean": -5.261538420599999,
+        "last_window_mean": -5.251649307300001,
+        "last_minus_first_mean": 0.009889113299998087,
+        "minimum": -5.266150365,
+        "maximum": -5.247627297
+      },
+      "rms[LM_2]": {
+        "first_window_mean": -1.8415853887,
+        "last_window_mean": -1.8510245971,
+        "last_minus_first_mean": -0.009439208399999899,
+        "minimum": -1.859370823,
+        "maximum": -1.838850887
+      }
+    },
+    "scope": "Finite-interval changes; these ten-update diagnostics do not replace the existing convergence screen"
+  },
+  "history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": null,
+    "reason": "Insufficient history for three nonoverlapping windows"
+  },
+  "endpoint": {
+    "local_inner_iter": 19,
+    "completed_branch_updates": 20,
+    "completed_lineage_updates": 1429,
+    "restart_file": "restart_flow_000019.dat",
+    "wall_file": "surface_flow_000019.vtk",
+    "restart": {
+      "point_count": 175775,
+      "field_names": [
+        "x",
+        "y",
+        "Density",
+        "Momentum_x",
+        "Momentum_y",
+        "Energy",
+        "Turb_Kin_Energy",
+        "Omega",
+        "LM_gamma",
+        "LM_Re_t"
+      ],
+      "all_field_values_finite": true,
+      "field_ranges": {
+        "x": [
+          -29.5,
+          30.5
+        ],
+        "y": [
+          -30.0,
+          30.0
+        ],
+        "Density": [
+          0.9966742573492088,
+          1.0100693152822637
+        ],
+        "Momentum_x": [
+          -0.0032985626620140487,
+          0.07173334043652073
+        ],
+        "Momentum_y": [
+          -0.036859172215387176,
+          0.03440593407668425
+        ],
+        "Energy": [
+          1.7801147909724877,
+          1.7904447074833723
+        ],
+        "Turb_Kin_Energy": [
+          1e-10,
+          8.042862724236067e-09
+        ],
+        "Omega": [
+          0.0001,
+          2408441.219248289
+        ],
+        "LM_gamma": [
+          0.056420532923740004,
+          1.0043211047448584
+        ],
+        "LM_Re_t": [
+          602.6495091113431,
+          1558.0153433517885
+        ]
+      },
+      "sha256": "e28a4f91c59734b22f9c64c20f4f7cb8e7cb7d674abab2cb27a8ce720fb883e2",
+      "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+    },
+    "wall_sha256": "cd9fcea52e5863fb13d669a1523156239a54413ed41a31f1b22cd8064a165c67",
+    "state_sign_checks": {
+      "positive_density": true,
+      "positive_energy_density": true,
+      "nonnegative_tke": true,
+      "positive_omega": true,
+      "positive_transition_reynolds": true,
+      "positive_wall_pressure": true,
+      "positive_wall_temperature": true
+    },
+    "max_y_plus": 0.5388092
+  },
+  "base_equals_numbered": {
+    "restart": true,
+    "wall": true
+  },
+  "wall_changes_from_source": {
+    "wall_point_count": 2354,
+    "fields": {
+      "Pressure_Coefficient": {
+        "max_absolute_change": 0.03532860000000004,
+        "relative_l2_change": 0.011379168372947236,
+        "initial_range": [
+          -0.9256419,
+          1.025233
+        ],
+        "final_range": [
+          -0.9097307,
+          1.024827
+        ]
+      },
+      "Skin_Friction_Coefficient": {
+        "max_absolute_change": 0.0037436000000000136,
+        "relative_l2_change": 0.02307167390316755,
+        "initial_range": [
+          -0.07408554,
+          0.1466114
+        ],
+        "final_range": [
+          -0.07258504,
+          0.1438629
+        ]
+      },
+      "LM_gamma": {
+        "max_absolute_change": 0.016261799999999993,
+        "relative_l2_change": 0.020291509146523144,
+        "initial_range": [
+          0.05844644,
+          0.653279
+        ],
+        "final_range": [
+          0.05771177,
+          0.6407553
+        ]
+      },
+      "LM_gamma_eff": {
+        "max_absolute_change": 0.016261799999999993,
+        "relative_l2_change": 0.020291509146523144,
+        "initial_range": [
+          0.05844644,
+          0.653279
+        ],
+        "final_range": [
+          0.05771177,
+          0.6407553
+        ]
+      },
+      "Y_Plus": {
+        "max_absolute_change": 0.013166390000000004,
+        "relative_l2_change": 0.011628534808334397,
+        "initial_range": [
+          0.0421549,
+          0.5439116
+        ],
+        "final_range": [
+          0.02898851,
+          0.5388092
+        ]
+      }
+    },
+    "scope": "Wall-field stability observations only; no fitted transition criterion or universal error tolerance"
+  }
+}

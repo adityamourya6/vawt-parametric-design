@@ -1,0 +1,90 @@
+{
+  "source": "output\\e387_scalar_step_comparison\\20261116\\recovered100\\r1",
+  "source_sha256": {
+    "case.cfg": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+    "restart_flow.dat": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+    "surface_flow.vtk": "0a3855ba1359499e93fd7a19027297eb72eb3bd66f0d73b9852b6304e8a1f4ae",
+    "forces_breakdown.dat": "7ecce45dce1dbad400350397a9f6b4ee45ebf01fa617ebd4d48da8459c77775a",
+    "run.json": "977657201f566b1984628df69e4899d5511ec9e59792601adfcea9dc047873e1",
+    "history.csv": "f99337f6453b8d40c7dfb2fcb0163113e75cbe8bd2dc03b0f64be86a40b1873c",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_completed_updates": 1409,
+  "tagged_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CFVMFlowSolverBase.hpp",
+      "sha256": "496938310d2c746ad0e31222d23fd9478ab98ced6795f76c8c7ff85aa3f2d063",
+      "excerpts": [
+        {
+          "first_line": 426,
+          "last_line": 440,
+          "text": "  FORCEINLINE void SetTime_Step_impl(const SoundSpeedFunc& soundSpeed,\n                                     const LambdaViscFunc& lambdaVisc,\n                                     CGeometry *geometry,\n                                     CSolver **solver_container,\n                                     CConfig *config,\n                                     unsigned short iMesh,\n                                     unsigned long Iteration) {\n\n    const bool viscous       = config->GetViscous();\n    const bool implicit      = (config->GetKind_TimeIntScheme() == EULER_IMPLICIT);\n    const bool time_stepping = (config->GetTime_Marching() == TIME_MARCHING::TIME_STEPPING);\n    const bool dual_time     = (config->GetTime_Marching() == TIME_MARCHING::DT_STEPPING_1ST) ||\n                               (config->GetTime_Marching() == TIME_MARCHING::DT_STEPPING_2ND);\n    const su2double K_v = 0.25;\n"
+        },
+        {
+          "first_line": 481,
+          "last_line": 496,
+          "text": "            Mean_ProjVel -= 0.5 * (GridVel_i[iDim] + GridVel_j[iDim]) * Normal[iDim];\n        }\n\n        /*--- Inviscid contribution ---*/\n\n        su2double Lambda = fabs(Mean_ProjVel) + Mean_SoundSpeed;\n        nodes->AddMax_Lambda_Inv(iPoint,Lambda);\n\n        /*--- Viscous contribution ---*/\n\n        if (!viscous) continue;\n\n        Lambda = lambdaVisc(*nodes, iPoint, jPoint) * Area2;\n        nodes->AddMax_Lambda_Visc(iPoint, Lambda);\n      }\n"
+        },
+        {
+          "first_line": 553,
+          "last_line": 570,
+          "text": "      SU2_OMP_FOR_(schedule(static,omp_chunk_size) SU2_NOWAIT)\n      for (auto iPoint = 0ul; iPoint < nPointDomain; iPoint++) {\n\n        su2double Vol = geometry->nodes->GetVolume(iPoint);\n\n        if (Vol != 0.0) {\n          su2double Local_Delta_Time = nodes->GetLocalCFL(iPoint)*Vol / nodes->GetMax_Lambda_Inv(iPoint);\n\n          if(viscous) {\n            su2double dt_visc = nodes->GetLocalCFL(iPoint)*K_v*Vol*Vol / nodes->GetMax_Lambda_Visc(iPoint);\n            Local_Delta_Time = min(Local_Delta_Time, dt_visc);\n          }\n\n          minDt = min(minDt, Local_Delta_Time);\n          maxDt = max(maxDt, Local_Delta_Time);\n\n          nodes->SetDelta_Time(iPoint, min(Local_Delta_Time, config->GetMax_DeltaTime()));\n        }"
+        },
+        {
+          "first_line": 976,
+          "last_line": 992,
+          "text": "      for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n\n        /*--- Modify matrix diagonal to improve diagonal dominance. ---*/\n\n        if (nodes->GetDelta_Time(iPoint) != 0.0) {\n\n          su2double Vol = geometry->nodes->GetVolume(iPoint) + geometry->nodes->GetPeriodicVolume(iPoint);\n\n          su2double Delta = Vol / nodes->GetDelta_Time(iPoint);\n\n          if (preconditioner.active)\n            Jacobian.AddBlock2Diag(iPoint, preconditioner(config, iPoint, Delta));\n          else\n            Jacobian.AddVal2Diag(iPoint, Delta);\n        }\n        else {\n          Jacobian.SetVal2Diag(iPoint, 1.0);"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "sha256": "a02047d187aeb4dcd5dffadbce9c21243ace41df79f806e58091b99b3465dc20",
+      "excerpts": [
+        {
+          "first_line": 1758,
+          "last_line": 1812,
+          "text": "void CEulerSolver::SetTime_Step(CGeometry *geometry, CSolver **solver_container, CConfig *config,\n                                unsigned short iMesh, unsigned long Iteration) {\n  SU2_ZONE_SCOPED\n\n  /*--- Define an object to compute the speed of sound. ---*/\n  struct SoundSpeed {\n    FORCEINLINE su2double operator() (const CEulerVariable& nodes, unsigned long iPoint, unsigned long jPoint) const {\n      return 0.5 * (nodes.GetSoundSpeed(iPoint) + nodes.GetSoundSpeed(jPoint));\n    }\n\n    FORCEINLINE su2double operator() (const CEulerVariable& nodes, unsigned long iPoint) const {\n      return nodes.GetSoundSpeed(iPoint);\n    }\n\n  } soundSpeed;\n\n  /*--- Define an object to compute the viscous eigenvalue. ---*/\n  struct LambdaVisc {\n    const su2double gamma, prandtlTurb;\n\n    LambdaVisc(su2double g, su2double pt) : gamma(g), prandtlTurb(pt) {}\n\n    FORCEINLINE su2double lambda(su2double laminarVisc, su2double eddyVisc, su2double density, su2double cp,\n                                 su2double thermalCond) const {\n      su2double Lambda_1 = (4.0 / 3.0) * (laminarVisc + eddyVisc);\n      /// TODO: (REAL_GAS) removing gamma as it cannot work with FLUIDPROP\n      su2double Lambda_2 = (thermalCond / cp + eddyVisc / prandtlTurb) * gamma;\n      return (Lambda_1 + Lambda_2) / density;\n    }\n\n    FORCEINLINE su2double operator() (const CEulerVariable& nodes, unsigned long iPoint, unsigned long jPoint) const {\n      su2double laminarVisc = 0.5*(nodes.GetLaminarViscosity(iPoint) + nodes.GetLaminarViscosity(jPoint));\n      su2double eddyVisc = 0.5*(nodes.GetEddyViscosity(iPoint) + nodes.GetEddyViscosity(jPoint));\n      su2double density = 0.5*(nodes.GetDensity(iPoint) + nodes.GetDensity(jPoint));\n      su2double thermalCond = 0.5*(nodes.GetThermalConductivity(iPoint) + nodes.GetThermalConductivity(jPoint));\n      su2double cp = 0.5*(nodes.GetSpecificHeatCp(iPoint) + nodes.GetSpecificHeatCp(jPoint));\n      return lambda(laminarVisc, eddyVisc, density, cp, thermalCond);\n    }\n\n    FORCEINLINE su2double operator() (const CEulerVariable& nodes, unsigned long iPoint) const {\n      su2double laminarVisc = nodes.GetLaminarViscosity(iPoint);\n      su2double eddyVisc = nodes.GetEddyViscosity(iPoint);\n      su2double density = nodes.GetDensity(iPoint);\n      su2double thermalCond = nodes.GetThermalConductivity(iPoint);\n      su2double cp = nodes.GetSpecificHeatCp(iPoint);\n      return lambda(laminarVisc, eddyVisc, density, cp, thermalCond);\n    }\n\n  } lambdaVisc(Gamma, Prandtl_Turb);\n\n  /*--- Now instantiate the generic implementation with the two functors above. ---*/\n\n  SetTime_Step_impl(soundSpeed, lambdaVisc, geometry, solver_container, config, iMesh, Iteration);\n\n}"
+        },
+        {
+          "first_line": 2518,
+          "last_line": 2538,
+          "text": "void CEulerSolver::PrepareImplicitIteration(CGeometry *geometry, CSolver**, CConfig *config) {\n  SU2_ZONE_SCOPED\n\n  struct LowMachPrec {\n    const CEulerSolver* solver;\n    const bool active;\n    su2activematrix matrix;\n\n    LowMachPrec(const CEulerSolver* s, bool a, unsigned short nVar) : solver(s), active(a) {\n      if (active) matrix.resize(nVar,nVar);\n    }\n\n    FORCEINLINE const su2activematrix& operator() (const CConfig* config, unsigned long iPoint, su2double delta) {\n      solver->SetPreconditioner(config, iPoint, delta, matrix);\n      return matrix;\n    }\n\n  } precond(this, config->Low_Mach_Preconditioning() || (config->GetKind_Upwind_Flow() == UPWIND::TURKEL), nVar);\n\n  PrepareImplicitIteration_impl(precond, geometry, config);\n}"
+        }
+      ]
+    }
+  ],
+  "checked_options": {
+    "CFL_NUMBER": "2.0",
+    "CFL_ADAPT": "NO",
+    "CFL_REDUCTION_TURB": "1.0",
+    "TIME_DISCRE_FLOW": "EULER_IMPLICIT",
+    "LOW_MACH_PREC": "YES",
+    "LINEAR_SOLVER_ITER": "80",
+    "LINEAR_SOLVER_ERROR": "1E-6"
+  },
+  "flow_dt_formula": "min(CFL*V/lambda_inv, CFL*0.25*V^2/lambda_visc, MAX_DELTA_TIME) for nonzero-volume viscous nodes before other applicable marching/periodic adjustments",
+  "implicit_diagonal": "V/dt, or the low-Mach preconditioner block built with V/dt when active",
+  "hypothesis": "A moderate flow-CFL increase may accelerate coupled settling, but reduces pseudo-time diagonal dominance and can increase inner effort. Test; do not assume improvement.",
+  "trial": {
+    "cases": {
+      "cfl2": 2.0,
+      "cfl5": 5.0
+    },
+    "updates_each": 20,
+    "timeout_s_each": 1200,
+    "threads": 1,
+    "inner_tolerance": 1e-06,
+    "inner_cap": 80,
+    "stop_rule": "Existing automatic five-consecutive inner-target misses/nonfinite-history guard",
+    "only_pair_option_change": "CFL_NUMBER",
+    "decision": "Any inner-target misses prevent numerical candidate promotion. Retain finite/sign checks, compare residual/force/wall evolution and runtime. Short probes cannot qualify original three-window screen."
+  },
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Tagged-source correspondence, not independent binary-build equivalence. No local dt or matrix reconstruction; unclipped same-state dt scales with CFL, but evolving/capped states need not. Fixed scalar ratio also changes scalar dt; this is not momentum-only or physical-time acceleration. No cause established.",
+  "audit_sha256": "cde580c40f40b1fc5a67d803cee68d4680227bb2e5af1e3557270c9c4ef8706a",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc"
+}

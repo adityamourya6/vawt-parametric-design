@@ -759,3 +759,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Verified two tagged SU2 source hashes and saved-state options/hashes; archived time-step and implicit-diagonal excerpts.
 - Registered a guarded 20-update warm-start CFL 2 versus 5 probe from lineage 1409, holding physics, scalar ratio, tolerance and cap fixed. No solver run or physical qualification in this checkpoint.
+
+## 2026-11-17 - Matched warm-start flow-CFL probe
+
+- Completed registered 20-update CFL 2/5 branches from identical state 1409, with zero inner-target misses, finite/sign endpoints, verified lineage 1429 mapping and unchanged protected source hashes.
+- CFL 5 requires 39-40 flow iterations versus 32, costs 139.28 versus 111.27 seconds, and gives larger wall evolution but higher residual levels. No convergence speedup or physical accuracy established; no setting/coefficient promoted.
+- Two paired-provenance/release tests, two backend tests and two guard tests pass; comparison plot inspected. Original three-window acceptance remains unavailable for these short branches.
