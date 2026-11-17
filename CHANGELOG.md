@@ -741,3 +741,10 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Traced pinned v8.6.0 class chain, both local-CFL constructors and inherited dt ratio/implicit diagonal. Current fixed-flow-CFL case uses scalar factor1; factor affects BOTH SST and LM. Prior scalar/LM source hashes match.
 - Case identity/class-chain/formula checks pass. Declared matched100-update factor1/2 forks from1309 with flowCFL2/cap80/tolerance/physics fixed and automatic guards. Runtime acceptance/acceleration/physical accuracy not established by source audit.
+
+
+## 2026-11-16 - Matched scalar-step comparison completed with verified timeout recovery
+
+- Preserved original control timeout after 88 finite records. Reran only that control with the same 100-update case/input and a larger execution budget; all 88 earlier numeric records reproduce exactly. Reused the completed candidate unchanged by hashes; no adverse numerical outcome was resampled.
+- Both complete factor-1/2 branches from 1309 meet all inner targets and finite/sign checks. Factor 2 reduces scalar residual measures but force traces differ by at most CL 3.20e-8/CD 1.13e-8/CMz 1.712e-8; source-to-end wall Cf still changes 4.824%. No setting/polar promoted and original three-window gate unchanged.
+- Five focused provenance/identity/replay/endpoint/wall/force-component tests pass; comparison figure inspected. Friction is about 91% of reported unconverged drag. Next near-wall velocity/shear/scaling and flow-step/conditioning audit precedes another long run. Raw audit/output bytes referenced by hashes retained.

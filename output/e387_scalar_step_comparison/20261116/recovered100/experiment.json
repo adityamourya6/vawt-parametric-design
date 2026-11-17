@@ -1,0 +1,34 @@
+{
+  "source": "output\\e387_checkpoint_continuation\\20261116\\block01\\run",
+  "source_sha256": {
+    "case.cfg": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+    "history.csv": "ab783646a8d9b73577431558e8fa9afb36b49e32221f068972a7192f4581a46d",
+    "restart_flow.dat": "b6f6da653f7cb02d40f1369883c536ca9cdd5c29a2ffb56410bc761066d8a530",
+    "surface_flow.vtk": "52259ca758b3c2037b53484a477c55839e8dfae8c0fd833f34a648667a20e69f",
+    "run.json": "977220cacde26480031c1f2fc7fe5cc43a7b0f65e4c66e8345365edca8d7313c"
+  },
+  "audit_sha256": "76578606cf991d2ac9c638d89a4b845f03874bf21bd20b6d3ebe5d6ba8edfe70",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "source_completed_updates": 1309,
+  "control_factor": 1.0,
+  "candidate_factor": 2.0,
+  "updates_each": 100,
+  "flow_cfl": 2.0,
+  "threads": 1,
+  "linear_cap": 80,
+  "linear_target": 1e-06,
+  "stop_rule": "Automatic five-consecutive-inner-miss/nonfinite guard, solver failure, timeout or100 updates; retain failures.",
+  "decision": "Full force/residual/linear/wall histories and finite/sign states; no original gate relaxed and no100-sample branch qualifies a polar.",
+  "hypothesis": "With adequate inner solves but slow wall/transition evolution, test a conservative shared scalar pseudo-step factor2 against1 from the same1309 state. No cause or eventual convergence assumed.",
+  "limits": "This changes both SST and LM numerical steps, not LM alone. Source-implied within-branch scalar/flow dt ratio is not an exported runtime scalar dt or equal physical time between branches. Fixed flow CFL does not freeze evolving local dt. Tagged source is not independent binary/source equivalence or a complete call-graph proof.",
+  "recovery": {
+    "reason": "Original control timed out after88 finite records; all recorded inner targets pass.",
+    "attempt": "output\\e387_scalar_step_comparison\\20261116\\matched100",
+    "failed_control_record_sha256": "3b5d35740e1f11c1f1c1e589c22496124c042468ff2ac560269268226ef9ecc7",
+    "requested_timeout_seconds": 3600,
+    "execution": "Replacement control may overlap original candidate, each single-threaded; no timing/speedup comparison.",
+    "candidate_rule": "Reuse a completed or numerically failed candidate unchanged. Rerun only if it timed out; exact old prefix required for every timeout recovery.",
+    "limits": "Operational budget revision only; same100 updates, case bytes and input state. Preserve every failed attempt and all original qualification gates."
+  }
+}

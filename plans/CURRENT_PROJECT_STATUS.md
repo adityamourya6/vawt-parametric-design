@@ -6,6 +6,17 @@ Approved evaluator scope: credible section polars -> qualified DMS mean-power ev
 
 ## Current numerical result - 2026-11-16
 
+The shared SST/LM factor-1/factor-2 comparison is complete in output/e387_scalar_step_comparison/20261116/recovered100: both branches have 100 matched updates from state 1309 and finite/sign endpoints with all inner targets satisfied. The original control timeout at 88 records is preserved; its replacement reproduces all 88 records exactly with identical case/input bytes. The completed candidate is reused unchanged by hashes. Only operational budget changes during recovery; no CFD setting or qualification gate changes.
+
+Factor 2 lowers several scalar residual measures (transition-Re final-ten mean log RMS difference -0.23810) but maximum force-trace differences are only CL 3.20e-8, CD 1.13e-8, CMz 1.712e-8. Both cases still change source-to-end wall Cf by 4.824%. Friction supplies about 91% of current reported drag (unconverged). Five focused provenance/data tests pass and the comparison figure is inspected. No scalar setting, coefficient, polar or design label is promoted; 100-sample branches cannot qualify the original three-window gate.
+
+Next audit near-wall velocity/no-slip/shear, viscosity/reference scaling, and flow pseudo-time/linear conditioning at the saved factor-1 control endpoint (lineage 1409) before selecting one bounded warm-start flow-convergence test. No root cause is established. Keep geometry, physics and release criteria fixed; actual-section/DMS/wake and physical-validation gates remain downstream. See recovered100/REPORT.md.
+
+## Prior checkpointed continuation
+
+The following result and its then-current next steps precede the completed scalar test above.
+
+
 The continuous301-update numbered-checkpoint continuation in output/e387_checkpoint_continuation/20261116/block01 completes from1008 to1309 in27.10min. All301 flow/turbulence/transition inner targets pass (flow32-50 iterations). Retained native/wall pairs at completed branch updates101/201/301 are finite, pass limited signs and have verified counter/hash mapping. The automatic history guard does not trigger; no intermediate restarts occur.
 
 The original history screen still FAILS all forces/residuals: final-window relative force spans CL5.523%, CD4.678%, CMz7.670%; worst density logRMS -9.03830 and transition-Re -1.84013. Direct FINAL100 wall changes are Cp3.243%, vector Cf5.219%, intermittency4.608%, y+2.647%. Wall evolution is observed directly, not inferred from startup. No physical/polar/optimization label is released.
