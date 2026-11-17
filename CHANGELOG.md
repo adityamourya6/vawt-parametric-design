@@ -754,3 +754,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Added read-only reference, no-slip, pressure quadrature, Sutherland viscosity and topology-based first-layer diagnostics at lineage 1409; retained pinned tagged-source excerpts and an inspected comparison figure.
 - Two focused tests pass; source checkpoints unchanged. Re recovers 200000 and pressure coefficient reintegration differs by less than 4.45e-7. First-layer shear estimates agree closely with exported tangential Cf.
 - Internal consistency only: no new solve, physical validation, qualified polar or optimization release. Next audit flow pseudo-time/conditioning before a bounded CFL trial.
+
+## 2026-11-17 - Flow pseudo-time source audit
+
+- Verified two tagged SU2 source hashes and saved-state options/hashes; archived time-step and implicit-diagonal excerpts.
+- Registered a guarded 20-update warm-start CFL 2 versus 5 probe from lineage 1409, holding physics, scalar ratio, tolerance and cap fixed. No solver run or physical qualification in this checkpoint.
