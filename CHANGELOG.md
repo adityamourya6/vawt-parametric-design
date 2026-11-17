@@ -748,3 +748,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Preserved original control timeout after 88 finite records. Reran only that control with the same 100-update case/input and a larger execution budget; all 88 earlier numeric records reproduce exactly. Reused the completed candidate unchanged by hashes; no adverse numerical outcome was resampled.
 - Both complete factor-1/2 branches from 1309 meet all inner targets and finite/sign checks. Factor 2 reduces scalar residual measures but force traces differ by at most CL 3.20e-8/CD 1.13e-8/CMz 1.712e-8; source-to-end wall Cf still changes 4.824%. No setting/polar promoted and original three-window gate unchanged.
 - Five focused provenance/identity/replay/endpoint/wall/force-component tests pass; comparison figure inspected. Friction is about 91% of reported unconverged drag. Next near-wall velocity/shear/scaling and flow-step/conditioning audit precedes another long run. Raw audit/output bytes referenced by hashes retained.
+
+## 2026-11-17 - E387 saved-state near-wall audit
+
+- Added read-only reference, no-slip, pressure quadrature, Sutherland viscosity and topology-based first-layer diagnostics at lineage 1409; retained pinned tagged-source excerpts and an inspected comparison figure.
+- Two focused tests pass; source checkpoints unchanged. Re recovers 200000 and pressure coefficient reintegration differs by less than 4.45e-7. First-layer shear estimates agree closely with exported tangential Cf.
+- Internal consistency only: no new solve, physical validation, qualified polar or optimization release. Next audit flow pseudo-time/conditioning before a bounded CFL trial.

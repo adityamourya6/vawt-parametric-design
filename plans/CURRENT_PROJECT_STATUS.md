@@ -1,8 +1,14 @@
 # Current project status and release sequence
 
-Updated 2026-11-16. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
+Updated 2026-11-17. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
+
+## Current audit - 2026-11-17
+
+Read-only near-wall/reference audit at saved factor-1 state 1409 is complete in output/e387_nearwall_audit/20261117/state1409. Native and exported wall velocities are zero. Nondimensional values recover Re = 200000; Sutherland viscosity agrees within 5.44e-7 relative. Independent pressure reintegration agrees with printed six-decimal coefficients within 4.45e-7 absolute. Ten topology-selected first-layer samples show 7.33-7.50% freestream tangential velocity at about 1e-5 normal spacing; their one-sided shear estimates closely match exported tangential Cf. Full viscous traction and exported tangential Cf differ by definition in pinned SU2 source. This supports internal consistency of the saved steep gradients, not convergence or a physical cause. Source artifacts remain unchanged; no new CFD is run and no coefficients are released.
+
+Next trace the flow pseudo-time and implicit diagonal in tagged source before declaring a bounded warm-start flow-CFL sensitivity from state 1409. Higher flow CFL also changes coupled scalar time steps at fixed scalar ratio. Preserve physics, linear tolerance, guards and qualification gates. Do not infer a remedy from this audit or extend low-CFL runs indefinitely. The earlier scalar comparison follows as history.
 
 ## Current numerical result - 2026-11-16
 

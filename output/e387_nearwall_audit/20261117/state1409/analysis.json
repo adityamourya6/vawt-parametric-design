@@ -1,0 +1,360 @@
+{
+  "source": "output\\e387_scalar_step_comparison\\20261116\\recovered100\\r1",
+  "source_sha256": {
+    "case.cfg": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+    "restart_flow.dat": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+    "surface_flow.vtk": "0a3855ba1359499e93fd7a19027297eb72eb3bd66f0d73b9852b6304e8a1f4ae",
+    "forces_breakdown.dat": "7ecce45dce1dbad400350397a9f6b4ee45ebf01fa617ebd4d48da8459c77775a",
+    "run.json": "977657201f566b1984628df69e4899d5511ec9e59792601adfcea9dc047873e1",
+    "history.csv": "f99337f6453b8d40c7dfb2fcb0163113e75cbe8bd2dc03b0f64be86a40b1873c",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "native_restart": {
+    "point_count": 175775,
+    "field_names": [
+      "x",
+      "y",
+      "Density",
+      "Momentum_x",
+      "Momentum_y",
+      "Energy",
+      "Turb_Kin_Energy",
+      "Omega",
+      "LM_gamma",
+      "LM_Re_t"
+    ],
+    "all_field_values_finite": true,
+    "field_ranges": {
+      "x": [
+        -29.5,
+        30.5
+      ],
+      "y": [
+        -30.0,
+        30.0
+      ],
+      "Density": [
+        0.9965723738193605,
+        1.0100901410186236
+      ],
+      "Momentum_x": [
+        -0.0031322009293805325,
+        0.07154706074766148
+      ],
+      "Momentum_y": [
+        -0.03677620203521919,
+        0.03433418575829143
+      ],
+      "Energy": [
+        1.7800135634674499,
+        1.790451204621176
+      ],
+      "Turb_Kin_Energy": [
+        1e-10,
+        7.454815831792934e-09
+      ],
+      "Omega": [
+        0.0001,
+        2408652.884549978
+      ],
+      "LM_gamma": [
+        0.05705986427266895,
+        1.0062072701020124
+      ],
+      "LM_Re_t": [
+        602.9696541293202,
+        1557.8491520593793
+      ]
+    },
+    "sha256": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+    "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+  },
+  "wall_nodes": 2354,
+  "wall_to_export_max_distance": 5.00122303198545e-08,
+  "native_to_mesh_max_distance": 0.0,
+  "native_wall_max_speed": 0.0,
+  "exported_wall_max_speed": 0.0,
+  "reference": {
+    "rho_infinity_nd": 1.0,
+    "speed_infinity_nd": 0.06,
+    "viscosity_infinity_nd": 3e-07,
+    "q_infinity_nd": 0.0018,
+    "reynolds_from_nd_values": 200000.0,
+    "configured_reynolds": 200000.0,
+    "mesh_x_extent": 0.9999995702250981,
+    "reference_area": 1.0,
+    "reference_length": 1.0,
+    "history_force_reference": 0.0018,
+    "sutherland_wall_mu_max_relative_difference": 5.431450298409857e-07
+  },
+  "pressure_reintegration": {
+    "CD": 0.014739822438271025,
+    "CL": 0.4198999808063773,
+    "CMz": 0.0767505557248025,
+    "CFx": -0.00021678069270808533,
+    "CFy": 0.42015855251659345
+  },
+  "printed_force_components": {
+    "CL": {
+      "total": 0.414318,
+      "pressure": 0.4199,
+      "friction": -0.005582,
+      "momentum": 0.0
+    },
+    "CD": {
+      "total": 0.162695,
+      "pressure": 0.01474,
+      "friction": 0.147955,
+      "momentum": 0.0
+    },
+    "CMz": {
+      "total": 0.069632,
+      "pressure": 0.076751,
+      "friction": -0.007119,
+      "momentum": 0.0
+    }
+  },
+  "pressure_minus_printed": {
+    "CL": -1.9193622691204837e-08,
+    "CD": -1.7756172897460953e-07,
+    "CMz": -4.442751975058945e-07
+  },
+  "tangent_only_viscous_reintegration": {
+    "CD": 0.1479381754056174,
+    "CL": -0.005579611520962121,
+    "CMz": -0.007116530600141752,
+    "CFx": 0.1480430335222737,
+    "CFy": -0.0003098912567672533
+  },
+  "printed_full_viscous_minus_tangent_only": {
+    "CL": -2.3884790378795456e-06,
+    "CD": 1.6824594382597313e-05,
+    "CMz": -2.4693998582486776e-06
+  },
+  "station_samples": [
+    {
+      "target_x_fraction": 0.1,
+      "side": "upper",
+      "wall_node": 980,
+      "off_wall_node": 43491,
+      "wall_xy": [
+        0.1001642922657502,
+        0.05259769395846652
+      ],
+      "off_wall_xy": [
+        0.1001617222977637,
+        0.05260735808451968
+      ],
+      "normal_height": 1.0000003391119905e-05,
+      "neighbor_distance": 1.000000339115103e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07405519776942984,
+      "off_wall_normal_velocity_over_freestream": 4.281054823722751e-06,
+      "one_sided_cf_estimate": 0.07343002357392478,
+      "exported_tangent_cf": 0.07342993176884,
+      "wall_y_plus": 0.388347
+    },
+    {
+      "target_x_fraction": 0.1,
+      "side": "lower",
+      "wall_node": 1379,
+      "off_wall_node": 67681,
+      "wall_xy": [
+        0.1000126769849145,
+        -0.01497795002564539
+      ],
+      "off_wall_xy": [
+        0.1000126797983784,
+        -0.01498795002525001
+      ],
+      "normal_height": 1.0000000000398625e-05,
+      "neighbor_distance": 1.0000000000398645e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07457702583166645,
+      "off_wall_normal_velocity_over_freestream": -8.745713508269744e-09,
+      "one_sided_cf_estimate": 0.07447622254878183,
+      "exported_tangent_cf": 0.07447622294891881,
+      "wall_y_plus": 0.3867818
+    },
+    {
+      "target_x_fraction": 0.25,
+      "side": "upper",
+      "wall_node": 828,
+      "off_wall_node": 31560,
+      "wall_xy": [
+        0.2496904832654263,
+        0.0774677099313047
+      ],
+      "off_wall_xy": [
+        0.2496895433053238,
+        0.07747766565806889
+      ],
+      "normal_height": 1.0000001019856416e-05,
+      "neighbor_distance": 1.000000101988166e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07503597218124582,
+      "off_wall_normal_velocity_over_freestream": 2.772241606540933e-06,
+      "one_sided_cf_estimate": 0.07473712129392537,
+      "exported_tangent_cf": 0.07473709863976608,
+      "wall_y_plus": 0.3888407
+    },
+    {
+      "target_x_fraction": 0.25,
+      "side": "lower",
+      "wall_node": 1529,
+      "off_wall_node": 60096,
+      "wall_xy": [
+        0.249704820922491,
+        -0.0113312984713933
+      ],
+      "off_wall_xy": [
+        0.2497051836934096,
+        -0.01134129188909816
+      ],
+      "normal_height": 1.0000000008159828e-05,
+      "neighbor_distance": 1.0000000008160032e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07448419228257712,
+      "off_wall_normal_velocity_over_freestream": -4.420284864477951e-07,
+      "one_sided_cf_estimate": 0.07450609057431251,
+      "exported_tangent_cf": 0.07450609270114182,
+      "wall_y_plus": 0.3858499
+    },
+    {
+      "target_x_fraction": 0.5,
+      "side": "upper",
+      "wall_node": 577,
+      "off_wall_node": 24385,
+      "wall_xy": [
+        0.5002069187145677,
+        0.07489298148171751
+      ],
+      "off_wall_xy": [
+        0.5002078991828145,
+        0.07490293330044284
+      ],
+      "normal_height": 1.0000000696226384e-05,
+      "neighbor_distance": 1.0000000696243616e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07407119672158882,
+      "off_wall_normal_velocity_over_freestream": -1.197872291210599e-06,
+      "one_sided_cf_estimate": 0.07405734025173447,
+      "exported_tangent_cf": 0.07405730923809484,
+      "wall_y_plus": 0.3847281
+    },
+    {
+      "target_x_fraction": 0.5,
+      "side": "lower",
+      "wall_node": 1780,
+      "off_wall_node": 75225,
+      "wall_xy": [
+        0.5004836305536738,
+        -0.002241414308390971
+      ],
+      "off_wall_xy": [
+        0.500483940977171,
+        -0.002251409489106644
+      ],
+      "normal_height": 1.0000000014326177e-05,
+      "neighbor_distance": 1.000000001432653e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07452776310451166,
+      "off_wall_normal_velocity_over_freestream": -1.7542720050998375e-07,
+      "one_sided_cf_estimate": 0.07456388412020809,
+      "exported_tangent_cf": 0.07456388393645025,
+      "wall_y_plus": 0.3859114
+    },
+    {
+      "target_x_fraction": 0.75,
+      "side": "upper",
+      "wall_node": 325,
+      "off_wall_node": 15078,
+      "wall_xy": [
+        0.7496943385125349,
+        0.04004249704965732
+      ],
+      "off_wall_xy": [
+        0.7496959124943149,
+        0.04005237240187705
+      ],
+      "normal_height": 1.000000000537355e-05,
+      "neighbor_distance": 1.0000000005373683e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07339482848793734,
+      "off_wall_normal_velocity_over_freestream": -4.532328993448603e-08,
+      "one_sided_cf_estimate": 0.07314981204619433,
+      "exported_tangent_cf": 0.07314981503442085,
+      "wall_y_plus": 0.3845157
+    },
+    {
+      "target_x_fraction": 0.75,
+      "side": "lower",
+      "wall_node": 2030,
+      "off_wall_node": 84819,
+      "wall_xy": [
+        0.750366776065992,
+        0.00306073375087457
+      ],
+      "off_wall_xy": [
+        0.7503668723049636,
+        0.00305073421391144
+      ],
+      "normal_height": 1.0000000070830739e-05,
+      "neighbor_distance": 1.0000000070832492e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07454232141785676,
+      "off_wall_normal_velocity_over_freestream": -2.1178636109043538e-07,
+      "one_sided_cf_estimate": 0.07457857330526077,
+      "exported_tangent_cf": 0.07457858336612407,
+      "wall_y_plus": 0.3859621
+    },
+    {
+      "target_x_fraction": 0.9,
+      "side": "upper",
+      "wall_node": 173,
+      "off_wall_node": 7944,
+      "wall_xy": [
+        0.899543324643791,
+        0.01602069374025725
+      ],
+      "off_wall_xy": [
+        0.8995449028497592,
+        0.01603056841827842
+      ],
+      "normal_height": 1.0000000004981712e-05,
+      "neighbor_distance": 1.0000000004981952e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.07333153529551024,
+      "off_wall_normal_velocity_over_freestream": 6.389832519134089e-07,
+      "one_sided_cf_estimate": 0.0728765375265417,
+      "exported_tangent_cf": 0.0728765303372279,
+      "wall_y_plus": 0.3856967
+    },
+    {
+      "target_x_fraction": 0.9,
+      "side": "lower",
+      "wall_node": 2180,
+      "off_wall_node": 98226,
+      "wall_xy": [
+        0.9001065963529312,
+        0.003056758991022026
+      ],
+      "off_wall_xy": [
+        0.9001064269341842,
+        0.003046760425210124
+      ],
+      "normal_height": 1.000000105032969e-05,
+      "neighbor_distance": 1.0000001050338887e-05,
+      "off_wall_tangent_velocity_over_freestream": 0.0746680890814129,
+      "off_wall_normal_velocity_over_freestream": 1.728031363104337e-06,
+      "one_sided_cf_estimate": 0.07467691696174923,
+      "exported_tangent_cf": 0.07467688963515236,
+      "wall_y_plus": 0.3864627
+    }
+  ],
+  "source_preserved": {
+    "case.cfg": true,
+    "restart_flow.dat": true,
+    "surface_flow.vtk": true,
+    "forces_breakdown.dat": true,
+    "run.json": true,
+    "history.csv": true,
+    "mesh.su2.gz": true
+  },
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "One saved unconverged state. Point samples are mesh-edge first-layer diagnostics, not complete boundary-layer profiles or thickness estimates. One-sided gradients do not reproduce the solver WLS gradient/storage stage. Tangential Cf omits normal viscous traction used by full force integration. No physical error, cause or convergence promotion."
+}

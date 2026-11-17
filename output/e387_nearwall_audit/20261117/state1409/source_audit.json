@@ -1,0 +1,42 @@
+{
+  "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl",
+  "sha256": "ef228099073057584c196405b674ff8dbf246a3fa325e636e36eff2a423c4e68",
+  "excerpts": [
+    {
+      "first_line": 2165,
+      "last_line": 2176,
+      "text": "void CFVMFlowSolverBase<V, FlowRegime>::Pressure_Forces(const CGeometry* geometry, const CConfig* config) {\n  SU2_ZONE_SCOPED\n\n  const su2double Alpha = config->GetAoA() * PI_NUMBER / 180.0;\n  const su2double Beta = config->GetAoS() * PI_NUMBER / 180.0;\n  /*--- Precomputed once here since ComputeAeroCoeffsFromForceMoment is called once per monitored\n   *    marker, redundantly by every thread (see below). ---*/\n  const su2double CosAlpha = cos(Alpha), SinAlpha = sin(Alpha), CosBeta = cos(Beta), SinBeta = sin(Beta);\n  const su2double RefArea = config->GetRefArea();\n  const su2double RefLength = config->GetRefLength();\n  auto Origin = config->GetRefOriginMoment(0);\n  const bool axisymmetric = config->GetAxisymmetric();"
+    },
+    {
+      "first_line": 2233,
+      "last_line": 2242,
+      "text": "        const auto iPoint = geometry->vertex[iMarker][iVertex]->GetNode();\n\n        const su2double Pressure = nodes->GetPressure(iPoint);\n\n        CPressure[iMarker][iVertex] = (Pressure - RefPressure) * factor * RefArea;\n\n        /*--- Note that the pressure coefficient is computed at the\n         halo cells (for visualization purposes), but not the forces ---*/\n\n        if ((geometry->nodes->GetDomain(iPoint)) && (Monitoring == YES)) {"
+    },
+    {
+      "first_line": 2260,
+      "last_line": 2277,
+      "text": "\n          su2double Force[MAXNDIM] = {0.0};\n          for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n            Force[iDim] = -(Pressure - Pressure_Inf) * Normal[iDim] * factor * AxiFactor;\n            ForceInviscid[iDim] += Force[iDim];\n          }\n\n          /*--- Moment with respect to the reference axis ---*/\n\n          AccumulateMoment(nDim, RefLength, Force, MomentDist, Coord, MomentInviscid, MomentX_Force, MomentY_Force,\n                           MomentZ_Force);\n        }\n      }\n      END_SU2_OMP_FOR\n\n      if (Monitoring == YES) {\n        if (Boundary != NEARFIELD_BOUNDARY) {\n          const auto partial = ComputeAeroCoeffsFromForceMoment<AeroCoeffs>("
+    },
+    {
+      "first_line": 2455,
+      "last_line": 2480,
+      "text": "template <class V, ENUM_REGIME FlowRegime>\nvoid CFVMFlowSolverBase<V, FlowRegime>::Friction_Forces(const CGeometry* geometry, const CConfig* config) {\n  SU2_ZONE_SCOPED\n  if (!config->GetViscous()) return;\n\n  constexpr int MaxNorm = 8;\n  const su2double minYPlus = config->GetwallModel_MinYPlus();\n\n  const su2double Alpha = config->GetAoA() * PI_NUMBER / 180.0;\n  const su2double Beta = config->GetAoS() * PI_NUMBER / 180.0;\n  const su2double CosAlpha = cos(Alpha), SinAlpha = sin(Alpha), CosBeta = cos(Beta), SinBeta = sin(Beta);\n  const su2double RefLength = config->GetRefLength();\n  const su2double RefHeatFlux = config->GetHeat_Flux_Ref();\n  const su2double RefTemperature = config->GetTemperature_Ref();\n  auto Origin = config->GetRefOriginMoment(0);\n\n  const bool energy = config->GetEnergy_Equation();\n  const bool QCR = config->GetSAParsedOptions().qcr2000;\n  const bool axisymmetric = config->GetAxisymmetric();\n  const bool roughwall = (config->GetnRoughWall() > 0);\n  const bool nemo = config->GetNEMOProblem();\n\n  const su2double factor = 1.0 / AeroCoeffForceRef;\n  const su2double factorFric = config->GetRefArea() * factor;\n\n  /*--- Variables initialization ---*/"
+    },
+    {
+      "first_line": 2575,
+      "last_line": 2613,
+      "text": "      su2double Viscosity = nodes->GetLaminarViscosity(iPoint);\n      su2double EddyViscosity = 0.0;\n      if (WallType == WALL_TYPE::ROUGH) {\n        EddyViscosity = nodes->GetEddyViscosity(iPoint);\n        Viscosity += EddyViscosity;\n      }\n      const su2double Density = nodes->GetDensity(iPoint);\n\n      const su2double Area = GeometryToolbox::Norm(nDim, Normal);\n      su2double UnitNormal[3] = {0.0};\n      for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n        UnitNormal[iDim] = Normal[iDim] / Area;\n      }\n\n      /*--- Evaluate Tau ---*/\n      su2double Tau[3][3] = {{0.0}};\n      CNumerics::ComputeStressTensor(nDim, Tau, Grad_Vel, Viscosity);\n\n      /*--- If necessary evaluate the QCR contribution to Tau ---*/\n\n      if (QCR) CNumerics::AddQCR(nDim, Grad_Vel, Tau, EddyViscosity / Viscosity);\n\n      /*--- Project Tau in each surface element ---*/\n\n      su2double TauElem[3] = {0.0};\n      for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n        for (unsigned short jDim = 0; jDim < nDim; jDim++) {\n          TauElem[iDim] += Tau[iDim][jDim] * UnitNormal[jDim];\n        }\n      }\n\n      /*--- Compute wall shear stress (using the stress tensor). Compute wall skin friction coefficient, and heat flux\n       * on the wall ---*/\n\n      su2double TauTangent[MAXNDIM] = {0.0};\n      GeometryToolbox::TangentProjection(nDim, Tau, UnitNormal, TauTangent);\n\n      WallShearStress[iMarker][iVertex] = GeometryToolbox::Norm(int(MAXNDIM), TauTangent);\n"
+    },
+    {
+      "first_line": 2625,
+      "last_line": 2640,
+      "text": "\n      for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n        CSkinFriction[iMarker](iVertex,iDim) = TauTangent[iDim] * factorFric;\n      }\n\n      /*--- Compute non-dimensional velocity and y+ ---*/\n\n      const su2double FrictionVel = sqrt(fabs(WallShearStress[iMarker][iVertex]) / Density);\n\n      if (!wallfunctions && MGLevel == MESH_0 && geometry->nodes->GetDomain(iPoint)) {\n        // for CMultiGridGeometry and halos, the nearest neighbor distance is not set\n        const su2double WallDistMod = geometry->vertex[iMarker][iVertex]->GetNearestNeighborDistance();\n        YPlus[iMarker][iVertex] = WallDistMod * FrictionVel * Density / Viscosity;\n      }\n\n      /*--- Compute total and maximum heat flux on the wall ---*/"
+    },
+    {
+      "first_line": 2704,
+      "last_line": 2732,
+      "text": "        const su2double AxiFactor = axisymmetric ? su2double(2.0 * PI_NUMBER * geometry->nodes->GetCoord(iPoint, 1)) : su2double(1.0);\n\n        /*--- Force computation ---*/\n\n        su2double Force[MAXNDIM] = {0.0}, MomentDist[MAXNDIM] = {0.0};\n        for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n          Force[iDim] = TauElem[iDim] * Area * factor * AxiFactor;\n          ForceViscous[iDim] += Force[iDim];\n          MomentDist[iDim] = Coord[iDim] - Origin[iDim];\n        }\n\n        /*--- Moment with respect to the reference axis ---*/\n\n        AccumulateMoment(nDim, RefLength, Force, MomentDist, Coord, MomentViscous, MomentX_Force, MomentY_Force,\n                         MomentZ_Force);\n\n        HF_Visc_Local += HeatFlux[iMarker][iVertex] * Area;\n        MaxHF_Visc_Local += pow(HeatFlux[iMarker][iVertex], MaxNorm);\n      }\n    }\n    END_SU2_OMP_FOR\n\n    /*--- MaxHF_Visc_Local (and the shared accumulators it feeds below) are left un-rooted,\n     *    i.e. still a raw sum of HeatFlux^MaxNorm; pow(., 1/MaxNorm) is taken once at the end,\n     *    which is equivalent since pow(x^(1/n), n) == x. ---*/\n\n    if (Monitoring == YES) {\n      const auto partial = ComputeAeroCoeffsFromForceMoment<AeroCoeffs>(\n          nDim, CosAlpha, SinAlpha, CosBeta, SinBeta, ForceViscous, MomentViscous, MomentX_Force, MomentY_Force,"
+    }
+  ],
+  "scope": "Tagged source path, not independent binary-build equivalence."
+}
