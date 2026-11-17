@@ -765,3 +765,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Completed registered 20-update CFL 2/5 branches from identical state 1409, with zero inner-target misses, finite/sign endpoints, verified lineage 1429 mapping and unchanged protected source hashes.
 - CFL 5 requires 39-40 flow iterations versus 32, costs 139.28 versus 111.27 seconds, and gives larger wall evolution but higher residual levels. No convergence speedup or physical accuracy established; no setting/coefficient promoted.
 - Two paired-provenance/release tests, two backend tests and two guard tests pass; comparison plot inspected. Original three-window acceptance remains unavailable for these short branches.
+
+## 2026-11-17 - Register continuous matched CFL comparison
+
+- Prepared fixed CFL 2 and 5, 301-update branches from identical protected state 1409, preserving physics/targets and three numbered checkpoints at local indices 100/200/300. Two configuration/negative-input tests pass.
+- Independent one-thread branches may run concurrently; timing will not establish serial speedup. Require exact 20-update pilot history reproduction and original three-window assessment. No solver result or physical promotion at registration.

@@ -1,0 +1,42 @@
+{
+  "source": "output\\e387_scalar_step_comparison\\20261116\\recovered100\\r1",
+  "source_sha256": {
+    "case.cfg": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+    "restart_flow.dat": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+    "surface_flow.vtk": "0a3855ba1359499e93fd7a19027297eb72eb3bd66f0d73b9852b6304e8a1f4ae",
+    "forces_breakdown.dat": "7ecce45dce1dbad400350397a9f6b4ee45ebf01fa617ebd4d48da8459c77775a",
+    "run.json": "977657201f566b1984628df69e4899d5511ec9e59792601adfcea9dc047873e1",
+    "history.csv": "f99337f6453b8d40c7dfb2fcb0163113e75cbe8bd2dc03b0f64be86a40b1873c",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_completed_updates": 1409,
+  "pilot_comparison_sha256": "d9f32cccda692523b16071e0fcdbd1114d8cc12128eae1b8dbb07be83c81d6c1",
+  "pilot_history_sha256": {
+    "cfl2": "d0d255e8feda1adab9bbdb78d12c660140b2cef952345f7aeb0a13d7672ff8c1",
+    "cfl5": "b852b39c3afed4ec45acfa5467764a31e54a6417453b923a7ffe8d3385253617"
+  },
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "cases": {
+    "cfl2": 2.0,
+    "cfl5": 5.0
+  },
+  "updates_each": 301,
+  "timeout_s_each": 5400,
+  "threads_each": 1,
+  "execution_policy": "Two independent one-thread processes may run concurrently; compare numerical histories/linear effort, not serial speedup from concurrent timings.",
+  "snapshot_local_indices": [
+    100,
+    200,
+    300
+  ],
+  "snapshot_completed_updates": [
+    101,
+    201,
+    301
+  ],
+  "hypothesis": "CFL 5 may accelerate coupled settling; pilot shows larger evolution but no proof of improved convergence.",
+  "acceptance": "Unchanged three100-window history screen plus unchanged inner targets and finite/sign checks. Wall norms are observations, not fitted acceptance thresholds. No physical/polar release.",
+  "stop_rule": "Automatic five-consecutive-inner-target-miss/nonfinite or malformed history guard; solver failure; 301 updates; 5400-second operational polling bound.",
+  "decision": "If both fail, do not call larger changes or smaller drag an improvement. Preserve evidence and investigate spatial/transition evolution before any further extension."
+}
