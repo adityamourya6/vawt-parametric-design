@@ -796,3 +796,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Both301-update recovery branches complete with zero inner misses, finite/sign checkpoints, exact80/64 interrupted-prefix and20-pilot replays, unchanged sources and matching base/numbered endpoints. Four focused tests pass; history and wall figures inspected.
 - Both FAIL original force/density/transition convergence. Final100 Cf changes3.938%/7.841%; drag spans3.496%/7.309% versus0.1%. No setting/coefficient/polar promoted; concurrent timing is not serial speedup.
 - Next localize final100 state evolution using retained native fields before another repair hypothesis.
+
+## 2026-11-18 - Localize final100 saved-state evolution
+
+- Added read-only regional analysis of both verified201-to-301 native pairs using pinned mesh/nodal-area identities; source fields unchanged. Four partition/provenance/norm-share tests pass; regional plot inspected.
+- Near-airfoil transition-Re changes2.566%/5.412%; downstream contains most area-weighted squared gamma/transition-Re change. Regional relative norms and domain shares differ and do not identify residuals or a cause.
+- Next target a documented spatial residual export at retained endpoints before a repair hypothesis. No new CFD, physical validation or optimization-label release.

@@ -10,7 +10,9 @@ The recovered matched301 comparison completes in output/e387_warm_cfl_long/20261
 
 Both branches FAIL every declared force stationarity criterion and the original density/transition history screen. Final-window force spans (CL/CD/CMz) are 2.534/3.496/3.217% at CFL2 versus 4.339/7.309/3.656% at CFL5, against0.1%. Worst final-window density logRMS is -9.06185/-9.03573 and transition -1.97845/-2.08455 versus targets -13/-6. Direct final100 wall Cf changes are 3.938/7.841%, Cp1.850/3.939%, intermittency3.485/6.988%. Flow inner ranges32-35/39-45 stay below cap80. Larger field changes do not demonstrate faster convergence; concurrent timings do not establish serial speedup. No setting, coefficient, polar or optimization label is promoted. Four focused configuration/archive tests pass and both figures were inspected. See recovered301/REPORT.md.
 
-Next apply the prepared read-only regional state analysis to the final100 saved states, then select a targeted spatial residual/conditioning investigation from that evidence. No physical cause has been established. Keep original acceptance criteria and actual-section/DMS/wake/physical-validation gates intact.
+Read-only final100 regional analysis is complete in output/e387_late_state_regions/20261118/final100. Near-airfoil relative area-weighted velocity changes0.411/0.801%, gamma3.607/4.130%, transition-Re2.566/5.412%; downstream omega changes5.156/16.285%. The near-airfoil region has98.77% of nodes but0.02283% of assigned area, while downstream holds most of the area-weighted squared gamma/transition-Re change. These normalizations differ; state changes are not algebraic residuals, physical error or a cause. Four additional focused tests pass and the figure was inspected. No labels are released.
+
+Next use an isolated spatial residual export from the known endpoints, verify its stage/normalization against history, and inspect both near-airfoil and downstream contributions before a targeted numerical repair. No root cause has been established. Keep original acceptance criteria and actual-section/DMS/wake/physical-validation gates intact.
 
 ## Prior bounded probe - 2026-11-17
 
