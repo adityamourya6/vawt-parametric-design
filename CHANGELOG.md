@@ -847,3 +847,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Matched10-update CFL2/20 cases from state1733 complete with zero inner misses, finite/sign endpoints at1743, matching base/numbered files and protected sources. Candidate47-48 versus control35 flow linear iterations stays below cap80; initial dt extrema ratios exactly10.
 - Four focused tests pass and plot inspected. Candidate force changes and higher transient residual levels do not establish convergence or speedup. No production setting, coefficient, polar or physical label promoted.
 - Next controlled continuous convergence study with retained late states and unchanged acceptance/guard; no concatenated-restart or lower-drag shortcut.
+
+## 2026-11-18 - Register continuous matched CFL2/20 stationarity study
+
+- Prepared301-update branches from identical protected state1733 with unchanged physics/targets, common50-update checkpoint policy and original three100-window acceptance. Pin both10-record pilot histories for exact replay.
+- Three configuration/paired-guard tests pass. One thread per branch; concurrent time is not serial speedup. A failed peer stops its counterpart by declared operational policy. No CFD result or physical promotion at registration.

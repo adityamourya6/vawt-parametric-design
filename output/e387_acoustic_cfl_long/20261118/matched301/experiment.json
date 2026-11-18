@@ -1,0 +1,52 @@
+{
+  "source": "output\\e387_flow_update_probe\\20261118\\matched3\\limit02",
+  "source_completed_updates": 1733,
+  "source_sha256": {
+    "case.cfg": "cc1eb7e7597e897a1561eefd82400bffa209870b5a4e097786fa4f5bac5893be",
+    "restart_flow.dat": "c15ad6d0f5d40b1b3546cbfbe0a5d05bf8a9d073661c47b7eff0df980ce277d5",
+    "surface_flow.vtk": "dbc9f400eb17f4888be341ab22d9edbbebadeedee57bc7d134ae9cfc9852da43",
+    "history.csv": "d62e83c64282df26b064670a6976419cd4f427efecea8d03aa4ed0520609c23b",
+    "run.json": "d27538a24f007f0876f8c28748ed03cb3c20587c19e0f190907f7df6bab74e03",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "cases": {
+    "cfl2": 2.0,
+    "cfl20": 20.0
+  },
+  "updates_each": 301,
+  "threads_each": 1,
+  "timeout_s_each": 5400,
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "pilot_analysis_sha256": "1ec1c9a2312de533b79837d1e34c32899fb6d27ca256bcbf13096fa6dce523e3",
+  "pilot_history_sha256": {
+    "cfl2": "0fc6a649e92f533c51d32dcb626ea699c327c5f12a78a5f81ff84dbea7761d7e",
+    "cfl20": "2e3ab24868a9994f413d9c9f93b6b65c579ce6a2c4d2d2503a981d1be80e295e"
+  },
+  "snapshot_indices": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+  ],
+  "snapshot_completed_updates": [
+    51,
+    101,
+    151,
+    201,
+    251,
+    301
+  ],
+  "primary_window_endpoint_indices": [
+    100,
+    200,
+    300
+  ],
+  "hypothesis": "Test whether feasible CFL20 approaches stationarity over the declared budget, rather than merely producing larger changes.",
+  "acceptance": "Unchanged original three100-window force/density/transition screen; zero inner misses; finite/sign checkpoints; common-start/pilot-prefix identity. Wall norms are observations with no newly fitted threshold. No physical release.",
+  "execution_policy": "Two independent one-thread processes may overlap. Concurrent wall times do not establish serial speedup; compare histories and linear effort.",
+  "stop_rule": "Existing five-consecutive-inner-target-miss/nonfinite history guard, solver failure,301 updates,5400-second operational bound. A failed peer stops the remaining branch under registered paired-stop policy; distinguish this from its own numerical failure.",
+  "decision": "Do not promote lower drag, larger changes or a finite batch as convergence. Preserve failures/partial checkpoints. If no stationarity is demonstrated, no physical/polar or optimization release."
+}

@@ -4,6 +4,10 @@ Updated 2026-11-18. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Registered continuous CFL2/20 study - 2026-11-18
+
+Prepared output/e387_acoustic_cfl_long/20261118/matched301:301 continuous updates per case from the same protected state1733 used in the matched10 pilot. Physics, scalar factor1, cap80, tolerance1e-6 and acceptance remain unchanged. Both cases use native/wall checkpoints every50 updates, with primary three100-window endpoints at completed101/201/301. Require exact replay of both10-record pilot histories. One thread per branch; overlapping timings will not establish serial speedup. Existing history guard remains active and a failed peer stops the remaining branch under the registered paired-stop policy. Three configuration/guard tests pass. No new solver result, convergence claim or physical release at registration.
+
 ## Latest controlled comparison - 2026-11-18
 
 The recovered matched301 comparison completes in output/e387_warm_cfl_long/20261118/recovered301: both continuous one-thread branches start from identical protected state 1409 and complete 301 finite records with zero inner-target misses and verified finite/sign checkpoints at lineage1510/1610/1710. Final base/numbered identities match. All 80/64 interrupted records and both20-update pilot histories replay exactly. The original incomplete attempt remains preserved with unknown interruption cause; no solver/physical failure is inferred from that interruption.
