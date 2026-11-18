@@ -872,3 +872,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 ## 2026-11-18 - Acoustic CFL paired 201-update checkpoint
 
 Verified immutable native/wall snapshots and frozen 201-record histories for both continuous CFL2/20 branches at lineage1934. All saved finite/sign checks pass, all inner-target misses are zero, both pilot prefixes reproduce exactly, earlier checkpoint hashes and protected source files remain unchanged. Runs continue toward the registered301-update limit; no convergence or physical release. Evidence: output/e387_acoustic_cfl_long/20261118/matched301/verified_000200.
+
+
+## 2026-11-18 - Acoustic CFL paired 251-update checkpoint
+
+Verified immutable native/wall snapshots and frozen 251-record histories for both continuous CFL2/20 branches at lineage1984. Finite/sign checks pass with zero inner-target misses and exact pilot prefixes. Protected sources and earlier verified checkpoint identities remain unchanged. CFL2 has completed its301-update budget; CFL20 remains active. No convergence or physical release. Evidence: output/e387_acoustic_cfl_long/20261118/matched301/verified_000250.
