@@ -770,3 +770,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Prepared fixed CFL 2 and 5, 301-update branches from identical protected state 1409, preserving physics/targets and three numbered checkpoints at local indices 100/200/300. Two configuration/negative-input tests pass.
 - Independent one-thread branches may run concurrently; timing will not establish serial speedup. Require exact 20-update pilot history reproduction and original three-window assessment. No solver result or physical promotion at registration.
+
+## 2026-11-18 - Preserve interrupted matched301 attempt
+
+- On resuming, no live solver/Python process or completion metadata was present; retained histories have 80/64 finite records, zero inner misses, exact pilot prefixes and no numbered restart. Cause unknown.
+- Preserved and hashed interrupted evidence and protected source identities. Recovery will restart both registered branches from common state 1409 with unchanged settings and verify all available history prefixes. No CFD convergence or physical release.

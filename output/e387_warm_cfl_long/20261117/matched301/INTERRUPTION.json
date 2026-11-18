@@ -1,0 +1,56 @@
+{
+  "observed_on": "2026-11-18",
+  "status": "incomplete_attempt_no_live_solver_observed",
+  "cause": "Unknown; do not infer solver or physical failure.",
+  "cases": {
+    "cfl2": {
+      "complete_history_records": 80,
+      "run_metadata_present": false,
+      "numbered_restart_files": [],
+      "files_sha256": {
+        "case.cfg": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+        "history.csv": "801748dfd9487778154b9cf857fd6a41ef228695270ad177bd0efed55c982416",
+        "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551",
+        "restart_input.dat": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+        "solver.log": "0c219307801049440f3519520002ca8c90d7dc93806a1a003fba27fcb394df05"
+      },
+      "pilot20_exact": true,
+      "inner_target_misses": {
+        "LinSolRes": 0,
+        "LinSolResTurb": 0,
+        "LinSolResTrans": 0
+      }
+    },
+    "cfl5": {
+      "complete_history_records": 64,
+      "run_metadata_present": false,
+      "numbered_restart_files": [],
+      "files_sha256": {
+        "case.cfg": "244ae0fb03d123ebda78e07a0a678a6348ea3bffecb3da14f9c46d08a39201c0",
+        "history.csv": "d16315c5e70ba7af7fbf68b1f3812aed84dde28ea425a9ae29bdcc97eff067b4",
+        "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551",
+        "restart_input.dat": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+        "solver.log": "4a48a3799a4064e50ce42b80d6a0aeb0bb48098d057f723922a5cf10e07206b4"
+      },
+      "pilot20_exact": true,
+      "inner_target_misses": {
+        "LinSolRes": 0,
+        "LinSolResTurb": 0,
+        "LinSolResTrans": 0
+      }
+    }
+  },
+  "source_preserved": {
+    "case.cfg": true,
+    "restart_flow.dat": true,
+    "surface_flow.vtk": true,
+    "forces_breakdown.dat": true,
+    "run.json": true,
+    "history.csv": true,
+    "mesh.su2.gz": true
+  },
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "recovery": "Fresh matched301 run from protected state1409, same physical/numerical settings and budgets. Verify replay of all available interrupted records."
+}
