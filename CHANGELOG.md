@@ -824,3 +824,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Pinned five official tagged source files tracing default MAX_UPDATE_FLOW0.2, update-limiting algorithm and runtime TIMESTEP output fields.
 - Prepared matched3-update limits0.2/1.0 from common control state1730, identical physics/CFL/targets/output policy; two configuration/negative-input tests pass. No CFD result or physical promotion at registration.
+
+## 2026-11-18 - Verify local pseudo-time and flow update-limit result
+
+- Matched3-update limits0.2/1.0 from state1730 complete with zero inner misses, finite/sign endpoints at1733 and exactly equal histories/native/wall endpoints; sources preserved. No evidence that raising this limit helps this bounded trajectory.
+- Runtime TIMESTEP confirms wall median flow dt4.974e-6 and SST/flow dt ratio1 for factor1; extrema match history within4.0e-7 relative. Six topology-matched first-layer samples document continuing near-wall evolution without inferring thickness, physical time or a cause.
+- Four focused tests pass; plot inspected. Next spectral-restriction/implicit-update audit; no convergence or physical/polar promotion.

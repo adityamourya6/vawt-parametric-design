@@ -8,10 +8,12 @@ import shutil
 import urllib.request
 import numpy as np
 from scipy.spatial import cKDTree
-from aero.e387_boundary_mesh import read_su2
+from aero.e387_boundary_mesh import read_su2,boundary_loop
 from aero.e387_checkpoint_continuation import snapshot
 from aero.e387_late_state_regions import regions
 from aero.e387_preconditioned_long import history_guard
+from aero.e387_nearwall_audit import boundary_geometry,first_layer_neighbors
+from aero.e387_state_evolution import load_state
 from aero.su2_backend import binary_hash,read_history,run
 from aero.su2_continuation_report import options
 from aero.su2_convergence import assess
@@ -21,6 +23,42 @@ from aero.su2_wall_probe import read_surface
 
 SOURCE=Path('output/e387_scalar4_probe/20261118/matched20/r1')
 CASES={'limit02':.2,'limit10':1.0}
+
+
+def first_layer_observations(mesh,cells,markers,endpoint):
+    cfg=options(SOURCE/'case.cfg')
+    if cfg['REF_DIMENSIONALIZATION']!='FREESTREAM_VEL_EQ_MACH':raise ValueError('Unsupported velocity reference')
+    earlier_path=Path('output/e387_nearwall_audit/20261117/state1409/analysis.json')
+    earlier=json.loads(earlier_path.read_text())
+    if earlier['mesh_sha256']!=json.loads((SOURCE.parent/'experiment.json').read_text())['mesh_sha256']:raise ValueError('Earlier sample mesh differs')
+    poly=boundary_loop(mesh,markers['Airfoil']);tree=cKDTree(mesh)
+    distance,wall_ids=tree.query(poly)
+    if distance.max()>1e-12:raise ValueError('Wall map differs')
+    velocities={};identities={}
+    for label,path in [('source1730',SOURCE/'restart_flow.dat'),('endpoint1733',endpoint)]:
+        coords,fields,metadata=load_state(path,len(mesh));distance,mapping=tree.query(coords)
+        if distance.max()>1e-10 or len(np.unique(mapping))!=len(mesh):raise ValueError('Native map differs')
+        v=np.empty_like(fields['Velocity']);v[mapping]=fields['Velocity'];velocities[label]=v;identities[label]=metadata['sha256']
+    normal,weights,tangent=boundary_geometry(poly);neighbors=first_layer_neighbors(cells,markers['Airfoil'])
+    alpha=np.deg2rad(float(cfg['AOA']));wind=np.array([np.cos(alpha),np.sin(alpha)]);speed=float(cfg['MACH_NUMBER'])
+    chord=float(np.ptp(poly[:,0]));leading=float(poly[:,0].min());samples=[]
+    for fraction in [.25,.5,.75]:
+        target=leading+fraction*chord;group=np.flatnonzero(abs(poly[:,0]-target)<.01*chord);split=.5*(poly[group,1].min()+poly[group,1].max())
+        for side,mask in [('upper',poly[group,1]>split),('lower',poly[group,1]<split)]:
+            choices=group[mask];i=int(choices[np.argmin(abs(poly[choices,0]-target))]);node=int(wall_ids[i]);n=normal[i]/weights[i];t=tangent[i].copy()
+            if np.dot(t,wind)<0:t=-t
+            off=[j for j in neighbors[node] if np.dot(mesh[j]-poly[i],n)>0]
+            if not off:raise ValueError('No off-wall neighbor')
+            other=min(off,key=lambda j:np.linalg.norm(mesh[j]-poly[i]))
+            old=next(s for s in earlier['station_samples'] if s['target_x_fraction']==fraction and s['side']==side)
+            if old['wall_node']!=node or old['off_wall_node']!=other:raise ValueError('Earlier station correspondence differs')
+            samples.append({'target_x_fraction':fraction,'side':side,'wall_node':node,'off_wall_node':int(other),
+                'normal_height':float(np.dot(mesh[other]-poly[i],n)),
+                'tangent_velocity_over_freestream':{'earlier1409':old['off_wall_tangent_velocity_over_freestream'],
+                    **{label:float(np.dot(v[other]-v[node],t)/speed) for label,v in velocities.items()}}})
+    return {'source_sha256':identities,'earlier_audit_sha256':binary_hash(earlier_path),'samples':samples,
+        'wall_max_speed':{label:float(np.linalg.norm(v[wall_ids],axis=1).max()) for label,v in velocities.items()},
+        'limits':'Matched first-layer nodal samples from saved states, not full boundary-layer profiles, physical time, thickness estimates or a root cause.'}
 
 
 def configuration(text,limit):
@@ -98,7 +136,7 @@ def analyze(destination):
     if binary_hash(root/'source_audit.json')!=spec['source_audit_sha256']:raise ValueError('Source audit changed')
     raw=gzip.decompress((root/'limit02/mesh.su2.gz').read_bytes())
     if hashlib.sha256(raw).hexdigest()!=spec['mesh_sha256']:raise ValueError('Mesh changed')
-    mesh,_,markers=read_su2(root/'limit02/mesh.su2')
+    mesh,cells,markers=read_su2(root/'limit02/mesh.su2')
     for label,limit in CASES.items():
         folder=root/label;export=json.loads((folder/'export.json').read_text());packed=folder/'flow.vtk.gz';volume=folder/'flow.vtk'
         if binary_hash(packed)!=export['compressed_sha256']:raise ValueError('Volume archive changed')
@@ -129,14 +167,15 @@ def analyze(destination):
     if {k for k in before.keys()|a.keys() if before.get(k)!=a.get(k)}!=expected:raise ValueError('Unexpected control changes')
     preserved={name:binary_hash(SOURCE/name)==sha for name,sha in spec['source_sha256'].items()}
     if not all(preserved.values()):raise ValueError('Protected source modified')
-    report={'cases':cases,'paired_option_difference':diff,'source_preserved':preserved,
+    nearwall=first_layer_observations(mesh,cells,markers,root/'limit02/restart_flow.dat')
+    report={'cases':cases,'paired_option_difference':diff,'source_preserved':preserved,'first_layer_observations':nearwall,
         'histories_exact':histories['limit02']==histories['limit10'],
         'native_endpoints_exact':binary_hash(root/'limit02/restart_flow.dat')==binary_hash(root/'limit10/restart_flow.dat'),
         'wall_endpoints_exact':binary_hash(root/'limit02/surface_flow.vtk')==binary_hash(root/'limit10/surface_flow.vtk'),
         'force_trace_max_absolute_difference':{key:max(abs(a[key]-b[key]) for a,b in zip(histories['limit02'],histories['limit10'])) for key in ['CL','CD','CMz']},
         'candidate_promoted':False,'qualified_coefficients':None,'aerodynamic_validated':False,'actual_design_eligible':False,'limits':spec['limits']}
     (root/'analysis.json').write_text(json.dumps(report,indent=2)+'\n')
-    print(json.dumps({k:v for k,v in report.items() if k!='cases'},indent=2));return report
+    print(json.dumps({k:v for k,v in report.items() if k not in ['cases','first_layer_observations']},indent=2));return report
 
 
 if __name__=='__main__':
