@@ -836,3 +836,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Read-only source-derived median-dual/spectral reconstruction matches all175775 runtime steps within1e-5 relative; maximum9.828e-6 and wall maximum4.067e-7. Seven pinned source excerpts archived.
 - Reconstructed convective/acoustic branch selected everywhere; viscous/convective dt ratio at least1.1559 globally and1.2761 on wall. Wall acoustic share at least99.9465%. This does not establish a nonlinear convergence cause or physical error.
 - Five analytic/provenance tests pass and plot inspected. Next bounded matched CFL2/20 feasibility test, with unchanged targets/guards and no physical promotion.
+
+## 2026-11-18 - Register acoustic-CFL headroom test
+
+- Following verified acoustic/convective step selection, prepared10-update CFL2/20 branches from identical state1733 with unchanged physics, scalar factor1, cap80, tolerance1e-6 and history guard.
+- Two configuration/negative-input tests pass; source/audit/mesh/binary identities pinned. Any inner miss or invalid endpoint rejects numerical feasibility. No new CFD result or physical promotion at registration.

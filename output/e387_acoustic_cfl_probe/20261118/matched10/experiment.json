@@ -1,0 +1,26 @@
+{
+  "source": "output\\e387_flow_update_probe\\20261118\\matched3\\limit02",
+  "source_completed_updates": 1733,
+  "cases": {
+    "cfl2": 2.0,
+    "cfl20": 20.0
+  },
+  "updates_each": 10,
+  "threads": 1,
+  "timeout_s_each": 600,
+  "source_sha256": {
+    "case.cfg": "cc1eb7e7597e897a1561eefd82400bffa209870b5a4e097786fa4f5bac5893be",
+    "restart_flow.dat": "c15ad6d0f5d40b1b3546cbfbe0a5d05bf8a9d073661c47b7eff0df980ce277d5",
+    "surface_flow.vtk": "dbc9f400eb17f4888be341ab22d9edbbebadeedee57bc7d134ae9cfc9852da43",
+    "history.csv": "d62e83c64282df26b064670a6976419cd4f427efecea8d03aa4ed0520609c23b",
+    "run.json": "d27538a24f007f0876f8c28748ed03cb3c20587c19e0f190907f7df6bab74e03",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "audit_sha256": "925a8e79b2ba547a3a2bbf842d04a5ca2d39c09e95c0a962ad225ce46b638658",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "hypothesis": "Acoustic/convective step selection motivates a bounded tenfold flow-CFL increase; test linear headroom/finite states before a longer acceleration experiment.",
+  "acceptance": "All10 updates finite, zero inner-target misses, valid finite/sign native/wall endpoints, common start and sole paired flow-CFL change. Any miss/incomplete endpoint rejects candidate numerical feasibility.",
+  "stop_rule": "Existing five-consecutive-inner-target-miss/nonfinite-history guard, solver failure,10 updates or600-second operational polling bound.",
+  "limits": "Flow CFL also changes coupled scalar stepping at factor1. This is numerical feasibility, not physical time, convergence speedup, aerodynamic validation or a root-cause proof."
+}
