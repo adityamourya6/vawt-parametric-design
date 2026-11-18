@@ -785,3 +785,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Verified finite/sign native and wall checkpoints at101 updates (lineage1510) for both branches and froze their first101 history records, all meeting inner targets. Protected sources unchanged.
 - Backed up immutable first-window evidence while continuous301-update runs proceed. No convergence or physical/polar qualification.
+
+## 2026-11-18 - Preserve second matched recovery checkpoints
+
+- Verified finite/sign native and wall checkpoints at201 updates (lineage1610) in both branches; froze201 records with zero inner misses and exact preserved first101 prefixes/checkpoints.
+- Recorded direct101-to-201 wall-field evolution, protected source hashes and active-run status. No three-window convergence or physical/polar release.

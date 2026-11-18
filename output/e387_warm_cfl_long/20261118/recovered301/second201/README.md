@@ -1,0 +1,1 @@
+Verified native/wall checkpoint pair at201 completed branch updates (lineage1610), with frozen records0-200 and unchanged first101 histories/checkpoints. All201 recorded inner targets pass in both cases. verification.json also records direct101-to-201 wall changes. Continuous301-update runs remain active; no convergence or physical/polar qualification is implied.

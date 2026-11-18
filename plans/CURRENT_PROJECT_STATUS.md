@@ -1,10 +1,14 @@
 # Current project status and release sequence
 
-Updated 2026-11-17. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
+Updated 2026-11-18. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
-## Latest bounded probe - 2026-11-17
+## Active controlled comparison - 2026-11-18
+
+The original matched301 attempt was found interrupted at 80/64 records with no live solver, completion metadata or numbered restart. Cause unknown; do not call it a numerical/physical failure. Its evidence is preserved under output/e387_warm_cfl_long/20261117/matched301/INTERRUPTION.json. Recovery in output/e387_warm_cfl_long/20261118/recovered301 reruns both fixed-CFL branches from common protected state 1409 with unchanged 301-update budgets, physical/numerical settings and guards. All 80/64 interrupted records reproduce exactly. Both first101 finite/sign checkpoint pairs (lineage1510) and frozen histories are backed up with remote identity verified at 62adc8a. Continuous runs remain active; no convergence or polar release. Later results supersede this in-progress note.
+
+## Prior bounded probe - 2026-11-17
 
 The source-based matched warm CFL 2/5 probe in output/e387_warm_cfl_probe/20261117/matched20 completes 20 updates each from identical state 1409. Both have zero inner misses and finite/sign endpoints at lineage 1429, with exact base/numbered identities and unchanged source hashes. CFL 2 uses 32 flow linear iterations/update and 111.27 seconds; CFL 5 uses 39-40 and 139.28 seconds. Cf changes from source are 0.9403% versus 2.3072%; final-ten density/transition-Re residual means are higher for CFL 5. Larger evolution is not proof of faster convergence. No setting, coefficient or polar is promoted. The original three-window gate has insufficient history for either branch.
 
