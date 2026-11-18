@@ -852,3 +852,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Prepared301-update branches from identical protected state1733 with unchanged physics/targets, common50-update checkpoint policy and original three100-window acceptance. Pin both10-record pilot histories for exact replay.
 - Three configuration/paired-guard tests pass. One thread per branch; concurrent time is not serial speedup. A failed peer stops its counterpart by declared operational policy. No CFD result or physical promotion at registration.
+
+## 2026-11-18 - Preserve first acoustic-CFL study checkpoints
+
+- Verified both51-update native/wall checkpoints at lineage1784, frozen finite histories, exact10-record pilot prefixes, zero recorded inner misses and protected source identities. Continuous301-update runs remain active.
+- Checkpoint tool verifies earlier immutable checkpoints before creating each later package. No convergence or physical/polar release is implied.
