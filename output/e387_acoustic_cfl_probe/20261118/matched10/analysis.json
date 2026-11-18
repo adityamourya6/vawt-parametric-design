@@ -1,0 +1,349 @@
+{
+  "cases": {
+    "cfl2": {
+      "batch_status": "batch_completed",
+      "stop_reason": null,
+      "history_error": null,
+      "records": 10,
+      "linear_target_misses": {
+        "LinSolRes": 0,
+        "LinSolResTurb": 0,
+        "LinSolResTrans": 0
+      },
+      "history_screen": {
+        "policy": {
+          "window": 100,
+          "required_windows": 3,
+          "force_relative_limit": 0.001,
+          "force_normalization_floor": 0.001,
+          "density_log10_rms_limit": -13.0,
+          "transition_log10_rms_limit": -6.0
+        },
+        "steady_history_screen_passed": false,
+        "physical_validation": false,
+        "qualified_polar_point": false,
+        "diagnostic_means": null,
+        "reason": "Insufficient history for three nonoverlapping windows"
+      },
+      "endpoint": {
+        "local_inner_iter": 9,
+        "completed_branch_updates": 10,
+        "completed_lineage_updates": 1743,
+        "restart_file": "restart_flow_000009.dat",
+        "wall_file": "surface_flow_000009.vtk",
+        "restart": {
+          "point_count": 175775,
+          "field_names": [
+            "x",
+            "y",
+            "Density",
+            "Momentum_x",
+            "Momentum_y",
+            "Energy",
+            "Turb_Kin_Energy",
+            "Omega",
+            "LM_gamma",
+            "LM_Re_t"
+          ],
+          "all_field_values_finite": true,
+          "field_ranges": {
+            "x": [
+              -29.5,
+              30.5
+            ],
+            "y": [
+              -30.0,
+              30.0
+            ],
+            "Density": [
+              0.9971028661579674,
+              1.0099583228211557
+            ],
+            "Momentum_x": [
+              -0.0043299184038418275,
+              0.07250967687914549
+            ],
+            "Momentum_y": [
+              -0.03725904447130502,
+              0.034806631984691305
+            ],
+            "Energy": [
+              1.7807257690286449,
+              1.790423006087448
+            ],
+            "Turb_Kin_Energy": [
+              1e-10,
+              1.2884919306654852e-08
+            ],
+            "Omega": [
+              0.0001,
+              2407480.4670295785
+            ],
+            "LM_gamma": [
+              0.05330200524491481,
+              1.00167922042556
+            ],
+            "LM_Re_t": [
+              603.1466949505065,
+              1565.7462118128378
+            ]
+          },
+          "sha256": "40235d724c4b6cde15bdca1943fb0bddafca8aa359846808728acf3312382ad8",
+          "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+        },
+        "wall_sha256": "458609e7372b78502eeab19a5011dbd73379c19e0b1c4e249816ebf14c24692e",
+        "state_sign_checks": {
+          "positive_density": true,
+          "positive_energy_density": true,
+          "nonnegative_tke": true,
+          "positive_omega": true,
+          "positive_transition_reynolds": true,
+          "positive_wall_pressure": true,
+          "positive_wall_temperature": true
+        },
+        "max_y_plus": 0.5114088
+      },
+      "endpoint_error": null,
+      "numerically_feasible": true,
+      "qualified_coefficients": null,
+      "flow_linear_iteration_range": [
+        35.0,
+        35.0
+      ],
+      "diagnostics": {
+        "updates": 10,
+        "diagnostic_window": 5,
+        "fields": {
+          "CL": {
+            "first_window_mean": 0.45348152181999996,
+            "last_window_mean": 0.45400549076,
+            "last_minus_first_mean": 0.0005239689400000636,
+            "minimum": 0.4532711114,
+            "maximum": 0.4542143238
+          },
+          "CD": {
+            "first_window_mean": 0.14381096397999998,
+            "last_window_mean": 0.14356765062000001,
+            "last_minus_first_mean": -0.00024331335999996928,
+            "minimum": 0.1434705739,
+            "maximum": 0.1439085357
+          },
+          "CMz": {
+            "first_window_mean": 0.078513955982,
+            "last_window_mean": 0.078618749086,
+            "last_minus_first_mean": 0.00010479310399999497,
+            "minimum": 0.07847172384,
+            "maximum": 0.07866037068
+          },
+          "rms[Rho]": {
+            "first_window_mean": -9.068164039800001,
+            "last_window_mean": -9.0684900678,
+            "last_minus_first_mean": -0.0003260279999999227,
+            "minimum": -9.068620539,
+            "maximum": -9.068033655
+          },
+          "rms[LM_1]": {
+            "first_window_mean": -5.317161917599999,
+            "last_window_mean": -5.3207621382,
+            "last_minus_first_mean": -0.0036002206000009807,
+            "minimum": -5.322192475,
+            "maximum": -5.315711487
+          },
+          "rms[LM_2]": {
+            "first_window_mean": -2.0306811782,
+            "last_window_mean": -2.0319909606,
+            "last_minus_first_mean": -0.0013097823999999036,
+            "minimum": -2.032595771,
+            "maximum": -2.030227854
+          }
+        },
+        "scope": "Finite-interval changes; these ten-update diagnostics do not replace the existing convergence screen"
+      },
+      "base_equals_numbered": {
+        "restart": true,
+        "wall": true
+      }
+    },
+    "cfl20": {
+      "batch_status": "batch_completed",
+      "stop_reason": null,
+      "history_error": null,
+      "records": 10,
+      "linear_target_misses": {
+        "LinSolRes": 0,
+        "LinSolResTurb": 0,
+        "LinSolResTrans": 0
+      },
+      "history_screen": {
+        "policy": {
+          "window": 100,
+          "required_windows": 3,
+          "force_relative_limit": 0.001,
+          "force_normalization_floor": 0.001,
+          "density_log10_rms_limit": -13.0,
+          "transition_log10_rms_limit": -6.0
+        },
+        "steady_history_screen_passed": false,
+        "physical_validation": false,
+        "qualified_polar_point": false,
+        "diagnostic_means": null,
+        "reason": "Insufficient history for three nonoverlapping windows"
+      },
+      "endpoint": {
+        "local_inner_iter": 9,
+        "completed_branch_updates": 10,
+        "completed_lineage_updates": 1743,
+        "restart_file": "restart_flow_000009.dat",
+        "wall_file": "surface_flow_000009.vtk",
+        "restart": {
+          "point_count": 175775,
+          "field_names": [
+            "x",
+            "y",
+            "Density",
+            "Momentum_x",
+            "Momentum_y",
+            "Energy",
+            "Turb_Kin_Energy",
+            "Omega",
+            "LM_gamma",
+            "LM_Re_t"
+          ],
+          "all_field_values_finite": true,
+          "field_ranges": {
+            "x": [
+              -29.5,
+              30.5
+            ],
+            "y": [
+              -30.0,
+              30.0
+            ],
+            "Density": [
+              0.9972112354733496,
+              1.0099252292957206
+            ],
+            "Momentum_x": [
+              -0.004629978128910712,
+              0.07271954526969056
+            ],
+            "Momentum_y": [
+              -0.03736803170817682,
+              0.03492562595199744
+            ],
+            "Energy": [
+              1.7809107077442645,
+              1.7904101720776109
+            ],
+            "Turb_Kin_Energy": [
+              1e-10,
+              1.4591827986424367e-08
+            ],
+            "Omega": [
+              0.0001,
+              2407236.604740043
+            ],
+            "LM_gamma": [
+              0.05245405555786576,
+              1.0015241440445881
+            ],
+            "LM_Re_t": [
+              604.6011822769834,
+              1566.9275130430074
+            ]
+          },
+          "sha256": "115b7e1f974d1ce5c7699537a6c2f5cd21b12741d18e7626cf39ff2f0fc49c59",
+          "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+        },
+        "wall_sha256": "aeebcbdb31a5bebcbd647f8e3b54bc7ac6ad6c28f953d889f762b70fd45cd45f",
+        "state_sign_checks": {
+          "positive_density": true,
+          "positive_energy_density": true,
+          "nonnegative_tke": true,
+          "positive_omega": true,
+          "positive_transition_reynolds": true,
+          "positive_wall_pressure": true,
+          "positive_wall_temperature": true
+        },
+        "max_y_plus": 0.5039236
+      },
+      "endpoint_error": null,
+      "numerically_feasible": true,
+      "qualified_coefficients": null,
+      "flow_linear_iteration_range": [
+        47.0,
+        48.0
+      ],
+      "diagnostics": {
+        "updates": 10,
+        "diagnostic_window": 5,
+        "fields": {
+          "CL": {
+            "first_window_mean": 0.4559638711,
+            "last_window_mean": 0.4608410698,
+            "last_minus_first_mean": 0.004877198700000029,
+            "minimum": 0.4539661275,
+            "maximum": 0.4627234405
+          },
+          "CD": {
+            "first_window_mean": 0.14248151012000002,
+            "last_window_mean": 0.14015343905999997,
+            "last_minus_first_mean": -0.0023280710600000476,
+            "minimum": 0.1392429297,
+            "maximum": 0.1434449358
+          },
+          "CMz": {
+            "first_window_mean": 0.078933204126,
+            "last_window_mean": 0.079851634766,
+            "last_minus_first_mean": 0.0009184306400000092,
+            "minimum": 0.07856068005,
+            "maximum": 0.0801905538
+          },
+          "rms[Rho]": {
+            "first_window_mean": -8.735868918799998,
+            "last_window_mean": -8.710211855,
+            "last_minus_first_mean": 0.025657063799997104,
+            "minimum": -9.068033655,
+            "maximum": -8.578768665
+          },
+          "rms[LM_1]": {
+            "first_window_mean": -5.317631358600001,
+            "last_window_mean": -5.350953334,
+            "last_minus_first_mean": -0.03332197539999893,
+            "minimum": -5.365430138,
+            "maximum": -5.307848678
+          },
+          "rms[LM_2]": {
+            "first_window_mean": -1.8378357191999999,
+            "last_window_mean": -1.8575233909999997,
+            "last_minus_first_mean": -0.019687671799999862,
+            "minimum": -1.865489536,
+            "maximum": -1.829976788
+          }
+        },
+        "scope": "Finite-interval changes; these ten-update diagnostics do not replace the existing convergence screen"
+      },
+      "base_equals_numbered": {
+        "restart": true,
+        "wall": true
+      }
+    }
+  },
+  "source_preserved": {
+    "case.cfg": true,
+    "restart_flow.dat": true,
+    "surface_flow.vtk": true,
+    "history.csv": true,
+    "run.json": true,
+    "mesh.su2.gz": true
+  },
+  "candidate_promoted": false,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Flow CFL also changes coupled scalar stepping at factor1. This is numerical feasibility, not physical time, convergence speedup, aerodynamic validation or a root-cause proof.",
+  "initial_dt_candidate_over_control": {
+    "Min DT": 10.0,
+    "Max DT": 10.0
+  }
+}

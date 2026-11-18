@@ -841,3 +841,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Following verified acoustic/convective step selection, prepared10-update CFL2/20 branches from identical state1733 with unchanged physics, scalar factor1, cap80, tolerance1e-6 and history guard.
 - Two configuration/negative-input tests pass; source/audit/mesh/binary identities pinned. Any inner miss or invalid endpoint rejects numerical feasibility. No new CFD result or physical promotion at registration.
+
+## 2026-11-18 - Verify bounded CFL20 numerical feasibility
+
+- Matched10-update CFL2/20 cases from state1733 complete with zero inner misses, finite/sign endpoints at1743, matching base/numbered files and protected sources. Candidate47-48 versus control35 flow linear iterations stays below cap80; initial dt extrema ratios exactly10.
+- Four focused tests pass and plot inspected. Candidate force changes and higher transient residual levels do not establish convergence or speedup. No production setting, coefficient, polar or physical label promoted.
+- Next controlled continuous convergence study with retained late states and unchanged acceptance/guard; no concatenated-restart or lower-drag shortcut.
