@@ -780,3 +780,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Verified all archived interrupted artifacts and prepared fresh branches from common protected state 1409 with unchanged 301-update budgets, physics, numerical settings and guards.
 - Recovery pins the interrupted evidence and requires exact replay of all 80/64 available records. Two configuration/negative-input tests pass. No new solver result or physical release in this checkpoint.
+
+## 2026-11-18 - Preserve first matched recovery checkpoints
+
+- Verified finite/sign native and wall checkpoints at101 updates (lineage1510) for both branches and froze their first101 history records, all meeting inner targets. Protected sources unchanged.
+- Backed up immutable first-window evidence while continuous301-update runs proceed. No convergence or physical/polar qualification.
