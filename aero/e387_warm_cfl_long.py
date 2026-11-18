@@ -29,7 +29,7 @@ def configuration(text,cfl):
     return text
 
 
-def prepare(destination):
+def prepare(destination,interrupted=None):
     prior=json.loads((PILOT/'experiment.json').read_text())
     if any(binary_hash(SOURCE/name)!=sha for name,sha in prior['source_sha256'].items()):raise ValueError('Source changed')
     if binary_hash(EXECUTABLE)!=EXPECTED_BINARY:raise ValueError('Executable changed')
@@ -53,6 +53,14 @@ def prepare(destination):
           'acceptance':'Unchanged three100-window history screen plus unchanged inner targets and finite/sign checks. Wall norms are observations, not fitted acceptance thresholds. No physical/polar release.',
           'stop_rule':'Automatic five-consecutive-inner-target-miss/nonfinite or malformed history guard; solver failure; 301 updates; 5400-second operational polling bound.',
           'decision':'If both fail, do not call larger changes or smaller drag an improvement. Preserve evidence and investigate spatial/transition evolution before any further extension.'}
+    if interrupted is not None:
+        old=Path(interrupted);evidence=json.loads((old/'INTERRUPTION.json').read_text())
+        for label,case in evidence['cases'].items():
+            for name,sha in case['files_sha256'].items():
+                if binary_hash(old/label/name)!=sha:raise ValueError('Interrupted evidence changed')
+        spec['interrupted_attempt']={'path':str(old),'evidence_sha256':binary_hash(old/'INTERRUPTION.json'),
+            'history_sha256':{label:binary_hash(old/label/'history.csv') for label in CASES},
+            'expected_records':{label:case['complete_history_records'] for label,case in evidence['cases'].items()}}
     (root/'experiment.json').write_text(json.dumps(spec,indent=2)+'\n')
     for label,cfl in CASES.items():
         (root/(label+'_input.cfg')).write_text(configuration((SOURCE/'case.cfg').read_text(),cfl))
@@ -116,7 +124,17 @@ def analyze(destination):
                      'timing':json.loads((folder/'timing.json').read_text()),'qualified_coefficients':None}
     preserved={name:binary_hash(SOURCE/name)==sha for name,sha in spec['source_sha256'].items()}
     if not all(preserved.values()):raise ValueError('Source modified')
-    report={'cases':cases,'source_preserved':preserved,'candidate_promoted':False,
+    interrupted_replay=None
+    if 'interrupted_attempt' in spec:
+        old=spec['interrupted_attempt'];oldroot=Path(old['path'])
+        if binary_hash(oldroot/'INTERRUPTION.json')!=old['evidence_sha256']:raise ValueError('Interrupted audit changed')
+        interrupted_replay={}
+        for label in CASES:
+            if binary_hash(oldroot/label/'history.csv')!=old['history_sha256'][label]:raise ValueError('Interrupted history changed')
+            before=read_history(oldroot/label/'history.csv');after=read_history(root/label/'history.csv')
+            interrupted_replay[label]={'available_records':len(before),'expected_records':old['expected_records'][label],
+                                       'all_records_exact':after[:len(before)]==before}
+    report={'cases':cases,'source_preserved':preserved,'interrupted_history_replay':interrupted_replay,'candidate_promoted':False,
             'qualified_coefficients':None,'aerodynamic_validated':False,'actual_design_eligible':False,
             'limits':'Matched numerical histories only. No physical time, root cause, mesh/domain/inflow/experimental validation, or polar release. Concurrent timings do not establish serial speedup.'}
     (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -127,7 +145,7 @@ def analyze(destination):
 if __name__=='__main__':
     import sys
     action,root=sys.argv[1:3]
-    if action=='prepare':prepare(root)
+    if action=='prepare':prepare(root,sys.argv[3] if len(sys.argv)>3 else None)
     elif action=='run':run_branch(root,sys.argv[3])
     elif action=='analyze':analyze(root)
     else:raise ValueError('Expected prepare, run or analyze')

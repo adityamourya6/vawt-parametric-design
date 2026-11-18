@@ -775,3 +775,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - On resuming, no live solver/Python process or completion metadata was present; retained histories have 80/64 finite records, zero inner misses, exact pilot prefixes and no numbered restart. Cause unknown.
 - Preserved and hashed interrupted evidence and protected source identities. Recovery will restart both registered branches from common state 1409 with unchanged settings and verify all available history prefixes. No CFD convergence or physical release.
+
+## 2026-11-18 - Register exact-replay recovery of matched301
+
+- Verified all archived interrupted artifacts and prepared fresh branches from common protected state 1409 with unchanged 301-update budgets, physics, numerical settings and guards.
+- Recovery pins the interrupted evidence and requires exact replay of all 80/64 available records. Two configuration/negative-input tests pass. No new solver result or physical release in this checkpoint.
