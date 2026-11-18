@@ -819,3 +819,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Both20-update branches from state1710 complete with zero inner misses, finite/sign endpoints at1730, unchanged sources and exact one-update control replay. Four focused tests pass; plot inspected.
 - Factor4 lowers final-ten transition-Re logRMS by0.23235, but maximum force-trace differences remain2.30e-8 or less; wall Cf evolution nearly identical. Ending residual location not measured in this short trial.
 - No numerical setting, polar or physical label promoted. Next audit local flow update/initialization diagnostics for persistent force drift.
+
+## 2026-11-18 - Register flow update-limit/local-time probe
+
+- Pinned five official tagged source files tracing default MAX_UPDATE_FLOW0.2, update-limiting algorithm and runtime TIMESTEP output fields.
+- Prepared matched3-update limits0.2/1.0 from common control state1730, identical physics/CFL/targets/output policy; two configuration/negative-input tests pass. No CFD result or physical promotion at registration.

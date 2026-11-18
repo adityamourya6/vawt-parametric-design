@@ -1,0 +1,65 @@
+{
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+      "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+      "excerpts": [
+        {
+          "first_line": 2064,
+          "last_line": 2072,
+          "text": "  /* DESCRIPTION: Preconditioner for the discrete adjoint Krylov linear solvers */\n  addEnumOption(\"DISCADJ_LIN_PREC\", Kind_DiscAdj_Linear_Prec, Linear_Solver_Prec_Map, ILU);\n\n  /* DESCRIPTION: Maximum update ratio value for flow density and energy variables */\n  addDoubleOption(\"MAX_UPDATE_FLOW\", MaxUpdateFlow, 0.2);\n  /* DESCRIPTION: Maximum update ratio value for SA turbulence variable nu_tilde */\n  addDoubleOption(\"MAX_UPDATE_SA\", MaxUpdateSA, 0.99);\n  /* DESCRIPTION: Maximum update ratio value for SST turbulence variables TKE and Omega */\n  addDoubleOption(\"MAX_UPDATE_SST\", MaxUpdateSST, 1.0);"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "sha256": "a02047d187aeb4dcd5dffadbce9c21243ace41df79f806e58091b99b3465dc20",
+      "excerpts": [
+        {
+          "first_line": 2539,
+          "last_line": 2578,
+          "text": "\nvoid CEulerSolver::ComputeUnderRelaxationFactor(const CConfig* config) {\n  SU2_ZONE_SCOPED\n\n  /*--- Loop over the solution update given by relaxing the linear system for this\n   * nonlinear iteration and impose a limit on the maximum percentage that the\n   * density and static energy can change. */\n\n  const su2double allowableRatio = config->GetMaxUpdateFractionFlow();\n\n  SU2_OMP_FOR_STAT(omp_chunk_size)\n  for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n    su2double ratio = fabs(LinSysSol(iPoint, 0)) / max(nodes->GetSolution(iPoint, 0), EPS);\n    su2double e_old = nodes->GetSolution(iPoint, nVar - 1);\n    su2double e_new = e_old + LinSysSol(iPoint, nVar - 1);\n    /*--- rho*e = rho*E - |rho*u|^2 / (2*rho), with the old and the proposed new density. ---*/\n    /*--- Materialize CoDi expressions: GetSolution returns temporary active scalars. ---*/\n    const su2double rho_old = max(nodes->GetSolution(iPoint, 0), EPS);\n    const su2double rho_new = max(rho_old + LinSysSol(iPoint, 0), EPS);\n    for (auto jVar = 1u; jVar <= nDim; jVar++) {\n      e_old -= 0.5 * pow(nodes->GetSolution(iPoint, jVar), 2) / rho_old;\n      e_new -= 0.5 * pow(nodes->GetSolution(iPoint, jVar) + LinSysSol(iPoint, jVar), 2) / rho_new;\n    }\n    ratio = fmax(ratio, fabs(e_new - e_old) / max(e_old, EPS));\n\n    su2double localUnderRelaxation = fmin(allowableRatio / fmax(ratio, EPS), 1);\n\n    /* Threshold the relaxation factor in the event that there is\n     a very small value. This helps avoid catastrophic crashes due\n     to non-realizable states by canceling the update. */\n\n    if (localUnderRelaxation < 1e-10) localUnderRelaxation = 0.0;\n\n    nodes->SetUnderRelaxation(iPoint, localUnderRelaxation);\n  }\n  END_SU2_OMP_FOR\n}\n\nvoid CEulerSolver::IdentifySolutionOutliers(const CConfig *config, unsigned long iter) {\n  SU2_ZONE_SCOPED"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/output/CFlowOutput.cpp",
+      "sha256": "fc2c8f6915952e543a7f02b42bb757d1006762d896b2a488f6136ab05bd85411",
+      "excerpts": [
+        {
+          "first_line": 1635,
+          "last_line": 1659,
+          "text": "  }\n\n  // Timestep info\n  AddVolumeOutput(\"DELTA_TIME\", \"Delta_Time\", \"TIMESTEP\", \"Value of the local timestep for the flow variables\");\n  AddVolumeOutput(\"CFL\", \"CFL\", \"TIMESTEP\", \"Value of the local CFL for the flow variables\");\n  if (config->GetKind_Turb_Model() != TURB_MODEL::NONE)\n  {\n    AddVolumeOutput(\"TURB_DELTA_TIME\", \"Turb_Delta_Time\", \"TIMESTEP\", \"Value of the local timestep for the turbulence variables\");\n    AddVolumeOutput(\"TURB_CFL\", \"Turb_CFL\", \"TIMESTEP\", \"Value of the local CFL for the turbulence variables\");\n  }\n}\n\nvoid CFlowOutput::LoadVolumeDataScalar(const CConfig* config, const CSolver* const* solver, const CGeometry* geometry,\n                                        const unsigned long iPoint) {\n  const auto* turb_solver = solver[TURB_SOL];\n  const auto* trans_solver = solver[TRANS_SOL];\n  const auto* Node_Flow = solver[FLOW_SOL]->GetNodes();\n  const auto* Node_Turb = (config->GetKind_Turb_Model() != TURB_MODEL::NONE) ? turb_solver->GetNodes() : nullptr;\n  const auto* Node_Trans = (config->GetKind_Trans_Model() != TURB_TRANS_MODEL::NONE) ? trans_solver->GetNodes() : nullptr;\n  const auto* Node_Geo = geometry->nodes;\n\n  SetVolumeOutputValue(\"DELTA_TIME\", iPoint, Node_Flow->GetDelta_Time(iPoint));\n  SetVolumeOutputValue(\"CFL\", iPoint, Node_Flow->GetLocalCFL(iPoint));\n\n  if (config->GetViscous()) {"
+        },
+        {
+          "first_line": 1694,
+          "last_line": 1701,
+          "text": "\n  /*--- If we got here a turbulence model is being used, therefore there is eddy viscosity. ---*/\n  if (config->GetKind_Turb_Model() != TURB_MODEL::NONE) {\n    SetVolumeOutputValue(\"EDDY_VISCOSITY\", iPoint, Node_Flow->GetEddyViscosity(iPoint));\n    SetVolumeOutputValue(\"TURB_DELTA_TIME\", iPoint, Node_Turb->GetDelta_Time(iPoint));\n    SetVolumeOutputValue(\"TURB_CFL\", iPoint, Node_Turb->GetLocalCFL(iPoint));\n  }\n"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl",
+      "sha256": "ef228099073057584c196405b674ff8dbf246a3fa325e636e36eff2a423c4e68",
+      "excerpts": [
+        {
+          "first_line": 588,
+          "last_line": 606,
+          "text": "void CFVMFlowSolverBase<V, R>::CompleteImplicitIteration(CGeometry *geometry, CSolver**, CConfig *config) {\n  SU2_ZONE_SCOPED\n\n  if constexpr (R == ENUM_REGIME::COMPRESSIBLE) ComputeUnderRelaxationFactor(config);\n\n  /*--- Update solution with under-relaxation and communicate it. ---*/\n\n  if (!config->GetContinuous_Adjoint()) {\n    SU2_OMP_FOR_STAT(omp_chunk_size)\n    for (unsigned long iPoint = 0; iPoint < nPointDomain; iPoint++) {\n      for (unsigned short iVar = 0; iVar < nVar; iVar++) {\n        nodes->AddSolution(iPoint, iVar, nodes->GetUnderRelaxation(iPoint) * LinSysSol(iPoint, iVar));\n      }\n    }\n    END_SU2_OMP_FOR\n  }\n\n  for (unsigned short iPeriodic = 1; iPeriodic <= config->GetnMarker_Periodic()/2; iPeriodic++) {\n    InitiatePeriodicComms(geometry, config, iPeriodic, PERIODIC_IMPLICIT);"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CFVMFlowSolverBase.hpp",
+      "sha256": "496938310d2c746ad0e31222d23fd9478ab98ced6795f76c8c7ff85aa3f2d063",
+      "excerpts": [
+        {
+          "first_line": 553,
+          "last_line": 570,
+          "text": "      SU2_OMP_FOR_(schedule(static,omp_chunk_size) SU2_NOWAIT)\n      for (auto iPoint = 0ul; iPoint < nPointDomain; iPoint++) {\n\n        su2double Vol = geometry->nodes->GetVolume(iPoint);\n\n        if (Vol != 0.0) {\n          su2double Local_Delta_Time = nodes->GetLocalCFL(iPoint)*Vol / nodes->GetMax_Lambda_Inv(iPoint);\n\n          if(viscous) {\n            su2double dt_visc = nodes->GetLocalCFL(iPoint)*K_v*Vol*Vol / nodes->GetMax_Lambda_Visc(iPoint);\n            Local_Delta_Time = min(Local_Delta_Time, dt_visc);\n          }\n\n          minDt = min(minDt, Local_Delta_Time);\n          maxDt = max(maxDt, Local_Delta_Time);\n\n          nodes->SetDelta_Time(iPoint, min(Local_Delta_Time, config->GetMax_DeltaTime()));\n        }"
+        }
+      ]
+    }
+  ],
+  "scope": "Tagged-source trace, not independent binary-build equivalence. TIMESTEP exports flow/SST dt and CFL, not the flow under-relaxation factor or a direct LM time step."
+}
