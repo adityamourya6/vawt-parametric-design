@@ -813,3 +813,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Prepared two20-update branches from identical CFL2 state1710, varying only shared SST/LM scalar factor1/4 while preserving flow CFL2, physics, inner targets and guard.
 - Two configuration/negative-input tests pass. Source/audit/mesh/binary and one-update control-prefix identities pinned. No solver result or physical promotion at registration.
+
+## 2026-11-18 - Verify shared scalar1/4 matched probe
+
+- Both20-update branches from state1710 complete with zero inner misses, finite/sign endpoints at1730, unchanged sources and exact one-update control replay. Four focused tests pass; plot inspected.
+- Factor4 lowers final-ten transition-Re logRMS by0.23235, but maximum force-trace differences remain2.30e-8 or less; wall Cf evolution nearly identical. Ending residual location not measured in this short trial.
+- No numerical setting, polar or physical label promoted. Next audit local flow update/initialization diagnostics for persistent force drift.
