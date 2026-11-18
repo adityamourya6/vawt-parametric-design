@@ -862,3 +862,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Verified both101-update native/wall states at lineage1834 with frozen101-record histories, exact pilot prefixes and zero inner misses. Earlier51 checkpoints and original sources remain unchanged.
 - Continuous301-update study remains active; no stationarity or physical qualification is implied by this checkpoint.
+
+## 2026-11-18 - Preserve acoustic-CFL midpoint checkpoints
+
+- Verified both151-update native/wall states at lineage1884 and froze151 records, with exact pilot prefixes, zero inner misses, unchanged earlier checkpoint identities and protected source files.
+- Continuous301-update runs remain active. This midpoint backup does not establish stationarity or physical accuracy.
