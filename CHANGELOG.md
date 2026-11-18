@@ -877,3 +877,8 @@ Verified immutable native/wall snapshots and frozen 201-record histories for bot
 ## 2026-11-18 - Acoustic CFL paired 251-update checkpoint
 
 Verified immutable native/wall snapshots and frozen 251-record histories for both continuous CFL2/20 branches at lineage1984. Finite/sign checks pass with zero inner-target misses and exact pilot prefixes. Protected sources and earlier verified checkpoint identities remain unchanged. CFL2 has completed its301-update budget; CFL20 remains active. No convergence or physical release. Evidence: output/e387_acoustic_cfl_long/20261118/matched301/verified_000250.
+
+
+## 2026-11-18 - Completed continuous acoustic CFL convergence comparison
+
+Both common-start CFL2/20 branches complete301 uninterrupted updates to lineage2034. All six native/wall checkpoint pairs per branch pass limited finite/sign checks, earlier immutable identities and protected sources remain unchanged, both pilot prefixes reproduce exactly, final base/numbered endpoints match and all inner-target misses are zero. Both FAIL the unchanged force/density/transition convergence screen: final100 CD spans2.997/15.725% against0.1%, worst density logRMS-9.073218/-8.834124 against-13 and transition-2.120068/-2.168470 against-6. No production setting, coefficients or optimization labels promoted. Five focused tests pass; both figures inspected. Full evidence and decision: output/e387_acoustic_cfl_long/20261118/matched301/REPORT.md. Updated plans/CURRENT_PROJECT_STATUS.md; all workers finished.
