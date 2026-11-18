@@ -1,0 +1,27 @@
+{
+  "source": "output\\e387_warm_cfl_long\\20261118\\recovered301\\cfl2",
+  "source_sha256": {
+    "case.cfg": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+    "history.csv": "c5350141af7cc5b9df442e30188d50b4542df5e22db8489489271613a09c875f",
+    "restart_flow.dat": "fb1a810f85130a1ab62f5d662d670a9143b2faffdbdd1300d9a24fce15895c4e",
+    "surface_flow.vtk": "aa2936c247f6875e5a15c99136a9ab2e8c02c6e62bab93653b0f8f2b7c8f4e8a",
+    "run.json": "7ef7dcab044600edb45f0a3bda2ce7a9f7ec39a5c24aae8b09bb2a4403c3743b",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_completed_updates": 1710,
+  "cases": {
+    "r1": 1.0,
+    "r4": 4.0
+  },
+  "updates_each": 20,
+  "threads": 1,
+  "timeout_s_each": 1200,
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "audit_sha256": "d2e6a71dfac70c3a377fc0416fd482ffb23a265a3d33e4633a47add9533c59a6",
+  "control_one_update_history_sha256": "9b4c2c25ba8582629fc7beddc6eb6de2e0d30680030faab200b6e8721087f7ac",
+  "hypothesis": "Larger shared scalar pseudo-step may reduce monitored transition residual per update while flow CFL stays2; previous1/2 evidence and downstream raw localization motivate a bounded1/4 test.",
+  "acceptance": "Zero inner misses and finite/sign endpoints, exact control probe prefix, same initial state, only scalar factor differs. Compare residuals and wall/force evolution; no short-run setting/physical promotion.",
+  "stop_rule": "Existing five-consecutive-inner-target-miss/nonfinite history guard, solver failure,20 updates or1200-second operational bound.",
+  "limits": "Both SST and LM scalar stepping changes; not LM-only. Fixed flow CFL does not freeze evolving local dt. Twenty updates cannot qualify the original three-window screen."
+}

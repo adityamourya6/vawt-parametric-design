@@ -808,3 +808,8 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Exported one isolated update per protected1710 endpoint; all six raw density/transition RMS reconstructions match probe history within6.85e-9 log units. Original sources unchanged.
 - Archived five pinned tagged-source traces of stored RHS/RMS/output stages. Downstream contributes97-98% of raw intermittency and84-95% of raw transition-Re squared residual; alternative area normalizations emphasize near-airfoil nodes and do not replace acceptance gates.
 - Three focused tests pass; plot inspected. Next bounded shared scalar1/4 relaxation test, no physical/polar promotion.
+
+## 2026-11-18 - Register shared scalar1/4 probe
+
+- Prepared two20-update branches from identical CFL2 state1710, varying only shared SST/LM scalar factor1/4 while preserving flow CFL2, physics, inner targets and guard.
+- Two configuration/negative-input tests pass. Source/audit/mesh/binary and one-update control-prefix identities pinned. No solver result or physical promotion at registration.
