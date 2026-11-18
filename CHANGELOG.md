@@ -790,3 +790,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 
 - Verified finite/sign native and wall checkpoints at201 updates (lineage1610) in both branches; froze201 records with zero inner misses and exact preserved first101 prefixes/checkpoints.
 - Recorded direct101-to-201 wall-field evolution, protected source hashes and active-run status. No three-window convergence or physical/polar release.
+
+## 2026-11-18 - Complete controlled matched301 comparison
+
+- Both301-update recovery branches complete with zero inner misses, finite/sign checkpoints, exact80/64 interrupted-prefix and20-pilot replays, unchanged sources and matching base/numbered endpoints. Four focused tests pass; history and wall figures inspected.
+- Both FAIL original force/density/transition convergence. Final100 Cf changes3.938%/7.841%; drag spans3.496%/7.309% versus0.1%. No setting/coefficient/polar promoted; concurrent timing is not serial speedup.
+- Next localize final100 state evolution using retained native fields before another repair hypothesis.

@@ -4,9 +4,13 @@ Updated 2026-11-18. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
-## Active controlled comparison - 2026-11-18
+## Latest controlled comparison - 2026-11-18
 
-The original matched301 attempt was found interrupted at 80/64 records with no live solver, completion metadata or numbered restart. Cause unknown; do not call it a numerical/physical failure. Its evidence is preserved under output/e387_warm_cfl_long/20261117/matched301/INTERRUPTION.json. Recovery in output/e387_warm_cfl_long/20261118/recovered301 reruns both fixed-CFL branches from common protected state 1409 with unchanged 301-update budgets, physical/numerical settings and guards. All 80/64 interrupted records reproduce exactly. Both first101 finite/sign checkpoint pairs (lineage1510) and frozen histories are backed up with remote identity verified at 62adc8a. Continuous runs remain active; no convergence or polar release. Later results supersede this in-progress note.
+The recovered matched301 comparison completes in output/e387_warm_cfl_long/20261118/recovered301: both continuous one-thread branches start from identical protected state 1409 and complete 301 finite records with zero inner-target misses and verified finite/sign checkpoints at lineage1510/1610/1710. Final base/numbered identities match. All 80/64 interrupted records and both20-update pilot histories replay exactly. The original incomplete attempt remains preserved with unknown interruption cause; no solver/physical failure is inferred from that interruption.
+
+Both branches FAIL every declared force stationarity criterion and the original density/transition history screen. Final-window force spans (CL/CD/CMz) are 2.534/3.496/3.217% at CFL2 versus 4.339/7.309/3.656% at CFL5, against0.1%. Worst final-window density logRMS is -9.06185/-9.03573 and transition -1.97845/-2.08455 versus targets -13/-6. Direct final100 wall Cf changes are 3.938/7.841%, Cp1.850/3.939%, intermittency3.485/6.988%. Flow inner ranges32-35/39-45 stay below cap80. Larger field changes do not demonstrate faster convergence; concurrent timings do not establish serial speedup. No setting, coefficient, polar or optimization label is promoted. Four focused configuration/archive tests pass and both figures were inspected. See recovered301/REPORT.md.
+
+Next apply the prepared read-only regional state analysis to the final100 saved states, then select a targeted spatial residual/conditioning investigation from that evidence. No physical cause has been established. Keep original acceptance criteria and actual-section/DMS/wake/physical-validation gates intact.
 
 ## Prior bounded probe - 2026-11-17
 
