@@ -12,7 +12,9 @@ Both branches FAIL every declared force stationarity criterion and the original 
 
 Read-only final100 regional analysis is complete in output/e387_late_state_regions/20261118/final100. Near-airfoil relative area-weighted velocity changes0.411/0.801%, gamma3.607/4.130%, transition-Re2.566/5.412%; downstream omega changes5.156/16.285%. The near-airfoil region has98.77% of nodes but0.02283% of assigned area, while downstream holds most of the area-weighted squared gamma/transition-Re change. These normalizations differ; state changes are not algebraic residuals, physical error or a cause. Four additional focused tests pass and the figure was inspected. No labels are released.
 
-Next use an isolated spatial residual export from the known endpoints, verify its stage/normalization against history, and inspect both near-airfoil and downstream contributions before a targeted numerical repair. No root cause has been established. Keep original acceptance criteria and actual-section/DMS/wake/physical-validation gates intact.
+Endpoint residual export is complete in output/e387_endpoint_residuals/20261118/end1710: one isolated update per1710 endpoint preserves originals. All six raw density/transition RMS exports match same-probe history within6.85e-9 log units. Tagged source traces stored RHS/pre-solve RMS versus solution-update stages. Raw downstream shares are97-98% for intermittency and84-95% for transition-Re; area-normalized diagnostics instead emphasize near-airfoil nodes. These alternatives do not replace history/force gates or identify a cause. Three focused tests pass and the figure is inspected.
+
+Next run a bounded20-update shared scalar-factor1/4 test from common CFL2 state1710, holding flow CFL2, cap80, tolerance1e-6 and physics fixed. Prior factor1/2 evidence and the downstream raw transition residual motivate a numerical-relaxation hypothesis, not a cure. Both SST and LM are affected. Keep original acceptance criteria and actual-section/DMS/wake/physical-validation gates intact; no root cause or coefficient is established.
 
 ## Prior bounded probe - 2026-11-17
 

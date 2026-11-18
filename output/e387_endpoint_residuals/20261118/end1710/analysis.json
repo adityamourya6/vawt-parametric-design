@@ -1,0 +1,1022 @@
+{
+  "cases": {
+    "cfl2": {
+      "points": 175775,
+      "maximum_map_distance": 6.8444625780354075e-06,
+      "residuals": {
+        "Residual_Density": {
+          "raw_history_match": true,
+          "normalization_error": null,
+          "raw": {
+            "export_log10_rms": -9.066563147813955,
+            "history_log10_rms": -9.066563152,
+            "export_minus_history_log10_rms": 4.18604528817923e-09,
+            "maximum_absolute": 4.52155e-08,
+            "top_one_percent_squared_residual_share": 0.6646435868198707,
+            "regions": {
+              "near_airfoil": {
+                "points": 173616,
+                "squared_residual_share": 0.6981620131250005
+              },
+              "upstream": {
+                "points": 615,
+                "squared_residual_share": 3.7651735401132984e-05
+              },
+              "downstream": {
+                "points": 1236,
+                "squared_residual_share": 0.29733532150524233
+              },
+              "other": {
+                "points": 308,
+                "squared_residual_share": 0.0044650136343560454
+              }
+            }
+          },
+          "alternative_norms": {
+            "raw_point": {
+              "rms": 8.57900364182096e-10,
+              "regions": {
+                "near_airfoil": 0.6981620131250005,
+                "upstream": 3.7651735401132984e-05,
+                "downstream": 0.29733532150524233,
+                "other": 0.0044650136343560454
+              }
+            },
+            "per_area_point": {
+              "rms": 0.005275843859186882,
+              "regions": {
+                "near_airfoil": 0.9999999992840487,
+                "upstream": 2.136836351047968e-15,
+                "downstream": 6.992792657216192e-10,
+                "other": 1.6669999970946686e-11
+              }
+            },
+            "per_area_area_weighted": {
+              "rms": 7.18471427773032e-06,
+              "regions": {
+                "near_airfoil": 0.9999342034013766,
+                "upstream": 4.1697007284396695e-10,
+                "downstream": 6.439658606553319e-05,
+                "other": 1.3995955876992237e-06
+              }
+            }
+          },
+          "top_raw_points": [
+            {
+              "xy": [
+                3.686325,
+                -0.739007
+              ],
+              "mesh_node": 153945,
+              "residual": -4.52155e-08,
+              "nearest_wall_node_distance": 2.785861780195493
+            },
+            {
+              "xy": [
+                3.222637,
+                -1.14011
+              ],
+              "mesh_node": 124809,
+              "residual": 4.254152e-08,
+              "nearest_wall_node_distance": 2.4975452729968683
+            },
+            {
+              "xy": [
+                3.843333,
+                0.4682213
+              ],
+              "mesh_node": 174600,
+              "residual": 3.462648e-08,
+              "nearest_wall_node_distance": 2.8813884370109992
+            },
+            {
+              "xy": [
+                1.160719,
+                0.02254384
+              ],
+              "mesh_node": 135278,
+              "residual": 3.334251e-08,
+              "nearest_wall_node_distance": 0.16209473678483707
+            },
+            {
+              "xy": [
+                4.306383,
+                -0.535695
+              ],
+              "mesh_node": 172749,
+              "residual": -2.93377e-08,
+              "nearest_wall_node_distance": 3.349341528407338
+            },
+            {
+              "xy": [
+                1.226001,
+                0.01418208
+              ],
+              "mesh_node": 170689,
+              "residual": 2.72835e-08,
+              "nearest_wall_node_distance": 0.22635823152456008
+            },
+            {
+              "xy": [
+                2.062982,
+                0.01571032
+              ],
+              "mesh_node": 153921,
+              "residual": 2.726148e-08,
+              "nearest_wall_node_distance": 1.0630773814909722
+            },
+            {
+              "xy": [
+                1.112072,
+                0.01719327
+              ],
+              "mesh_node": 135283,
+              "residual": 2.706349e-08,
+              "nearest_wall_node_distance": 0.11316958250118664
+            },
+            {
+              "xy": [
+                1.268317,
+                0.01531616
+              ],
+              "mesh_node": 166903,
+              "residual": 2.65448e-08,
+              "nearest_wall_node_distance": 0.26867401927939655
+            },
+            {
+              "xy": [
+                1.130616,
+                0.03358179
+              ],
+              "mesh_node": 135281,
+              "residual": 2.622816e-08,
+              "nearest_wall_node_distance": 0.1345054144375018
+            }
+          ]
+        },
+        "Residual_LM_intermittency": {
+          "raw_history_match": true,
+          "normalization_error": null,
+          "raw": {
+            "export_log10_rms": -5.298714554285304,
+            "history_log10_rms": -5.29871456,
+            "export_minus_history_log10_rms": 5.714695383574053e-09,
+            "maximum_absolute": 0.0003333931,
+            "top_one_percent_squared_residual_share": 0.9911124697138126,
+            "regions": {
+              "near_airfoil": {
+                "points": 173616,
+                "squared_residual_share": 0.02129615063553234
+              },
+              "upstream": {
+                "points": 615,
+                "squared_residual_share": 0.000502892582008168
+              },
+              "downstream": {
+                "points": 1236,
+                "squared_residual_share": 0.9735021886851006
+              },
+              "other": {
+                "points": 308,
+                "squared_residual_share": 0.004698768097358891
+              }
+            }
+          },
+          "alternative_norms": {
+            "raw_point": {
+              "rms": 5.026728692721216e-06,
+              "regions": {
+                "near_airfoil": 0.02129615063553234,
+                "upstream": 0.000502892582008168,
+                "downstream": 0.9735021886851006,
+                "other": 0.004698768097358891
+              }
+            },
+            "per_area_point": {
+              "rms": 3.471920136024759,
+              "regions": {
+                "near_airfoil": 0.9999999213280113,
+                "upstream": 7.250420997307484e-13,
+                "downstream": 7.767989686085597e-08,
+                "other": 9.91366710990344e-10
+              }
+            },
+            "per_area_area_weighted": {
+              "rms": 0.00596805965331996,
+              "regions": {
+                "near_airfoil": 0.9949491259989,
+                "upstream": 1.958250098091453e-07,
+                "downstream": 0.004995116703992085,
+                "other": 5.556147209816768e-05
+              }
+            }
+          },
+          "top_raw_points": [
+            {
+              "xy": [
+                3.935995,
+                0.2147867
+              ],
+              "mesh_node": 174599,
+              "residual": -0.0003333931,
+              "nearest_wall_node_distance": 2.9437341344835968
+            },
+            {
+              "xy": [
+                27.20143,
+                1.26312
+              ],
+              "mesh_node": 160053,
+              "residual": 0.0003309419,
+              "nearest_wall_node_distance": 26.231787868298262
+            },
+            {
+              "xy": [
+                28.4613,
+                -0.7915912
+              ],
+              "mesh_node": 99449,
+              "residual": 0.0003225699,
+              "nearest_wall_node_distance": 27.47267849627272
+            },
+            {
+              "xy": [
+                28.72898,
+                2.633393
+              ],
+              "mesh_node": 99556,
+              "residual": 0.0003041529,
+              "nearest_wall_node_distance": 27.853605700489283
+            },
+            {
+              "xy": [
+                30.43577,
+                1.962094
+              ],
+              "mesh_node": 2358,
+              "residual": 0.0002809044,
+              "nearest_wall_node_distance": 29.500993236877232
+            },
+            {
+              "xy": [
+                29.0655,
+                1.013403
+              ],
+              "mesh_node": 167612,
+              "residual": 0.000276175,
+              "nearest_wall_node_distance": 28.08373726280904
+            },
+            {
+              "xy": [
+                30.5,
+                0.0
+              ],
+              "mesh_node": 2,
+              "residual": 0.0002725241,
+              "nearest_wall_node_distance": 29.50000000002408
+            },
+            {
+              "xy": [
+                3.739578,
+                0.2095757
+              ],
+              "mesh_node": 170877,
+              "residual": -0.0002708046,
+              "nearest_wall_node_distance": 2.747470764258737
+            },
+            {
+              "xy": [
+                26.33958,
+                -0.7255941
+              ],
+              "mesh_node": 159637,
+              "residual": 0.0002542177,
+              "nearest_wall_node_distance": 25.349938464823122
+            },
+            {
+              "xy": [
+                25.06251,
+                0.8380858
+              ],
+              "mesh_node": 159894,
+              "residual": 0.0002537436,
+              "nearest_wall_node_distance": 24.077049518097304
+            }
+          ]
+        },
+        "Residual_LM_RE_THETA_T": {
+          "raw_history_match": true,
+          "normalization_error": null,
+          "raw": {
+            "export_log10_rms": -2.024515401156054,
+            "history_log10_rms": -2.024515408,
+            "export_minus_history_log10_rms": 6.843945854484446e-09,
+            "maximum_absolute": 0.9676381,
+            "top_one_percent_squared_residual_share": 0.9952291153817509,
+            "regions": {
+              "near_airfoil": {
+                "points": 173616,
+                "squared_residual_share": 0.013506403986575481
+              },
+              "upstream": {
+                "points": 615,
+                "squared_residual_share": 0.008327820393578884
+              },
+              "downstream": {
+                "points": 1236,
+                "squared_residual_share": 0.9452557649020232
+              },
+              "other": {
+                "points": 308,
+                "squared_residual_share": 0.03291001071782229
+              }
+            }
+          },
+          "alternative_norms": {
+            "raw_point": {
+              "rms": 0.009451148757362965,
+              "regions": {
+                "near_airfoil": 0.013506403986575481,
+                "upstream": 0.008327820393578884,
+                "downstream": 0.9452557649020232,
+                "other": 0.03291001071782229
+              }
+            },
+            "per_area_point": {
+              "rms": 623.9040908640841,
+              "regions": {
+                "near_airfoil": 0.99998950056497,
+                "upstream": 3.5367622348807985e-09,
+                "downstream": 1.0336134393529483e-05,
+                "other": 1.5976387435635123e-07
+              }
+            },
+            "per_area_area_weighted": {
+              "rms": 4.649113742081387,
+              "regions": {
+                "near_airfoil": 0.9589222810322044,
+                "upstream": 2.1765809518730555e-05,
+                "downstream": 0.040109315089376,
+                "other": 0.0009466380689008379
+              }
+            }
+          },
+          "top_raw_points": [
+            {
+              "xy": [
+                2.914953,
+                -0.334899
+              ],
+              "mesh_node": 153847,
+              "residual": -0.9676381,
+              "nearest_wall_node_distance": 1.943848474230952
+            },
+            {
+              "xy": [
+                3.686325,
+                -0.739007
+              ],
+              "mesh_node": 153945,
+              "residual": 0.8844356,
+              "nearest_wall_node_distance": 2.785861780195493
+            },
+            {
+              "xy": [
+                3.454033,
+                -0.3906284
+              ],
+              "mesh_node": 170852,
+              "residual": 0.7623337,
+              "nearest_wall_node_distance": 2.484774404389976
+            },
+            {
+              "xy": [
+                3.374051,
+                -0.2184576
+              ],
+              "mesh_node": 164146,
+              "residual": 0.7593587,
+              "nearest_wall_node_distance": 2.3839913290745756
+            },
+            {
+              "xy": [
+                2.790957,
+                -0.2922452
+              ],
+              "mesh_node": 165269,
+              "residual": -0.6549657,
+              "nearest_wall_node_distance": 1.8144868124569107
+            },
+            {
+              "xy": [
+                3.362788,
+                -0.1277874
+              ],
+              "mesh_node": 164145,
+              "residual": 0.6279838,
+              "nearest_wall_node_distance": 2.366188337736191
+            },
+            {
+              "xy": [
+                3.311513,
+                0.6608084
+              ],
+              "mesh_node": 151704,
+              "residual": -0.6123357,
+              "nearest_wall_node_distance": 2.4037095238159623
+            },
+            {
+              "xy": [
+                2.84696,
+                -0.2471821
+              ],
+              "mesh_node": 165268,
+              "residual": -0.5953396,
+              "nearest_wall_node_distance": 1.8632972698000743
+            },
+            {
+              "xy": [
+                2.843015,
+                -0.1880175
+              ],
+              "mesh_node": 159146,
+              "residual": -0.5652963,
+              "nearest_wall_node_distance": 1.852481394408929
+            },
+            {
+              "xy": [
+                3.312625,
+                -0.1635573
+              ],
+              "mesh_node": 165184,
+              "residual": 0.5626313,
+              "nearest_wall_node_distance": 2.318332540663718
+            }
+          ]
+        }
+      },
+      "history": {
+        "Time_Iter": 0.0,
+        "Outer_Iter": 0.0,
+        "Inner_Iter": 0.0,
+        "rms[Rho]": -9.066563152,
+        "rms[RhoU]": -7.810440312,
+        "rms[RhoV]": -7.872064593,
+        "rms[RhoE]": -8.947191462,
+        "rms[k]": -13.57688335,
+        "rms[w]": -4.510514002,
+        "rms[LM_1]": -5.29871456,
+        "rms[LM_2]": -2.024515408,
+        "Linear_Solver_Iterations": 35.0,
+        "LinSolRes": -6.068725558,
+        "LinSolIterTurb": 2.0,
+        "LinSolResTurb": -7.065788693,
+        "LinSolIterTrans": 2.0,
+        "LinSolResTrans": -7.146812258,
+        "Min DT": 2.686438432e-06,
+        "Max DT": 1.062387824,
+        "Min CFL": 2.0,
+        "Max CFL": 2.0,
+        "Avg CFL": 2.0,
+        "RefForce": 0.0018,
+        "CD": 0.1450423318,
+        "CL": 0.4508097179,
+        "CSF": 0.0,
+        "CMx": 0.0,
+        "CMy": 0.0,
+        "CMz": 0.07796809903,
+        "CFx": 0.1289028455,
+        "CFy": 0.4556871034,
+        "CFz": 0.0,
+        "CEff": 3.10812514,
+        "Buffet": 0.001654795646
+      },
+      "region_counts": {
+        "near_airfoil": 173616,
+        "upstream": 615,
+        "downstream": 1236,
+        "other": 308
+      }
+    },
+    "cfl5": {
+      "points": 175775,
+      "maximum_map_distance": 6.8444625780354075e-06,
+      "residuals": {
+        "Residual_Density": {
+          "raw_history_match": true,
+          "normalization_error": null,
+          "raw": {
+            "export_log10_rms": -9.042509845272134,
+            "history_log10_rms": -9.042509842,
+            "export_minus_history_log10_rms": -3.2721345633035526e-09,
+            "maximum_absolute": 4.343524e-08,
+            "top_one_percent_squared_residual_share": 0.725129128025039,
+            "regions": {
+              "near_airfoil": {
+                "points": 173616,
+                "squared_residual_share": 0.6542191245396165
+              },
+              "upstream": {
+                "points": 615,
+                "squared_residual_share": 0.00033157303606526155
+              },
+              "downstream": {
+                "points": 1236,
+                "squared_residual_share": 0.3443034721356473
+              },
+              "other": {
+                "points": 308,
+                "squared_residual_share": 0.001145830288671196
+              }
+            }
+          },
+          "alternative_norms": {
+            "raw_point": {
+              "rms": 9.067554085894855e-10,
+              "regions": {
+                "near_airfoil": 0.6542191245396165,
+                "upstream": 0.00033157303606526155,
+                "downstream": 0.3443034721356473,
+                "other": 0.001145830288671196
+              }
+            },
+            "per_area_point": {
+              "rms": 0.00480844336811931,
+              "regions": {
+                "near_airfoil": 0.9999999989027141,
+                "upstream": 6.8216178579000974e-15,
+                "downstream": 1.0934754250996221e-09,
+                "other": 3.803729603499219e-12
+              }
+            },
+            "per_area_area_weighted": {
+              "rms": 6.78101150249692e-06,
+              "regions": {
+                "near_airfoil": 0.9999067764172823,
+                "upstream": 1.8944678331442273e-09,
+                "downstream": 9.291267903152238e-05,
+                "other": 3.0900921837502146e-07
+              }
+            }
+          },
+          "top_raw_points": [
+            {
+              "xy": [
+                1.112072,
+                0.01719327
+              ],
+              "mesh_node": 135283,
+              "residual": 4.343524e-08,
+              "nearest_wall_node_distance": 0.11316958250118664
+            },
+            {
+              "xy": [
+                1.13307,
+                0.005512404
+              ],
+              "mesh_node": 135282,
+              "residual": 4.252799e-08,
+              "nearest_wall_node_distance": 0.1331313859692718
+            },
+            {
+              "xy": [
+                3.222637,
+                -1.14011
+              ],
+              "mesh_node": 124809,
+              "residual": -4.082839e-08,
+              "nearest_wall_node_distance": 2.4975452729968683
+            },
+            {
+              "xy": [
+                1.160719,
+                0.02254384
+              ],
+              "mesh_node": 135278,
+              "residual": 3.898479e-08,
+              "nearest_wall_node_distance": 0.16209473678483707
+            },
+            {
+              "xy": [
+                1.097587,
+                0.006864623
+              ],
+              "mesh_node": 171416,
+              "residual": 3.694246e-08,
+              "nearest_wall_node_distance": 0.09773599401608471
+            },
+            {
+              "xy": [
+                1.0856,
+                0.01385852
+              ],
+              "mesh_node": 150246,
+              "residual": 3.673988e-08,
+              "nearest_wall_node_distance": 0.08649182289552222
+            },
+            {
+              "xy": [
+                1.226001,
+                0.01418208
+              ],
+              "mesh_node": 170689,
+              "residual": 3.517536e-08,
+              "nearest_wall_node_distance": 0.22635823152456008
+            },
+            {
+              "xy": [
+                3.665002,
+                1.295389
+              ],
+              "mesh_node": 174161,
+              "residual": 3.504727e-08,
+              "nearest_wall_node_distance": 2.962509415776598
+            },
+            {
+              "xy": [
+                1.075082,
+                0.006431548
+              ],
+              "mesh_node": 146660,
+              "residual": 3.497459e-08,
+              "nearest_wall_node_distance": 0.0752457552461022
+            },
+            {
+              "xy": [
+                3.686325,
+                -0.739007
+              ],
+              "mesh_node": 153945,
+              "residual": 3.473918e-08,
+              "nearest_wall_node_distance": 2.785861780195493
+            }
+          ]
+        },
+        "Residual_LM_intermittency": {
+          "raw_history_match": true,
+          "normalization_error": null,
+          "raw": {
+            "export_log10_rms": -5.401093989981775,
+            "history_log10_rms": -5.401093991,
+            "export_minus_history_log10_rms": 1.0182246157341979e-09,
+            "maximum_absolute": 0.0003369762,
+            "top_one_percent_squared_residual_share": 0.9911736460542936,
+            "regions": {
+              "near_airfoil": {
+                "points": 173616,
+                "squared_residual_share": 0.01579957479709453
+              },
+              "upstream": {
+                "points": 615,
+                "squared_residual_share": 0.001011482374192445
+              },
+              "downstream": {
+                "points": 1236,
+                "squared_residual_share": 0.979475663170405
+              },
+              "other": {
+                "points": 308,
+                "squared_residual_share": 0.003713279658308015
+              }
+            }
+          },
+          "alternative_norms": {
+            "raw_point": {
+              "rms": 3.971055986028155e-06,
+              "regions": {
+                "near_airfoil": 0.01579957479709453,
+                "upstream": 0.001011482374192445,
+                "downstream": 0.979475663170405,
+                "other": 0.003713279658308015
+              }
+            },
+            "per_area_point": {
+              "rms": 2.4430487215877696,
+              "regions": {
+                "near_airfoil": 0.999999916157275,
+                "upstream": 8.03733602940557e-13,
+                "downstream": 8.273970417670196e-08,
+                "other": 1.1022169591081742e-09
+              }
+            },
+            "per_area_area_weighted": {
+              "rms": 0.004677857312912098,
+              "regions": {
+                "near_airfoil": 0.995242940410559,
+                "upstream": 6.293428561726346e-08,
+                "downstream": 0.004707262976740153,
+                "other": 4.9733678415194566e-05
+              }
+            }
+          },
+          "top_raw_points": [
+            {
+              "xy": [
+                9.968014,
+                0.1906765
+              ],
+              "mesh_node": 124514,
+              "residual": -0.0003369762,
+              "nearest_wall_node_distance": 8.97000971035362
+            },
+            {
+              "xy": [
+                5.369865,
+                0.2316964
+              ],
+              "mesh_node": 173091,
+              "residual": -0.0002465748,
+              "nearest_wall_node_distance": 4.37592553792703
+            },
+            {
+              "xy": [
+                8.79323,
+                0.5632315
+              ],
+              "mesh_node": 170607,
+              "residual": -0.0002456228,
+              "nearest_wall_node_distance": 7.8134505703806845
+            },
+            {
+              "xy": [
+                8.278639,
+                0.3742695
+              ],
+              "mesh_node": 174627,
+              "residual": -0.0002383728,
+              "nearest_wall_node_distance": 7.288179824861709
+            },
+            {
+              "xy": [
+                11.97156,
+                0.5234793
+              ],
+              "mesh_node": 124513,
+              "residual": -0.0002321651,
+              "nearest_wall_node_distance": 10.983971164514521
+            },
+            {
+              "xy": [
+                6.205308,
+                0.3482969
+              ],
+              "mesh_node": 169054,
+              "residual": -0.0002270421,
+              "nearest_wall_node_distance": 5.216849650260932
+            },
+            {
+              "xy": [
+                5.597899,
+                -0.01403464
+              ],
+              "mesh_node": 147390,
+              "residual": -0.0002247526,
+              "nearest_wall_node_distance": 4.597917532734415
+            },
+            {
+              "xy": [
+                7.145039,
+                0.2201093
+              ],
+              "mesh_node": 169066,
+              "residual": -0.0001923232,
+              "nearest_wall_node_distance": 6.148927341823571
+            },
+            {
+              "xy": [
+                5.05251,
+                0.247487
+              ],
+              "mesh_node": 173667,
+              "residual": -0.000191907,
+              "nearest_wall_node_distance": 4.05997064821767
+            },
+            {
+              "xy": [
+                5.814773,
+                0.3559147
+              ],
+              "mesh_node": 173054,
+              "residual": -0.0001895759,
+              "nearest_wall_node_distance": 4.827801786205301
+            }
+          ]
+        },
+        "Residual_LM_RE_THETA_T": {
+          "raw_history_match": true,
+          "normalization_error": null,
+          "raw": {
+            "export_log10_rms": -2.1809795601970743,
+            "history_log10_rms": -2.180979561,
+            "export_minus_history_log10_rms": 8.02925725906789e-10,
+            "maximum_absolute": 0.5822786,
+            "top_one_percent_squared_residual_share": 0.9911865165117917,
+            "regions": {
+              "near_airfoil": {
+                "points": 173616,
+                "squared_residual_share": 0.026069340167826874
+              },
+              "upstream": {
+                "points": 615,
+                "squared_residual_share": 0.11370169460095424
+              },
+              "downstream": {
+                "points": 1236,
+                "squared_residual_share": 0.8391214174977796
+              },
+              "other": {
+                "points": 308,
+                "squared_residual_share": 0.021107547733439213
+              }
+            }
+          },
+          "alternative_norms": {
+            "raw_point": {
+              "rms": 0.006592049195887176,
+              "regions": {
+                "near_airfoil": 0.026069340167826874,
+                "upstream": 0.11370169460095424,
+                "downstream": 0.8391214174977796,
+                "other": 0.021107547733439213
+              }
+            },
+            "per_area_point": {
+              "rms": 599.7073041247384,
+              "regions": {
+                "near_airfoil": 0.9999959654906999,
+                "upstream": 7.653714070568313e-08,
+                "downstream": 3.85812080825931e-06,
+                "other": 9.985135101559282e-08
+              }
+            },
+            "per_area_area_weighted": {
+              "rms": 4.329748458781665,
+              "regions": {
+                "near_airfoil": 0.984006880964722,
+                "upstream": 0.000213390232205201,
+                "downstream": 0.015359588786919275,
+                "other": 0.00042014001615367546
+              }
+            }
+          },
+          "top_raw_points": [
+            {
+              "xy": [
+                3.77938,
+                -0.2236431
+              ],
+              "mesh_node": 170853,
+              "residual": -0.5822786,
+              "nearest_wall_node_distance": 2.7882847846842354
+            },
+            {
+              "xy": [
+                3.841979,
+                -0.3935139
+              ],
+              "mesh_node": 153969,
+              "residual": -0.5800653,
+              "nearest_wall_node_distance": 2.8689593059313703
+            },
+            {
+              "xy": [
+                2.918072,
+                0.6572219
+              ],
+              "mesh_node": 146492,
+              "residual": -0.396611,
+              "nearest_wall_node_distance": 2.027069498447848
+            },
+            {
+              "xy": [
+                3.686325,
+                -0.739007
+              ],
+              "mesh_node": 153945,
+              "residual": -0.3657978,
+              "nearest_wall_node_distance": 2.785861780195493
+            },
+            {
+              "xy": [
+                3.6377,
+                -0.2868198
+              ],
+              "mesh_node": 170855,
+              "residual": -0.3543495,
+              "nearest_wall_node_distance": 2.653142604773449
+            },
+            {
+              "xy": [
+                3.675044,
+                -0.2056138
+              ],
+              "mesh_node": 170856,
+              "residual": -0.3530253,
+              "nearest_wall_node_distance": 2.682859555406962
+            },
+            {
+              "xy": [
+                3.05951,
+                -0.6190811
+              ],
+              "mesh_node": 137451,
+              "residual": 0.3420224,
+              "nearest_wall_node_distance": 2.150262869958278
+            },
+            {
+              "xy": [
+                1.893919,
+                0.3060956
+              ],
+              "mesh_node": 153119,
+              "residual": -0.3290512,
+              "nearest_wall_node_distance": 0.9443981865380513
+            },
+            {
+              "xy": [
+                3.566387,
+                -0.2101605
+              ],
+              "mesh_node": 170857,
+              "residual": -0.3014871,
+              "nearest_wall_node_distance": 2.5748978067778245
+            },
+            {
+              "xy": [
+                4.368123,
+                1.640145
+              ],
+              "mesh_node": 124713,
+              "residual": -0.2824856,
+              "nearest_wall_node_distance": 3.7455985234344054
+            }
+          ]
+        }
+      },
+      "history": {
+        "Time_Iter": 0.0,
+        "Outer_Iter": 0.0,
+        "Inner_Iter": 0.0,
+        "rms[Rho]": -9.042509842,
+        "rms[RhoU]": -7.850445689,
+        "rms[RhoV]": -7.910449083,
+        "rms[RhoE]": -8.952093374,
+        "rms[k]": -13.52651804,
+        "rms[w]": -4.688385799,
+        "rms[LM_1]": -5.401093991,
+        "rms[LM_2]": -2.180979561,
+        "Linear_Solver_Iterations": 45.0,
+        "LinSolRes": -6.008896542,
+        "LinSolIterTurb": 3.0,
+        "LinSolResTurb": -8.368819004,
+        "LinSolIterTrans": 3.0,
+        "LinSolResTrans": -8.570458593,
+        "Min DT": 6.726831372e-06,
+        "Max DT": 2.655964121,
+        "Min CFL": 5.0,
+        "Max CFL": 5.0,
+        "Avg CFL": 5.0,
+        "RefForce": 0.0018,
+        "CD": 0.1260714737,
+        "CL": 0.4913358407,
+        "CSF": 0.0,
+        "CMx": 0.0,
+        "CMy": 0.0,
+        "CMz": 0.08456173993,
+        "CFx": 0.1085013944,
+        "CFy": 0.4955122322,
+        "CFz": 0.0,
+        "CEff": 3.897280062,
+        "Buffet": 0.001786231173
+      },
+      "region_counts": {
+        "near_airfoil": 173616,
+        "upstream": 615,
+        "downstream": 1236,
+        "other": 308
+      }
+    }
+  },
+  "source_preserved": {
+    "cfl2": {
+      "restart_flow.dat": true,
+      "case.cfg": true,
+      "history.csv": true,
+      "surface_flow.vtk": true,
+      "run.json": true
+    },
+    "cfl5": {
+      "restart_flow.dat": true,
+      "case.cfg": true,
+      "history.csv": true,
+      "surface_flow.vtk": true,
+      "run.json": true
+    }
+  },
+  "weights_sha256": "427ce321f80baa85367afad265b4dcdee2a1b6b56cdc239f95f07eab64bb7ef8",
+  "all_raw_history_matches": true,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "One isolated diagnostic update per endpoint. Raw residual localization is conditional on same-probe RMS match. Alternative area norms have no release thresholds. Regions partition nodes; area is assigned, not clipped. This does not establish storage-stage equivalence with solution fields, root cause or physical error."
+}

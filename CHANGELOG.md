@@ -802,3 +802,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Added read-only regional analysis of both verified201-to-301 native pairs using pinned mesh/nodal-area identities; source fields unchanged. Four partition/provenance/norm-share tests pass; regional plot inspected.
 - Near-airfoil transition-Re changes2.566%/5.412%; downstream contains most area-weighted squared gamma/transition-Re change. Regional relative norms and domain shares differ and do not identify residuals or a cause.
 - Next target a documented spatial residual export at retained endpoints before a repair hypothesis. No new CFD, physical validation or optimization-label release.
+
+## 2026-11-18 - Endpoint spatial residual audit
+
+- Exported one isolated update per protected1710 endpoint; all six raw density/transition RMS reconstructions match probe history within6.85e-9 log units. Original sources unchanged.
+- Archived five pinned tagged-source traces of stored RHS/RMS/output stages. Downstream contributes97-98% of raw intermittency and84-95% of raw transition-Re squared residual; alternative area normalizations emphasize near-airfoil nodes and do not replace acceptance gates.
+- Three focused tests pass; plot inspected. Next bounded shared scalar1/4 relaxation test, no physical/polar promotion.
