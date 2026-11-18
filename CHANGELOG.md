@@ -830,3 +830,9 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Matched3-update limits0.2/1.0 from state1730 complete with zero inner misses, finite/sign endpoints at1733 and exactly equal histories/native/wall endpoints; sources preserved. No evidence that raising this limit helps this bounded trajectory.
 - Runtime TIMESTEP confirms wall median flow dt4.974e-6 and SST/flow dt ratio1 for factor1; extrema match history within4.0e-7 relative. Six topology-matched first-layer samples document continuing near-wall evolution without inferring thickness, physical time or a cause.
 - Four focused tests pass; plot inspected. Next spectral-restriction/implicit-update audit; no convergence or physical/polar promotion.
+
+## 2026-11-18 - Reconstruct active local pseudo-time restrictions
+
+- Read-only source-derived median-dual/spectral reconstruction matches all175775 runtime steps within1e-5 relative; maximum9.828e-6 and wall maximum4.067e-7. Seven pinned source excerpts archived.
+- Reconstructed convective/acoustic branch selected everywhere; viscous/convective dt ratio at least1.1559 globally and1.2761 on wall. Wall acoustic share at least99.9465%. This does not establish a nonlinear convergence cause or physical error.
+- Five analytic/provenance tests pass and plot inspected. Next bounded matched CFL2/20 feasibility test, with unchanged targets/guards and no physical promotion.

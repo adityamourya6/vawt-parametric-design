@@ -1,0 +1,184 @@
+{
+  "source": "output\\e387_flow_update_probe\\20261118\\matched3\\limit02",
+  "source_sha256": {
+    "case.cfg": "cc1eb7e7597e897a1561eefd82400bffa209870b5a4e097786fa4f5bac5893be",
+    "flow.vtk.gz": "9b8d505457c3971d8de96328ca2f8cdb4cc1324cbc9e5ee3386fb8a8be92e75f",
+    "export.json": "808bb338ae8037d164dac84a0187e423386e46bef299a9bf9d2d45cc822de2c9",
+    "history.csv": "d62e83c64282df26b064670a6976419cd4f427efecea8d03aa4ed0520609c23b",
+    "run.json": "d27538a24f007f0876f8c28748ed03cb3c20587c19e0f190907f7df6bab74e03"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "geometry": {
+    "maximum_relative_normal_closure": 2.7945150833899516e-13,
+    "total_area": 2825.357851455529,
+    "edges": 428001
+  },
+  "model_constants": {
+    "gamma": 1.4,
+    "prandtl_laminar": 0.72,
+    "prandtl_turbulent": 0.9,
+    "viscous_step_coefficient": 0.25
+  },
+  "point_count": 175775,
+  "primitive_density_vs_updated_solution_max_relative_difference": 1.040322749945588e-06,
+  "mach_consistency_max_absolute_difference": 2.382779542425828e-08,
+  "reconstruction_relative_error_quantiles": [
+    1.2455592113269631e-12,
+    3.0567595099562084e-09,
+    1.8443587168626152e-07,
+    3.1855698489602422e-06,
+    9.82771263235982e-06
+  ],
+  "agreement_tolerance": 1e-05,
+  "runtime_reconstruction_passed": true,
+  "regions": {
+    "near_airfoil": {
+      "nodes": 173616,
+      "relative_error_quantiles": [
+        1.2455592113269631e-12,
+        3.080901728180763e-09,
+        1.8506623178371484e-07,
+        3.2004851894029696e-06,
+        9.82771263235982e-06
+      ],
+      "viscous_over_convective_dt_quantiles": [
+        1.1559104123602342,
+        1.2881204712934453,
+        87.5038292681657,
+        2386.3503613694893,
+        17856.296871403978
+      ],
+      "acoustic_fraction_quantiles": [
+        0.951269327612184,
+        0.9592187746721388,
+        0.9844498693556545,
+        0.9999999718058719,
+        0.9999999999846206
+      ],
+      "convective_limited_nodes": 173616,
+      "viscous_limited_nodes": 0,
+      "near_tie_nodes": 0
+    },
+    "upstream": {
+      "nodes": 615,
+      "relative_error_quantiles": [
+        4.2006187417342744e-10,
+        8.757045755203308e-10,
+        5.798176938576205e-08,
+        4.822540270033038e-07,
+        6.472491058673313e-07
+      ],
+      "viscous_over_convective_dt_quantiles": [
+        6872.3027177640115,
+        11549.870754157104,
+        397946.10850667267,
+        515278.6841681895,
+        531995.7757893313
+      ],
+      "acoustic_fraction_quantiles": [
+        0.9544817028435484,
+        0.9567461353853464,
+        0.9620320895273762,
+        0.9703863725061947,
+        0.9772907476279733
+      ],
+      "convective_limited_nodes": 615,
+      "viscous_limited_nodes": 0,
+      "near_tie_nodes": 0
+    },
+    "downstream": {
+      "nodes": 1236,
+      "relative_error_quantiles": [
+        3.6803671221719014e-11,
+        2.202149645968987e-09,
+        1.5300901212711437e-07,
+        1.3620184746931956e-06,
+        2.227062877224739e-06
+      ],
+      "viscous_over_convective_dt_quantiles": [
+        5447.216920873547,
+        8018.42712622968,
+        33423.543359834555,
+        504296.12210769946,
+        546666.6472374239
+      ],
+      "acoustic_fraction_quantiles": [
+        0.9538606209713357,
+        0.956572769041207,
+        0.9626620671049431,
+        0.9712661053966306,
+        0.9775570038373183
+      ],
+      "convective_limited_nodes": 1236,
+      "viscous_limited_nodes": 0,
+      "near_tie_nodes": 0
+    },
+    "other": {
+      "nodes": 308,
+      "relative_error_quantiles": [
+        1.2317120656746283e-09,
+        8.215059091876145e-09,
+        5.195945869118646e-07,
+        1.952899533158581e-06,
+        2.1052507338525928e-06
+      ],
+      "viscous_over_convective_dt_quantiles": [
+        7457.6726309117375,
+        8494.203296360742,
+        21608.912343274314,
+        425237.3221165916,
+        457274.83764861396
+      ],
+      "acoustic_fraction_quantiles": [
+        0.9533618382133522,
+        0.9558406210384909,
+        0.9619893224688145,
+        0.9677524591619256,
+        0.9778179983833928
+      ],
+      "convective_limited_nodes": 308,
+      "viscous_limited_nodes": 0,
+      "near_tie_nodes": 0
+    },
+    "wall_nodes": {
+      "nodes": 2354,
+      "relative_error_quantiles": [
+        2.853917102640935e-11,
+        1.581622462998311e-09,
+        6.788406764490773e-08,
+        2.817286761069847e-07,
+        4.0670819734245356e-07
+      ],
+      "viscous_over_convective_dt_quantiles": [
+        1.2760559248925991,
+        1.2760984893869658,
+        1.2800523193526676,
+        1.3211259643007043,
+        2.3798157008034373
+      ],
+      "acoustic_fraction_quantiles": [
+        0.9994652274784415,
+        0.9999990594314079,
+        0.9999999891468419,
+        0.9999999998414959,
+        0.9999999999846206
+      ],
+      "convective_limited_nodes": 2354,
+      "viscous_limited_nodes": 0,
+      "near_tie_nodes": 0
+    }
+  },
+  "source_preserved": {
+    "case.cfg": true,
+    "flow.vtk.gz": true,
+    "export.json": true,
+    "history.csv": true,
+    "run.json": true
+  },
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Calorically perfect gas, constant Prandtl, static 2D tri/quad median dual, serial case. Primitive density reconstructed from cached P/T to avoid assuming updated conservative density has the same stage. ASCII/stage differences are tested against runtime dt. Limiting the pseudo-time formula does not prove the cause of nonlinear convergence failure or imply physical time.",
+  "source_audit_sha256": "b1cb61a61c6057c101c7c5bc485b28f91f618bc677b51da8b5be0b46ddafc673",
+  "spectral_fields_sha256": "93a90a74401a851e10ef7ab4ea9c477a8999dd40977278ae3724002da4920eae"
+}
