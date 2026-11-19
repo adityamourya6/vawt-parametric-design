@@ -922,3 +922,8 @@ The continuous fresh run passes native/wall finite/sign and consecutive frozen20
 ## 2026-11-18 - Verified freestream251 checkpoint
 
 Saved native/wall state and frozen251-record prefix pass finite/sign, exact pilot, consecutive-history and zero-inner-miss checks. Earlier snapshot identities and all protected pilot/warm sources remain unchanged. The continuous run remains active toward301 updates; no convergence or physical release.
+
+
+## 2026-11-18 - Completed continuous freestream convergence study
+
+All301 uninterrupted fresh updates complete with exact pilot3 replay, zero inner-target misses, fixed CFL20, finite/sign saved states, final identities and preserved inputs. All six checkpoints and frozen histories verified. The original convergence screen FAILS: final100 CL/CD/CMz spans11.765/23.931/5.375% against0.1%, worst density/transition logRMS-8.964125/-2.053505 against-13/-6. Fresh startup does not resolve convergence within this budget; no setting, coefficients or labels promoted, no automatic extension. Four focused tests pass; full/late-window plots inspected. Evidence and decision: output/e387_fresh_convergence/20261118/continuous301/REPORT.md.

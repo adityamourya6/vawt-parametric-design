@@ -1,0 +1,97 @@
+{
+  "state": {
+    "local_inner_iter": 300,
+    "completed_branch_updates": 301,
+    "completed_lineage_updates": 301,
+    "restart_file": "restart_flow_000300.dat",
+    "wall_file": "surface_flow_000300.vtk",
+    "restart": {
+      "point_count": 175775,
+      "field_names": [
+        "x",
+        "y",
+        "Density",
+        "Momentum_x",
+        "Momentum_y",
+        "Energy",
+        "Turb_Kin_Energy",
+        "Omega",
+        "LM_gamma",
+        "LM_Re_t"
+      ],
+      "all_field_values_finite": true,
+      "field_ranges": {
+        "x": [
+          -29.5,
+          30.5
+        ],
+        "y": [
+          -30.0,
+          30.0
+        ],
+        "Density": [
+          0.996716182768958,
+          1.0075746053311276
+        ],
+        "Momentum_x": [
+          -0.007849360517544165,
+          0.07528477789469336
+        ],
+        "Momentum_y": [
+          -0.03894668248055027,
+          0.03570013603415563
+        ],
+        "Energy": [
+          1.779301194905946,
+          1.790241217712945
+        ],
+        "Turb_Kin_Energy": [
+          1e-10,
+          2.6017836930836073e-08
+        ],
+        "Omega": [
+          0.0001,
+          2405541.834388513
+        ],
+        "LM_gamma": [
+          0.044961697821701466,
+          1.0026726156547079
+        ],
+        "LM_Re_t": [
+          603.8401129791257,
+          1561.9091837157764
+        ]
+      },
+      "sha256": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656",
+      "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+    },
+    "wall_sha256": "46161205177b83bb91759c0b56477b082710844b092333d3bd9ec474bbcf4f8e",
+    "state_sign_checks": {
+      "positive_density": true,
+      "positive_energy_density": true,
+      "nonnegative_tke": true,
+      "positive_omega": true,
+      "positive_transition_reynolds": true,
+      "positive_wall_pressure": true,
+      "positive_wall_temperature": true
+    },
+    "max_y_plus": 0.4438652
+  },
+  "history_sha256": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+  "linear_target_misses": {
+    "LinSolRes": 0,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "protected": {
+    "case.cfg": true,
+    "history.csv": true,
+    "run.json": true,
+    "mesh.su2.gz": true,
+    "pilot_analysis": true,
+    "warm_analysis": true,
+    "warm_history": true
+  },
+  "aerodynamic_validated": false,
+  "qualified_coefficients": null
+}
