@@ -1,0 +1,664 @@
+{
+  "reference_sources": [
+    {
+      "file": "output\\su2_low_re\\20261111\\ogrid_e387.su2",
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/v8.6.0/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387/ogrid_e387.su2",
+      "sha256": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1"
+    },
+    {
+      "file": "output\\su2_low_re\\20261111\\transitional_SST_LM_model_ConfigFile.cfg",
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/v8.6.0/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387/transitional_SST_LM_model_ConfigFile.cfg",
+      "sha256": "304bd63b0e6c6a1c6a3033442eb96eebebbe69eeef1e2634089883a96e9960be"
+    },
+    {
+      "file": "output\\su2_low_re\\20261111\\transitional_SA_LM_model_ConfigFile.cfg",
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/v8.6.0/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387/transitional_SA_LM_model_ConfigFile.cfg",
+      "sha256": "22d0d7c4c95383f9393fb7ec3cfb906ff94ce1c98c54cbb8d6d3a36ed43a43e8"
+    },
+    {
+      "file": "output\\su2_low_re\\20261111\\tutorials.py",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/TestCases/tutorials.py",
+      "sha256": "36297ad0632921de88938358dfec449b5efee9bff46abd879e356253f4650e49"
+    }
+  ],
+  "tagged_source": [
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "sha256": "a02047d187aeb4dcd5dffadbce9c21243ace41df79f806e58091b99b3465dc20",
+      "excerpts": [
+        {
+          "first_line": 292,
+          "last_line": 299,
+          "text": "  /*--- Initialize the solution to the far-field state everywhere. ---*/\n\n  if (navier_stokes) {\n    nodes = new CNSVariable(Density_Inf, Velocity_Inf, Energy_Inf, nPoint, nDim, nVar, config);\n  } else {\n    nodes = new CEulerVariable(Density_Inf, Velocity_Inf, Energy_Inf, nPoint, nDim, nVar, config);\n  }\n  SetBaseClassPointerToNodes();"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CTurbSSTSolver.cpp",
+      "sha256": "2eb254bc64b5937229b8802d560d3176896301f9263ddb0de5b81517d56591a1",
+      "excerpts": [
+        {
+          "first_line": 113,
+          "last_line": 128,
+          "text": "  /*--- Far-field flow state quantities and initialization. ---*/\n  su2double rhoInf, *VelInf, muLamInf, Intensity, viscRatio, muT_Inf;\n\n  rhoInf    = config->GetDensity_FreeStreamND();\n  VelInf    = config->GetVelocity_FreeStreamND();\n  muLamInf  = config->GetViscosity_FreeStreamND();\n  Intensity = config->GetTurbulenceIntensity_FreeStream();\n  viscRatio = config->GetTurb2LamViscRatio_FreeStream();\n\n  su2double VelMag2 = GeometryToolbox::SquaredNorm(nDim, VelInf);\n\n  su2double kine_Inf  = 3.0/2.0*(VelMag2*Intensity*Intensity);\n  su2double omega_Inf = rhoInf*kine_Inf/(muLamInf*viscRatio);\n\n  Solution_Inf[0] = kine_Inf;\n  Solution_Inf[1] = omega_Inf;"
+        },
+        {
+          "first_line": 146,
+          "last_line": 152,
+          "text": "  /*--- Eddy viscosity, initialized without stress limiter at the infinity ---*/\n  muT_Inf = rhoInf*kine_Inf/omega_Inf;\n\n  /*--- Initialize the solution to the far-field state everywhere. ---*/\n\n  nodes = new CTurbSSTVariable(kine_Inf, omega_Inf, muT_Inf, nPoint, nDim, nVar, constants, config);\n  SetBaseClassPointerToNodes();"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CTransLMSolver.cpp",
+      "sha256": "b825ea691051515f4c8e779ca201e568f094a0feca823e9c7455f67b16ccbbd8",
+      "excerpts": [
+        {
+          "first_line": 110,
+          "last_line": 134,
+          "text": "  /*--- Far-field flow state quantities and initialization. ---*/\n  const su2double Intensity = config->GetTurbulenceIntensity_FreeStream()*100.0;\n\n  const su2double Intermittency_Inf  = 1.0;\n  su2double ReThetaT_Inf = 100.0;\n\n  /*--- Momentum thickness Reynolds number, initialized from freestream turbulent intensity*/\n  if (Intensity <= 1.3) {\n    if(Intensity >=0.027) {\n      ReThetaT_Inf = (1173.51-589.428*Intensity+0.2196/(Intensity*Intensity));\n    }\n    else {\n      ReThetaT_Inf = (1173.51-589.428*Intensity+0.2196/(0.27*0.27));\n    }\n  }\n  else if(Intensity>1.3) {\n    ReThetaT_Inf = 331.5*pow(Intensity-0.5658,-0.671);\n  }\n\n  Solution_Inf[0] = Intermittency_Inf;\n  Solution_Inf[1] = ReThetaT_Inf;\n\n  /*--- Initialize the solution to the far-field state everywhere. ---*/\n  nodes = new CTransLMVariable(Intermittency_Inf, ReThetaT_Inf, 1.0, 1.0, nPoint, nDim, nVar, config);\n  SetBaseClassPointerToNodes();"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+      "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+      "excerpts": [
+        {
+          "first_line": 1564,
+          "last_line": 1567,
+          "text": "  addDoubleOption(\"INITIAL_BCTHRUST\", Initial_BCThrust, 4000.0);\n  /* DESCRIPTION:  */\n  addDoubleOption(\"FREESTREAM_TURB2LAMVISCRATIO\", TurbIntensityAndViscRatioFreeStream[1], 10.0);\n  /* DESCRIPTION: Side-slip angle (degrees, only for compressible flows) */"
+        },
+        {
+          "first_line": 2052,
+          "last_line": 2054,
+          "text": "  /* DESCRIPTION: Roe-Turkel preconditioning for low Mach number flows */\n  addBoolOption(\"LOW_MACH_PREC\", Low_Mach_Precon, false);\n  /* DESCRIPTION: Post-reconstruction correction for low Mach number flows */"
+        },
+        {
+          "first_line": 2067,
+          "last_line": 2069,
+          "text": "  /* DESCRIPTION: Maximum update ratio value for flow density and energy variables */\n  addDoubleOption(\"MAX_UPDATE_FLOW\", MaxUpdateFlow, 0.2);\n  /* DESCRIPTION: Maximum update ratio value for SA turbulence variable nu_tilde */"
+        }
+      ]
+    }
+  ],
+  "reference_harness_excerpt": "    # Transitional E387 SST\n    tutorial_trans_e387_sst            = TestCase('tutorial_trans_e387_sst')\n    tutorial_trans_e387_sst.cfg_dir    = \"../Tutorials/compressible_flow/Transitional_Airfoil/Langtry_and_Menter/E387\"\n    tutorial_trans_e387_sst.cfg_file   = \"transitional_SST_LM_model_ConfigFile.cfg\"\n    tutorial_trans_e387_sst.test_iter  = 20\n    tutorial_trans_e387_sst.test_vals  = [-6.532415, -5.082018, -0.789469, 1.078293, 0.188166, 2.000000, -9.567996]\n    tutorial_trans_e387_sst.no_restart = True\n    test_list.append(tutorial_trans_e387_sst)",
+  "explicit_option_differences": {
+    "AOA": {
+      "tutorial": "2",
+      "current": "2.04"
+    },
+    "CFL_ADAPT": {
+      "tutorial": "YES",
+      "current": "NO"
+    },
+    "CFL_NUMBER": {
+      "tutorial": "1",
+      "current": "20.0"
+    },
+    "CONV_FILENAME": {
+      "tutorial": "historySecond",
+      "current": "history"
+    },
+    "FREESTREAM_TURB2LAMVISCRATIO": {
+      "tutorial": null,
+      "current": "1.0"
+    },
+    "FREESTREAM_TURBULENCEINTENSITY": {
+      "tutorial": "0.001",
+      "current": "0.0006"
+    },
+    "HISTORY_OUTPUT": {
+      "tutorial": "(ITER,LINSOL,RMS_RES,MAX_RES,AERO_COEFF,CFL_NUMBER)",
+      "current": "(ITER,RMS_RES,AERO_COEFF,LINSOL,CFL_NUMBER)"
+    },
+    "ITER": {
+      "tutorial": "100000",
+      "current": "301"
+    },
+    "LINEAR_SOLVER_ITER": {
+      "tutorial": "5",
+      "current": "80"
+    },
+    "LOW_MACH_PREC": {
+      "tutorial": null,
+      "current": "YES"
+    },
+    "MAX_UPDATE_FLOW": {
+      "tutorial": null,
+      "current": "0.2"
+    },
+    "MESH_FILENAME": {
+      "tutorial": "ogrid_e387.su2",
+      "current": "mesh.su2"
+    },
+    "NUM_METHOD_GRAD": {
+      "tutorial": "GREEN_GAUSS",
+      "current": "WEIGHTED_LEAST_SQUARES"
+    },
+    "OUTPUT_FILES": {
+      "tutorial": "(RESTART)",
+      "current": "(RESTART,SURFACE_PARAVIEW_ASCII)"
+    },
+    "OUTPUT_WRT_FREQ": {
+      "tutorial": "500",
+      "current": "50"
+    },
+    "REF_AREA": {
+      "tutorial": "0",
+      "current": "1.0"
+    },
+    "RESTART_SOL": {
+      "tutorial": "NO",
+      "current": "YES"
+    },
+    "SOLUTION_FILENAME": {
+      "tutorial": "restart_flow",
+      "current": "restart_input"
+    },
+    "VOLUME_OUTPUT": {
+      "tutorial": "(COORDINATES,SOLUTION,PRIMITIVE,RESIDUAL)",
+      "current": "(COORDINATES,SOLUTION,PRIMITIVE,RESIDUAL,TIMESTEP)"
+    },
+    "WRT_RESTART_OVERWRITE": {
+      "tutorial": null,
+      "current": "NO"
+    },
+    "WRT_SURFACE_OVERWRITE": {
+      "tutorial": null,
+      "current": "NO"
+    }
+  },
+  "reference_mesh_sha256": "42a743e11ba47e35f01244fc0d3cd04d80e733d79ab11484d6be3916bcc9c6c1",
+  "current_mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "initial_scalar_examples": {
+    "tutorial_tu_0p1percent_ratio10": {
+      "k_inf": 5.4e-09,
+      "omega_inf": 0.0018000000000000002,
+      "gamma_inf": 1.0,
+      "re_theta_inf": 1136.5272
+    },
+    "current_tu_0p06percent_ratio1": {
+      "k_inf": 1.944e-09,
+      "omega_inf": 0.00648,
+      "gamma_inf": 1.0,
+      "re_theta_inf": 1199.1443199999999
+    }
+  },
+  "scalar_example_assumptions": {
+    "velocity": 0.06,
+    "rho": 1.0,
+    "mu": 3e-07,
+    "scope": "Explicit ideal-gas/Mach normalization example; not measured startup or runtime fields"
+  },
+  "lineages": {
+    "cfl2": {
+      "completed_lineage_updates": 2034,
+      "chain": [
+        {
+          "file": "output\\e387_measured_convergence\\20261115\\block01\\run\\restart_flow.dat",
+          "sha256": "e0388afca0d42c682cc41a010c6be9ca2cc6f435be6d16d2ad06b31edb7da597",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 301,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "8db3e59bc04b21fb6d3f03ec6feddc7470d548d77075aafe42a7c16cf6cdb70c",
+          "case_sha256": "ea558ae066fefdeb7b724efc3eb95ace1b9fdf0009163c936ac6de56eeb4adeb",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "NO",
+          "cfl": "1.0",
+          "low_mach_prec": "<default>",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_acceleration\\20261116\\cfl2\\cfl2\\restart_flow.dat",
+          "sha256": "f8b88e0cf099552de44cbf83a72eb859ad663d02f24da70476e8b0c36bca8ae3",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 401,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "e416e04779be4dc1d08fc2e218a0f405dd3f22b2d0c106330e4f08766cc23191",
+          "case_sha256": "6b756a61afa7b37d408d69da4e1a54fe9d572ef1a10aa56a348336420f866ecb",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "<default>",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_acceleration_continuation\\20261116\\block01\\run\\restart_flow.dat",
+          "sha256": "fb4b74a0346b6b9f7d082a7ba9c467b3d3e26f58005cac80bf1e764f161e6113",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 702,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "60d4d053816d3f9cee45966a9add9b03d3ea6e28e061c327f8e79c765d2eae28",
+          "case_sha256": "5aeb4431d9a07086ca20f8358c58a1aa0077ea3ad0afdbc36ef3e218a0ad4bf8",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "<default>",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_lowmach_comparison\\20261116\\matched100\\on\\restart_input.dat",
+          "sha256": "fb4b74a0346b6b9f7d082a7ba9c467b3d3e26f58005cac80bf1e764f161e6113",
+          "kind": "input_alias_no_updates",
+          "completed_lineage_updates": 702,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "680f88455dc358d25a6e345d47a6fd8f209c8c474a2e419277576e21042ab645",
+          "case_sha256": "42b7424b957739acd7917fb8004848c46347f9ec9727d838cb9f2a370af8df4c",
+          "counted_endpoint_linear_target_misses": null,
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_lowmach_linear_probe\\20261116\\cap80\\run\\restart_flow.dat",
+          "sha256": "03be97b708a2d0c9b1ed5d88bdec2126834b4806b8350c2fb681fdd0f92502a0",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 707,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "6862c407aae8cf8ce1cc1a39e1d4b568ecc0fa98fdc3e87e4bb69881abe39b2b",
+          "case_sha256": "d6abff9f15b712e8b83b91d3a0ae08b4ed539a05c8befda9b47981e3f6f44a1a",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_preconditioned_long\\20261116\\block01\\run\\restart_flow.dat",
+          "sha256": "46e5008618af7869ee346eba5df0c3c0395a63e3f77bae27e0aa377b5604b128",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1008,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "88ab8fcab26b33ed9ee57a941196e811c0c563de45e33007e152b9d849a9d190",
+          "case_sha256": "d4e7604f0d25d8a607f92ae445939e2ceabe38b8e7486cb7cc4e62844d64ffea",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_checkpoint_continuation\\20261116\\block01\\run\\restart_flow.dat",
+          "sha256": "b6f6da653f7cb02d40f1369883c536ca9cdd5c29a2ffb56410bc761066d8a530",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1309,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "977220cacde26480031c1f2fc7fe5cc43a7b0f65e4c66e8345365edca8d7313c",
+          "case_sha256": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_scalar_step_comparison\\20261116\\matched100\\r1\\restart_input.dat",
+          "sha256": "b6f6da653f7cb02d40f1369883c536ca9cdd5c29a2ffb56410bc761066d8a530",
+          "kind": "input_alias_no_updates",
+          "completed_lineage_updates": 1309,
+          "batch_status": "failed",
+          "run_metadata_sha256": "3b5d35740e1f11c1f1c1e589c22496124c042468ff2ac560269268226ef9ecc7",
+          "case_sha256": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+          "counted_endpoint_linear_target_misses": null,
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_scalar_step_comparison\\20261116\\recovered100\\r1\\restart_flow.dat",
+          "sha256": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1409,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "977657201f566b1984628df69e4899d5511ec9e59792601adfcea9dc047873e1",
+          "case_sha256": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_warm_cfl_long\\20261118\\recovered301\\cfl2\\restart_flow.dat",
+          "sha256": "fb1a810f85130a1ab62f5d662d670a9143b2faffdbdd1300d9a24fce15895c4e",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1710,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "7ef7dcab044600edb45f0a3bda2ce7a9f7ec39a5c24aae8b09bb2a4403c3743b",
+          "case_sha256": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_scalar4_probe\\20261118\\matched20\\r1\\restart_flow.dat",
+          "sha256": "9947e1017e6e6e241cbf86f17957fdb9fac6fd36956b27db01b115ad3b22bf0b",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1730,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "75666328ea5754192d4bfab6a0179f2f3a40d0b335dc87bddbd94549d6ed6f2f",
+          "case_sha256": "4cde344d9e174dbe1d18929605c4ac4524b811a11bef669846de266b59aa06fe",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_flow_update_probe\\20261118\\matched3\\limit02\\restart_flow.dat",
+          "sha256": "c15ad6d0f5d40b1b3546cbfbe0a5d05bf8a9d073661c47b7eff0df980ce277d5",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1733,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "d27538a24f007f0876f8c28748ed03cb3c20587c19e0f190907f7df6bab74e03",
+          "case_sha256": "cc1eb7e7597e897a1561eefd82400bffa209870b5a4e097786fa4f5bac5893be",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_acoustic_cfl_long\\20261118\\matched301\\cfl2\\restart_flow.dat",
+          "sha256": "e32de90cff35c8a7080ae6a0d4ee271fdd9c21b4479b6451f404f5a51630bd92",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 2034,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "10cce32f9fa004b9f032489c44324ce352ab95ad789d80fa51edfa55fbaa9995",
+          "case_sha256": "7d8b131a5785b5475b35c502521fc2f1af86a1fcdff31c5aefbd538461682dc5",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        }
+      ]
+    },
+    "cfl20": {
+      "completed_lineage_updates": 2034,
+      "chain": [
+        {
+          "file": "output\\e387_measured_convergence\\20261115\\block01\\run\\restart_flow.dat",
+          "sha256": "e0388afca0d42c682cc41a010c6be9ca2cc6f435be6d16d2ad06b31edb7da597",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 301,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "8db3e59bc04b21fb6d3f03ec6feddc7470d548d77075aafe42a7c16cf6cdb70c",
+          "case_sha256": "ea558ae066fefdeb7b724efc3eb95ace1b9fdf0009163c936ac6de56eeb4adeb",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "NO",
+          "cfl": "1.0",
+          "low_mach_prec": "<default>",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_acceleration\\20261116\\cfl2\\cfl2\\restart_flow.dat",
+          "sha256": "f8b88e0cf099552de44cbf83a72eb859ad663d02f24da70476e8b0c36bca8ae3",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 401,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "e416e04779be4dc1d08fc2e218a0f405dd3f22b2d0c106330e4f08766cc23191",
+          "case_sha256": "6b756a61afa7b37d408d69da4e1a54fe9d572ef1a10aa56a348336420f866ecb",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "<default>",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_acceleration_continuation\\20261116\\block01\\run\\restart_flow.dat",
+          "sha256": "fb4b74a0346b6b9f7d082a7ba9c467b3d3e26f58005cac80bf1e764f161e6113",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 702,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "60d4d053816d3f9cee45966a9add9b03d3ea6e28e061c327f8e79c765d2eae28",
+          "case_sha256": "5aeb4431d9a07086ca20f8358c58a1aa0077ea3ad0afdbc36ef3e218a0ad4bf8",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "<default>",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_lowmach_comparison\\20261116\\matched100\\on\\restart_input.dat",
+          "sha256": "fb4b74a0346b6b9f7d082a7ba9c467b3d3e26f58005cac80bf1e764f161e6113",
+          "kind": "input_alias_no_updates",
+          "completed_lineage_updates": 702,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "680f88455dc358d25a6e345d47a6fd8f209c8c474a2e419277576e21042ab645",
+          "case_sha256": "42b7424b957739acd7917fb8004848c46347f9ec9727d838cb9f2a370af8df4c",
+          "counted_endpoint_linear_target_misses": null,
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "20"
+        },
+        {
+          "file": "output\\e387_lowmach_linear_probe\\20261116\\cap80\\run\\restart_flow.dat",
+          "sha256": "03be97b708a2d0c9b1ed5d88bdec2126834b4806b8350c2fb681fdd0f92502a0",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 707,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "6862c407aae8cf8ce1cc1a39e1d4b568ecc0fa98fdc3e87e4bb69881abe39b2b",
+          "case_sha256": "d6abff9f15b712e8b83b91d3a0ae08b4ed539a05c8befda9b47981e3f6f44a1a",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_preconditioned_long\\20261116\\block01\\run\\restart_flow.dat",
+          "sha256": "46e5008618af7869ee346eba5df0c3c0395a63e3f77bae27e0aa377b5604b128",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1008,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "88ab8fcab26b33ed9ee57a941196e811c0c563de45e33007e152b9d849a9d190",
+          "case_sha256": "d4e7604f0d25d8a607f92ae445939e2ceabe38b8e7486cb7cc4e62844d64ffea",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_checkpoint_continuation\\20261116\\block01\\run\\restart_flow.dat",
+          "sha256": "b6f6da653f7cb02d40f1369883c536ca9cdd5c29a2ffb56410bc761066d8a530",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1309,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "977220cacde26480031c1f2fc7fe5cc43a7b0f65e4c66e8345365edca8d7313c",
+          "case_sha256": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_scalar_step_comparison\\20261116\\matched100\\r1\\restart_input.dat",
+          "sha256": "b6f6da653f7cb02d40f1369883c536ca9cdd5c29a2ffb56410bc761066d8a530",
+          "kind": "input_alias_no_updates",
+          "completed_lineage_updates": 1309,
+          "batch_status": "failed",
+          "run_metadata_sha256": "3b5d35740e1f11c1f1c1e589c22496124c042468ff2ac560269268226ef9ecc7",
+          "case_sha256": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+          "counted_endpoint_linear_target_misses": null,
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_scalar_step_comparison\\20261116\\recovered100\\r1\\restart_flow.dat",
+          "sha256": "150dfca5ed0fd31520643810a02b032d5aa38f87540ed4b6b940bf4e68fc89fe",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1409,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "977657201f566b1984628df69e4899d5511ec9e59792601adfcea9dc047873e1",
+          "case_sha256": "51cd9804871a42b163be03152d0a0eb8d763aa6eb5a830518e5bc2bad162c5c8",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_warm_cfl_long\\20261118\\recovered301\\cfl2\\restart_flow.dat",
+          "sha256": "fb1a810f85130a1ab62f5d662d670a9143b2faffdbdd1300d9a24fce15895c4e",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1710,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "7ef7dcab044600edb45f0a3bda2ce7a9f7ec39a5c24aae8b09bb2a4403c3743b",
+          "case_sha256": "6cbc8d038be17b7b179b83cc431ff56f3c471649821d70d51545bd6e38d31364",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_scalar4_probe\\20261118\\matched20\\r1\\restart_flow.dat",
+          "sha256": "9947e1017e6e6e241cbf86f17957fdb9fac6fd36956b27db01b115ad3b22bf0b",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1730,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "75666328ea5754192d4bfab6a0179f2f3a40d0b335dc87bddbd94549d6ed6f2f",
+          "case_sha256": "4cde344d9e174dbe1d18929605c4ac4524b811a11bef669846de266b59aa06fe",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_flow_update_probe\\20261118\\matched3\\limit02\\restart_flow.dat",
+          "sha256": "c15ad6d0f5d40b1b3546cbfbe0a5d05bf8a9d073661c47b7eff0df980ce277d5",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 1733,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "d27538a24f007f0876f8c28748ed03cb3c20587c19e0f190907f7df6bab74e03",
+          "case_sha256": "cc1eb7e7597e897a1561eefd82400bffa209870b5a4e097786fa4f5bac5893be",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "2.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        },
+        {
+          "file": "output\\e387_acoustic_cfl_long\\20261118\\matched301\\cfl20\\restart_flow.dat",
+          "sha256": "92ec95cb996c6fe9ca423154ef5ce1fe696d3b588117287d0caf828a1b2c8cc4",
+          "kind": "completed_endpoint",
+          "completed_lineage_updates": 2034,
+          "batch_status": "batch_completed",
+          "run_metadata_sha256": "3b4da3295ab21656f17e37d658d07bacaf6b90fc1f93ea3fed4ba643f37df017",
+          "case_sha256": "85479b8cbc45074553181e655ca497d05da58b4cedb0f2943cafd9687f8f3382",
+          "counted_endpoint_linear_target_misses": {
+            "LinSolRes": 0,
+            "LinSolResTurb": 0,
+            "LinSolResTrans": 0
+          },
+          "restart_sol": "YES",
+          "cfl": "20.0",
+          "low_mach_prec": "YES",
+          "linear_cap": "80"
+        }
+      ]
+    }
+  },
+  "additional_cfd_updates": 0,
+  "required_preliminary_solve_found_in_supplied_reference": false,
+  "root_cause_established": false,
+  "convergence_demonstrated": false,
+  "qualified_coefficients": null,
+  "actual_design_eligible": false
+}

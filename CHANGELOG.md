@@ -882,3 +882,8 @@ Verified immutable native/wall snapshots and frozen 251-record histories for bot
 ## 2026-11-18 - Completed continuous acoustic CFL convergence comparison
 
 Both common-start CFL2/20 branches complete301 uninterrupted updates to lineage2034. All six native/wall checkpoint pairs per branch pass limited finite/sign checks, earlier immutable identities and protected sources remain unchanged, both pilot prefixes reproduce exactly, final base/numbered endpoints match and all inner-target misses are zero. Both FAIL the unchanged force/density/transition convergence screen: final100 CD spans2.997/15.725% against0.1%, worst density logRMS-9.073218/-8.834124 against-13 and transition-2.120068/-2.168470 against-6. No production setting, coefficients or optimization labels promoted. Five focused tests pass; both figures inspected. Full evidence and decision: output/e387_acoustic_cfl_long/20261118/matched301/REPORT.md. Updated plans/CURRENT_PROJECT_STATUS.md; all workers finished.
+
+
+## 2026-11-18 - Reference initialization and exact native lineage audit
+
+Verified four pinned reference input identities and four tagged solver/config source files without new CFD. Reference starts from freestream;100,000 is its maximum budget and20 is a startup regression index, not a convergence guarantee. Confirmed initialization/default differences and both selected2034-update native ancestries, correctly skipping input aliases from failed/cap20 attempts. All counted endpoints meet inner targets. No missing required preliminary solve, corrupted input chain or root cause found. Three focused tests pass. Preserved report/source excerpts/lineage evidence and defined a bounded three-update fresh/warm feasibility check with no physical release.
