@@ -1,0 +1,95 @@
+{
+  "pairs": [
+    {
+      "pair": 1,
+      "order": [
+        "lu_sgs",
+        "ilu0"
+      ],
+      "valid": true,
+      "lu_seconds": 67.14178000000538,
+      "ilu_seconds": 55.254273600003216,
+      "flow_iteration_totals": {
+        "lu_sgs": 490.0,
+        "ilu0": 514.0
+      },
+      "exact_prior_replay": {
+        "lu_sgs": true,
+        "ilu0": true
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "ilu0",
+        "lu_sgs"
+      ],
+      "valid": true,
+      "lu_seconds": 66.50303180003539,
+      "ilu_seconds": 55.201625299989246,
+      "flow_iteration_totals": {
+        "lu_sgs": 490.0,
+        "ilu0": 514.0
+      },
+      "exact_prior_replay": {
+        "lu_sgs": true,
+        "ilu0": true
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "lu_sgs",
+        "ilu0"
+      ],
+      "valid": true,
+      "lu_seconds": 66.21851059998153,
+      "ilu_seconds": 54.85092459997395,
+      "flow_iteration_totals": {
+        "lu_sgs": 490.0,
+        "ilu0": 514.0
+      },
+      "exact_prior_replay": {
+        "lu_sgs": true,
+        "ilu0": true
+      }
+    }
+  ],
+  "decision": {
+    "complete_valid_three_pairs": true,
+    "paired_runtime_ratios_ilu_over_lu": [
+      0.8229491919934024,
+      0.8300617852426974,
+      0.8283322005129673
+    ],
+    "median_paired_ratio": 0.8283322005129673,
+    "median_paired_time_reduction_fraction": 0.1716677994870327,
+    "ilu_faster_in_every_pair": true,
+    "median_reduction_at_least20percent": false,
+    "repeat_timing_screen_passed": false,
+    "scope": "Three alternating-order serial pairs, not a statistical confidence bound, universal speedup or outer-convergence result."
+  },
+  "protected": {
+    "source/case.cfg": true,
+    "source/history.csv": true,
+    "source/restart_flow.dat": true,
+    "source/surface_flow.vtk": true,
+    "source/run.json": true,
+    "source/mesh.su2.gz": true,
+    "previous/analysis.json": true,
+    "previous/experiment.json": true,
+    "previous/tagged_sources.json": true,
+    "previous/lu_sgs/case.cfg": true,
+    "previous/lu_sgs/history.csv": true,
+    "previous/lu_sgs/restart_flow.dat": true,
+    "previous/ilu0/case.cfg": true,
+    "previous/ilu0/history.csv": true,
+    "previous/ilu0/restart_flow.dat": true,
+    "source_analysis": true
+  },
+  "production_setting_promoted": false,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Three pairs alternate AB/BA/AB: two LU-first and one ILU-first. This is partial counterbalancing, not exact order balance or enough repeats for a reliable confidence interval."
+}

@@ -952,3 +952,8 @@ AB pair01 completes with both numerical-feasibility and short-trajectory consist
 ## 2026-11-19 - Verified reverse-order timing pair
 
 BA pair02 completes with both feasibility and consistency checks passing, exact prior history replay, preserved common starts and source hashes. ILU55.20163s thenLU_SGS66.50303s gives approximately17.0% lower ILU runtime. Final three-pair screen remains pending; no production or physical promotion.
+
+
+## 2026-11-19 - Completed repeated ILU timing verification
+
+All six common-start ten-update runs pass feasibility and exact prior history replay; all three pairs pass preserved consistency screens, with unchanged source/prior hashes. Partial counterbalance AB/BA/AB and serial nonoverlap verified. ILU reductions17.7051/16.9938/17.1668% give median paired17.1668%, below the prospective20% screen; no promotion or retrospective threshold change. Counts490 LU versus514 ILU are descriptive. Six tests pass; timing figure inspected. Complete evidence/report: output/e387_ilu_repeats/20261119/alternating3. Timing check is closed; outer convergence remains unresolved and no automatic extension or physical labels follow.
