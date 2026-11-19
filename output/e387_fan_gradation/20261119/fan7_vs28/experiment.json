@@ -1,0 +1,50 @@
+{
+  "baseline": "output\\e387_boundary_mesh\\20261115\\pilot16",
+  "baseline_sha256": {
+    "mesh.su2": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551",
+    "spec.json": "59df30d820c4def2cc25bb6707e97d7891d951eef1c246bb3bb712e3e6c2a591",
+    "archive.json": "f6286129f43e3312ec4497168f5ee85030443bc4eba5affaebde307ba8aa0582",
+    "mesh_report.json": "fad8417eb1d33d35f15f73ef01eb233c92c83dfc16783e7701612e1e0a4d34b7",
+    "inspection.json": "aab48cf5d1864dab54ab5109cc63accdf1053a0c62f24a6cf8bb10826f23d9b9",
+    "generator_snapshot.py": "0f4cb3a32da24fa863d0d68931b1d23d6f5f9c971766af241a2d4bc42b797cbb",
+    "refined_reference.csv": "7ee62b6f5fb903ef2dbfed6cbc03944533b54ee5247f473b121c376fa1476bf5"
+  },
+  "generator_sha256": "e927972ae34c7f16283f0f582fe0c191c4952b69fe85c36f0d91830a68051070",
+  "candidates": [
+    7,
+    28
+  ],
+  "box": [
+    0.998,
+    1.005,
+    0.003,
+    0.009
+  ],
+  "baseline_box_metrics": {
+    "shared_edges": 451,
+    "quantiles": [
+      1.0,
+      1.0997310565118532,
+      4.074944264722519,
+      11.51128564389686
+    ],
+    "maximum": 11.51128564389686,
+    "maximum_edge_xy": [
+      [
+        1.000508219963417,
+        0.005866649804484756
+      ],
+      [
+        1.00056019023927,
+        0.006316248638876421
+      ]
+    ]
+  },
+  "hypothesis": "Increasing trailing-edge fan angular resolution may reduce the observed abrupt cell-size transition while preserving the original airfoil and boundary-layer settings.",
+  "controls": "Reproduce fan7 mesh exactly before fan28. All original generator parameters, contour,1e-5 first height,1.1 layer ratio,.005 BL thickness,.001 core size,algorithm6 and pinned single-thread Gmsh4.15.2 stay unchanged. Only fan resolution changes.",
+  "acceptance": "Exact fan7 SU2 SHA256 reproduction; candidate topology/positive-corner screen; Airfoil/Farfield boundary nodes match one-to-one within1e-12 with equal counts; first-height maximum<=1.05e-5; global minimum scaled corner>=.1; upper-fan-box maximum shared-edge area ratio <=50% of baseline and <=4. At most400000 candidate nodes. These are prospective geometry-development screens, not CFD acceptance.",
+  "resources": "Two serial mesh builds, each subprocess timeout180 seconds, no CFD. Native CAD/reference artifacts preserved. Do not automatically sweep other fan counts.",
+  "manual": "https://gmsh.info/doc/texinfo/#Mesh-options (Mesh.BoundaryLayerFanElements); BoundaryLayer field fan points are already configured at the two trailing-edge endpoints.",
+  "limits": "Changing one mesher option can retriangulate the outer interior as well; not a frozen local patch. Geometry/gradation improvement does not establish convergence, accuracy, causal mechanism or eligibility for DMS labels."
+}

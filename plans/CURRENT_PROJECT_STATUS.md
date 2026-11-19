@@ -4,6 +4,12 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Registered fan-gradation geometry experiment - 2026-11-19
+
+On separate experiment/e387-fan-gradation branch, prepared output/e387_fan_gradation/20261119/fan7_vs28. Mesh-source audit confirms the active generator exactly matched the archived pilot16 code before this parameter extension; pinned mesher binaries/contour and original mesh are preserved. Original .005-thick boundary layer has coarse fan quads adjoining much smaller body-layer quads near density hotspots. No causal claim.
+
+Expose fan resolution with default7 unchanged. Require exact fan7 SU2 mesh SHA replay before one fan28 candidate, with all other original settings fixed. Candidate must preserve Airfoil/Farfield nodes one-to-one within1e-12, pass topology and min corner>=.1/first height<=1.05e-5/nodes<=400000, and halve maximum shared-edge area ratio in fixed upper-fan box while bringing it<=4. These are geometry-development screens, not CFD accuracy. Two serial build subprocesses bounded180 seconds each, no fan sweep or CFD. Three analytic/parameter/boundary tests pass. No native CAD or accepted mesh overwritten; outer triangulation can also change.
+
 ## Completed wall-force localization with recovered snapshot coverage - 2026-11-19
 
 Completed output/e387_wall_force_replay/20261119/replay5 after remote-verified registrationaf07229. Five unchanged native602 CFL20 updates reproduce the cached history exactly, four consecutive snapshots1-4 (lineages604-607) pass finite/sign checks, and all original native/wall snapshots1-3 are byte-identical. Original replay4 coverage remainsfailed and unchanged. Zero inner misses, preserved inputs and exact endpoint files verified. Pressure and total printed-force agreement pass1e-6 (max2.121e-7 and3.658e-7). Four tests pass; force_components.png inspected; workers finished.

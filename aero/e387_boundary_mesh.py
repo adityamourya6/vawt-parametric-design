@@ -188,7 +188,9 @@ def inspect_mesh(path):
             'geometry_mesh_screen_passed': True, 'cfd_mesh_accepted': False, 'aerodynamic_validated': False}
 
 
-def campaign(destination, resample=False, spacing_scale=1., relocate=False, algorithm=6, tip_refine=False, tip_min_size=.00015, recombine=False, extrude=False, smooth_spline=False, layer_thickness=.02, core_min_size=.008, dense_reference=False):
+def campaign(destination, resample=False, spacing_scale=1., relocate=False, algorithm=6, tip_refine=False, tip_min_size=.00015, recombine=False, extrude=False, smooth_spline=False, layer_thickness=.02, core_min_size=.008, dense_reference=False, fan_elements_per_pi=7):
+    if type(fan_elements_per_pi) is not int or fan_elements_per_pi<1:
+        raise ValueError('Positive integer fan elements per pi required')
     root = Path(destination); root.mkdir(parents=True, exist_ok=False)
     source = CONTOURS/'measured_distance.csv'
     manifest = json.loads((CONTOURS/'contours.json').read_text())['measured_distance']
@@ -203,7 +205,7 @@ def campaign(destination, resample=False, spacing_scale=1., relocate=False, algo
             'nominal_chord': 1., 'farfield_center': [.5, 0.], 'farfield_radius': 30.,
             'first_layer_height': 1e-5, 'layer_growth_ratio': 1.1, 'max_layer_thickness': layer_thickness,
             'near_body_core_min_size': core_min_size,
-            'fan_elements_per_pi': 7, 'body_polygon_vertices': len(xy),
+            'fan_elements_per_pi': fan_elements_per_pi, 'body_polygon_vertices': len(xy),
             'wall_sampling': 'smooth arc-distance monitor, retaining LE/TE' if resample else 'all exported body vertices',
             'wall_spacing_scale': spacing_scale, 'relocate_2d_iterations': 5 if relocate else 0,
             'nose_cap_transition_refinement': tip_refine,
@@ -228,7 +230,7 @@ def campaign(destination, resample=False, spacing_scale=1., relocate=False, algo
         for option, value in [('General.Terminal', 0), ('General.NumThreads', 1), ('Mesh.MaxNumThreads1D', 1),
                               ('Mesh.MaxNumThreads2D', 1), ('Mesh.Algorithm', algorithm),
                               ('Mesh.MeshSizeExtendFromBoundary', 0), ('Mesh.MshFileVersion', 2.2),
-                              ('Mesh.BoundaryLayerFanElements', 7)]:
+                              ('Mesh.BoundaryLayerFanElements', fan_elements_per_pi)]:
             gmsh.option.setNumber(option, value)
         geo = gmsh.model.geo
         tags = [geo.addPoint(float(x), float(y), 0, .003) for x, y in xy]
@@ -339,4 +341,5 @@ if __name__ == '__main__':
              smooth_spline='--smooth-spline' in sys.argv[2:],
              layer_thickness=float(sys.argv[sys.argv.index('--layer-thickness')+1]) if '--layer-thickness' in sys.argv else .02,
              core_min_size=float(sys.argv[sys.argv.index('--core-min-size')+1]) if '--core-min-size' in sys.argv else .008,
-             dense_reference='--dense-reference' in sys.argv[2:])
+             dense_reference='--dense-reference' in sys.argv[2:],
+             fan_elements_per_pi=int(sys.argv[sys.argv.index('--fan-elements-per-pi')+1]) if '--fan-elements-per-pi' in sys.argv else 7)
