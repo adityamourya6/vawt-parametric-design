@@ -4,6 +4,12 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Completed trailing-edge geometry and temporal audit - 2026-11-19
+
+Completed output/e387_trailing_edge_audit/20261119/end602 using saved inputs only. Three analytic/geometry/provenance tests pass; temporal_scales.png inspected; protected inputs unchanged. The uninterrupted last10 contains an alternating component: density/CD account for94.79/99.88% of linear-detrended variation but only13.77/54.06% of total variation. Across the last100 their total-variation shares fall to.3066/.1723%; nonlinear slow drift dominates. The zigzag predates the restart and is not a physical-time frequency. A time series at the spatial hotspot itself is unavailable.
+
+Geometry-only stencils reveal edge-adjacent cell-area ratios up to11.5113 at several top density-residual nodes, despite positive corner metrics. Maximum residual node itself has a ratio1.2126. This motivates mesh-gradation/reconstruction investigation but does not prove cause or mesh adequacy. Next prospective discriminator: common-native602 fixed CFL20/200 ten-update damping comparison with identical spatial operator, zero inner misses and preregistered amplitude/residual safeguards. A damping result cannot establish faster convergence or remove the longer slow drift. No automatic long extension, label or production promotion; AC remains deferred.
+
 ## Completed paired scalar-limiter probe - 2026-11-19
 
 Completed output/e387_scalar_limiter/20261119/matched10 after remote-verified registrationcc08311. Serial common-native602 NONE/VENKATAKRISHNAN branches each finish ten updates to612 at unchanged flow/physics/mesh/CFL200/cap200/target1e-6. Both pass finite/sign, fixed-CFL, zero-inner-miss, exact native starts, protected evidence and base/numbered endpoint checks. First control record exactly replays the earlier isolated export. Only paired config difference is SLOPE_LIMITER_TURB, which affects both SST and LM. Four focused tests pass and the six-panel figure was inspected; all workers finished.

@@ -1034,3 +1034,10 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 - Both common-native602 branches complete ten updates with zero inner misses, finite/sign endpoints, exact first control record replay, protected sources and exact base/numbered identities.
 - Limited candidate FAILS the preregistered progress screen: final-three mean logRMS differences are approximately0 density,+0.5952 intermittency,+0.4654 transition-Re. Retain NONE; no automatic extension, production setting or labels promoted.
 - Four focused configuration/progress/archive tests pass; six-panel figure inspected. Hardened verifier failure reporting without changing the registered solver settings, budget or criteria. Root cause and outer convergence remain unresolved.
+
+
+## 2026-11-19 - Separate temporal scales and inspect hotspot mesh gradation
+
+- Saved-history OLS alternation audit distinguishes ten-update zigzag from dominant hundred-update slow drift. Alternation predates restart; no physical frequency or node time series inferred.
+- Geometry-only hotspot stencils identify edge-adjacent cell-area ratios up to11.5113 without an inversion/cause claim. Three analytic/geometry/provenance tests pass; temporal figure inspected.
+- Proposed a bounded common-native602 CFL damping discriminator before any remesh or long continuation; no new CFD or labels released.

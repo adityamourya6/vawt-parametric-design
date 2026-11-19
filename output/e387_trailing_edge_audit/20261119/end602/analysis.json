@@ -1,0 +1,604 @@
+{
+  "input_sha256": {
+    "output\\e387_high_cfl_long\\20261119\\continuous301\\run\\history.csv": "5c7756995d610273b0596e344da3a92566ac5d111e873ca6f563b6ff5802ed53",
+    "output\\e387_scalar_limiter\\20261119\\matched10\\none\\history.csv": "82eb09210436df7f8c951571e5b29d704ce94ed296b429a435496dd7b5af582b",
+    "output\\e387_cfl200_residuals\\20261119\\end602\\analysis.json": "86d7d8e6d023e05847074fcd879c1baa0a31b3f518818207d3d0a06d6c573e8e",
+    "output\\e387_cfl200_residuals\\20261119\\end602\\experiment.json": "8e2a7a36f5af6d0fbd4479076bcf7563a26cb4ae8e5453ca4997a6de82db028e",
+    "output\\e387_cfl200_residuals\\20261119\\end602\\probe\\mesh.su2": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc"
+  },
+  "window_definitions": {
+    "continuous_first10": "lineage302-311",
+    "continuous_last10": "lineage593-602",
+    "continuous_last50": "lineage553-602",
+    "continuous_last100": "lineage503-602",
+    "restart_next10": "separate native602 restart, lineage603-612"
+  },
+  "method": "OLS y=a+b*n+c*(-1)^n using alternating regressor orthogonalized against [1,n]. Shares compare added alternating explained sum of squares to linear-detrended SSE and to mean-centered total SS. Lag1 applies to linear-detrended values.",
+  "temporal": {
+    "continuous_first10": {
+      "rms[Rho]": {
+        "samples": 10,
+        "linear_slope_per_update": 0.018012300266665747,
+        "range": 0.6261476859999995,
+        "signed_alternating_amplitude": -0.056737637824999756,
+        "alternating_peak_to_peak": 0.11347527564999951,
+        "alternating_share_after_linear_detrend": 0.13745067788511528,
+        "alternating_share_total_variation": 0.12295893130855173,
+        "detrended_lag_one_correlation": -0.37057362119291365
+      },
+      "CL": {
+        "samples": 10,
+        "linear_slope_per_update": 0.002490036213939449,
+        "range": 0.022596675499999996,
+        "signed_alternating_amplitude": -4.477409375004128e-05,
+        "alternating_peak_to_peak": 8.954818750008256e-05,
+        "alternating_share_after_linear_detrend": 0.004333887848597607,
+        "alternating_share_total_variation": 3.767321407067043e-05,
+        "detrended_lag_one_correlation": 0.6616165418242477
+      },
+      "CD": {
+        "samples": 10,
+        "linear_slope_per_update": -0.0015842522330909003,
+        "range": 0.014280616469999993,
+        "signed_alternating_amplitude": -2.7301214999985105e-06,
+        "alternating_peak_to_peak": 5.460242999997021e-06,
+        "alternating_share_after_linear_detrend": 0.00012210252309981983,
+        "alternating_share_total_variation": 3.480628130627778e-07,
+        "detrended_lag_one_correlation": 0.6703974878064878
+      },
+      "CMz": {
+        "samples": 10,
+        "linear_slope_per_update": -5.768722684847328e-05,
+        "range": 0.0004950135699999941,
+        "signed_alternating_amplitude": -2.469975999999825e-05,
+        "alternating_peak_to_peak": 4.93995199999965e-05,
+        "alternating_share_after_linear_detrend": 0.4550699965315726,
+        "alternating_share_total_variation": 0.02057386763668855,
+        "detrended_lag_one_correlation": -0.1625244099115007
+      },
+      "rms[LM_1]": {
+        "samples": 10,
+        "linear_slope_per_update": -0.00966458949697022,
+        "range": 0.7177040859999995,
+        "signed_alternating_amplitude": -0.06237728273750015,
+        "alternating_peak_to_peak": 0.1247545654750003,
+        "alternating_share_after_linear_detrend": 0.09325355927795602,
+        "alternating_share_total_variation": 0.09151067321493826,
+        "detrended_lag_one_correlation": 0.15586950925262372
+      },
+      "rms[LM_2]": {
+        "samples": 10,
+        "linear_slope_per_update": -0.0023073746303031674,
+        "range": 0.033266558,
+        "signed_alternating_amplitude": -0.003317584374999959,
+        "alternating_peak_to_peak": 0.006635168749999918,
+        "alternating_share_after_linear_detrend": 0.11951059683098202,
+        "alternating_share_total_variation": 0.0801099678169535,
+        "detrended_lag_one_correlation": 0.1328841234970205
+      }
+    },
+    "continuous_last10": {
+      "rms[Rho]": {
+        "samples": 10,
+        "linear_slope_per_update": 0.00012873701212047395,
+        "range": 0.0013784860000001231,
+        "signed_alternating_amplitude": -0.00015069428749999722,
+        "alternating_peak_to_peak": 0.00030138857499999443,
+        "alternating_share_after_linear_detrend": 0.9479402463583734,
+        "alternating_share_total_variation": 0.1376641568841836,
+        "detrended_lag_one_correlation": -0.8886421098297622
+      },
+      "CL": {
+        "samples": 10,
+        "linear_slope_per_update": 0.0009540895745454977,
+        "range": 0.008844387000000009,
+        "signed_alternating_amplitude": -0.00018084976874999795,
+        "alternating_peak_to_peak": 0.0003616995374999959,
+        "alternating_share_after_linear_detrend": 0.9935654110942777,
+        "alternating_share_total_variation": 0.004205306307799784,
+        "detrended_lag_one_correlation": -0.9463499719560687
+      },
+      "CD": {
+        "samples": 10,
+        "linear_slope_per_update": -1.824313496969411e-05,
+        "range": 0.0002677140200000004,
+        "signed_alternating_amplitude": -5.776277974999972e-05,
+        "alternating_peak_to_peak": 0.00011552555949999943,
+        "alternating_share_after_linear_detrend": 0.9988091482045557,
+        "alternating_share_total_variation": 0.5405911601773526,
+        "detrended_lag_one_correlation": -0.9502959079163915
+      },
+      "CMz": {
+        "samples": 10,
+        "linear_slope_per_update": 0.0001898115548484906,
+        "range": 0.0018917561300000052,
+        "signed_alternating_amplitude": -0.00012695153787500317,
+        "alternating_peak_to_peak": 0.00025390307575000635,
+        "alternating_share_after_linear_detrend": 0.9998799751759236,
+        "alternating_share_total_variation": 0.049952290064337546,
+        "detrended_lag_one_correlation": -0.952131800454924
+      },
+      "rms[LM_1]": {
+        "samples": 10,
+        "linear_slope_per_update": 0.003049819036362917,
+        "range": 0.062085523000000364,
+        "signed_alternating_amplitude": -0.0022802292374997975,
+        "alternating_peak_to_peak": 0.004560458474999595,
+        "alternating_share_after_linear_detrend": 0.021727651167383264,
+        "alternating_share_total_variation": 0.016328101844554188,
+        "detrended_lag_one_correlation": 0.6510168747746651
+      },
+      "rms[LM_2]": {
+        "samples": 10,
+        "linear_slope_per_update": -0.01786878870909107,
+        "range": 0.1602113730000001,
+        "signed_alternating_amplitude": -1.5975974999990628e-05,
+        "alternating_peak_to_peak": 3.1951949999981255e-05,
+        "alternating_share_after_linear_detrend": 9.758475285050817e-06,
+        "alternating_share_total_variation": 9.306044810230179e-08,
+        "detrended_lag_one_correlation": 0.6818112576370029
+      }
+    },
+    "continuous_last50": {
+      "rms[Rho]": {
+        "samples": 50,
+        "linear_slope_per_update": 0.00016027835587041107,
+        "range": 0.006938488000000298,
+        "signed_alternating_amplitude": -0.00011482164317310358,
+        "alternating_peak_to_peak": 0.00022964328634620716,
+        "alternating_share_after_linear_detrend": 0.03253099728480459,
+        "alternating_share_total_variation": 0.0022883061563647184,
+        "detrended_lag_one_correlation": 0.896207137176722
+      },
+      "CL": {
+        "samples": 50,
+        "linear_slope_per_update": 0.0006667706812052807,
+        "range": 0.03189791350000004,
+        "signed_alternating_amplitude": -0.00016667399022115347,
+        "alternating_peak_to_peak": 0.00033334798044230694,
+        "alternating_share_after_linear_detrend": 0.0089335291376215,
+        "alternating_share_total_variation": 0.0002899651361867009,
+        "detrended_lag_one_correlation": 0.9662441341729766
+      },
+      "CD": {
+        "samples": 50,
+        "linear_slope_per_update": -1.9425151984633823e-05,
+        "range": 0.0011007853199999987,
+        "signed_alternating_amplitude": -5.613092645769238e-05,
+        "alternating_peak_to_peak": 0.00011226185291538476,
+        "alternating_share_after_linear_detrend": 0.8098972527197135,
+        "alternating_share_total_variation": 0.03816000482657492,
+        "detrended_lag_one_correlation": -0.6601848058072862
+      },
+      "CMz": {
+        "samples": 50,
+        "linear_slope_per_update": 0.00013525958583049188,
+        "range": 0.006493725830000005,
+        "signed_alternating_amplitude": -0.00012127989159230848,
+        "alternating_peak_to_peak": 0.00024255978318461695,
+        "alternating_share_after_linear_detrend": 0.09731952984723938,
+        "alternating_share_total_variation": 0.003709021985770686,
+        "detrended_lag_one_correlation": 0.7689675617898648
+      },
+      "rms[LM_1]": {
+        "samples": 50,
+        "linear_slope_per_update": 0.0023103076643937095,
+        "range": 0.521485846,
+        "signed_alternating_amplitude": -0.007224638703461542,
+        "alternating_peak_to_peak": 0.014449277406923084,
+        "alternating_share_after_linear_detrend": 0.005793902480125058,
+        "alternating_share_total_variation": 0.005156857147295649,
+        "detrended_lag_one_correlation": 0.7062015386144349
+      },
+      "rms[LM_2]": {
+        "samples": 50,
+        "linear_slope_per_update": 0.005737451868619446,
+        "range": 0.36775413899999987,
+        "signed_alternating_amplitude": 0.0011127810058654067,
+        "alternating_peak_to_peak": 0.0022255620117308133,
+        "alternating_share_after_linear_detrend": 0.0001497939213833489,
+        "alternating_share_total_variation": 8.184250690278443e-05,
+        "detrended_lag_one_correlation": 0.9864082271239358
+      }
+    },
+    "continuous_last100": {
+      "rms[Rho]": {
+        "samples": 100,
+        "linear_slope_per_update": -2.5610852205318042e-06,
+        "range": 0.006938488000000298,
+        "signed_alternating_amplitude": -0.00011745530272508638,
+        "alternating_peak_to_peak": 0.00023491060545017276,
+        "alternating_share_after_linear_detrend": 0.003070099681186693,
+        "alternating_share_total_variation": 0.0030663690240129425,
+        "detrended_lag_one_correlation": 0.9913873454449055
+      },
+      "CL": {
+        "samples": 100,
+        "linear_slope_per_update": 0.00011112283099730303,
+        "range": 0.03209917849999999,
+        "signed_alternating_amplitude": -0.00018108807935834047,
+        "alternating_peak_to_peak": 0.00036217615871668093,
+        "alternating_share_after_linear_detrend": 0.0005034706530589178,
+        "alternating_share_total_variation": 0.00043476926547640784,
+        "detrended_lag_one_correlation": 0.9963158298540109
+      },
+      "CD": {
+        "samples": 100,
+        "linear_slope_per_update": -4.3553882475727504e-05,
+        "range": 0.0046808632999999975,
+        "signed_alternating_amplitude": -5.493154735018002e-05,
+        "alternating_peak_to_peak": 0.00010986309470036004,
+        "alternating_share_after_linear_detrend": 0.017733203109504752,
+        "alternating_share_total_variation": 0.0017230309765839964,
+        "detrended_lag_one_correlation": 0.9581879574972163
+      },
+      "CMz": {
+        "samples": 100,
+        "linear_slope_per_update": -4.99567372721254e-06,
+        "range": 0.007022715100000007,
+        "signed_alternating_amplitude": -0.00012360368967899196,
+        "alternating_peak_to_peak": 0.00024720737935798393,
+        "alternating_share_after_linear_detrend": 0.0035240991858654642,
+        "alternating_share_total_variation": 0.003507270573742665,
+        "detrended_lag_one_correlation": 0.9899867494905603
+      },
+      "rms[LM_1]": {
+        "samples": 100,
+        "linear_slope_per_update": 0.003659137051371117,
+        "range": 0.7809885100000002,
+        "signed_alternating_amplitude": -0.0026465932216866643,
+        "alternating_peak_to_peak": 0.005293186443373329,
+        "alternating_share_after_linear_detrend": 0.0003441722962224216,
+        "alternating_share_total_variation": 0.00022228205867676472,
+        "detrended_lag_one_correlation": 0.8637834262185742
+      },
+      "rms[LM_2]": {
+        "samples": 100,
+        "linear_slope_per_update": 0.0029524055187338675,
+        "range": 0.484721924,
+        "signed_alternating_amplitude": -0.0007042788554201568,
+        "alternating_peak_to_peak": 0.0014085577108403136,
+        "alternating_share_after_linear_detrend": 5.462773937025957e-05,
+        "alternating_share_total_variation": 3.034589907187887e-05,
+        "detrended_lag_one_correlation": 0.9813654469377497
+      }
+    },
+    "restart_next10": {
+      "rms[Rho]": {
+        "samples": 10,
+        "linear_slope_per_update": 4.629703636277403e-05,
+        "range": 0.0006413460000000981,
+        "signed_alternating_amplitude": -0.00015147183749983917,
+        "alternating_peak_to_peak": 0.00030294367499967835,
+        "alternating_share_after_linear_detrend": 0.9774703593223859,
+        "alternating_share_total_variation": 0.5500992531739283,
+        "detrended_lag_one_correlation": -0.9232420465856849
+      },
+      "CL": {
+        "samples": 10,
+        "linear_slope_per_update": 0.000958488472121271,
+        "range": 0.008886852300000081,
+        "signed_alternating_amplitude": -0.00018174423499997815,
+        "alternating_peak_to_peak": 0.0003634884699999563,
+        "alternating_share_after_linear_detrend": 0.9970301567540193,
+        "alternating_share_total_variation": 0.004208164264021529,
+        "detrended_lag_one_correlation": -0.9496112175821643
+      },
+      "CD": {
+        "samples": 10,
+        "linear_slope_per_update": -2.3905432909088798e-05,
+        "range": 0.0003079141100000016,
+        "signed_alternating_amplitude": -5.79881130000005e-05,
+        "alternating_peak_to_peak": 0.000115976226000001,
+        "alternating_share_after_linear_detrend": 0.9987713051179808,
+        "alternating_share_total_variation": 0.40864474717736043,
+        "detrended_lag_one_correlation": -0.950088347591091
+      },
+      "CMz": {
+        "samples": 10,
+        "linear_slope_per_update": 0.00017933746442424966,
+        "range": 0.0017989247099999967,
+        "signed_alternating_amplitude": -0.00012752879162500078,
+        "alternating_peak_to_peak": 0.00025505758325000157,
+        "alternating_share_after_linear_detrend": 0.9978720646884215,
+        "alternating_share_total_variation": 0.05609568527486558,
+        "detrended_lag_one_correlation": -0.949429927391189
+      },
+      "rms[LM_1]": {
+        "samples": 10,
+        "linear_slope_per_update": -0.0063798339090915205,
+        "range": 0.06687062600000004,
+        "signed_alternating_amplitude": 0.00181956652499986,
+        "alternating_peak_to_peak": 0.00363913304999972,
+        "alternating_share_after_linear_detrend": 0.06372281017869262,
+        "alternating_share_total_variation": 0.008313552331400978,
+        "detrended_lag_one_correlation": 0.08874030375493294
+      },
+      "rms[LM_2]": {
+        "samples": 10,
+        "linear_slope_per_update": -0.020608607648484985,
+        "range": 0.18366827099999994,
+        "signed_alternating_amplitude": -8.223396249998046e-05,
+        "alternating_peak_to_peak": 0.00016446792499996091,
+        "alternating_share_after_linear_detrend": 0.0004090036086343342,
+        "alternating_share_total_variation": 1.8629643425337725e-06,
+        "detrended_lag_one_correlation": 0.6789418130720596
+      }
+    }
+  },
+  "density_hotspot_stencils": [
+    {
+      "mesh_node": 98716,
+      "xy": [
+        1.002039914443645,
+        0.005397794049730678
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243649367,
+      "maximum_cell_edge_ratio": 3.9011929726712857,
+      "edge_length_range": [
+        0.00041144777789229,
+        0.0016018469650771828
+      ],
+      "incident_cell_area_range": [
+        6.180659908316954e-07,
+        7.494708444081427e-07
+      ],
+      "incident_cell_max_to_min_area": 1.2126065105113184,
+      "max_edge_adjacent_cell_area_ratio": 1.2126065105113184,
+      "direction_gram_eigenvalues": [
+        1.9345056494475885,
+        2.0654943505524117
+      ],
+      "direction_gram_condition": 1.0677117180517044
+    },
+    {
+      "mesh_node": 98715,
+      "xy": [
+        1.001850277665043,
+        0.005032654122943674
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243649044,
+      "maximum_cell_edge_ratio": 3.8931962964605416,
+      "edge_length_range": [
+        0.00037404343444794594,
+        0.0014529342990503176
+      ],
+      "incident_cell_area_range": [
+        5.095879747670645e-07,
+        6.180659908325628e-07
+      ],
+      "incident_cell_max_to_min_area": 1.2128739715945696,
+      "max_edge_adjacent_cell_area_ratio": 1.2128739715935373,
+      "direction_gram_eigenvalues": [
+        1.9345056494474921,
+        2.065494350552508
+      ],
+      "direction_gram_condition": 1.0677117180518068
+    },
+    {
+      "mesh_node": 98675,
+      "xy": [
+        1.000508219963417,
+        0.005866649804484756
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243652588,
+      "maximum_cell_edge_ratio": 3.9011929726677725,
+      "edge_length_range": [
+        0.00014386796360245794,
+        0.0016018469650771131
+      ],
+      "incident_cell_area_range": [
+        5.919918323734827e-08,
+        7.494708444072753e-07
+      ],
+      "incident_cell_max_to_min_area": 12.660155147789952,
+      "max_edge_adjacent_cell_area_ratio": 11.51128564389686,
+      "direction_gram_eigenvalues": [
+        1.81903819334089,
+        2.18096180665911
+      ],
+      "direction_gram_condition": 1.1989642738910844
+    },
+    {
+      "mesh_node": 98714,
+      "xy": [
+        1.001677880593586,
+        0.004700708734955488
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243649044,
+      "maximum_cell_edge_ratio": 3.8843999526315014,
+      "edge_length_range": [
+        0.00034003948586153464,
+        0.001317559148116129
+      ],
+      "incident_cell_area_range": [
+        4.200467549808542e-07,
+        5.095879747674982e-07
+      ],
+      "incident_cell_max_to_min_area": 1.2131696501041302,
+      "max_edge_adjacent_cell_area_ratio": 1.213169650103504,
+      "direction_gram_eigenvalues": [
+        1.9345056494477144,
+        2.0654943505522856
+      ],
+      "direction_gram_condition": 1.0677117180515692
+    },
+    {
+      "mesh_node": 98674,
+      "xy": [
+        1.000460974258096,
+        0.005457923591401426
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243649044,
+      "maximum_cell_edge_ratio": 3.8931962964603724,
+      "edge_length_range": [
+        0.00014389241046006677,
+        0.0014529342990503176
+      ],
+      "incident_cell_area_range": [
+        5.382616784840172e-08,
+        6.180659908325628e-07
+      ],
+      "incident_cell_max_to_min_area": 11.48263039221573,
+      "max_edge_adjacent_cell_area_ratio": 10.440447942576176,
+      "direction_gram_eigenvalues": [
+        1.8190381933882862,
+        2.1809618066117133
+      ],
+      "direction_gram_condition": 1.1989642738337887
+    },
+    {
+      "mesh_node": 98713,
+      "xy": [
+        1.001521155983171,
+        0.004398940200420775
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243649633,
+      "maximum_cell_edge_ratio": 3.87472397441703,
+      "edge_length_range": [
+        0.0003091268053285851,
+        0.0011944908290852847
+      ],
+      "incident_cell_area_range": [
+        3.4614577703847085e-07,
+        4.20046754981071e-07
+      ],
+      "incident_cell_max_to_min_area": 1.213496690830311,
+      "max_edge_adjacent_cell_area_ratio": 1.213496690830311,
+      "direction_gram_eigenvalues": [
+        1.9345056494475756,
+        2.065494350552424
+      ],
+      "direction_gram_condition": 1.0677117180517175
+    },
+    {
+      "mesh_node": 98673,
+      "xy": [
+        1.000418023616896,
+        0.005086354306780216
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.9834901243649044,
+      "maximum_cell_edge_ratio": 3.8843999526305044,
+      "edge_length_range": [
+        0.00014391463487695714,
+        0.0013175591481153228
+      ],
+      "incident_cell_area_range": [
+        4.894009353285586e-08,
+        5.095879747674982e-07
+      ],
+      "incident_cell_max_to_min_area": 10.41248469264545,
+      "max_edge_adjacent_cell_area_ratio": 9.467290634598458,
+      "direction_gram_eigenvalues": [
+        1.8190381934355302,
+        2.1809618065644707
+      ],
+      "direction_gram_condition": 1.198964273776678
+    },
+    {
+      "mesh_node": 98676,
+      "xy": [
+        1.00056019023927,
+        0.006316248638876421
+      ],
+      "neighbors": 6,
+      "incident_cells": 6,
+      "minimum_scaled_corner": 0.2020972621606319,
+      "maximum_cell_edge_ratio": 4.868898000070078,
+      "edge_length_range": [
+        0.00014384107205824977,
+        0.0017656508977066101
+      ],
+      "incident_cell_area_range": [
+        4.672611650553826e-08,
+        7.494708444072753e-07
+      ],
+      "incident_cell_max_to_min_area": 16.039656202082266,
+      "max_edge_adjacent_cell_area_ratio": 11.51128564389686,
+      "direction_gram_eigenvalues": [
+        2.1023194088476473,
+        3.897680591152353
+      ],
+      "direction_gram_condition": 1.8539906803642199
+    },
+    {
+      "mesh_node": 98712,
+      "xy": [
+        1.001378679064612,
+        0.004124605169025581
+      ],
+      "neighbors": 4,
+      "incident_cells": 4,
+      "minimum_scaled_corner": 0.983490124364897,
+      "maximum_cell_edge_ratio": 3.8640803983841048,
+      "edge_length_range": [
+        0.00028102436848083937,
+        0.0010826105390570318
+      ],
+      "incident_cell_area_range": [
+        2.8516152515288724e-07,
+        3.4614577703890453e-07
+      ],
+      "incident_cell_max_to_min_area": 1.213858625750164,
+      "max_edge_adjacent_cell_area_ratio": 1.213858625750164,
+      "direction_gram_eigenvalues": [
+        1.9345056494474402,
+        2.065494350552559
+      ],
+      "direction_gram_condition": 1.067711718051862
+    },
+    {
+      "mesh_node": 98717,
+      "xy": [
+        1.002248514900107,
+        0.005799447969196383
+      ],
+      "neighbors": 7,
+      "incident_cells": 7,
+      "minimum_scaled_corner": 0.2867988848079241,
+      "maximum_cell_edge_ratio": 3.9011929726712857,
+      "edge_length_range": [
+        0.0004525925556815499,
+        0.0017656508977082
+      ],
+      "incident_cell_area_range": [
+        2.6627294888144706e-07,
+        7.494708444081427e-07
+      ],
+      "incident_cell_max_to_min_area": 2.8146713646898855,
+      "max_edge_adjacent_cell_area_ratio": 2.814671364686628,
+      "direction_gram_eigenvalues": [
+        2.678336376990387,
+        4.321663623009613
+      ],
+      "direction_gram_condition": 1.6135626802283187
+    }
+  ],
+  "input_preserved": {
+    "output\\e387_high_cfl_long\\20261119\\continuous301\\run\\history.csv": true,
+    "output\\e387_scalar_limiter\\20261119\\matched10\\none\\history.csv": true,
+    "output\\e387_cfl200_residuals\\20261119\\end602\\analysis.json": true,
+    "output\\e387_cfl200_residuals\\20261119\\end602\\experiment.json": true,
+    "output\\e387_cfl200_residuals\\20261119\\end602\\probe\\mesh.su2": true
+  },
+  "root_cause_established": false,
+  "spatial_time_series_available": false,
+  "physical_frequency_identified": false,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "limits": "Fixed exploratory windows, not convergence gates or statistical significance tests. Linear detrending does not remove nonlinear slow drift. Ten-node geometry is not mesh independence or the actual SU2 gradient operator. A single residual map cannot establish temporal oscillation at a node. Pseudo-iterations are not physical time."
+}
