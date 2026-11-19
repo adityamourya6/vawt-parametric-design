@@ -130,12 +130,21 @@ def analyze(destination):
     changes=[]
     for left,right in zip(records,records[1:]):
         changes.append({'from':left['lineage'],'to':right['lineage'],**{k:right[k]['CD']-left[k]['CD'] for k in ['history_total','pressure','tangential_cf','remainder']}})
+    localization=[];x=poly[:,0]
+    masks={'front':x<.1,'middle':(x>=.1)&(x<.7),'rear':(x>=.7)&(x<.95),'trailing_edge':x>=.95}
+    for left,right in zip(indices,indices[1:]):
+        delta=arrays['pressure_drag_'+str(right)]-arrays['pressure_drag_'+str(left)];total_abs=float(abs(delta).sum())
+        localization.append({'from':603+left,'to':603+right,'total_absolute_nodal_change':total_abs,
+            'regions':{name:{'signed_drag_change':float(delta[mask].sum()),
+                'absolute_nodal_change_share':float(abs(delta[mask]).sum()/total_abs) if total_abs else None} for name,mask in masks.items()}})
     np.savez_compressed(root/'wall_drag_contributions.npz',**arrays)
     r={'exact_history_prefix_replay':replay,'numerical_integrity_passed':integrity,'force_reconciliation_passed':force_ok,
        'available_state_checks_passed':available,'snapshot_indices':indices,'expected_snapshot_indices':expected,
        'registered_snapshot_coverage_passed':indices==expected,'shared_original_snapshots_identical':shared,
        'pressure_minus_printed_final':pressure_error,'history_minus_printed_final':total_error,'printed_final':printed,
        'records':records,'drag_increment_decomposition':changes,'snapshots':states,'inner_misses':misses,
+       'exploratory_pressure_localization':localization,
+       'localization_scope':'Post-run chordwise bins x<.1, .1<=x<.7, .7<=x<.95, x>=.95. Signed contributions can cancel; absolute-change shares are not physical errors, squared residuals or new acceptance gates.',
        'base_equals_numbered':same,'protected':protected(root),'arrays_sha256':binary_hash(root/'wall_drag_contributions.npz'),
        'root_cause_established':False,'physical_frequency_identified':False,'qualified_coefficients':None,
        'limits':spec['limits']}

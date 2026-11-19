@@ -1066,3 +1066,10 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 
 - Four-update wall replay exactly matches cached history; available states and force reconciliation pass, but missing index0 fails the original four-state coverage gate. Preserve that failure.
 - Register separate five-update replay requiring four snapshots1-4, exact history prefix and original native/wall snapshots1-3 byte-identical. No physics/numerics change or threshold relaxation;300-second cap. Two analytic/config tests pass.
+
+
+## 2026-11-19 - Verify recovered wall snapshots and localize drag changes
+
+- Five-update output-only replay matches cached history; four consecutive finite/sign snapshots and original shared native/wall bytes verified. Original four-update coverage failure preserved. Zero inner misses, protected inputs and final identities pass.
+- Pressure/printed force agreement within2.121e-7; total within3.658e-7. Pressure dominates alternating drag increments, and95.6-97.9% of absolute nodal pressure-force changes lie in final5% chord. Not a root cause or physical-error fraction.
+- Four analytic/archive/conservation tests pass; figure inspected. No production, convergence or physical/optimizer release.

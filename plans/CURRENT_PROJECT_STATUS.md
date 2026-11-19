@@ -4,11 +4,13 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
-## Wall-force replay coverage recovery registered - 2026-11-19
+## Completed wall-force localization with recovered snapshot coverage - 2026-11-19
 
-Original output/e387_wall_force_replay/20261119/replay4 completes four updates and exactly replays cached history; all three available snapshots pass finite/sign checks and pressure/printed force agreement passes1e-6. However, only indices1,2,3 are written, so original four-snapshot coverage and combined integrity gates remainfalse. Preserved raw evidence/report; no fabricated snapshot or threshold change. Initial available increments are pressure-dominated but remain exploratory pending the declared complete four-state diagnostic.
+Completed output/e387_wall_force_replay/20261119/replay5 after remote-verified registrationaf07229. Five unchanged native602 CFL20 updates reproduce the cached history exactly, four consecutive snapshots1-4 (lineages604-607) pass finite/sign checks, and all original native/wall snapshots1-3 are byte-identical. Original replay4 coverage remainsfailed and unchanged. Zero inner misses, preserved inputs and exact endpoint files verified. Pressure and total printed-force agreement pass1e-6 (max2.121e-7 and3.658e-7). Four tests pass; force_components.png inspected; workers finished.
 
-Prepared separate replay5 before execution: five unchanged CFL20 updates from native602, require exact cached first-five history, four consecutive snapshots1-4 and original snapshots1-3 byte-identical. Only budget/output cadence change; timeout300 seconds and original early/inner-target/force checks remain. Two analytic/config tests pass including both output budgets. This is bounded coverage recovery, not physical convergence or parameter tuning. Original failed coverage remains recorded.
+Across three increments, pressure contributes97.12/101.72/96.01% of signed total drag change; tangential Cf drifts smoothly. Final5% chord contains97.8979/95.5764/96.9777% of absolute nodal pressure-drag-contribution changes. Percentages are not physical errors; signed contributions cancel. Total-minus-pressure-minus-Cf remainder is not independently measured normal traction. This localizes dominant drag alternation to trailing-edge pressure and overlaps earlier residual/mesh-transition observations without proving cause or a hotspot density time series.
+
+Next bounded discriminator: flow-reconstruction sensitivity, then controlled local mesh-gradation if justified. Lower-order damping is diagnostic only, not an acceptable production/accuracy replacement. No physical frequency, convergence, root cause or label released; original second-order reference and acceptance gates remain unchanged. AC deferred. See replay5/REPORT.md.
 
 ## Completed developed-state CFL discriminator - 2026-11-19
 
