@@ -997,3 +997,8 @@ Finite/sign native/wall and frozen201-record checks pass at lineage502, with exa
 ## 2026-11-19 - Verified continuous CFL200 checkpoint251
 
 Native/wall checkpoint and frozen251-record history pass finite/sign, exact pilot replay, zero-inner-miss and preserved earlier/source identity checks at lineage552. Continuous run remains active toward301 updates; no convergence or physical release. Package: continuous301/verified_000250.
+
+
+## 2026-11-19 - Completed continuous CFL200 stationarity study
+
+All301 uninterrupted updates complete in4331.73s to lineage602 with exact pilot10 replay, zero inner-target misses, fixed CFL200, six finite/sign saved states, final file identities, frozen-prefix integrity and preserved source/pilot hashes. Original convergence screen FAILS: final100 CL/CD/CMz spans5.9653/22.1976/10.2222% against0.1%; worst density/LM1/LM2 logRMS-7.894740/-5.975837/-1.454196 against-13/-6/-6. Flow linear iterations68-87 remain below200. Six focused tests pass; all three figures inspected. No production setting, coefficients or labels promoted, no automatic extension. Report/evidence: output/e387_high_cfl_long/20261119/continuous301. Next is isolated endpoint residual localization before another recovery experiment.
