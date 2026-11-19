@@ -1,0 +1,45 @@
+{
+  "source": "output\\e387_fresh_convergence\\20261118\\continuous301\\run",
+  "source_completed_updates": 301,
+  "source_sha256": {
+    "case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+    "restart_flow.dat": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656",
+    "surface_flow.vtk": "46161205177b83bb91759c0b56477b082710844b092333d3bd9ec474bbcf4f8e",
+    "history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+    "run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_analysis_sha256": "7fe4c9bf14283eb59178a12460f435a18b5b52c3a4dba2d983f7c5bc184fc60a",
+  "pilot_sha256": {
+    "analysis.json": "c66ad0fc6b892636781955abdc84c131d50db66fc8464db0d51a6a0c7232c2f8",
+    "experiment.json": "79a792f62fffc1a3d10ee6e9396499f14b59336c5a6fed99ae2ae402102fb998",
+    "cfl200/case.cfg": "4bafee75128dbb7b6292204cd1b9a438350944d15e228a15991272f8c1d82006",
+    "cfl200/history.csv": "51e1cb2e9805ffac9babd13bb48157fc64d44fcbae472c5496d6175e94f73b0b",
+    "cfl200/run.json": "982fcea0c0c502aa76c6e97d0fcb2911d10126a31e0a3c866c7b20f3232f26c5",
+    "tagged_sources.json": "ed3466e50f8d2512ed12dcee67c9176ed8fc3b878fe697b18e8f2dcf94831ded"
+  },
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "updates": 301,
+  "threads": 1,
+  "timeout_s": 10800,
+  "snapshot_indices": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+  ],
+  "primary_window_endpoint_indices": [
+    100,
+    200,
+    300
+  ],
+  "hypothesis": "Test whether feasible CFL200/cap200 reaches the unchanged force/density/transition stationarity screen over301 continuous updates, rather than merely producing larger changes in ten updates.",
+  "initialization": "Restart from the original protected fresh301 state; do not append the ten-update pilot endpoint. Ending lineage602 if complete.",
+  "acceptance": "Original three100-window force/density/transition screen plus zero inner misses, exact ten-record pilot replay, fixed CFL200, finite/sign saved native/wall states, exact final base/numbered identities and unchanged source hashes.",
+  "stop_rule": "Existing five-consecutive-inner-miss/nonfinite/malformed guard, automatic ten-record pilot mismatch integrity stop, solver failure,301 updates or10800 seconds. Preserve partial evidence and all rejection reasons; no automatic extension.",
+  "cost_estimate": "Short pilot suggests about99 minutes for301 updates, not a predicted time to convergence; actual effort/load may change. Three-hour operational limit is a safety bound.",
+  "limits": "One continuous candidate trial, no long matched-control timing comparison. Neither a physical-time run, a convergence-speedup proof, independent accuracy validation nor permission to release polars."
+}

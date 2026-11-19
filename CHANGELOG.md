@@ -967,3 +967,8 @@ Source-supported dt/implicit-diagonal mechanism motivates one bounded ten-update
 ## 2026-11-19 - Completed CFL200 common-cap feasibility check
 
 Both common-start ten-update cases pass finite/zero-inner-miss/fixed-CFL and native/wall identity checks at lineage311. Common cap200 CFL20 control exactly replays prior cap80 history; first Min/Max DT ratios are10 within1e-8 relative. Candidate flow linear work82-87 versus49 control leaves cap200 headroom. Larger transient evolution and higher residuals do not establish convergence/accuracy; no production or physical labels promoted. Four focused tests pass, both figures inspected, protected source identities unchanged. Complete report/evidence: output/e387_high_cfl_probe/20261119/matched10. Next is a separately budgeted continuous convergence test with original gates, not automatic extension.
+
+
+## 2026-11-19 - Registered continuous CFL200 stationarity test
+
+Prepared301 uninterrupted updates from original fresh301 input, fixed feasible CFL200/cap200/LU_SGS/tolerance1e-6 and unchanged physics/flux/mesh. Only budget/output frequency differ from pilot. Retained50-update native/wall checkpoints, exact pilot10 automatic integrity guard, existing inner/nonfinite guard and10800-second operational bound. Original three100-window force/density/transition screen unchanged. Two configuration/guard tests pass. No matched long-control speedup or physical/label release claimed; no automatic extension.
