@@ -1,0 +1,35 @@
+{
+  "pilot": "output\\e387_initialization_probe\\20261118\\fresh_warm3\\fresh",
+  "pilot_sha256": {
+    "case.cfg": "dd68b83bc96c5b70e72a66f66fd55716d014ab04c7e18d63879b82063eb0a802",
+    "history.csv": "104e2c2cc9c9efa102aa621630eef65149152930d999b1d17215ed2762639c4c",
+    "run.json": "84156f0d28fa07be2d79c3e10d102eb2035e26859927d39e394cabc121194e5f",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "pilot_analysis_sha256": "e84e95ad7f656fa6e1f63b29fe549d90197c5e53313c3d161dfa706ed2eb8730",
+  "warm_analysis_sha256": "20647fb975be358e4840551990127d024f4574087ec2c6fdc5a7cdc1df93a3c7",
+  "warm_history_sha256": "6f56c32f503af55d039ff05caf5a7594319828a24a15e1a772d742ba98b465c0",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "updates": 301,
+  "threads": 1,
+  "timeout_s": 5400,
+  "initialization": "Fresh freestream, no restart, iteration offset0. Do not append pilot endpoint.",
+  "snapshot_indices": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+  ],
+  "primary_window_endpoint_indices": [
+    100,
+    200,
+    300
+  ],
+  "hypothesis": "Test whether a continuous fresh start at the feasible CFL20/cap80 settings approaches the original stationarity/residual targets and whether its trajectory differs from the archived warm start.",
+  "acceptance": "Original three100-window force/density/transition screen unchanged; exact three-record pilot replay, zero inner-target misses, fixed CFL20, finite/sign saved states, exact final base/numbered identities and protected source hashes.",
+  "stop_rule": "Existing five-consecutive-inner-miss/malformed/nonfinite history guard; solver failure,301 updates or5400-second operational limit. Preserve partial evidence; no automatic extension.",
+  "limits": "Fresh/warm comparison varies initial state; it is not a common-state speed benchmark or independent accuracy evidence. No physical/polar/optimization release, even if this numerical screen passes."
+}

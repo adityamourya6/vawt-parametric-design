@@ -892,3 +892,8 @@ Verified four pinned reference input identities and four tagged solver/config so
 ## 2026-11-18 - Bounded fresh/warm initialization feasibility
 
 Both three-update cases at identical current CFL20 settings pass finite/sign native/wall, fixed-CFL, zero-inner-miss and base/numbered endpoint checks. Only RESTART_SOL differs between final configurations. Fresh flow linear iterations71-72 versus53 warm are below cap80. All protected source hashes and warm input identity remain unchanged. Different starts do not establish speedup or a cause; no coefficients or labels released. Five initialization-related tests pass. Evidence/report: output/e387_initialization_probe/20261118/fresh_warm3. Next is a separately registered continuous fresh-start convergence test with exact pilot replay, bounded budget and original acceptance.
+
+
+## 2026-11-18 - Registered continuous freestream convergence test
+
+Prepared301 continuous fresh updates at unchanged feasible CFL20/cap80 settings; no native input or offset. Only budget/output frequency change from fresh3 pilot. Exact pilot replay, retained50-update snapshots, original three100-window screen, existing guard and5400-second bound required. Two focused configuration/rejection tests pass. Warm301 is only an initialization-sensitivity comparison. No automatic extension or physical/label release.
