@@ -1014,3 +1014,10 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 - Completed one protected endpoint602 diagnostic update to603; all three exported raw RMS norms match the same probe history within8.50e-9 log units, below1e-6. All175775 nodes map uniquely; zero inner misses and source hashes unchanged.
 - Raw squared residuals concentrate near the trailing edge for density and downstream for transition; post-export drilldown distinguishes the narrow corridor from off-axis downstream transport. Alternative area-normalized norms are diagnostic only.
 - Retained compressed export/native input, reproducible analysis, three inspected figures and report. Four focused tests pass. Localization does not establish root cause, outer convergence or aerodynamic accuracy; no labels/settings promoted.
+
+
+## 2026-11-19 - Audit trailing-edge and downstream scalar transport
+
+- Read-only native/export neighborhood audit with pinned tagged source trace; source inputs preserved. LM fields stay inside implementation bounds; farfield ghost prescription is not boundary-node equality.
+- Identified shared unbounded second-order SST/LM reconstruction as a testable hypothesis, not an established cause. Net residual terms and face states remain unobserved.
+- Two audit tests and four prior extraction tests pass. Recorded a bounded paired scalar-limiter test as the next prospective experiment; no CFD or labels released in this audit.

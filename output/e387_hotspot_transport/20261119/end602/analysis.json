@@ -1,0 +1,1482 @@
+{
+  "source": "output\\e387_cfl200_residuals\\20261119\\end602",
+  "input_sha256": {
+    "analysis.json": "86d7d8e6d023e05847074fcd879c1baa0a31b3f518818207d3d0a06d6c573e8e",
+    "experiment.json": "8e2a7a36f5af6d0fbd4479076bcf7563a26cb4ae8e5453ca4997a6de82db028e",
+    "exports.json": "a23ce13417355e0f0fa94e27a3698f4157f509c3d7a0b2d96ba35661f662bf30",
+    "residual_fields.npz": "ade962b59943c80e13502d98dfcd374ebb6264e00f25adb12c39bcba56689f9c",
+    "probe/flow.vtk.gz": "7f21cc63963528b200d3a5f2e00ce11a1375e256c71543500db9ce91db4154eb",
+    "probe/restart_input.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "probe/case.cfg": "84bd01cb0c3881e728f0ddb4b11ac4a6eda2ba82cf72a32bcc492501bbddc552",
+    "probe/history.csv": "dd7e4d094519b2b205c62887a7c58d308e03b5a6418b01b872c53db0ddc50667",
+    "probe/mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "tagged_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/src/solvers/CTransLMSolver.cpp",
+      "sha256": "b825ea691051515f4c8e779ca201e568f094a0feca823e9c7455f67b16ccbbd8",
+      "line_ranges": [
+        [
+          103,
+          130
+        ],
+        [
+          278,
+          288
+        ],
+        [
+          298,
+          367
+        ],
+        [
+          454,
+          475
+        ]
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CScalarSolver.inl",
+      "sha256": "828fb7f64ef58a14d0a0d21011787d082de2d3827a1bba06c753ec367079fb58",
+      "line_ranges": [
+        [
+          117,
+          150
+        ],
+        [
+          525,
+          557
+        ]
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+      "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+      "line_ranges": [
+        [
+          9266,
+          9270
+        ]
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/numerics/scalar/scalar_edge_flux.hpp",
+      "sha256": "028264b073e431948569d690a06cf89ae7086ea1a304ccd316d6f71c8cce33ab",
+      "line_ranges": [
+        [
+          351,
+          378
+        ],
+        [
+          467,
+          484
+        ]
+      ]
+    }
+  ],
+  "active_scalar_options": {
+    "MUSCL_TURB": "YES",
+    "SLOPE_LIMITER_TURB": "NONE",
+    "CONV_NUM_METHOD_TURB": "SCALAR_UPWIND",
+    "CFL_NUMBER": "200.0",
+    "CFL_REDUCTION_TURB": "1.0"
+  },
+  "one_extra_update_changes": {
+    "Density": {
+      "maximum_absolute_change": 0.0034185437715458233,
+      "relative_l2_change": 3.601392343252018e-05
+    },
+    "LM_gamma": {
+      "maximum_absolute_change": 0.0944477602607714,
+      "relative_l2_change": 0.003848992893047848
+    },
+    "LM_Re_t": {
+      "maximum_absolute_change": 78.91401962613008,
+      "relative_l2_change": 0.002323827643829708
+    },
+    "Omega": {
+      "maximum_absolute_change": 5286.841324387788,
+      "relative_l2_change": 0.0001117518702080035
+    }
+  },
+  "post_update_ranges": {
+    "Density": [
+      0.9981644,
+      1.003447
+    ],
+    "LM_gamma": [
+      0.0001,
+      1.011345
+    ],
+    "LM_Re_t": [
+      610.7727,
+      1565.725
+    ],
+    "Omega": [
+      0.0001,
+      2404151.0
+    ]
+  },
+  "implementation_bounds": {
+    "gamma": [
+      0.0001,
+      5.0
+    ],
+    "transition_re": [
+      0.0001,
+      1000000000000000.0
+    ],
+    "gamma_at_lower_bound_nodes": 2,
+    "gamma_above_one_nodes": 2,
+    "output_nodes_outside_code_bounds": 0
+  },
+  "farfield": {
+    "nodes": 96,
+    "prescribed_ghost_gamma": 1.0,
+    "prescribed_ghost_re_theta": 1199.1443199999999,
+    "output_gamma_range": [
+      0.8817161,
+      0.9999982
+    ],
+    "output_re_theta_range": [
+      1193.689,
+      1257.63
+    ],
+    "limits": "Ghost prescription is not a strong boundary-node Dirichlet equality, especially at outflow."
+  },
+  "trailing_edge_box": {
+    "nodes": 15567,
+    "negative_conservative_ux_nodes": 250,
+    "conservative_ux_range": [
+      -0.005660340733236826,
+      0.06366021279190902
+    ]
+  },
+  "primitive_vs_conservative_velocity": {
+    "maximum_absolute_difference": 4.2081611222041353e-08,
+    "limits": "Output/update staging plus ASCII rounding; not a physical discrepancy or same-stage residual decomposition."
+  },
+  "hotspot_node_neighborhoods": {
+    "Residual_Density": [
+      {
+        "mesh_node": 98716,
+        "xy": [
+          1.002039914443645,
+          0.005397794049730678
+        ],
+        "stored_residual": -2.560196e-06,
+        "output_values": {
+          "Density": 1.000943,
+          "LM_gamma": 0.0669338,
+          "LM_Re_t": 1159.56,
+          "Omega": 2.784392,
+          "Delta_Time": 0.0333659,
+          "Turb_Delta_Time": 0.0333659,
+          "Pressure": 0.7141254
+        },
+        "input_values": {
+          "Density": 1.0016037372816184,
+          "LM_gamma": 0.06317544246728377,
+          "LM_Re_t": 1104.2191575198494,
+          "Omega": 2.6486859549414743
+        },
+        "output_conservative_velocity": [
+          0.04620367992982617,
+          -0.008047086597338712
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.0554918,
+            0.07201682
+          ],
+          "LM_Re_t": [
+            1092.214,
+            1156.027
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.17094502329167027,
+          "LM_Re_t": 0.058078926489358036
+        }
+      },
+      {
+        "mesh_node": 98715,
+        "xy": [
+          1.001850277665043,
+          0.005032654122943674
+        ],
+        "stored_residual": -2.006392e-06,
+        "output_values": {
+          "Density": 1.001091,
+          "LM_gamma": 0.06086905,
+          "LM_Re_t": 1156.027,
+          "Omega": 3.113771,
+          "Delta_Time": 0.0303221,
+          "Turb_Delta_Time": 0.0303221,
+          "Pressure": 0.7141413
+        },
+        "input_values": {
+          "Density": 1.001746319906812,
+          "LM_gamma": 0.058066870818612865,
+          "LM_Re_t": 1110.2711825571635,
+          "Omega": 2.980003265103324
+        },
+        "output_conservative_velocity": [
+          0.04658200902815029,
+          -0.008039403011314656
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.05284809,
+            0.0669338
+          ],
+          "LM_Re_t": [
+            1102.298,
+            1159.56
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.13177402965875104,
+          "LM_Re_t": 0.046477288160224665
+        }
+      },
+      {
+        "mesh_node": 98675,
+        "xy": [
+          1.000508219963417,
+          0.005866649804484756
+        ],
+        "stored_residual": 1.837649e-06,
+        "output_values": {
+          "Density": 1.00231,
+          "LM_gamma": 0.06698222,
+          "LM_Re_t": 1092.214,
+          "Omega": 2.110183,
+          "Delta_Time": 0.02808086,
+          "Turb_Delta_Time": 0.02808086,
+          "Pressure": 0.7155651
+        },
+        "input_values": {
+          "Density": 0.9999514539686356,
+          "LM_gamma": 0.07202497221581126,
+          "LM_Re_t": 1171.12801962613,
+          "Omega": 2.2867656598572443
+        },
+        "output_conservative_velocity": [
+          0.04888336941664754,
+          -0.008484466881503725
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.0619478,
+            0.07350105
+          ],
+          "LM_Re_t": [
+            1102.298,
+            1159.56
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.08869029762159865,
+          "LM_Re_t": 0.058078926489358036
+        }
+      },
+      {
+        "mesh_node": 98714,
+        "xy": [
+          1.001677880593586,
+          0.004700708734955488
+        ],
+        "stored_residual": -1.588456e-06,
+        "output_values": {
+          "Density": 1.001279,
+          "LM_gamma": 0.05686879,
+          "LM_Re_t": 1154.545,
+          "Omega": 3.546703,
+          "Delta_Time": 0.02755627,
+          "Turb_Delta_Time": 0.02755627,
+          "Pressure": 0.7141791
+        },
+        "input_values": {
+          "Density": 1.0018903132942605,
+          "LM_gamma": 0.054799831168571976,
+          "LM_Re_t": 1118.4621964044538,
+          "Omega": 3.417111366773148
+        },
+        "output_conservative_velocity": [
+          0.0467158304528508,
+          -0.007892126969605872
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.0503964,
+            0.06086905
+          ],
+          "LM_Re_t": [
+            1111.813,
+            1156.027
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.11381269058124854,
+          "LM_Re_t": 0.037011983075583864
+        }
+      },
+      {
+        "mesh_node": 98674,
+        "xy": [
+          1.000460974258096,
+          0.005457923591401426
+        ],
+        "stored_residual": 1.438027e-06,
+        "output_values": {
+          "Density": 1.002409,
+          "LM_gamma": 0.0619478,
+          "LM_Re_t": 1102.298,
+          "Omega": 2.501998,
+          "Delta_Time": 0.02557393,
+          "Turb_Delta_Time": 0.02557393,
+          "Pressure": 0.7155281
+        },
+        "input_values": {
+          "Density": 1.0000857000713375,
+          "LM_gamma": 0.06472600888049827,
+          "LM_Re_t": 1163.4975406083192,
+          "Omega": 2.6729095382015546
+        },
+        "output_conservative_velocity": [
+          0.0484936488000407,
+          -0.008743759283885119
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.05762972,
+            0.06698222
+          ],
+          "LM_Re_t": [
+            1092.214,
+            1156.027
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.07516054260369391,
+          "LM_Re_t": 0.046477288160224665
+        }
+      },
+      {
+        "mesh_node": 98713,
+        "xy": [
+          1.001521155983171,
+          0.004398940200420775
+        ],
+        "stored_residual": -1.192761e-06,
+        "output_values": {
+          "Density": 1.001467,
+          "LM_gamma": 0.0541763,
+          "LM_Re_t": 1154.837,
+          "Omega": 4.138442,
+          "Delta_Time": 0.02504097,
+          "Turb_Delta_Time": 0.02504097,
+          "Pressure": 0.7142155
+        },
+        "input_values": {
+          "Density": 1.002015214653238,
+          "LM_gamma": 0.05272039082437473,
+          "LM_Re_t": 1127.051716991414,
+          "Omega": 3.999794270776825
+        },
+        "output_conservative_velocity": [
+          0.04684361042350871,
+          -0.007803148780738655
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.04786255,
+            0.05686879
+          ],
+          "LM_Re_t": [
+            1122.066,
+            1156.896
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.11654081212633569,
+          "LM_Re_t": 0.028377164915914504
+        }
+      },
+      {
+        "mesh_node": 98673,
+        "xy": [
+          1.000418023616896,
+          0.005086354306780216
+        ],
+        "stored_residual": 1.139268e-06,
+        "output_values": {
+          "Density": 1.002457,
+          "LM_gamma": 0.05762972,
+          "LM_Re_t": 1111.813,
+          "Omega": 2.979882,
+          "Delta_Time": 0.02329598,
+          "Turb_Delta_Time": 0.02329598,
+          "Pressure": 0.7154249
+        },
+        "input_values": {
+          "Density": 1.0003056721811885,
+          "LM_gamma": 0.05922952343601142,
+          "LM_Re_t": 1158.025939192011,
+          "Omega": 3.1357435972138026
+        },
+        "output_conservative_velocity": [
+          0.04815761673568044,
+          -0.00896753376952827
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.05466682,
+            0.0619478
+          ],
+          "LM_Re_t": [
+            1102.298,
+            1154.545
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.06970513884270298,
+          "LM_Re_t": 0.037011983075583864
+        }
+      },
+      {
+        "mesh_node": 98676,
+        "xy": [
+          1.00056019023927,
+          0.006316248638876421
+        ],
+        "stored_residual": 9.456943e-07,
+        "output_values": {
+          "Density": 1.001908,
+          "LM_gamma": 0.07350105,
+          "LM_Re_t": 1124.717,
+          "Omega": 1.757316,
+          "Delta_Time": 0.02868654,
+          "Turb_Delta_Time": 0.02868654,
+          "Pressure": 0.7151631
+        },
+        "input_values": {
+          "Density": 1.0003323203988843,
+          "LM_gamma": 0.07587909373787065,
+          "LM_Re_t": 1149.711025750476,
+          "Omega": 1.7713042174914067
+        },
+        "output_conservative_velocity": [
+          0.047176766729080916,
+          -0.00758935950207005
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.06698222,
+            0.07845465
+          ],
+          "LM_Re_t": [
+            1092.214,
+            1145.471
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.08869029762159865,
+          "LM_Re_t": 0.028898825215587703
+        }
+      },
+      {
+        "mesh_node": 98712,
+        "xy": [
+          1.001378679064612,
+          0.004124605169025581
+        ],
+        "stored_residual": -8.983379e-07,
+        "output_values": {
+          "Density": 1.001637,
+          "LM_gamma": 0.0517843,
+          "LM_Re_t": 1156.896,
+          "Omega": 5.018389,
+          "Delta_Time": 0.0227542,
+          "Turb_Delta_Time": 0.0227542,
+          "Pressure": 0.7142446
+        },
+        "input_values": {
+          "Density": 1.0021297410294239,
+          "LM_gamma": 0.05082541042192104,
+          "LM_Re_t": 1135.2068520562796,
+          "Omega": 4.85666718072714
+        },
+        "output_conservative_velocity": [
+          0.046848928304365746,
+          -0.007729626601253746
+        ],
+        "neighbors": 4,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.04501931,
+            0.0541763
+          ],
+          "LM_Re_t": [
+            1131.525,
+            1159.806
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.13063785742010606,
+          "LM_Re_t": 0.02193023400547661
+        }
+      },
+      {
+        "mesh_node": 98717,
+        "xy": [
+          1.002248514900107,
+          0.005799447969196383
+        ],
+        "stored_residual": -8.620095e-07,
+        "output_values": {
+          "Density": 1.00101,
+          "LM_gamma": 0.07201682,
+          "LM_Re_t": 1143.465,
+          "Omega": 2.160865,
+          "Delta_Time": 0.04675593,
+          "Turb_Delta_Time": 0.04675593,
+          "Pressure": 0.7142593
+        },
+        "input_values": {
+          "Density": 1.0013834782716367,
+          "LM_gamma": 0.07075170913868947,
+          "LM_Re_t": 1123.835772335377,
+          "Omega": 2.1433608117349667
+        },
+        "output_conservative_velocity": [
+          0.04598848163355012,
+          -0.00808122995774268
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.06061392,
+            0.08049528
+          ],
+          "LM_Re_t": [
+            1124.717,
+            1159.56
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.15833662191693543,
+          "LM_Re_t": 0.016395779494781056
+        }
+      }
+    ],
+    "Residual_LM_intermittency": [
+      {
+        "mesh_node": 124514,
+        "xy": [
+          9.968013983403095,
+          0.1906765480486975
+        ],
+        "stored_residual": 5.911823e-05,
+        "output_values": {
+          "Density": 1.000014,
+          "LM_gamma": 0.7765423,
+          "LM_Re_t": 1244.003,
+          "Omega": 0.024389,
+          "Delta_Time": 86.93841,
+          "Turb_Delta_Time": 86.93841,
+          "Pressure": 0.7142861
+        },
+        "input_values": {
+          "Density": 1.000013563216889,
+          "LM_gamma": 0.7755937048430905,
+          "LM_Re_t": 1242.9829685654665,
+          "Omega": 0.02439682964127925
+        },
+        "output_conservative_velocity": [
+          0.059753853446051754,
+          0.0018805786718985936
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7123595,
+            0.9793925
+          ],
+          "LM_Re_t": [
+            1227.044,
+            1284.261
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.20711839226867673,
+          "LM_Re_t": 0.03134721057479752
+        }
+      },
+      {
+        "mesh_node": 167364,
+        "xy": [
+          1.067549242400703,
+          -0.02387699169185225
+        ],
+        "stored_residual": -5.776137e-05,
+        "output_values": {
+          "Density": 1.000423,
+          "LM_gamma": 0.8185016,
+          "LM_Re_t": 837.5298,
+          "Omega": 0.0001,
+          "Delta_Time": 0.5501373,
+          "Turb_Delta_Time": 0.5501373,
+          "Pressure": 0.7144973
+        },
+        "input_values": {
+          "Density": 1.0004161270241703,
+          "LM_gamma": 0.8471833070590854,
+          "LM_Re_t": 831.5967600594859,
+          "Omega": 0.0001
+        },
+        "output_conservative_velocity": [
+          0.06012294799299896,
+          -0.0018979961476295526
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.09424771,
+            0.7669958
+          ],
+          "LM_Re_t": [
+            787.1177,
+            962.7054
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.8848533588694268,
+          "LM_Re_t": 0.13002482379344713
+        }
+      },
+      {
+        "mesh_node": 149164,
+        "xy": [
+          1.057593793372326,
+          -0.02278043492640359
+        ],
+        "stored_residual": -4.294572e-05,
+        "output_values": {
+          "Density": 1.000481,
+          "LM_gamma": 0.3348809,
+          "LM_Re_t": 851.76,
+          "Omega": 0.07222009,
+          "Delta_Time": 0.4036418,
+          "Turb_Delta_Time": 0.4036418,
+          "Pressure": 0.7145144
+        },
+        "input_values": {
+          "Density": 1.0004737900162042,
+          "LM_gamma": 0.3864424049866617,
+          "LM_Re_t": 845.2016870340951,
+          "Omega": 0.05120000000005107
+        },
+        "output_conservative_velocity": [
+          0.06102341773606895,
+          -0.0023702689006587833
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.09424771,
+            0.9730865
+          ],
+          "LM_Re_t": [
+            783.2668,
+            946.4205
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.7185634952605539,
+          "LM_Re_t": 0.10001949450587763
+        }
+      },
+      {
+        "mesh_node": 140143,
+        "xy": [
+          1.020264808276212,
+          -0.04428812053068113
+        ],
+        "stored_residual": -4.280513e-05,
+        "output_values": {
+          "Density": 1.000178,
+          "LM_gamma": 0.5371866,
+          "LM_Re_t": 903.424,
+          "Omega": 0.005803671,
+          "Delta_Time": 0.2807967,
+          "Turb_Delta_Time": 0.2807967,
+          "Pressure": 0.7144658
+        },
+        "input_values": {
+          "Density": 1.000178003480704,
+          "LM_gamma": 0.6316343602607714,
+          "LM_Re_t": 900.2519655729933,
+          "Omega": 0.003200000000003099
+        },
+        "output_conservative_velocity": [
+          0.056449761942374256,
+          -0.001427999816032746
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.366203,
+            0.6011453
+          ],
+          "LM_Re_t": [
+            836.8375,
+            967.3845
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.31829461122075636,
+          "LM_Re_t": 0.07370459496316237
+        }
+      },
+      {
+        "mesh_node": 124513,
+        "xy": [
+          11.97156158733712,
+          0.5234792980883615
+        ],
+        "stored_residual": 4.237036e-05,
+        "output_values": {
+          "Density": 1.000009,
+          "LM_gamma": 0.817706,
+          "LM_Re_t": 1238.449,
+          "Omega": 0.01779226,
+          "Delta_Time": 96.48603,
+          "Turb_Delta_Time": 96.48603,
+          "Pressure": 0.7142853
+        },
+        "input_values": {
+          "Density": 1.0000086340212302,
+          "LM_gamma": 0.8169280056375674,
+          "LM_Re_t": 1237.6049962441018,
+          "Omega": 0.0177979011041416
+        },
+        "output_conservative_velocity": [
+          0.05981806163744527,
+          0.0019213097082126263
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7765423,
+            0.9178235
+          ],
+          "LM_Re_t": [
+            1227.044,
+            1247.189
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.10908143014424883,
+          "LM_Re_t": 0.009209099446162073
+        }
+      },
+      {
+        "mesh_node": 151704,
+        "xy": [
+          3.311512934497872,
+          0.660808422726048
+        ],
+        "stored_residual": -4.126589e-05,
+        "output_values": {
+          "Density": 0.9999986,
+          "LM_gamma": 0.9172272,
+          "LM_Re_t": 942.181,
+          "Omega": 0.001651729,
+          "Delta_Time": 25.81621,
+          "Turb_Delta_Time": 25.81621,
+          "Pressure": 0.7142878
+        },
+        "input_values": {
+          "Density": 0.9999987859999621,
+          "LM_gamma": 0.9177528327569094,
+          "LM_Re_t": 941.202444373935,
+          "Omega": 0.0015862897422233534
+        },
+        "output_conservative_velocity": [
+          0.05975118365165712,
+          0.0012306017228424122
+        ],
+        "neighbors": 8,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7316504,
+            0.97775
+          ],
+          "LM_Re_t": [
+            902.2687,
+            1155.28
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.20232369907913764,
+          "LM_Re_t": 0.18445658195415823
+        }
+      },
+      {
+        "mesh_node": 135296,
+        "xy": [
+          1.053128416477263,
+          0.00852328068512839
+        ],
+        "stored_residual": 4.068401e-05,
+        "output_values": {
+          "Density": 1.000621,
+          "LM_gamma": 0.0001,
+          "LM_Re_t": 999.124,
+          "Omega": 0.0001,
+          "Delta_Time": 0.3178288,
+          "Turb_Delta_Time": 0.3178288,
+          "Pressure": 0.7143636
+        },
+        "input_values": {
+          "Density": 1.0005752953498734,
+          "LM_gamma": 0.0001,
+          "LM_Re_t": 994.4284230411404,
+          "Omega": 0.0001
+        },
+        "output_conservative_velocity": [
+          0.04540807158754414,
+          -0.00241215205357473
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.0001,
+            0.8053674
+          ],
+          "LM_Re_t": [
+            847.9271,
+            1130.913
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.9998758330669952,
+          "LM_Re_t": 0.15132946461099925
+        }
+      },
+      {
+        "mesh_node": 159500,
+        "xy": [
+          13.22736449157122,
+          -1.033104301567478
+        ],
+        "stored_residual": 3.621141e-05,
+        "output_values": {
+          "Density": 1.000006,
+          "LM_gamma": 0.8857037,
+          "LM_Re_t": 1243.06,
+          "Omega": 0.01058642,
+          "Delta_Time": 96.23721,
+          "Turb_Delta_Time": 96.23721,
+          "Pressure": 0.7142873
+        },
+        "input_values": {
+          "Density": 1.0000054855871277,
+          "LM_gamma": 0.8850340745469043,
+          "LM_Re_t": 1242.538559948992,
+          "Omega": 0.010587146532473108
+        },
+        "output_conservative_velocity": [
+          0.059839520962874225,
+          0.0019694281834308994
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.817706,
+            0.9813934
+          ],
+          "LM_Re_t": [
+            1235.967,
+            1247.189
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.09750391637033629,
+          "LM_Re_t": 0.005706080157031718
+        }
+      },
+      {
+        "mesh_node": 164381,
+        "xy": [
+          13.94716858498644,
+          0.8337905194640445
+        ],
+        "stored_residual": 3.534376e-05,
+        "output_values": {
+          "Density": 1.000007,
+          "LM_gamma": 0.8425767,
+          "LM_Re_t": 1235.967,
+          "Omega": 0.01420794,
+          "Delta_Time": 96.19692,
+          "Turb_Delta_Time": 96.19692,
+          "Pressure": 0.7142856
+        },
+        "input_values": {
+          "Density": 1.000006735078507,
+          "LM_gamma": 0.8418911285031114,
+          "LM_Re_t": 1235.2426820525832,
+          "Omega": 0.01421174356038468
+        },
+        "output_conservative_velocity": [
+          0.05985180103739273,
+          0.0019583162917859573
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.817706,
+            0.922741
+          ],
+          "LM_Re_t": [
+            1228.53,
+            1243.06
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.08687627405740081,
+          "LM_Re_t": 0.00601715094335053
+        }
+      },
+      {
+        "mesh_node": 164511,
+        "xy": [
+          15.2038678414421,
+          -0.7220717150467935
+        ],
+        "stored_residual": 3.523006e-05,
+        "output_values": {
+          "Density": 1.000006,
+          "LM_gamma": 0.8736993,
+          "LM_Re_t": 1240.78,
+          "Omega": 0.01116396,
+          "Delta_Time": 96.19658,
+          "Turb_Delta_Time": 96.19658,
+          "Pressure": 0.7142867
+        },
+        "input_values": {
+          "Density": 1.0000056545703773,
+          "LM_gamma": 0.8730136811023874,
+          "LM_Re_t": 1240.149734175085,
+          "Omega": 0.011165417882828927
+        },
+        "output_conservative_velocity": [
+          0.05985662086027484,
+          0.0019937630374217757
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.8425767,
+            0.9594164
+          ],
+          "LM_Re_t": [
+            1235.893,
+            1243.06
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.08934295890710227,
+          "LM_Re_t": 0.003938651493415387
+        }
+      }
+    ],
+    "Residual_LM_RE_THETA_T": [
+      {
+        "mesh_node": 169063,
+        "xy": [
+          7.00104584282291,
+          1.852246246750753
+        ],
+        "stored_residual": -4.039348,
+        "output_values": {
+          "Density": 0.9999815,
+          "LM_gamma": 0.9851296,
+          "LM_Re_t": 1244.244,
+          "Omega": 0.0001,
+          "Delta_Time": 70.19951,
+          "Turb_Delta_Time": 70.19951,
+          "Pressure": 0.7142729
+        },
+        "input_values": {
+          "Density": 0.999981469901228,
+          "LM_gamma": 0.9853050649252943,
+          "LM_Re_t": 1247.0412038647107,
+          "Omega": 0.0001
+        },
+        "output_conservative_velocity": [
+          0.05995019907868295,
+          0.0016950373581911266
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7967769,
+            0.997777
+          ],
+          "LM_Re_t": [
+            1103.62,
+            1278.563
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.19119585890018942,
+          "LM_Re_t": 0.11301963280514114
+        }
+      },
+      {
+        "mesh_node": 160053,
+        "xy": [
+          27.2014304134422,
+          1.263119802212045
+        ],
+        "stored_residual": 1.500479,
+        "output_values": {
+          "Density": 1.000002,
+          "LM_gamma": 0.8779362,
+          "LM_Re_t": 1252.316,
+          "Omega": 0.008570536,
+          "Delta_Time": 101.3468,
+          "Turb_Delta_Time": 101.3468,
+          "Pressure": 0.7142841
+        },
+        "input_values": {
+          "Density": 1.0000022815339125,
+          "LM_gamma": 0.8773538181795261,
+          "LM_Re_t": 1251.6611099426523,
+          "Omega": 0.008570740676081798
+        },
+        "output_conservative_velocity": [
+          0.05992410015179969,
+          0.0020961378077243844
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.8741209,
+            0.9140268
+          ],
+          "LM_Re_t": [
+            1247.248,
+            1256.679
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.03948527548645179,
+          "LM_Re_t": 0.004046901900159372
+        }
+      },
+      {
+        "mesh_node": 124513,
+        "xy": [
+          11.97156158733712,
+          0.5234792980883615
+        ],
+        "stored_residual": 1.469852,
+        "output_values": {
+          "Density": 1.000009,
+          "LM_gamma": 0.817706,
+          "LM_Re_t": 1238.449,
+          "Omega": 0.01779226,
+          "Delta_Time": 96.48603,
+          "Turb_Delta_Time": 96.48603,
+          "Pressure": 0.7142853
+        },
+        "input_values": {
+          "Density": 1.0000086340212302,
+          "LM_gamma": 0.8169280056375674,
+          "LM_Re_t": 1237.6049962441018,
+          "Omega": 0.0177979011041416
+        },
+        "output_conservative_velocity": [
+          0.05981806163744527,
+          0.0019213097082126263
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7765423,
+            0.9178235
+          ],
+          "LM_Re_t": [
+            1227.044,
+            1247.189
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.10908143014424883,
+          "LM_Re_t": 0.009209099446162073
+        }
+      },
+      {
+        "mesh_node": 124514,
+        "xy": [
+          9.968013983403095,
+          0.1906765480486975
+        ],
+        "stored_residual": 1.429006,
+        "output_values": {
+          "Density": 1.000014,
+          "LM_gamma": 0.7765423,
+          "LM_Re_t": 1244.003,
+          "Omega": 0.024389,
+          "Delta_Time": 86.93841,
+          "Turb_Delta_Time": 86.93841,
+          "Pressure": 0.7142861
+        },
+        "input_values": {
+          "Density": 1.000013563216889,
+          "LM_gamma": 0.7755937048430905,
+          "LM_Re_t": 1242.9829685654665,
+          "Omega": 0.02439682964127925
+        },
+        "output_conservative_velocity": [
+          0.059753853446051754,
+          0.0018805786718985936
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7123595,
+            0.9793925
+          ],
+          "LM_Re_t": [
+            1227.044,
+            1284.261
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.20711839226867673,
+          "LM_Re_t": 0.03134721057479752
+        }
+      },
+      {
+        "mesh_node": 159894,
+        "xy": [
+          25.06250528801315,
+          0.8380858396090263
+        ],
+        "stored_residual": 1.386826,
+        "output_values": {
+          "Density": 1.000003,
+          "LM_gamma": 0.8741209,
+          "LM_Re_t": 1247.917,
+          "Omega": 0.009110245,
+          "Delta_Time": 97.64522,
+          "Turb_Delta_Time": 97.64522,
+          "Pressure": 0.7142848
+        },
+        "input_values": {
+          "Density": 1.0000032378327428,
+          "LM_gamma": 0.8735120258189016,
+          "LM_Re_t": 1247.2253177628509,
+          "Omega": 0.009110781673830122
+        },
+        "output_conservative_velocity": [
+          0.0599106302681092,
+          0.0020836087491737524
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.871257,
+            0.9030006
+          ],
+          "LM_Re_t": [
+            1244.05,
+            1252.316
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.031981927808242945,
+          "LM_Re_t": 0.003512691684846408
+        }
+      },
+      {
+        "mesh_node": 124698,
+        "xy": [
+          21.1313290535421,
+          0.2093774965705394
+        ],
+        "stored_residual": 1.380468,
+        "output_values": {
+          "Density": 1.000005,
+          "LM_gamma": 0.8691729,
+          "LM_Re_t": 1242.304,
+          "Omega": 0.01012939,
+          "Delta_Time": 96.1857,
+          "Turb_Delta_Time": 96.1857,
+          "Pressure": 0.7142856
+        },
+        "input_values": {
+          "Density": 1.0000045094025622,
+          "LM_gamma": 0.8685221014543129,
+          "LM_Re_t": 1241.5880279084063,
+          "Omega": 0.010130549407034157
+        },
+        "output_conservative_velocity": [
+          0.059891510542447284,
+          0.0020538607306963465
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.8682423,
+            0.9115258
+          ],
+          "LM_Re_t": [
+            1238.96,
+            1244.693
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.04646374244151951,
+          "LM_Re_t": 0.0026917727061975577
+        }
+      },
+      {
+        "mesh_node": 137874,
+        "xy": [
+          23.10708970819283,
+          0.519812410093604
+        ],
+        "stored_residual": 1.369334,
+        "output_values": {
+          "Density": 1.000004,
+          "LM_gamma": 0.871257,
+          "LM_Re_t": 1244.693,
+          "Omega": 0.009617365,
+          "Delta_Time": 95.93324,
+          "Turb_Delta_Time": 95.93324,
+          "Pressure": 0.7142853
+        },
+        "input_values": {
+          "Density": 1.0000039206887963,
+          "LM_gamma": 0.8706263160307607,
+          "LM_Re_t": 1243.9823021744755,
+          "Omega": 0.009618211031123059
+        },
+        "output_conservative_velocity": [
+          0.05990072039711842,
+          0.0020697667209331164
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.8691729,
+            0.902139
+          ],
+          "LM_Re_t": [
+            1241.286,
+            1247.917
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.034231975338611983,
+          "LM_Re_t": 0.0027372211460978133
+        }
+      },
+      {
+        "mesh_node": 164745,
+        "xy": [
+          19.15556839894774,
+          -0.1010574180856389
+        ],
+        "stored_residual": 1.362491,
+        "output_values": {
+          "Density": 1.000005,
+          "LM_gamma": 0.8682423,
+          "LM_Re_t": 1240.724,
+          "Omega": 0.01061772,
+          "Delta_Time": 96.1867,
+          "Turb_Delta_Time": 96.1867,
+          "Pressure": 0.714286
+        },
+        "input_values": {
+          "Density": 1.0000050244895171,
+          "LM_gamma": 0.8675738756154088,
+          "LM_Re_t": 1240.0159838817979,
+          "Omega": 0.010619151257338071
+        },
+        "output_conservative_velocity": [
+          0.05988189059054705,
+          0.0020360188199059002
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.8691729,
+            0.9238177
+          ],
+          "LM_Re_t": [
+            1237.083,
+            1242.449
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.0601584057114298,
+          "LM_Re_t": 0.002934576908321149
+        }
+      },
+      {
+        "mesh_node": 146844,
+        "xy": [
+          8.768353543835588,
+          1.809115208824284
+        ],
+        "stored_residual": -1.33049,
+        "output_values": {
+          "Density": 0.999992,
+          "LM_gamma": 0.9301168,
+          "LM_Re_t": 1231.174,
+          "Omega": 0.004431148,
+          "Delta_Time": 84.60451,
+          "Turb_Delta_Time": 84.60451,
+          "Pressure": 0.7142792
+        },
+        "input_values": {
+          "Density": 0.9999920087360007,
+          "LM_gamma": 0.9299288934387329,
+          "LM_Re_t": 1231.9414492687442,
+          "Omega": 0.004441281641582405
+        },
+        "output_conservative_velocity": [
+          0.059870408963271705,
+          0.0017776542212337698
+        ],
+        "neighbors": 7,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.7123595,
+            1.001386
+          ],
+          "LM_Re_t": [
+            1143.192,
+            1278.563
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.23411823117268707,
+          "LM_Re_t": 0.07146187297652483
+        }
+      },
+      {
+        "mesh_node": 164381,
+        "xy": [
+          13.94716858498644,
+          0.8337905194640445
+        ],
+        "stored_residual": 1.322541,
+        "output_values": {
+          "Density": 1.000007,
+          "LM_gamma": 0.8425767,
+          "LM_Re_t": 1235.967,
+          "Omega": 0.01420794,
+          "Delta_Time": 96.19692,
+          "Turb_Delta_Time": 96.19692,
+          "Pressure": 0.7142856
+        },
+        "input_values": {
+          "Density": 1.000006735078507,
+          "LM_gamma": 0.8418911285031114,
+          "LM_Re_t": 1235.2426820525832,
+          "Omega": 0.01421174356038468
+        },
+        "output_conservative_velocity": [
+          0.05985180103739273,
+          0.0019583162917859573
+        ],
+        "neighbors": 6,
+        "is_farfield_node": false,
+        "neighbor_ranges": {
+          "LM_gamma": [
+            0.817706,
+            0.922741
+          ],
+          "LM_Re_t": [
+            1228.53,
+            1243.06
+          ]
+        },
+        "maximum_incident_endpoint_contrast": {
+          "LM_gamma": 0.08687627405740081,
+          "LM_Re_t": 0.00601715094335053
+        }
+      }
+    ]
+  },
+  "original_protected": {
+    "case.cfg": true,
+    "history.csv": true,
+    "restart_flow.dat": true,
+    "surface_flow.vtk": true,
+    "run.json": true,
+    "mesh.su2.gz": true,
+    "source_analysis": true
+  },
+  "source_preserved": {
+    "analysis.json": true,
+    "experiment.json": true,
+    "exports.json": true,
+    "residual_fields.npz": true,
+    "probe/flow.vtk.gz": true,
+    "probe/restart_input.dat": true,
+    "probe/case.cfg": true,
+    "probe/history.csv": true,
+    "probe/mesh.su2.gz": true
+  },
+  "root_cause_established": false,
+  "residual_terms_separated": false,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "limits": "Read-only observations from one unconverged output and its input. Neighbor contrasts are not reconstructed face overshoots. Stored net residual is not split into convection, diffusion or sources. Tagged code does not independently prove binary-build equivalence."
+}
