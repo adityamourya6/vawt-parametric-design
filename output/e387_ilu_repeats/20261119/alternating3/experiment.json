@@ -1,0 +1,50 @@
+{
+  "source": "output\\e387_fresh_convergence\\20261118\\continuous301\\run",
+  "source_sha256": {
+    "case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+    "history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+    "restart_flow.dat": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656",
+    "surface_flow.vtk": "46161205177b83bb91759c0b56477b082710844b092333d3bd9ec474bbcf4f8e",
+    "run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_analysis_sha256": "7fe4c9bf14283eb59178a12460f435a18b5b52c3a4dba2d983f7c5bc184fc60a",
+  "previous": "output\\e387_ilu_probe\\20261118\\matched10",
+  "previous_sha256": {
+    "analysis.json": "33c5b1b6cb3904846797cd3d70901e4022abc88a1dd5a93d4e366f166b69e706",
+    "experiment.json": "f0a70c0e3df494ff3e0f8a051712b3374420916dee40aa25cd459b00a1c48428",
+    "tagged_sources.json": "c48b19815ff9be17c4c2a9e57a392440ce68b2f8e0268b03efcd3375a3600dce",
+    "lu_sgs/case.cfg": "860d6b74eeff86a8cbda1333fb6ccca3985f3be0824cd65e9836b8e2d492f175",
+    "lu_sgs/history.csv": "bd9ed1392e2b918d5ee0af5b82862aad41ccd675664c2840766123066565e727",
+    "lu_sgs/restart_flow.dat": "e513e857cf304a70945e9f566c55ffd5b64da5b1c2cca7faa7a11f1ae56ebae5",
+    "ilu0/case.cfg": "bf238a3d6ad420076ed534e68ec4a1a68d979e59bf8e2f04589cfbd46cff65e7",
+    "ilu0/history.csv": "b85921c0336ff067d304b3eba82d0b83fabc914caa0206a194cb2fd17bceb320",
+    "ilu0/restart_flow.dat": "926267d5a5314a1f6d2c55b6eff5729ef7713d17f4b0949dbec566702f3e23f3"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "orders": [
+    [
+      "lu_sgs",
+      "ilu0"
+    ],
+    [
+      "ilu0",
+      "lu_sgs"
+    ],
+    [
+      "lu_sgs",
+      "ilu0"
+    ]
+  ],
+  "updates_each": 10,
+  "threads": 1,
+  "timeout_s_each": 300,
+  "hypothesis": "Test whether the prior single-pair ILU runtime reduction repeats under alternating serial order at the same source state and unchanged tolerance.",
+  "numerical_gates": "Every run completes10 finite consecutive records with zero inner misses, fixed CFL20, finite/sign endpoints, matching base/numbered identities, common input and exact prior same-preconditioner ten-record replay. Each pair meets prior force1e-5/native1e-4/wallCpCf1e-3 consistency screens.",
+  "timing_gates": "All3 pairs valid; ILU faster in each; median(ILU/LU_SGS paired wall-time ratios)<=0.8. Iteration counts are descriptive, not a selection gate.",
+  "measurement": "perf_counter around the identical backend invocation, including import/output, excluding subsequent mesh compression copy and analysis. One thread per run; six solver invocations strictly serial. Initial inventory found no active SU2 worker; unrelated system activity remains uncontrolled.",
+  "order_limit": "Three pairs alternate AB/BA/AB: two LU-first and one ILU-first. This is partial counterbalancing, not exact order balance or enough repeats for a reliable confidence interval.",
+  "stop_rule": "Each independent attempt retains existing five-consecutive-inner-miss/nonfinite/malformed guard plus10 updates/300 seconds. All starts use protected source, never another attempt endpoint; preserve failed evidence.",
+  "decision": "Only an experimental cost candidate if prospective gates pass. Do not rewrite prior failed joint screen. No production-default, physical, polar or optimization release; no automatic long-run extension."
+}

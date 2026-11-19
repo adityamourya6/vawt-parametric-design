@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/linear_algebra/CSysSolve.cpp",
+    "sha256": "c99cd7f7a37fa0fd9ab1784b36ce0a9de0cdd6e9c663e863cace78bf670df707",
+    "excerpts": [
+      {
+        "first_line": 1455,
+        "last_line": 1465,
+        "text": "\n    /*--- Normal mode assumes that 'lin_sol_mode==LINEAR_SOLVER_MODE::STANDARD',\n     * but does not enforce it to avoid compiler warning.  ---*/\n    default: {\n      KindSolver = config->GetKind_Linear_Solver();\n      KindPrecond = config->GetKind_Linear_Solver_Prec();\n      MaxIter = config->GetLinear_Solver_Iter();\n      SolverTol = SU2_TYPE::GetValue(config->GetLinear_Solver_Error());\n      ScreenOutput = false;\n      break;\n    }"
+      },
+      {
+        "first_line": 1496,
+        "last_line": 1508,
+        "text": "  auto externalFunction = [&]() {\n    /*--- Create matrix-vector product, preconditioner, and solve the linear system ---*/\n\n    HandleTemporariesIn(LinSysRes, LinSysSol, config->GetCUDA());\n\n    auto mat_vec = CSysMatrixVectorProduct<ScalarType>(Jacobian, geometry, config);\n\n    /*--- Build preconditioner. ---*/\n\n    const auto kindPrec = static_cast<ENUM_LINEAR_SOLVER_PREC>(KindPrecond);\n    auto* normal_prec = CPreconditioner<ScalarType>::Create(kindPrec, Jacobian, geometry, config);\n    normal_prec->Build();\n"
+      },
+      {
+        "first_line": 1525,
+        "last_line": 1541,
+        "text": "    }\n    const auto* precond = nested ? nested_prec : normal_prec;\n\n    /*--- Solve system. ---*/\n\n    ScalarType residual = 0.0;\n\n    switch (KindSolver) {\n      case BCGSTAB:\n        IterLinSol = BCGSTAB_LinSolver(*LinSysRes_ptr, *LinSysSol_ptr, mat_vec, *precond, SolverTol, MaxIter, residual,\n                                       ScreenOutput, config);\n        break;\n      case FGMRES:\n        IterLinSol = FGMRES_LinSolver(*LinSysRes_ptr, *LinSysSol_ptr, mat_vec, *precond, SolverTol, MaxIter, residual,\n                                      ScreenOutput, config);\n        break;\n      case FGCRODR:"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+    "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+    "excerpts": [
+      {
+        "first_line": 2003,
+        "last_line": 2006,
+        "text": "  /*!\\brief LINEAR_SOLVER_PREC\n   *  \\n DESCRIPTION: Preconditioner for the Krylov linear solvers \\n OPTIONS: see \\link Linear_Solver_Prec_Map \\endlink \\n DEFAULT: LU_SGS \\ingroup Config*/\n  addEnumOption(\"LINEAR_SOLVER_PREC\", Kind_Linear_Solver_Prec, Linear_Solver_Prec_Map, ILU);\n  /* DESCRIPTION: Minimum error threshold for the linear solver for the implicit formulation */"
+      },
+      {
+        "first_line": 2019,
+        "last_line": 2022,
+        "text": "  addUnsignedLongOption(\"POISSON_LINEAR_SOLVER_ITER\", Poisson_Linear_Solver_Iter, 10);\n  /* DESCRIPTION: Fill in level for the ILU preconditioner */\n  addUnsignedShortOption(\"LINEAR_SOLVER_ILU_FILL_IN\", IluOptions.FillIn, 0);\n  /* DESCRIPTION: Use level scheduling for OMP parallelization of the ILU preconditioner */"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/config_template.cfg",
+    "sha256": "2c9b545c644bf59b7045869086ce3011d4a606081d1bd1da50ade3bc936321d2",
+    "excerpts": [
+      {
+        "first_line": 1743,
+        "last_line": 1756,
+        "text": "% Preconditioner of the Krylov linear solver or type of smoother (ILU, LU_SGS, Q_LU_SGS, LINELET, JACOBI, Q_JACOBI)\n% Q_LU_SGS and Q_JACOBI trigger the use of quantization to reduce the size of the sparse matrix (for\n% compressible flow the matrix becomes 3x smaller relative to mixed-precision mode). Q_IDENTITY requests the\n% same quantized matrix-vector product without any actual preconditioning (equivalent to NONE otherwise).\n% This is only used by the compressible and incompressible solvers, others fallback silently to\n% LU_SGS/JACOBI/NONE. A suitable nondimensionalization mode MUST be used otherwise the solver is very\n% likely to diverge.\nLINEAR_SOLVER_PREC= ILU\n%\n% Same for discrete adjoint (JACOBI or ILU), replaces LINEAR_SOLVER_PREC in SU2_*_AD codes.\nDISCADJ_LIN_PREC= ILU\n%\n% Linear solver ILU preconditioner fill-in level (0 by default)\nLINEAR_SOLVER_ILU_FILL_IN= 0"
+      }
+    ]
+  }
+]

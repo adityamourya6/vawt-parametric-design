@@ -1,0 +1,40 @@
+{
+  "source": "output\\e387_fresh_convergence\\20261118\\continuous301\\run",
+  "source_completed_updates": 301,
+  "source_sha256": {
+    "case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+    "history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+    "restart_flow.dat": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656",
+    "surface_flow.vtk": "46161205177b83bb91759c0b56477b082710844b092333d3bd9ec474bbcf4f8e",
+    "run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_analysis_sha256": "7fe4c9bf14283eb59178a12460f435a18b5b52c3a4dba2d983f7c5bc184fc60a",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "cases": {
+    "lu_sgs": "LU_SGS",
+    "ilu0": "ILU"
+  },
+  "updates_each": 10,
+  "timeout_s_each": 300,
+  "threads": 1,
+  "hypothesis": "Zero-fill ILU may lower the cost of meeting the same implicit-system tolerance at fixed CFL20, enabling affordable later convergence tests. It is not hypothesized to change the intended nonlinear residual or establish an outer-convergence cure.",
+  "numerical_feasibility": "Ten consecutive finite records, zero flow/SST/LM target misses, fixed CFL20, finite/sign endpoint, matching base/numbered files and protected source identities.",
+  "operational_candidate_screen": {
+    "force_max_absolute_difference": 1e-05,
+    "maximum_noncoordinate_native_field_relative_l2": 0.0001,
+    "maximum_paired_wall_Cp_Cf_relative_l2": 0.001,
+    "minimum_flow_linear_work_reduction_fraction": 0.2,
+    "minimum_single_pass_wall_time_reduction_fraction": 0.2
+  },
+  "screen_limits": "Preregistered short numerical-consistency/material-benefit screens, not error bounds derived from1e-6 tolerance or physical accuracy requirements. Report failures without fitting thresholds afterward.",
+  "execution": "Serial LU_SGS then ILU, one thread, no overlapping study worker. Wall time includes import/output; one order is not a repeated timing benchmark.",
+  "stop_rule": "Existing five-consecutive-inner-miss/nonfinite/malformed guard, solver failure,10 updates or300 seconds per case. No automatic extension.",
+  "decision": "Any missed target or failed consistency screen blocks candidate status. Even success permits only further bounded verification, not production defaults, outer convergence or aerodynamic labels.",
+  "execution_order": [
+    "ilu0",
+    "lu_sgs"
+  ],
+  "selection_protocol": "../experiment.json; prior count-based selector does not govern this new experiment"
+}

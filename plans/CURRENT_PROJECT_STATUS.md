@@ -1,8 +1,12 @@
 # Current project status and release sequence
 
-Updated 2026-11-18. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
+Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.md for current planning; preserve that untracked file as user work.
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
+
+## Registered repeated ILU timing study - 2026-11-19
+
+Prepared output/e387_ilu_repeats/20261119/alternating3: three serial ten-update-per-case pairs from the same protected fresh301 native state. Orders are LU_SGS/ILU0, ILU0/LU_SGS, LU_SGS/ILU0. This is partial counterbalancing (two AB, one BA), not perfect balance. Same executable, mesh, physics, CFL20, FGMRES, tolerance1e-6, cap80, fill0 and existing guard;300-second per-run bound. Require all six finite/zero-miss endpoints, prior same-preconditioner exact ten-record replay and prior force/native/wall consistency gates in every pair. New prospective timing screen: ILU faster in every pair and median paired ILU/LU runtime ratio<=0.8. Counts are descriptive; the prior joint count/time failure is preserved. Three policy tests pass. One initial inventory found no other SU2 worker; unrelated system activity remains uncontrolled. Three repeats do not provide a reliable confidence interval or outer-convergence evidence. No automatic extension or production/physical promotion.
 
 ## Completed implicit preconditioner diagnostic - 2026-11-18
 

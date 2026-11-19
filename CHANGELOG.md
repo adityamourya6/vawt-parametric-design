@@ -937,3 +937,8 @@ Prepared serial ten-update LU_SGS/ILU0 comparison from the same protected fresh3
 ## 2026-11-18 - Completed matched ILU0 efficiency diagnostic
 
 Both serial ten-update common-start cases pass finite/sign, zero-inner-miss, fixed-CFL, base/numbered and registered short-trajectory consistency checks at lineage311. Largest force difference2.451e-7 and native relativeL2 difference2.335e-7. ILU wall time71.892s versusLU_SGS93.953s is23.481% lower in this single ordered pair, but flow iteration totals514 versus490 increase4.898%. The preregistered joint work/time screen FAILS and candidate status remainsfalse; no retrospective threshold changes or production/physical labels. Four focused tests pass, figure inspected, protected sources preserved. Report/evidence: output/e387_ilu_probe/20261118/matched10. Repeated order-balanced prospective timing is needed before claiming reliable cost benefit.
+
+
+## 2026-11-19 - Registered prospective repeated ILU timing protocol
+
+Prepared three serial common-start10-update pairs with alternating AB/BA/AB order, unchanged physics/CFL20/tolerance1e-6/cap80 and guard,300-second per-run bounds. Require finite/zero-miss, exact prior history replay and preserved consistency screens. New prospective cost criterion uses wall time directly: each paired ratio<1 and median<=0.8, with iteration counts descriptive. Prior joint-screen failure remains unchanged. Three policy tests pass. Partial order balance and small sample size are explicit; no production or physical labels promoted.
