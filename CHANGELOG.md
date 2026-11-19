@@ -1047,3 +1047,10 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 
 - After the requested one-minute interval, preregistered one ten-update CFL20 run against immutable verified cached CFL200 control, identical native602 and spatial operator. No control rerun or timing claim.
 - Prospective amplitude, residual safeguard and density-progress screens; timeout600 seconds and unchanged feasibility targets. Two tests pass. No automatic long extension or physical/production release.
+
+
+## 2026-11-19 - Complete developed-state CFL discriminator
+
+- CFL20 ten-update branch passes integrity/inner-target checks against protected cached CFL200 control. Density mean logRMS improves0.342708; gamma worsens0.263477 and fails the safeguard. Registered amplitude screen fails; no setting promoted.
+- Curved monotone density startup contaminates the linear-detrended alternating projection. Preserved original failed screen and added explicit post-run shape interpretation/analytic counterexample; drag still reverses every update.
+- Five tests pass, figure inspected, inputs/endpoints preserved. Next output-only four-update wall-force replay before further tuning; convergence/cause remain unresolved.

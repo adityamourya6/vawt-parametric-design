@@ -120,10 +120,19 @@ def analyze(destination):
     feasible=bool(complete and finite and fixed and [v['Inner_Iter'] for v in rows]==list(range(10)) and
                   state and all(state['state_sign_checks'].values()) and all(same.values()) and not any(misses.values()) and ratio_ok)
     result_screen=screens(control,rows) if len(rows)==10 else None
+    exploratory={}
+    for label,history in [('control',control),('candidate',rows)]:
+        exploratory[label]={}
+        for key in ['rms[Rho]','CD']:
+            diffs=[history[i+1][key]-history[i][key] for i in range(len(history)-1)]
+            exploratory[label][key]={'increment_sign_reversals':sum(diffs[i]*diffs[i-1]<0 for i in range(1,len(diffs))),
+                'possible_sign_reversals':max(0,len(diffs)-1),'strictly_decreasing':bool(diffs) and all(v<0 for v in diffs)}
     r={'status':batch['status'],'completed_updates':len(rows),'stop_reason':batch.get('stop_reason'),'analysis_error':error,
         'paired_config_difference':changed,'inner_misses':misses,'first_dt_ratios':ratios,'first_dt_scaling_verified':ratio_ok,
         'fixed_cfl_verified':fixed,'finite_history':finite,'candidate_state':state,'base_equals_numbered':same,
         'feasibility_passed':feasible,'screens':result_screen,'history_screen':assess(rows),
+        'exploratory_increment_shapes':exploratory,
+        'exploratory_shape_scope':'Post-run diagnostic, not an altered acceptance gate. Linear-detrended alternating projection can absorb curved startup drift; inspect raw increments before interpreting it as an oscillation.',
         'candidate_warrants_further_test':bool(feasible and result_screen and all(result_screen[k] for k in
              ['damping_screen_passed','residual_safeguards_passed','density_progress_screen_passed'])),
         'protected':protected(root),'candidate_promoted':False,'qualified_coefficients':None,'aerodynamic_validated':False,

@@ -1,0 +1,193 @@
+{
+  "status": "batch_completed",
+  "completed_updates": 10,
+  "stop_reason": null,
+  "analysis_error": null,
+  "paired_config_difference": [
+    "CFL_NUMBER"
+  ],
+  "inner_misses": {
+    "LinSolRes": 0,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "first_dt_ratios": {
+    "Min DT": 0.09999999999999999,
+    "Max DT": 0.1
+  },
+  "first_dt_scaling_verified": true,
+  "fixed_cfl_verified": true,
+  "finite_history": true,
+  "candidate_state": {
+    "local_inner_iter": 9,
+    "completed_branch_updates": 10,
+    "completed_lineage_updates": 612,
+    "restart_file": "restart_flow_000009.dat",
+    "wall_file": "surface_flow_000009.vtk",
+    "restart": {
+      "point_count": 175775,
+      "field_names": [
+        "x",
+        "y",
+        "Density",
+        "Momentum_x",
+        "Momentum_y",
+        "Energy",
+        "Turb_Kin_Energy",
+        "Omega",
+        "LM_gamma",
+        "LM_Re_t"
+      ],
+      "all_field_values_finite": true,
+      "field_ranges": {
+        "x": [
+          -29.5,
+          30.5
+        ],
+        "y": [
+          -30.0,
+          30.0
+        ],
+        "Density": [
+          0.9982153685775053,
+          1.0026526031241316
+        ],
+        "Momentum_x": [
+          -0.00571507104785604,
+          0.07913901293915782
+        ],
+        "Momentum_y": [
+          -0.019775824441223146,
+          0.04186802182383357
+        ],
+        "Energy": [
+          1.7813110513984869,
+          1.7902291909797536
+        ],
+        "Turb_Kin_Energy": [
+          1e-10,
+          6.23748013101261e-08
+        ],
+        "Omega": [
+          0.0001,
+          2404150.584129406
+        ],
+        "LM_gamma": [
+          0.0001,
+          1.0111316275931823
+        ],
+        "LM_Re_t": [
+          610.3869339978702,
+          1565.7639271201256
+        ]
+      },
+      "sha256": "dcdadc34534c648ad36e47ebe47b0ef9738a2d453f3d81780d18af1bf7b40f11",
+      "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+    },
+    "wall_sha256": "910c5e8037cdcdd2c6005ab661d203c8ce26e291db47d71934ae2150c435bc98",
+    "state_sign_checks": {
+      "positive_density": true,
+      "positive_energy_density": true,
+      "nonnegative_tke": true,
+      "positive_omega": true,
+      "positive_transition_reynolds": true,
+      "positive_wall_pressure": true,
+      "positive_wall_temperature": true
+    },
+    "max_y_plus": 0.2625169
+  },
+  "base_equals_numbered": {
+    "restart": true,
+    "wall": true
+  },
+  "feasibility_passed": true,
+  "screens": {
+    "alternating_peak_to_peak": {
+      "rms[Rho]": {
+        "control": 0.00030294367499967835,
+        "candidate": 0.004428717624999521
+      },
+      "CD": {
+        "control": 0.000115976226000001,
+        "candidate": 0.0001352428032499995
+      }
+    },
+    "candidate_to_control_amplitude_ratios": {
+      "rms[Rho]": 14.618947317530969,
+      "CD": 1.1661252302691616
+    },
+    "last_three_mean_log_rms_differences": {
+      "rms[Rho]": -0.3427077746666676,
+      "rms[LM_1]": 0.26347672399999933,
+      "rms[LM_2]": 0.06940913100000001
+    },
+    "damping_screen_passed": false,
+    "residual_safeguards_passed": false,
+    "density_progress_screen_passed": true
+  },
+  "history_screen": {
+    "policy": {
+      "window": 100,
+      "required_windows": 3,
+      "force_relative_limit": 0.001,
+      "force_normalization_floor": 0.001,
+      "density_log10_rms_limit": -13.0,
+      "transition_log10_rms_limit": -6.0
+    },
+    "steady_history_screen_passed": false,
+    "physical_validation": false,
+    "qualified_polar_point": false,
+    "diagnostic_means": null,
+    "reason": "Insufficient history for three nonoverlapping windows"
+  },
+  "exploratory_increment_shapes": {
+    "control": {
+      "rms[Rho]": {
+        "increment_sign_reversals": 8,
+        "possible_sign_reversals": 8,
+        "strictly_decreasing": false
+      },
+      "CD": {
+        "increment_sign_reversals": 8,
+        "possible_sign_reversals": 8,
+        "strictly_decreasing": false
+      }
+    },
+    "candidate": {
+      "rms[Rho]": {
+        "increment_sign_reversals": 0,
+        "possible_sign_reversals": 8,
+        "strictly_decreasing": true
+      },
+      "CD": {
+        "increment_sign_reversals": 8,
+        "possible_sign_reversals": 8,
+        "strictly_decreasing": false
+      }
+    }
+  },
+  "exploratory_shape_scope": "Post-run diagnostic, not an altered acceptance gate. Linear-detrended alternating projection can absorb curved startup drift; inspect raw increments before interpreting it as an oscillation.",
+  "candidate_warrants_further_test": false,
+  "protected": {
+    "control/case.cfg": true,
+    "control/history.csv": true,
+    "control/restart_input.dat": true,
+    "control/restart_flow.dat": true,
+    "control/surface_flow.vtk": true,
+    "control/run.json": true,
+    "control/mesh.su2.gz": true,
+    "source/restart_flow.dat": true,
+    "source/case.cfg": true,
+    "source/history.csv": true,
+    "source/run.json": true,
+    "source/mesh.su2.gz": true,
+    "audit": true,
+    "control_analysis": true
+  },
+  "candidate_promoted": false,
+  "qualified_coefficients": null,
+  "aerodynamic_validated": false,
+  "physical_frequency_identified": false,
+  "root_cause_established": false,
+  "limits": "Smaller pseudo-steps can trivially damp motion; reduced alternation does not demonstrate faster convergence, removal of slow drift, physical accuracy or mesh causation. No production setting, coefficients or optimizer labels released."
+}

@@ -4,11 +4,13 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
-## Registered developed-state CFL damping discriminator - 2026-11-19
+## Completed developed-state CFL discriminator - 2026-11-19
 
-Prepared output/e387_developed_cfl/20261119/matched10 after the requested one-minute response interval. Use protected cached CFL200 NONE control from native602; run only CFL20 from the identical native input with the same spatial operator, physics, mesh, cap200/1e-6 and ten-update budget. No repeated control or timing comparison. Two prospective configuration/screen tests pass. Timeout600 seconds, existing early guards, zero inner misses, finite/sign native612 and exact endpoint files; first Min/Max DT ratios must equal.1 within1e-8 relative.
+Completed output/e387_developed_cfl/20261119/matched10 after remote-verified registration77ee521. One new CFL20 ten-update branch against immutable cached CFL200 common-native602 control; spatial operator/physics/mesh/targets unchanged. Feasibility passes: zero inner misses, finite/sign native612, exact input/endpoints, fixed20 and first dt ratios.1. All sources protected; five tests pass and figure inspected; worker finished.
 
-Prospective damping screen: density-logRMS and CD alternating peak-to-peak amplitudes <=50% of cached control, using the fixed10-record trend-plus-alternating fit. Residual safeguards allow at most+.05 density and+.10 gamma/transition-Re in final-three mean logRMS. Any further-test recommendation additionally requires density improvement>=.05 log units. These are engineering discriminator screens, not original convergence or accuracy criteria; smaller steps trivially damp motion and cannot establish speedup or resolve slow drift. No automatic long extension or promotion.
+Density final-three mean logRMS improves by.342708, but gamma worsens by.263477 (fails+.10 safeguard) and transition-Re by.069409. Registered amplitude ratios14.61895 density and1.16613 CD fail<=.5; density projection is contaminated by curved monotone startup, not evidence of a larger oscillation. Post-run increment check: density reversals0/8 candidate versus8/8 control; drag8/8 in both. Preserve the failed screen and no-promotion outcome. Lower global CFL reduces scalar steps too (wall flow/scalar CFL20/20 versus200/200), so this was not flow-only. No original convergence/physical gate passed or label released.
+
+Next replay four unchanged CFL20 updates with per-update wall outputs and exact cached-prefix history verification. Reintegration and tagged traction/source checks must separate pressure/tangential-Cf/remainder contributions before another tuning experiment. This is output-only diagnosis, not automatic continuation or production promotion. AC stays deferred.
 
 ## Completed trailing-edge geometry and temporal audit - 2026-11-19
 
