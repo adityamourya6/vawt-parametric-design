@@ -1007,3 +1007,10 @@ All301 uninterrupted updates complete in4331.73s to lineage602 with exact pilot1
 ## 2026-11-19 - Registered isolated lineage602 residual export
 
 Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings exceptITER/output request, bounded300 seconds. Fixed region definitions and raw/per-area norm meanings; require own-history raw RMS reconciliation within1e-6 log units, exact native/source identities and zero inner misses before localization acceptance. Five pinned source excerpts record storage-stage limitations. Two configuration/independent norm tests pass. No source modification, convergence, physical error, root cause or polar release claimed.
+
+
+## 2026-11-19 - Verify isolated CFL200 residual localization
+
+- Completed one protected endpoint602 diagnostic update to603; all three exported raw RMS norms match the same probe history within8.50e-9 log units, below1e-6. All175775 nodes map uniquely; zero inner misses and source hashes unchanged.
+- Raw squared residuals concentrate near the trailing edge for density and downstream for transition; post-export drilldown distinguishes the narrow corridor from off-axis downstream transport. Alternative area-normalized norms are diagnostic only.
+- Retained compressed export/native input, reproducible analysis, three inspected figures and report. Four focused tests pass. Localization does not establish root cause, outer convergence or aerodynamic accuracy; no labels/settings promoted.

@@ -107,6 +107,11 @@ def analyze(destination):
     if len(rows)!=1:raise ValueError('Expected one diagnostic update')
     row=rows[0];misses={k:int(row[k]>-6) for k in ['LinSolRes','LinSolResTurb','LinSolResTrans']}
     data={};arrays={'xy':points[:,:2],'area':area,'wall_xy':boundary_loop(mesh,markers['Airfoil'])}
+    x,y=points[:,:2].T
+    exploratory={'trailing_edge_box':(x>.95)&(x<1.05)&(abs(y)<.05),
+                 'leading_edge_box':(abs(x)<.05)&(abs(y)<.05),
+                 'downstream_corridor':(x>1.2)&(abs(y)<1),
+                 'downstream_outside_corridor':(x>1.2)&(abs(y)>=1)}
     for field,history in RESIDUALS:
         values=fields[field];matched=True;error=None
         try:raw=residual_summary(values,row[history],masks)
@@ -118,7 +123,13 @@ def analyze(destination):
                   'nearest_wall_node_distance':float(wall_distance[i]),'incident_min_scaled_corner':float(quality[mapping[i]]),
                   'incident_max_edge_ratio':float(aspect[mapping[i]])} for i in order]
         else:alternate=None;top=[]
-        data[field]={'raw_history_match':matched,'normalization_error':error,'raw':raw,'alternative_norms':alternate,'top_raw_points':top}
+        extra=None
+        if matched:
+            energy=values**2;total=float(energy.sum())
+            extra={'squared_residual_shares':{k:float(energy[m].sum()/total) for k,m in exploratory.items()},
+                   'top_ten_node_squared_residual_share':float(np.sort(energy)[-10:].sum()/total)}
+        data[field]={'raw_history_match':matched,'normalization_error':error,'raw':raw,'alternative_norms':alternate,'top_raw_points':top,
+                     'exploratory_drilldown':extra}
         arrays[field]=values
     for name,mask in masks.items():arrays['mask_'+name]=mask
     np.savez_compressed(root/'residual_fields.npz',**arrays)
@@ -128,6 +139,9 @@ def analyze(destination):
             'maximum_mesh_map_distance':float(distance.max()),'history':row,'inner_misses':misses,
             'region_counts':{k:int(v.sum()) for k,v in masks.items()},
             'region_area_fractions':{k:float(area[v].sum()/area.sum()) for k,v in masks.items()},
+            'exploratory_drilldown_scope':{'status':'Post-export diagnostic drilldown, not a new acceptance gate; boxes/corridor follow existing historical hotspot definitions and may overlap.',
+                'trailing_edge_box':'.95<x<1.05 and abs(y)<.05','leading_edge_box':'abs(x)<.05 and abs(y)<.05',
+                'downstream_corridor':'x>1.2 and abs(y)<1','downstream_outside_corridor':'x>1.2 and abs(y)>=1'},
             'residuals':data,'all_raw_history_matches':matches,'localization_verified':valid,
             'diagnostic_arrays_sha256':binary_hash(root/'residual_fields.npz'),'protected':protected(root),
             'qualified_coefficients':None,'aerodynamic_validated':False,'actual_design_eligible':False,'root_cause_established':False,
