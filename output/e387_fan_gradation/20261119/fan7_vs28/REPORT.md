@@ -15,3 +15,15 @@ All wall and farfield points match the archived coordinates exactly. Both meshes
 No CFD was run. The test measured cell spacing. It provides no convergence or physical accuracy result. The candidate also reduces the global minimum corner quality, leaving little margin above the minimum. The next diagnostic is to identify the two cell types responsible for the remaining jump using the meshes already archived here.
 
 ![Upper trailing-edge mesh detail](fan_mesh_comparison.png)
+
+## Which cells produce the remaining jump?
+
+| Shared edge between | Control maximum | Fan28 maximum | Control edges above 4 | Fan28 edges above 4 |
+|---|---:|---:|---:|---:|
+| Two quadrilaterals | 11.51 | 3.36 | 11 | 0 |
+| Quadrilateral and triangle | 4.60 | 6.79 | 9 | 9 |
+| Two triangles | 7.09 | 6.11 | 3 | 2 |
+
+The fan change brings every quadrilateral-to-quadrilateral edge in the box under 4. At the new worst edge, the quadrilateral area is 7.4195e-8 chord squared and the adjoining triangle area is 1.0921e-8. Further subdividing the smaller triangle at this interface could worsen the ratio. The next geometry test can hold all quadrilateral and boundary vertices fixed and redistribute only nearby interior triangle vertices. Recheck every adjacent edge, including the edge of the modified patch, and the whole-mesh corner and topology tests. Local size ratios alone cannot identify the cause of the CFD stall.
+
+The independent interface count recovers all 451 control and 608 candidate shared edges and agrees with each original peak within 1e-8 relative tolerance. Areas were computed after translating the vertices to a local origin.

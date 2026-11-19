@@ -1088,3 +1088,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Complete fan28 geometry comparison
 
 - Boundaries match exactly and topology passes. Maximum area ratio 6.7939 exceeds the registered limits, and minimum corner quality falls to 0.10258. Candidate rejected for flow comparison. Archived both meshes and the same-scale figure.
+
+## 2026-11-19 - Identify the remaining fan28 interface jumps
+
+- Independent polygon-area and edge-parent inventory recovers the registered peak and shared-edge counts. Fan28 has zero quad-quad, nine mixed and two triangle-triangle edges above ratio four in the registered window.

@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Remaining fan28 interfaces identified - 2026-11-19
+
+All quadrilateral pairs in the window now pass the area-ratio limit. Nine quad-triangle and two triangle-triangle edges exceed 4. The worst pair contains a small triangle attached to a larger boundary-layer quad. Use fixed-quadrilateral interior triangle repositioning as the next bounded geometry feasibility test. No other fan-count sweep or flow test is justified by this audit.
+
 ## Fan28 geometry test completed - 2026-11-19
 
 The peak adjacent-area ratio decreased 41.0%, from 11.5113 to 6.7939. It misses both registered thresholds. Boundaries and topology pass, but minimum corner quality declined to 0.10258. No CFD on fan28. Next identify which cells form the remaining interface jump using the archived pair. See output/e387_fan_gradation/20261119/fan7_vs28/REPORT.md.
