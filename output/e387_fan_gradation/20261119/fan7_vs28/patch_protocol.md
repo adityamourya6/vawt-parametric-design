@@ -1,0 +1,5 @@
+# Bounded local triangle repositioning experiment
+
+Start from the archived fan28 mesh and retain its entire connectivity, wall, farfield and quadrilateral coordinates. In the registered window select an edge with an area ratio above 4 and consider free triangle vertices of its two parents. For each attempted move use a local target of 3.95 to leave rounding margin. Require positive signed areas, local corner quality at least 0.1 and a decrease in the whole-window violation score (sum of positive excess above 4), with no increase in its maximum. Bound the search to 30 accepted moves. Stop on success, budget, or inability to improve at a violating edge.
+
+For acceptance re-inspect the complete serialized mesh under the original geometry criteria, verify identical connectivity and fixed nodes, and compare all shared edges incident to displaced cells, including those outside the window. At every such edge require ratio at most the greater of 4 and the starting ratio within numerical tolerance 1e-8. Archive the proposed mesh only as an experimental variant. The fan28 result and original reference remain immutable. No automatic mesh sweep or CFD inference.

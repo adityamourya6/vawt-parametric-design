@@ -27,3 +27,9 @@ No CFD was run. The test measured cell spacing. It provides no convergence or ph
 The fan change brings every quadrilateral-to-quadrilateral edge in the box under 4. At the new worst edge, the quadrilateral area is 7.4195e-8 chord squared and the adjoining triangle area is 1.0921e-8. Further subdividing the smaller triangle at this interface could worsen the ratio. The next geometry test can hold all quadrilateral and boundary vertices fixed and redistribute only nearby interior triangle vertices. Recheck every adjacent edge, including the edge of the modified patch, and the whole-mesh corner and topology tests. Local size ratios alone cannot identify the cause of the CFD stall.
 
 The independent interface count recovers all 451 control and 608 candidate shared edges and agrees with each original peak within 1e-8 relative tolerance. Areas were computed after translating the vertices to a local origin.
+
+## Single-apex feasibility experiment
+
+Moving the free triangle vertex at node 150821 by 8.398e-5 chord in each coordinate can reduce the maximum over its 14 affected edges from 6.794 to 4.00000000000031. All seven incident triangles retain positive area. The remaining window peak is 6.115. This trial was evaluated in memory and uses a numerical tolerance; it does not pass the original whole-window gate.
+
+For one moving vertex, signed polygon areas are affine in its two displacement components. Enforcing positive area and both area-ratio inequalities on each affected edge gives a linear feasibility problem. An independent polygon calculation checks the displacement returned by the solver. Three analytic regression tests pass.

@@ -1092,3 +1092,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Identify the remaining fan28 interface jumps
 
 - Independent polygon-area and edge-parent inventory recovers the registered peak and shared-edge counts. Fan28 has zero quad-quad, nine mixed and two triangle-triangle edges above ratio four in the registered window.
+
+## 2026-11-19 - Establish single-vertex feasibility and bound the patch trial
+
+- Seven positive incident triangles, 14 checked edges, local peak 6.794 to 4 within roundoff. Remaining window peak 6.115. Three analytic tests pass. Registered the multi-vertex patch criteria before running it.
