@@ -962,3 +962,8 @@ All six common-start ten-update runs pass feasibility and exact prior history re
 ## 2026-11-19 - Registered CFL20/200 common-cap headroom check
 
 Source-supported dt/implicit-diagonal mechanism motivates one bounded ten-update common-start comparison at fixed CFL20/200, common cap200 and unchanged1e-6 target/LU_SGS/physics/flux. CFL20 exact prior cap80 history replay and initial tenfold DT extrema scaling are additional gates; any inner miss blocks feasibility. Three tagged source identities/excerpts retained, resource estimate recorded and two configuration/rejection tests pass. Serial cases10 updates/600 seconds each with existing guard; no adaptive changes, automatic extension or physical/label release.
+
+
+## 2026-11-19 - Completed CFL200 common-cap feasibility check
+
+Both common-start ten-update cases pass finite/zero-inner-miss/fixed-CFL and native/wall identity checks at lineage311. Common cap200 CFL20 control exactly replays prior cap80 history; first Min/Max DT ratios are10 within1e-8 relative. Candidate flow linear work82-87 versus49 control leaves cap200 headroom. Larger transient evolution and higher residuals do not establish convergence/accuracy; no production or physical labels promoted. Four focused tests pass, both figures inspected, protected source identities unchanged. Complete report/evidence: output/e387_high_cfl_probe/20261119/matched10. Next is a separately budgeted continuous convergence test with original gates, not automatic extension.
