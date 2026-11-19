@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CFVMFlowSolverBase.hpp",
+    "sha256": "496938310d2c746ad0e31222d23fd9478ab98ced6795f76c8c7ff85aa3f2d063",
+    "excerpts": [
+      {
+        "first_line": 553,
+        "last_line": 574,
+        "text": "      SU2_OMP_FOR_(schedule(static,omp_chunk_size) SU2_NOWAIT)\n      for (auto iPoint = 0ul; iPoint < nPointDomain; iPoint++) {\n\n        su2double Vol = geometry->nodes->GetVolume(iPoint);\n\n        if (Vol != 0.0) {\n          su2double Local_Delta_Time = nodes->GetLocalCFL(iPoint)*Vol / nodes->GetMax_Lambda_Inv(iPoint);\n\n          if(viscous) {\n            su2double dt_visc = nodes->GetLocalCFL(iPoint)*K_v*Vol*Vol / nodes->GetMax_Lambda_Visc(iPoint);\n            Local_Delta_Time = min(Local_Delta_Time, dt_visc);\n          }\n\n          minDt = min(minDt, Local_Delta_Time);\n          maxDt = max(maxDt, Local_Delta_Time);\n\n          nodes->SetDelta_Time(iPoint, min(Local_Delta_Time, config->GetMax_DeltaTime()));\n        }\n        else {\n          nodes->SetDelta_Time(iPoint,0.0);\n        }\n      }"
+      },
+      {
+        "first_line": 978,
+        "last_line": 993,
+        "text": "        /*--- Modify matrix diagonal to improve diagonal dominance. ---*/\n\n        if (nodes->GetDelta_Time(iPoint) != 0.0) {\n\n          su2double Vol = geometry->nodes->GetVolume(iPoint) + geometry->nodes->GetPeriodicVolume(iPoint);\n\n          su2double Delta = Vol / nodes->GetDelta_Time(iPoint);\n\n          if (preconditioner.active)\n            Jacobian.AddBlock2Diag(iPoint, preconditioner(config, iPoint, Delta));\n          else\n            Jacobian.AddVal2Diag(iPoint, Delta);\n        }\n        else {\n          Jacobian.SetVal2Diag(iPoint, 1.0);\n        }"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/linear_algebra/CSysSolve.cpp",
+    "sha256": "c99cd7f7a37fa0fd9ab1784b36ce0a9de0cdd6e9c663e863cace78bf670df707",
+    "excerpts": [
+      {
+        "first_line": 421,
+        "last_line": 458,
+        "text": "unsigned long CSysSolve<ScalarType>::FGMRES_LinSolver(const CSysVector<ScalarType>& b, CSysVector<ScalarType>& x,\n                                                      const CMatrixVectorProduct<ScalarType>& mat_vec,\n                                                      const CPreconditioner<ScalarType>& precond, ScalarType tol,\n                                                      unsigned long m, ScalarType& residual, bool monitoring,\n                                                      const CConfig* config) const {\n  SU2_ZONE_SCOPED\n\n  const bool masterRank = (SU2_MPI::GetRank() == MASTER_NODE);\n  const bool flexible = !precond.IsIdentity();\n  /*--- If we call the solver outside of a parallel region, but the number of threads allows,\n   * we still want to parallelize some of the expensive operations. ---*/\n  const bool nestedParallel = !omp_in_parallel() && omp_get_max_threads() > 1 && !VecExpr::UseDeviceExpressions();\n\n  /*---  Check the subspace size ---*/\n\n  if (m < 1) {\n    SU2_MPI::Error(\"Number of linear solver iterations must be greater than 0.\", CURRENT_FUNCTION);\n  }\n\n  if (m > 1000) {\n    SU2_MPI::Error(\"FGMRES subspace is too large (>1000).\", CURRENT_FUNCTION);\n  }\n\n  /*--- Allocate if not allocated yet ---*/\n\n  if (V.size() <= m || (flexible && Z.size() <= m)) {\n    BEGIN_SU2_OMP_SAFE_GLOBAL_ACCESS {\n      V.resize(m + 1);\n      for (auto& w : V) w.Initialize(x.GetNBlk(), x.GetNBlkDomain(), x.GetNVar(), nullptr);\n      if (flexible) {\n        Z.resize(m + 1);\n        for (auto& z : Z) z.Initialize(x.GetNBlk(), x.GetNBlkDomain(), x.GetNVar(), nullptr);\n      }\n    }\n    END_SU2_OMP_SAFE_GLOBAL_ACCESS\n  }\n\n  /*--- Define various arrays. In parallel, each thread of each rank has and works"
+      },
+      {
+        "first_line": 1455,
+        "last_line": 1465,
+        "text": "\n    /*--- Normal mode assumes that 'lin_sol_mode==LINEAR_SOLVER_MODE::STANDARD',\n     * but does not enforce it to avoid compiler warning.  ---*/\n    default: {\n      KindSolver = config->GetKind_Linear_Solver();\n      KindPrecond = config->GetKind_Linear_Solver_Prec();\n      MaxIter = config->GetLinear_Solver_Iter();\n      SolverTol = SU2_TYPE::GetValue(config->GetLinear_Solver_Error());\n      ScreenOutput = false;\n      break;\n    }"
+      },
+      {
+        "first_line": 1533,
+        "last_line": 1541,
+        "text": "      case BCGSTAB:\n        IterLinSol = BCGSTAB_LinSolver(*LinSysRes_ptr, *LinSysSol_ptr, mat_vec, *precond, SolverTol, MaxIter, residual,\n                                       ScreenOutput, config);\n        break;\n      case FGMRES:\n        IterLinSol = FGMRES_LinSolver(*LinSysRes_ptr, *LinSysSol_ptr, mat_vec, *precond, SolverTol, MaxIter, residual,\n                                      ScreenOutput, config);\n        break;\n      case FGCRODR:"
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/Common/src/CConfig.cpp",
+    "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+    "excerpts": [
+      {
+        "first_line": 1931,
+        "last_line": 1944,
+        "text": "  /* DESCRIPTION: Activate The adaptive CFL number. */\n  addBoolOption(\"CFL_ADAPT\", CFL_Adapt, false);\n  /* !\\brief CFL_ADAPT_PARAM\n   * DESCRIPTION: Parameters of the adaptive CFL number (factor down, factor up, CFL limit (min and max)[, acceptable linear residual][, starting iteration]).\n   * Parameters in square brackets are optional, parameter \"starting iteration\" only valid with parameter \"acceptable linear residual\".\n   * Factor down generally <1.0, factor up generally > 1.0 to cause the CFL to increase when the under-relaxation parameter is 1.0\n   * and to decrease when the under-relaxation parameter is less than 0.1. Factor is multiplicative. \\ingroup Config*/\n  default_cfl_adapt[0] = 0.1;\n  default_cfl_adapt[1] = 1.2;\n  default_cfl_adapt[2] = 10.0;\n  default_cfl_adapt[3] = 100.0;\n  default_cfl_adapt[4] = 0.001;\n  default_cfl_adapt[5] = 0.0;\n  addDoubleListOption(\"CFL_ADAPT_PARAM\", nCFL_AdaptParam, CFL_AdaptParam);"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "source": "output\\e387_fresh_convergence\\20261118\\continuous301\\run",
+  "source_completed_updates": 301,
+  "source_sha256": {
+    "case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+    "restart_flow.dat": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656",
+    "surface_flow.vtk": "46161205177b83bb91759c0b56477b082710844b092333d3bd9ec474bbcf4f8e",
+    "history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+    "run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_analysis_sha256": "7fe4c9bf14283eb59178a12460f435a18b5b52c3a4dba2d983f7c5bc184fc60a",
+  "control_history_sha256": "bd9ed1392e2b918d5ee0af5b82862aad41ccd675664c2840766123066565e727",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "cases": {
+    "cfl20": 20.0,
+    "cfl200": 200.0
+  },
+  "updates_each": 10,
+  "threads": 1,
+  "timeout_s_each": 600,
+  "hypothesis": "A larger local pseudo-time step reduces the V/dt contribution and may accelerate coupled outer adjustment, at the cost of harder implicit solves. Test fixed CFL200 headroom at unchanged tolerance before considering any long convergence run.",
+  "cap_rationale": "Common cap200 replaces80 to give both branches the same larger solve budget; tolerance1e-6 remains unchanged. The CFL20 control must reproduce its prior cap80 ten-record history exactly. More allowed iterations are not a relaxed target.",
+  "source_limits": "Earlier spectral reconstruction at lineage1733 showed acoustic/convective selection, not a proven cause or a classification of every current node. At a shared state both candidate time-step formulas scale with CFL before caps; check first history extrema ratios at the current source.",
+  "acceptance": "Ten finite consecutive records, zero flow/SST/LM inner misses, fixed declared CFL, finite/sign endpoints, exact base/numbered identities, common starts and preserved sources. Control exact replay required; first Min/Max DT ratios must match10 within1e-8 relative. No favorable force/residual trend is fitted as a pass criterion.",
+  "stop_rule": "Existing five-consecutive-inner-miss/nonfinite/malformed guard, solver failure,10 updates or600 seconds per branch. Any target miss rejects feasibility even if fewer than5 consecutive. No automatic extension.",
+  "resources": "Initial inventory: no SU2 worker, about11.2GiB free RAM. FGMRES basis grows with cap; source accepts m<=1000. A cap200 can require about4.21GiB for V/Z arrays alone if all4+2+2 variables allocate201 vectors each. This is a planning estimate, not measured peak memory.",
+  "execution": "Serial CFL20 then200, LU_SGS unchanged; no timing speedup inferred from one short pair.",
+  "limits": "Higher flow CFL also changes scalar steps at factor1. This is neither momentum-only nor physical time. Larger motion/smaller drag do not prove convergence, accuracy or optimization gain. No production or physical release."
+}

@@ -957,3 +957,8 @@ BA pair02 completes with both feasibility and consistency checks passing, exact 
 ## 2026-11-19 - Completed repeated ILU timing verification
 
 All six common-start ten-update runs pass feasibility and exact prior history replay; all three pairs pass preserved consistency screens, with unchanged source/prior hashes. Partial counterbalance AB/BA/AB and serial nonoverlap verified. ILU reductions17.7051/16.9938/17.1668% give median paired17.1668%, below the prospective20% screen; no promotion or retrospective threshold change. Counts490 LU versus514 ILU are descriptive. Six tests pass; timing figure inspected. Complete evidence/report: output/e387_ilu_repeats/20261119/alternating3. Timing check is closed; outer convergence remains unresolved and no automatic extension or physical labels follow.
+
+
+## 2026-11-19 - Registered CFL20/200 common-cap headroom check
+
+Source-supported dt/implicit-diagonal mechanism motivates one bounded ten-update common-start comparison at fixed CFL20/200, common cap200 and unchanged1e-6 target/LU_SGS/physics/flux. CFL20 exact prior cap80 history replay and initial tenfold DT extrema scaling are additional gates; any inner miss blocks feasibility. Three tagged source identities/excerpts retained, resource estimate recorded and two configuration/rejection tests pass. Serial cases10 updates/600 seconds each with existing guard; no adaptive changes, automatic extension or physical/label release.
