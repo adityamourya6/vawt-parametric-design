@@ -897,3 +897,8 @@ Both three-update cases at identical current CFL20 settings pass finite/sign nat
 ## 2026-11-18 - Registered continuous freestream convergence test
 
 Prepared301 continuous fresh updates at unchanged feasible CFL20/cap80 settings; no native input or offset. Only budget/output frequency change from fresh3 pilot. Exact pilot replay, retained50-update snapshots, original three100-window screen, existing guard and5400-second bound required. Two focused configuration/rejection tests pass. Warm301 is only an initialization-sensitivity comparison. No automatic extension or physical/label release.
+
+
+## 2026-11-18 - Verified freestream51 checkpoint
+
+Continuous fresh CFL20 run reaches the first immutable checkpoint at51 completed updates. Native/wall finite/sign checks pass, frozen history is consecutive and exactly replays the three-record pilot, all flow/SST/LM inner-target misses are zero and protected pilot/warm identities remain unchanged. Run remains active; no convergence or physical release. Evidence: output/e387_fresh_convergence/20261118/continuous301/verified_000050.
