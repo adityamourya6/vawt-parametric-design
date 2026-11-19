@@ -94,7 +94,7 @@ def run_study(destination):
 def checkpoint(destination,index):
     root=Path(destination);folder=root/'run';protected(root)
     if index not in INDICES:raise ValueError('Unregistered checkpoint')
-    for p in root.glob('verified_*/verification.json'):
+    for p in root.glob('verified_[0-9][0-9][0-9][0-9][0-9][0-9]/verification.json'):
         s=json.loads(p.read_text())['state']
         if binary_hash(folder/s['restart_file'])!=s['restart']['sha256'] or binary_hash(folder/s['wall_file'])!=s['wall_sha256']:raise ValueError('Earlier saved state changed')
     count=monitor(folder)['complete_records']
