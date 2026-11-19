@@ -1,0 +1,107 @@
+{
+  "cases": {
+    "7": {
+      "mesh_sha256": "b4222f416a0c79fe39f7ec0a72ace8915c8aa2b01f62a6e02a611f9891e1cc74",
+      "compressed_mesh_sha256": "c6e1fe05ac1fb1e4790ab3cd8449ac4300239557b1e24913c4a0d1bef825aaaf",
+      "nodes": 175775,
+      "cells": 252226,
+      "minimum_scaled_corner": 0.2020972621606319,
+      "geometry_topology_passed": true,
+      "first_height_max": 1.0000000000065514e-05,
+      "boundary_match": {
+        "Airfoil": {
+          "same_count": true,
+          "maximum_distance": 0.0,
+          "one_to_one": true
+        },
+        "Farfield": {
+          "same_count": true,
+          "maximum_distance": 0.0,
+          "one_to_one": true
+        }
+      },
+      "box_metrics": {
+        "shared_edges": 451,
+        "quantiles": [
+          1.0,
+          1.0997310565118532,
+          4.074944264722519,
+          11.51128564389686
+        ],
+        "maximum": 11.51128564389686,
+        "maximum_edge_xy": [
+          [
+            1.000508219963417,
+            0.005866649804484756
+          ],
+          [
+            1.00056019023927,
+            0.006316248638876421
+          ]
+        ]
+      }
+    },
+    "28": {
+      "mesh_sha256": "e70d8a47e1461d2ac266cef5e5e05314e8c106e2c740f84409a1cc3cb55d9667",
+      "compressed_mesh_sha256": "a590ccb1d58e70221abe6450fc0b589088410eed9f4cd9fd70f3bd5488fba372",
+      "nodes": 176956,
+      "cells": 253748,
+      "minimum_scaled_corner": 0.1025788177157612,
+      "geometry_topology_passed": true,
+      "first_height_max": 1.0000000000065514e-05,
+      "boundary_match": {
+        "Airfoil": {
+          "same_count": true,
+          "maximum_distance": 0.0,
+          "one_to_one": true
+        },
+        "Farfield": {
+          "same_count": true,
+          "maximum_distance": 0.0,
+          "one_to_one": true
+        }
+      },
+      "box_metrics": {
+        "shared_edges": 608,
+        "quantiles": [
+          1.0,
+          1.0997728155084179,
+          2.3074859997244017,
+          6.793850357046505
+        ],
+        "maximum": 6.793850357046505,
+        "maximum_edge_xy": [
+          [
+            1.00025448121777,
+            0.006351606029777858
+          ],
+          [
+            1.000417300619194,
+            0.006332765614550782
+          ]
+        ]
+      }
+    }
+  },
+  "exact_baseline_reproduction": false,
+  "amended_control_equivalent": true,
+  "only_fan_setting_changed": true,
+  "boundaries_preserved": true,
+  "candidate_to_baseline_maximum_area_ratio": 0.5901904068072987,
+  "geometry_development_screen_passed": false,
+  "protected": {
+    "mesh.su2": true,
+    "mesh.su2.gz": true,
+    "spec.json": true,
+    "archive.json": true,
+    "mesh_report.json": true,
+    "inspection.json": true,
+    "generator_snapshot.py": true,
+    "refined_reference.csv": true
+  },
+  "cfd_mesh_accepted": false,
+  "aerodynamic_validated": false,
+  "root_cause_established": false,
+  "qualified_coefficients": null,
+  "limits": "Changing one mesher option can retriangulate the outer interior as well; not a frozen local patch. Geometry/gradation improvement does not establish convergence, accuracy, causal mechanism or eligibility for DMS labels."
+}

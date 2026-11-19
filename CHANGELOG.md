@@ -1084,3 +1084,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Verify control mesh equivalence before fan28
 
 - Preserved failed exact-byte replay. Verified all nodes, oriented cell connectivity and directed marker edges after remapping. Registered a separate geometric control criterion before generating the candidate.
+
+## 2026-11-19 - Complete fan28 geometry comparison
+
+- Boundaries match exactly and topology passes. Maximum area ratio 6.7939 exceeds the registered limits, and minimum corner quality falls to 0.10258. Candidate rejected for flow comparison. Archived both meshes and the same-scale figure.
