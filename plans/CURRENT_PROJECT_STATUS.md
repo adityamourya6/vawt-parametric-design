@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Geometry-screened fan patch available - 2026-11-19
+
+Three interior vertices moved. Window peak 3.9500 versus 11.5113 original, all 37 affected edges pass and whole-mesh quality checks pass. Ready for the registered three-update common-freestream SU2 startup comparison only. The protected original steady solution still fails convergence.
+
 ## Local triangle repositioning feasibility - 2026-11-19
 
 Moving one interior apex can reduce its local peak to 4 but leaves other window edges above 6. Registered a bounded multi-vertex geometry-only experiment in fan7_vs28/patch_protocol.md. No CFD or source mesh edits.

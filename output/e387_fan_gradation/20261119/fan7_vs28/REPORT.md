@@ -33,3 +33,7 @@ The independent interface count recovers all 451 control and 608 candidate share
 Moving the free triangle vertex at node 150821 by 8.398e-5 chord in each coordinate can reduce the maximum over its 14 affected edges from 6.794 to 4.00000000000031. All seven incident triangles retain positive area. The remaining window peak is 6.115. This trial was evaluated in memory and uses a numerical tolerance; it does not pass the original whole-window gate.
 
 For one moving vertex, signed polygon areas are affine in its two displacement components. Enforcing positive area and both area-ratio inequalities on each affected edge gives a linear feasibility problem. An independent polygon calculation checks the displacement returned by the solver. Three analytic regression tests pass.
+
+## Verified triangle patch
+
+Three interior triangle vertices were repositioned. Every boundary and quadrilateral coordinate, all cell connections and every other node match fan28 exactly in the reloaded file. The maximum ratio across the 608 examined edges is 3.9500, down 65.7% from the original 11.5113. All 37 affected shared edges pass the safeguard. The global minimum scaled corner is 0.10258, the largest first-cell height is 1.0000e-5 chord, and the full mesh contains one connected fluid region. The geometry development screen passes. A separately registered three-update SU2 startup check uses the archived freestream control. See triangle_patch/analysis.json and triangle_patch/startup_protocol.json.

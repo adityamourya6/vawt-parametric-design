@@ -11,7 +11,7 @@ import numpy as np
 from aero.e387_boundary_mesh import read_su2
 
 
-def classify(points, cells, box):
+def window_interfaces(points, cells, box):
     xmin, xmax, ymin, ymax = box
     parents = defaultdict(list)
     for size, kind in ((3, "triangle"), (4, "quad")):
@@ -43,6 +43,11 @@ def classify(points, cells, box):
             "smaller": {"kind": small[1], "area": small[0], "nodes": small[2]},
             "larger": {"kind": large[1], "area": large[0], "nodes": large[2]},
         })
+    return groups
+
+
+def classify(points, cells, box):
+    groups = window_interfaces(points, cells, box)
     return {key: {"edges": len(items), "above_four": sum(item["ratio"] > 4 for item in items),
                   "worst": max(items, key=lambda x: x["ratio"])} for key, items in sorted(groups.items())}
 

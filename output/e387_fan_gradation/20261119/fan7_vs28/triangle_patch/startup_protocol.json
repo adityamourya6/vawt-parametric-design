@@ -1,0 +1,19 @@
+{
+  "purpose": "Test whether the geometry-screened mesh starts cleanly in the same constant freestream as the archived pilot16. One bounded startup diagnostic.",
+  "candidate_raw_sha256": "aa2c42e714e4bbcfdf8a1bdc84211463ce6543fa1d891ae32bb5348619e20942",
+  "candidate_gzip_sha256": "396a97c84f93eb022f3ca906e881e5a561e550e595738a683d6806921b5167bd",
+  "geometry_result_sha256": "b98e9570880737a8c35033c06d7a29d07908e7d57760305336f660b3c55c8740",
+  "control": "output\\e387_initialization_probe\\20261118\\fresh_warm3\\fresh",
+  "control_sha256": {
+    "case.cfg": "dd68b83bc96c5b70e72a66f66fd55716d014ab04c7e18d63879b82063eb0a802",
+    "history.csv": "104e2c2cc9c9efa102aa621630eef65149152930d999b1d17215ed2762639c4c",
+    "run.json": "84156f0d28fa07be2d79c3e10d102eb2035e26859927d39e394cabc121194e5f",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "operating_point": "E387 Re=200000 Mach=0.06 alpha=2.04 degrees. Reuse identical archived control case.cfg; freestream initialization, CFL20, flow cap80, single thread.",
+  "updates": 3,
+  "timeout_s": 300,
+  "acceptance": "Three finite history rows 0-2, exact control config, zero flow/SST/LM inner target misses at 1e-6, no restart input, finite native endpoint at new node count, sign checks, equal base and numbered native/wall files. Check both meshes and control remain protected. Existing five-miss guard remains active.",
+  "limits": "Three updates test initialization only. Do not infer mature convergence, improvement, physical accuracy or DMS eligibility. Changed fan remesh plus three displaced points prevents attribution to one element or one edit. Do not automatically extend a failed pilot."
+}

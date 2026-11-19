@@ -1,0 +1,122 @@
+{
+  "original_sha256": "e70d8a47e1461d2ac266cef5e5e05314e8c106e2c740f84409a1cc3cb55d9667",
+  "mesh_sha256": "aa2c42e714e4bbcfdf8a1bdc84211463ce6543fa1d891ae32bb5348619e20942",
+  "moves": [
+    {
+      "node": 150821,
+      "incident_triangles": 7,
+      "affected_edges": 14,
+      "original_local_peak": 6.793850357023791,
+      "target": 3.95,
+      "target_feasible_to_solver_tolerance": true,
+      "estimated_minimum_local_peak": 3.49455233830344,
+      "delta_xy_chords": [
+        8.65644294002904e-05,
+        8.65644294002904e-05
+      ],
+      "verified_local_peak": 3.949999999999954,
+      "minimum_positive_area": 1.6484183756739724e-08,
+      "window_peak": 6.114735336866096,
+      "excess": 6.325822207937102
+    },
+    {
+      "node": 130866,
+      "incident_triangles": 7,
+      "affected_edges": 14,
+      "original_local_peak": 6.114735336866096,
+      "target": 3.95,
+      "target_feasible_to_solver_tolerance": true,
+      "estimated_minimum_local_peak": 2.551848173498716,
+      "delta_xy_chords": [
+        6.928138523578358e-05,
+        6.928138523578358e-05
+      ],
+      "verified_local_peak": 3.9500000000000632,
+      "minimum_positive_area": 3.242428272040576e-08,
+      "window_peak": 4.95589784867609,
+      "excess": 2.8668503663144227
+    },
+    {
+      "node": 130870,
+      "incident_triangles": 7,
+      "affected_edges": 14,
+      "original_local_peak": 4.95589784867609,
+      "target": 3.95,
+      "target_feasible_to_solver_tolerance": true,
+      "estimated_minimum_local_peak": 3.0409786261445406,
+      "delta_xy_chords": [
+        4.19605372682832e-05,
+        4.1960537268283206e-05
+      ],
+      "verified_local_peak": 3.950000000000045,
+      "minimum_positive_area": 2.0280587102782087e-08,
+      "window_peak": 3.9500000000000632,
+      "excess": 0.0
+    }
+  ],
+  "changed_nodes": [
+    130866,
+    130870,
+    150821
+  ],
+  "affected_edges": 37,
+  "affected_edges_exceeding_safeguard": 0,
+  "fixed_geometry_and_topology": true,
+  "box_metrics": {
+    "shared_edges": 608,
+    "quantiles": [
+      1.0,
+      1.0997728155084179,
+      2.287815608070971,
+      3.949999999966522
+    ],
+    "maximum": 3.949999999966522,
+    "maximum_edge_xy": [
+      [
+        1.00025448121777,
+        0.006351606029777858
+      ],
+      [
+        1.000417300619194,
+        0.006332765614550782
+      ]
+    ]
+  },
+  "quality": {
+    "nodes": 176956,
+    "cells": 253748,
+    "triangles": 156034,
+    "quads": 97714,
+    "boundary_segments": {
+      "Airfoil": 2354,
+      "Farfield": 96
+    },
+    "minimum_winding_normalized_cell_area": 5.128940783367952e-12,
+    "minimum_scaled_corner_jacobian": 0.1025788177157612,
+    "raw_clockwise_cells": 0,
+    "winding_policy": "Normalize connectivity for checks; require convex cells and opposite directed shared edges. Raw mesh unchanged.",
+    "total_cell_area": 2825.3578514551814,
+    "boundary_defined_fluid_area": 2825.3578514555284,
+    "cells_below_corner_quality_0p1": 0,
+    "corner_quality_quantiles": [
+      0.1025788177157612,
+      0.6695127493410584,
+      0.866025403685045,
+      1.0
+    ],
+    "fluid_connected_components": 1,
+    "annulus_euler_characteristic": 0,
+    "wall_adjacent_quads": 2354,
+    "wall_normal_cell_height_quantiles": [
+      9.99995664027744e-06,
+      9.9999999993897e-06,
+      9.99999999999664e-06,
+      1.0000000000065514e-05
+    ],
+    "geometry_mesh_screen_passed": true,
+    "cfd_mesh_accepted": false,
+    "aerodynamic_validated": false
+  },
+  "geometry_development_screen_passed": true,
+  "aerodynamic_validated": false
+}

@@ -1096,3 +1096,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Establish single-vertex feasibility and bound the patch trial
 
 - Seven positive incident triangles, 14 checked edges, local peak 6.794 to 4 within roundoff. Remaining window peak 6.115. Three analytic tests pass. Registered the multi-vertex patch criteria before running it.
+
+## 2026-11-19 - Verify geometry-screened E387 triangle patch
+
+- Three free vertices, 37 affected edges, maximum ratio 3.9500. Reloaded geometry, full topology and all fixed geometry checks pass. Added serialization and corner tests. Registered a bounded common-freestream startup check.
