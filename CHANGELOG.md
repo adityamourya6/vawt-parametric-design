@@ -887,3 +887,8 @@ Both common-start CFL2/20 branches complete301 uninterrupted updates to lineage2
 ## 2026-11-18 - Reference initialization and exact native lineage audit
 
 Verified four pinned reference input identities and four tagged solver/config source files without new CFD. Reference starts from freestream;100,000 is its maximum budget and20 is a startup regression index, not a convergence guarantee. Confirmed initialization/default differences and both selected2034-update native ancestries, correctly skipping input aliases from failed/cap20 attempts. All counted endpoints meet inner targets. No missing required preliminary solve, corrupted input chain or root cause found. Three focused tests pass. Preserved report/source excerpts/lineage evidence and defined a bounded three-update fresh/warm feasibility check with no physical release.
+
+
+## 2026-11-18 - Bounded fresh/warm initialization feasibility
+
+Both three-update cases at identical current CFL20 settings pass finite/sign native/wall, fixed-CFL, zero-inner-miss and base/numbered endpoint checks. Only RESTART_SOL differs between final configurations. Fresh flow linear iterations71-72 versus53 warm are below cap80. All protected source hashes and warm input identity remain unchanged. Different starts do not establish speedup or a cause; no coefficients or labels released. Five initialization-related tests pass. Evidence/report: output/e387_initialization_probe/20261118/fresh_warm3. Next is a separately registered continuous fresh-start convergence test with exact pilot replay, bounded budget and original acceptance.

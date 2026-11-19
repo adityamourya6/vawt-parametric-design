@@ -1,0 +1,30 @@
+{
+  "source": "output\\e387_acoustic_cfl_long\\20261118\\matched301\\cfl20",
+  "source_completed_updates": 2034,
+  "source_sha256": {
+    "case.cfg": "85479b8cbc45074553181e655ca497d05da58b4cedb0f2943cafd9687f8f3382",
+    "restart_flow.dat": "92ec95cb996c6fe9ca423154ef5ce1fe696d3b588117287d0caf828a1b2c8cc4",
+    "history.csv": "6f56c32f503af55d039ff05caf5a7594319828a24a15e1a772d742ba98b465c0",
+    "run.json": "3b4da3295ab21656f17e37d658d07bacaf6b90fc1f93ea3fed4ba643f37df017",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "audit_sha256": "526cc69b041f073b428f9bf33bf50459a126a6df234cfd16d03c4a203dedcf04",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "updates_each": 3,
+  "threads": 1,
+  "timeout_s_each": 300,
+  "cases": {
+    "fresh": {
+      "restart": false,
+      "offset": 0
+    },
+    "warm": {
+      "restart": true,
+      "offset": 2034
+    }
+  },
+  "hypothesis": "Determine whether current CFL20/cap80 settings support finite zero-inner-miss startup from freestream as well as the protected warm state before considering a longer fresh-start experiment.",
+  "acceptance": "Three consecutive finite records, zero flow/SST/LM target misses, finite/sign native/wall endpoint, exact final base/numbered identity, preserved inputs. Any miss fails feasibility; three records cannot trigger the existing five-miss guard.",
+  "stop_rule": "Existing history guard, solver failure,3 updates or300 seconds per case. Preserve failures; no automatic extension.",
+  "limits": "Only initialization varied between cases. Different initial states preclude common-state speedup inference. Feasibility is not convergence, proof of a cause, physical validation or permission to release polars."
+}

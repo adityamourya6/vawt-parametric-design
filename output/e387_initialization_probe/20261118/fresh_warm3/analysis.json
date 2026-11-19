@@ -1,0 +1,238 @@
+{
+  "cases": {
+    "fresh": {
+      "status": "batch_completed",
+      "completed_updates": 3,
+      "consecutive": true,
+      "fixed_cfl_verified": true,
+      "linear_target_misses": {
+        "LinSolRes": 0,
+        "LinSolResTurb": 0,
+        "LinSolResTrans": 0
+      },
+      "state": {
+        "local_inner_iter": 2,
+        "completed_branch_updates": 3,
+        "completed_lineage_updates": 3,
+        "restart_file": "restart_flow_000002.dat",
+        "wall_file": "surface_flow_000002.vtk",
+        "restart": {
+          "point_count": 175775,
+          "field_names": [
+            "x",
+            "y",
+            "Density",
+            "Momentum_x",
+            "Momentum_y",
+            "Energy",
+            "Turb_Kin_Energy",
+            "Omega",
+            "LM_gamma",
+            "LM_Re_t"
+          ],
+          "all_field_values_finite": true,
+          "field_ranges": {
+            "x": [
+              -29.5,
+              30.5
+            ],
+            "y": [
+              -30.0,
+              30.0
+            ],
+            "Density": [
+              0.9850137805168365,
+              1.028675600860821
+            ],
+            "Momentum_x": [
+              -0.004553049426820939,
+              0.09187253627598767
+            ],
+            "Momentum_y": [
+              -0.040278688055734015,
+              0.05243849555707191
+            ],
+            "Energy": [
+              1.752944700773301,
+              1.8618856496756424
+            ],
+            "Turb_Kin_Energy": [
+              1e-10,
+              1.9918940632408474e-09
+            ],
+            "Omega": [
+              0.0001,
+              2434346.472674375
+            ],
+            "LM_gamma": [
+              0.37697786914777687,
+              1.1169620227793466
+            ],
+            "LM_Re_t": [
+              738.4020453322661,
+              1466.2330772544085
+            ]
+          },
+          "sha256": "9e660c140c7a90152dcd9953bf1b48d3f4edb6bda12ebfa03cc54f4235c11954",
+          "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+        },
+        "wall_sha256": "64e5c07c53042e2e8c307d0976f936cdbdf16d4b072c28e1272d2e9414a4412c",
+        "state_sign_checks": {
+          "positive_density": true,
+          "positive_energy_density": true,
+          "nonnegative_tke": true,
+          "positive_omega": true,
+          "positive_transition_reynolds": true,
+          "positive_wall_pressure": true,
+          "positive_wall_temperature": true
+        },
+        "max_y_plus": 1.252535
+      },
+      "state_error": null,
+      "base_equals_final_numbered": {
+        "restart": true,
+        "wall": true
+      },
+      "numerically_feasible": true,
+      "history_screen": {
+        "policy": {
+          "window": 100,
+          "required_windows": 3,
+          "force_relative_limit": 0.001,
+          "force_normalization_floor": 0.001,
+          "density_log10_rms_limit": -13.0,
+          "transition_log10_rms_limit": -6.0
+        },
+        "steady_history_screen_passed": false,
+        "physical_validation": false,
+        "qualified_polar_point": false,
+        "diagnostic_means": null,
+        "reason": "Insufficient history for three nonoverlapping windows"
+      },
+      "qualified_coefficients": null
+    },
+    "warm": {
+      "status": "batch_completed",
+      "completed_updates": 3,
+      "consecutive": true,
+      "fixed_cfl_verified": true,
+      "linear_target_misses": {
+        "LinSolRes": 0,
+        "LinSolResTurb": 0,
+        "LinSolResTrans": 0
+      },
+      "state": {
+        "local_inner_iter": 2,
+        "completed_branch_updates": 3,
+        "completed_lineage_updates": 2037,
+        "restart_file": "restart_flow_000002.dat",
+        "wall_file": "surface_flow_000002.vtk",
+        "restart": {
+          "point_count": 175775,
+          "field_names": [
+            "x",
+            "y",
+            "Density",
+            "Momentum_x",
+            "Momentum_y",
+            "Energy",
+            "Turb_Kin_Energy",
+            "Omega",
+            "LM_gamma",
+            "LM_Re_t"
+          ],
+          "all_field_values_finite": true,
+          "field_ranges": {
+            "x": [
+              -29.5,
+              30.5
+            ],
+            "y": [
+              -30.0,
+              30.0
+            ],
+            "Density": [
+              0.9986543942207322,
+              1.0092985898119953
+            ],
+            "Momentum_x": [
+              -0.00944666889573696,
+              0.07696982225764662
+            ],
+            "Momentum_y": [
+              -0.03407032623002479,
+              0.03556375628273086
+            ],
+            "Energy": [
+              1.7821537959457021,
+              1.7903038559455513
+            ],
+            "Turb_Kin_Energy": [
+              1e-10,
+              3.776977478546848e-08
+            ],
+            "Omega": [
+              0.0001,
+              2403066.886911136
+            ],
+            "LM_gamma": [
+              0.03718124473084147,
+              1.0241299755640378
+            ],
+            "LM_Re_t": [
+              610.3315632649567,
+              1560.7968265927536
+            ]
+          },
+          "sha256": "b455566cabaf711a9424943cca4bcabf39a8772479ac3067832c3abb5fb7f67e",
+          "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+        },
+        "wall_sha256": "a869697937bcc07c804f7daf7b0b161be2db05d42a4ac30ce80d4f81cb13eee0",
+        "state_sign_checks": {
+          "positive_density": true,
+          "positive_energy_density": true,
+          "nonnegative_tke": true,
+          "positive_omega": true,
+          "positive_transition_reynolds": true,
+          "positive_wall_pressure": true,
+          "positive_wall_temperature": true
+        },
+        "max_y_plus": 0.3891461
+      },
+      "state_error": null,
+      "base_equals_final_numbered": {
+        "restart": true,
+        "wall": true
+      },
+      "numerically_feasible": true,
+      "history_screen": {
+        "policy": {
+          "window": 100,
+          "required_windows": 3,
+          "force_relative_limit": 0.001,
+          "force_normalization_floor": 0.001,
+          "density_log10_rms_limit": -13.0,
+          "transition_log10_rms_limit": -6.0
+        },
+        "steady_history_screen_passed": false,
+        "physical_validation": false,
+        "qualified_polar_point": false,
+        "diagnostic_means": null,
+        "reason": "Insufficient history for three nonoverlapping windows"
+      },
+      "qualified_coefficients": null
+    }
+  },
+  "source_preserved": {
+    "case.cfg": true,
+    "restart_flow.dat": true,
+    "history.csv": true,
+    "run.json": true,
+    "mesh.su2.gz": true
+  },
+  "aerodynamic_validated": false,
+  "actual_design_eligible": false,
+  "qualified_coefficients": null,
+  "candidate_promoted": false,
+  "limits": "Only initialization varied between cases. Different initial states preclude common-state speedup inference. Feasibility is not convergence, proof of a cause, physical validation or permission to release polars."
+}
