@@ -1054,3 +1054,9 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 - CFL20 ten-update branch passes integrity/inner-target checks against protected cached CFL200 control. Density mean logRMS improves0.342708; gamma worsens0.263477 and fails the safeguard. Registered amplitude screen fails; no setting promoted.
 - Curved monotone density startup contaminates the linear-detrended alternating projection. Preserved original failed screen and added explicit post-run shape interpretation/analytic counterexample; drag still reverses every update.
 - Five tests pass, figure inspected, inputs/endpoints preserved. Next output-only four-update wall-force replay before further tuning; convergence/cause remain unresolved.
+
+
+## 2026-11-19 - Register output-only wall-force replay
+
+- Four-update native602 CFL20 replay changes only budget/output cadence; require exact cached-prefix history, zero inner misses, finite/sign snapshots and unchanged source files.
+- Pinned pressure/traction definitions; preregistered final pressure/total printed-coefficient agreement1e-6 before component interpretation. Two analytic/config tests pass; timeout300 seconds with no extension. No physical or production release.

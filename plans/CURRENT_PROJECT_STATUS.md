@@ -4,6 +4,12 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Registered output-only wall-force replay - 2026-11-19
+
+Prepared output/e387_wall_force_replay/20261119/replay4 after the requested one-minute interval. Four unchanged CFL20 updates from native602, only budget4/output cadence1 differ from the verified cached trajectory. Require exact full first-four history replay, zero inner misses, four finite/sign snapshots, native input/source identities and exact final files. Pressure reintegration and printed final pressure/total CL/CD/CMz agreement must be within1e-6 absolute before component interpretation. Tagged traction definitions and source hash pinned; two config/analytic force tests pass. Timeout300 seconds and existing early guard, no extension.
+
+Analyze pressure, tangential Cf and the total-minus-both remainder. The remainder is not independently measured normal viscous traction; output stages/precision remain limitations. This is diagnosis of persistent drag alternation, not parameter tuning, convergence qualification or a physical-frequency claim. No labels or production setting released.
+
 ## Completed developed-state CFL discriminator - 2026-11-19
 
 Completed output/e387_developed_cfl/20261119/matched10 after remote-verified registration77ee521. One new CFL20 ten-update branch against immutable cached CFL200 common-native602 control; spatial operator/physics/mesh/targets unchanged. Feasibility passes: zero inner misses, finite/sign native612, exact input/endpoints, fixed20 and first dt ratios.1. All sources protected; five tests pass and figure inspected; worker finished.

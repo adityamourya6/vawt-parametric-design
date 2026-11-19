@@ -1,0 +1,57 @@
+{
+  "source": "output\\e387_developed_cfl\\20261119\\matched10\\cfl20",
+  "source_lineage": 602,
+  "updates": 4,
+  "threads": 1,
+  "timeout_s": 300,
+  "source_sha256": {
+    "case.cfg": "0f8aa842bba535e7c457b7740f6eba4bed090bf75d8d6837e7f3bf715758c46d",
+    "history.csv": "9e306facecc36d54cdf783c52e9f4ba7a83f297eb6a899152c87280703be6fb8",
+    "restart_input.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551",
+    "surface_flow.vtk": "910c5e8037cdcdd2c6005ab661d203c8ce26e291db47d71934ae2150c435bc98",
+    "forces_breakdown.dat": "d6395ef27fe8e03f02bae00d45407c4d4f44d0946e3ea03779f4c5feef4962f6",
+    "run.json": "ac5a2e4d9e573d264cfd9a31b13b7a8eb8f03ebfcfccfbf75fd65f5666bf401a"
+  },
+  "prior_analysis_sha256": "a16b44c07eff82598dc93534a75b65348368130ebb375aef9e9ceea7dd7f2835",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "tagged_force_source": {
+    "url": "https://raw.githubusercontent.com/su2code/SU2/v8.6.0/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl",
+    "sha256": "ef228099073057584c196405b674ff8dbf246a3fa325e636e36eff2a423c4e68",
+    "line_ranges": [
+      [
+        2165,
+        2176
+      ],
+      [
+        2233,
+        2242
+      ],
+      [
+        2260,
+        2277
+      ],
+      [
+        2455,
+        2480
+      ],
+      [
+        2575,
+        2613
+      ],
+      [
+        2625,
+        2640
+      ],
+      [
+        2704,
+        2732
+      ]
+    ]
+  },
+  "purpose": "Locate pressure/tangential-Cf/remainder contributions to alternating drag using per-update wall exports, without numerical or physical setting changes.",
+  "acceptance": "Exact first-four cached history replay, zero inner misses, four finite/sign snapshots, exact native602 input, identical numerical settings except budget/output cadence, final base/numbered identities and unchanged inputs. Pressure reintegration and final printed pressure coefficients must agree within1e-6 absolute for CL/CD/CMz; final total history must match printed totals within1e-6.",
+  "stop_rule": "Existing nonfinite/malformed/five-consecutive-inner-miss guard, solver error, four updates or300 seconds. Any single miss rejects numerical integrity. No extension.",
+  "limits": "Diagnostic replay only. Pressure/Cf exported storage stages and full viscous normal traction require care. Total-minus-pressure-minus-tangential-Cf is a remainder, not independently measured normal traction. Four updates cannot qualify stationarity or physical oscillation."
+}
