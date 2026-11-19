@@ -1002,3 +1002,8 @@ Native/wall checkpoint and frozen251-record history pass finite/sign, exact pilo
 ## 2026-11-19 - Completed continuous CFL200 stationarity study
 
 All301 uninterrupted updates complete in4331.73s to lineage602 with exact pilot10 replay, zero inner-target misses, fixed CFL200, six finite/sign saved states, final file identities, frozen-prefix integrity and preserved source/pilot hashes. Original convergence screen FAILS: final100 CL/CD/CMz spans5.9653/22.1976/10.2222% against0.1%; worst density/LM1/LM2 logRMS-7.894740/-5.975837/-1.454196 against-13/-6/-6. Flow linear iterations68-87 remain below200. Six focused tests pass; all three figures inspected. No production setting, coefficients or labels promoted, no automatic extension. Report/evidence: output/e387_high_cfl_long/20261119/continuous301. Next is isolated endpoint residual localization before another recovery experiment.
+
+
+## 2026-11-19 - Registered isolated lineage602 residual export
+
+Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings exceptITER/output request, bounded300 seconds. Fixed region definitions and raw/per-area norm meanings; require own-history raw RMS reconciliation within1e-6 log units, exact native/source identities and zero inner misses before localization acceptance. Five pinned source excerpts record storage-stage limitations. Two configuration/independent norm tests pass. No source modification, convergence, physical error, root cause or polar release claimed.

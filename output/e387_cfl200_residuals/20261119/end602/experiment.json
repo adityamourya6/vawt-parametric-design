@@ -1,0 +1,33 @@
+{
+  "source": "output\\e387_high_cfl_long\\20261119\\continuous301\\run",
+  "source_lineage": 602,
+  "isolated_extra_updates": 1,
+  "source_sha256": {
+    "case.cfg": "76dd370942afbee4bba3a74e46c6aafcf9a3e78323a37cc09e3937a6f9cff7ef",
+    "history.csv": "5c7756995d610273b0596e344da3a92566ac5d111e873ca6f563b6ff5802ed53",
+    "restart_flow.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "surface_flow.vtk": "e97f96045534aeb7dfb9827542af8f3fb40fd55ad9ca698db3121001c792ee79",
+    "run.json": "b2354b1ad51d3d51113b6f4e3efbd41b5c4ce5c05e82b7cb937421cac8a96cbb",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_analysis_sha256": "df826cd2f29b2b7474db66beae8605a1976c0acb1209b534c1ed6ada3488c9f3",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "weights_sha256": "427ce321f80baa85367afad265b4dcdee2a1b6b56cdc239f95f07eab64bb7ef8",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "threads": 1,
+  "timeout_s": 300,
+  "purpose": "Export density/intermittency/transition-Re stored algebraic residuals; reconcile raw point RMS to the same diagnostic update history before regional interpretation.",
+  "acceptance": "One finite completed probe update, zero inner-target misses, unchanged source/settings exceptITER/output request, exact native input, finite scalar residuals and one-to-one planar mesh mapping. All three exported log10 point RMS values must match own history within1e-6.",
+  "regions": {
+    "near_airfoil": "-.2<x<1.2 and abs(y)<.25",
+    "upstream": "x<-.2",
+    "downstream": "x>1.2",
+    "other": "complement; partition all nodes"
+  },
+  "normalizations": {
+    "monitored_raw": "sqrt(sum(R_i^2)/N); regional shares sum(R_i^2 in region)/sum(R_i^2)",
+    "per_area_point": "sqrt(sum((R_i/A_i)^2)/N), diagnostic only",
+    "per_area_area_weighted": "sqrt(sum(R_i^2/A_i)/sum(A_i)), diagnostic only"
+  },
+  "limits": "One extra update from an isolated input copy (lineage603). Stored residual and solution fields can reflect different stages. No requirement to match source final pre-update history; no gate replacement, physical error estimate, root cause or coefficient release."
+}
