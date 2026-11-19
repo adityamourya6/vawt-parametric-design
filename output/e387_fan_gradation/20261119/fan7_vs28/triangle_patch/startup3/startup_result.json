@@ -1,0 +1,174 @@
+{
+  "wall_seconds": 43.91378529998474,
+  "checks": {
+    "batch_success": true,
+    "matching_config": true,
+    "matching_mesh": true,
+    "consecutive_updates": true,
+    "fixed_cfl": true,
+    "fresh": true,
+    "all_inner_targets": true,
+    "valid_endpoints": true,
+    "valid_state_signs": true
+  },
+  "linear_target_misses": {
+    "LinSolRes": 0,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "state": {
+    "local_inner_iter": 2,
+    "completed_branch_updates": 3,
+    "completed_lineage_updates": 3,
+    "restart_file": "restart_flow_000002.dat",
+    "wall_file": "surface_flow_000002.vtk",
+    "restart": {
+      "point_count": 176956,
+      "field_names": [
+        "x",
+        "y",
+        "Density",
+        "Momentum_x",
+        "Momentum_y",
+        "Energy",
+        "Turb_Kin_Energy",
+        "Omega",
+        "LM_gamma",
+        "LM_Re_t"
+      ],
+      "all_field_values_finite": true,
+      "field_ranges": {
+        "x": [
+          -29.5,
+          30.5
+        ],
+        "y": [
+          -30.0,
+          30.0
+        ],
+        "Density": [
+          0.9724574181471448,
+          1.0293183741456051
+        ],
+        "Momentum_x": [
+          -0.004554893753002474,
+          0.08588242740311455
+        ],
+        "Momentum_y": [
+          -0.0333473356555163,
+          0.04270307978864659
+        ],
+        "Energy": [
+          1.7212828259718602,
+          1.8636399924741334
+        ],
+        "Turb_Kin_Energy": [
+          1e-10,
+          1.9919814096665067e-09
+        ],
+        "Omega": [
+          0.0001,
+          2447807.647199797
+        ],
+        "LM_gamma": [
+          0.33754539294581193,
+          1.1168645484478583
+        ],
+        "LM_Re_t": [
+          738.6125634533454,
+          1465.7261013637997
+        ]
+      },
+      "sha256": "e2d232c095bd546162a569a53cda632e5e544137112ee1accc09dd99d614c5a0",
+      "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+    },
+    "wall_sha256": "d195fa539d4256c57986781e0504f4486760c42283f4e2f21ac486425a7047ad",
+    "state_sign_checks": {
+      "positive_density": true,
+      "positive_energy_density": true,
+      "nonnegative_tke": true,
+      "positive_omega": true,
+      "positive_transition_reynolds": true,
+      "positive_wall_pressure": true,
+      "positive_wall_temperature": true
+    },
+    "max_y_plus": 1.258063
+  },
+  "endpoint_error": null,
+  "startup_feasible": true,
+  "control_final": {
+    "Time_Iter": 0.0,
+    "Outer_Iter": 0.0,
+    "Inner_Iter": 2.0,
+    "rms[Rho]": -6.660303483,
+    "rms[RhoU]": -6.044012898,
+    "rms[RhoV]": -5.910837296,
+    "rms[RhoE]": -6.265401832,
+    "rms[k]": -12.60710705,
+    "rms[w]": 0.876272665,
+    "rms[LM_1]": -5.183568888,
+    "rms[LM_2]": -0.5262737354,
+    "Linear_Solver_Iterations": 71.0,
+    "LinSolRes": -6.066507976,
+    "LinSolIterTurb": 4.0,
+    "LinSolResTurb": -7.385714393,
+    "LinSolIterTrans": 3.0,
+    "LinSolResTrans": -6.553332221,
+    "Min DT": 2.5785233e-05,
+    "Max DT": 10.62369342,
+    "Min CFL": 20.0,
+    "Max CFL": 20.0,
+    "Avg CFL": 20.0,
+    "RefForce": 0.0018,
+    "CD": 1.829824249,
+    "CL": 2.021358081,
+    "CSF": 0.0,
+    "CMx": 0.0,
+    "CMy": 0.0,
+    "CMz": 0.7849226979,
+    "CFx": 1.756709865,
+    "CFy": 2.085213593,
+    "CFz": 0.0,
+    "CEff": 1.104673349,
+    "Buffet": 0.001184057381
+  },
+  "candidate_final": {
+    "Time_Iter": 0.0,
+    "Outer_Iter": 0.0,
+    "Inner_Iter": 2.0,
+    "rms[Rho]": -6.657149804,
+    "rms[RhoU]": -6.047417373,
+    "rms[RhoV]": -5.91253987,
+    "rms[RhoE]": -6.262333137,
+    "rms[k]": -12.60799464,
+    "rms[w]": 0.8748088118,
+    "rms[LM_1]": -5.185128636,
+    "rms[LM_2]": -0.5318807751,
+    "Linear_Solver_Iterations": 71.0,
+    "LinSolRes": -6.021787379,
+    "LinSolIterTurb": 4.0,
+    "LinSolResTurb": -6.668748439,
+    "LinSolIterTrans": 3.0,
+    "LinSolResTrans": -6.61427781,
+    "Min DT": 3.473744527e-06,
+    "Max DT": 10.62369283,
+    "Min CFL": 20.0,
+    "Max CFL": 20.0,
+    "Avg CFL": 20.0,
+    "RefForce": 0.0018,
+    "CD": 1.832751091,
+    "CL": 1.99798359,
+    "CSF": 0.0,
+    "CMx": 0.0,
+    "CMy": 0.0,
+    "CMz": 0.7805612292,
+    "CFx": 1.760466917,
+    "CFy": 2.061958103,
+    "CFz": 0.0,
+    "CEff": 1.09015545,
+    "Buffet": 0.001184057381
+  },
+  "aerodynamic_validated": false,
+  "qualified_coefficients": null,
+  "limits": "Three updates test initialization only. Do not infer mature convergence, improvement, physical accuracy or DMS eligibility. Changed fan remesh plus three displaced points prevents attribution to one element or one edit. Do not automatically extend a failed pilot."
+}

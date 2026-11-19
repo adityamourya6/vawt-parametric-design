@@ -22,9 +22,9 @@ POLICY=Path('output/e387_checkpoint_policy/20261116/matched3/analysis.json')
 GUARDED=Path('output/e387_checkpoint_policy/20261116/guarded3/analysis.json')
 
 
-def snapshot(folder,index,source_offset):
+def snapshot(folder,index,source_offset,expected_points=175775):
     native=folder/f'restart_flow_{index:06d}.dat'; wall=folder/f'surface_flow_{index:06d}.vtk'
-    restart=inspect_restart(native,175775); _,fields=read_surface(wall); bounds=restart['field_ranges']
+    restart=inspect_restart(native,expected_points); _,fields=read_surface(wall); bounds=restart['field_ranges']
     checks={'positive_density':bounds['Density'][0]>0,'positive_energy_density':bounds['Energy'][0]>0,
             'nonnegative_tke':bounds['Turb_Kin_Energy'][0]>=0,'positive_omega':bounds['Omega'][0]>0,
             'positive_transition_reynolds':bounds['LM_Re_t'][0]>0,

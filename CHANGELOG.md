@@ -1100,3 +1100,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Verify geometry-screened E387 triangle patch
 
 - Three free vertices, 37 affected edges, maximum ratio 3.9500. Reloaded geometry, full topology and all fixed geometry checks pass. Added serialization and corner tests. Registered a bounded common-freestream startup check.
+
+## 2026-11-19 - Verify SU2 startup on the patched mesh
+
+- Exact control configuration, three complete updates, zero flow/turbulence/transition target misses, validated finite endpoint at 176956 points. Registered the matched continuous 301-update comparison with original acceptance gates.

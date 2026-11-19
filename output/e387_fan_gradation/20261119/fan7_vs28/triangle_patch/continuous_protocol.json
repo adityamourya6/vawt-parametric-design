@@ -1,0 +1,21 @@
+{
+  "control": "output\\e387_fresh_convergence\\20261118\\continuous301",
+  "control_hashes": {
+    "run/case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+    "run/run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+    "run/history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+    "analysis.json": "7fe4c9bf14283eb59178a12460f435a18b5b52c3a4dba2d983f7c5bc184fc60a"
+  },
+  "startup_sha256": "f7c6dd10ee922a6f0365157308df0afa0fb03bafcf47ba67d843ddd4ba025ed8",
+  "startup_history_sha256": "c7c7eeb5fc8567dccf986a8ba7dedbb1f20eb000d1edb12eeb09f5e37031fe61",
+  "geometry_sha256": "b98e9570880737a8c35033c06d7a29d07908e7d57760305336f660b3c55c8740",
+  "mesh_gzip_sha256": "396a97c84f93eb022f3ca906e881e5a561e550e595738a683d6806921b5167bd",
+  "mesh_raw_sha256": "aa2c42e714e4bbcfdf8a1bdc84211463ce6543fa1d891ae32bb5348619e20942",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "purpose": "Compare the archived pilot16 and the patched fan28 mesh from uniform freestream through 301 continuous CFL20 updates at identical E387 conditions and solver settings.",
+  "updates": 301,
+  "timeout_s": 5400,
+  "initialization": "Start from freestream again. Verify the candidate three-update prefix. Reuse the original 301-update config exactly. No field transfer.",
+  "acceptance": "Finite consecutive history, all inner targets met on every update, correct mesh and exact solver configuration, candidate pilot prefix exact, six valid native/wall checkpoints (50,100,150,200,250,300), matching final base/numbered snapshots, archived source hashes unchanged. Apply original three-window force/residual criteria. Report per-field worst residuals and force spans on both meshes. A passed gate is numerical evidence only.",
+  "termination": "First failing five-consecutive-miss guard, malformed/nonfinite history, solver error, 301 updates or 90-minute time budget. Preserve incomplete evidence. No extension on same mesh from a failed comparison without a new physical or numerical hypothesis."
+}

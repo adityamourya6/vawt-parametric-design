@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## E387 mesh passed the matched SU2 startup test - 2026-11-19
+
+Three fresh updates, zero inner misses, identical configuration, finite endpoint and matching copies. Next use the registered matched 301-update fresh-start comparison for steady-history evidence. Prior reference took 31.4 minutes; candidate timing is uncertain.
+
 ## Geometry-screened fan patch available - 2026-11-19
 
 Three interior vertices moved. Window peak 3.9500 versus 11.5113 original, all 37 affected edges pass and whole-mesh quality checks pass. Ready for the registered three-update common-freestream SU2 startup comparison only. The protected original steady solution still fails convergence.

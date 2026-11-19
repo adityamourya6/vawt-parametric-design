@@ -37,3 +37,7 @@ For one moving vertex, signed polygon areas are affine in its two displacement c
 ## Verified triangle patch
 
 Three interior triangle vertices were repositioned. Every boundary and quadrilateral coordinate, all cell connections and every other node match fan28 exactly in the reloaded file. The maximum ratio across the 608 examined edges is 3.9500, down 65.7% from the original 11.5113. All 37 affected shared edges pass the safeguard. The global minimum scaled corner is 0.10258, the largest first-cell height is 1.0000e-5 chord, and the full mesh contains one connected fluid region. The geometry development screen passes. A separately registered three-update SU2 startup check uses the archived freestream control. See triangle_patch/analysis.json and triangle_patch/startup_protocol.json.
+
+## SU2 startup check
+
+At Reynolds number 200000, Mach 0.06 and 2.04 degrees incidence, the patched mesh completed three updates from freestream in 43.9 seconds. The solver configuration matches the archived control byte for byte. Flow, turbulence and transition met their inner-solver targets in every update. The endpoint native and wall field checks passed. The first minimum local pseudo-time step decreased from 1.662e-5 to 1.919e-6. Startup success leaves the steady lift and drag question open.
