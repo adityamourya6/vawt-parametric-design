@@ -110,13 +110,21 @@ def analyze(destination):
         folder=root/label
         if not (folder/'run.json').exists():
             cases[label]={'feasible':False,'status':'not_run'};continue
-        batch=json.loads((folder/'run.json').read_text());rows=read_history(folder/'history.csv');histories[label]=rows
+        batch=json.loads((folder/'run.json').read_text());error=None
+        try:rows=read_history(folder/'history.csv')
+        except (ValueError,TypeError,AttributeError,FileNotFoundError) as exc:rows=[];error=str(exc)
+        histories[label]=rows
         if binary_hash(folder/'restart_input.dat')!=spec['source_sha256']['restart_flow.dat']:raise ValueError('Start differs')
         source,actual=options(SOURCE/'case.cfg'),options(folder/'case.cfg')
+        if actual['SLOPE_LIMITER_TURB']!=limiter or actual['ITER']!='10' or actual['OUTPUT_WRT_FREQ']!='10':
+            raise ValueError('Declared option values differ')
         changed={k for k in source.keys()|actual.keys() if source.get(k)!=actual.get(k)}
         if changed!={'ITER','OUTPUT_WRT_FREQ'}|({'SLOPE_LIMITER_TURB'} if label=='venkat' else set()):raise ValueError('Unexpected settings')
         complete=batch['status']=='batch_completed' and len(rows)==10
-        state=snapshot(folder,9,602) if complete else None
+        state=None
+        if complete:
+            try:state=snapshot(folder,9,602)
+            except (ValueError,FileNotFoundError) as exc:error=str(exc)
         same={'restart':binary_hash(folder/'restart_flow.dat')==state['restart']['sha256'],
               'wall':binary_hash(folder/'surface_flow.vtk')==state['wall_sha256']} if state else {}
         misses={key:sum(v[key]>-6 for v in rows) for key in ['LinSolRes','LinSolResTurb','LinSolResTrans']}
@@ -125,6 +133,7 @@ def analyze(destination):
         feasible=bool(complete and [v['Inner_Iter'] for v in rows]==list(range(10)) and fixed and finite and state and
                       all(state['state_sign_checks'].values()) and all(same.values()) and not any(misses.values()))
         cases[label]={'status':batch['status'],'completed_updates':len(rows),'stop_reason':batch.get('stop_reason'),
+            'analysis_error':error,
             'feasible':feasible,'inner_misses':misses,'fixed_cfl_verified':fixed,'finite_history':finite,
             'state':state,'base_equals_numbered':same,'history_screen':assess(rows),
             'flow_linear_range':[min(v['Linear_Solver_Iterations'] for v in rows),max(v['Linear_Solver_Iterations'] for v in rows)] if rows else None}

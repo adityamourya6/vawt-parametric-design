@@ -1027,3 +1027,10 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 
 - Prepared common-native602 NONE/VENKATAKRISHNAN scalar-limiter comparison, ten updates each with600-second per-branch bounds and unchanged physics/flow/CFL200/linear targets. Scalar reconstruction change affects both SST and LM.
 - Preregistered feasibility and final-three residual progress screens before CFD; two tests pass. No automatic extension or physical/production promotion. Preserve audit/probe bytes across checkouts.
+
+
+## 2026-11-19 - Complete bounded scalar-limiter comparison
+
+- Both common-native602 branches complete ten updates with zero inner misses, finite/sign endpoints, exact first control record replay, protected sources and exact base/numbered identities.
+- Limited candidate FAILS the preregistered progress screen: final-three mean logRMS differences are approximately0 density,+0.5952 intermittency,+0.4654 transition-Re. Retain NONE; no automatic extension, production setting or labels promoted.
+- Four focused configuration/progress/archive tests pass; six-panel figure inspected. Hardened verifier failure reporting without changing the registered solver settings, budget or criteria. Root cause and outer convergence remain unresolved.
