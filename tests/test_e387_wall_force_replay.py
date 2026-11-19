@@ -10,6 +10,8 @@ class WallForceReplayTests(unittest.TestCase):
         text=(SOURCE/'case.cfg').read_text();a=options_text(text);b=options_text(configuration(text))
         self.assertEqual({k for k in a if a[k]!=b[k]},{'ITER','OUTPUT_WRT_FREQ'})
         self.assertEqual(b['ITER'],'4');self.assertEqual(b['OUTPUT_WRT_FREQ'],'1')
+        amended=options_text(configuration(text,5));self.assertEqual(amended['ITER'],'5')
+        self.assertEqual({k for k in a if a[k]!=amended[k]},{'ITER','OUTPUT_WRT_FREQ'})
         with self.assertRaises(ValueError):configuration(text+'\nITER= 10\n')
 
     def test_constant_pressure_cancels_and_linear_pressure_force_has_correct_sign(self):

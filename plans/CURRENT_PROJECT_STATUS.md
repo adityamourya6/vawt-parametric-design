@@ -4,11 +4,11 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
-## Registered output-only wall-force replay - 2026-11-19
+## Wall-force replay coverage recovery registered - 2026-11-19
 
-Prepared output/e387_wall_force_replay/20261119/replay4 after the requested one-minute interval. Four unchanged CFL20 updates from native602, only budget4/output cadence1 differ from the verified cached trajectory. Require exact full first-four history replay, zero inner misses, four finite/sign snapshots, native input/source identities and exact final files. Pressure reintegration and printed final pressure/total CL/CD/CMz agreement must be within1e-6 absolute before component interpretation. Tagged traction definitions and source hash pinned; two config/analytic force tests pass. Timeout300 seconds and existing early guard, no extension.
+Original output/e387_wall_force_replay/20261119/replay4 completes four updates and exactly replays cached history; all three available snapshots pass finite/sign checks and pressure/printed force agreement passes1e-6. However, only indices1,2,3 are written, so original four-snapshot coverage and combined integrity gates remainfalse. Preserved raw evidence/report; no fabricated snapshot or threshold change. Initial available increments are pressure-dominated but remain exploratory pending the declared complete four-state diagnostic.
 
-Analyze pressure, tangential Cf and the total-minus-both remainder. The remainder is not independently measured normal viscous traction; output stages/precision remain limitations. This is diagnosis of persistent drag alternation, not parameter tuning, convergence qualification or a physical-frequency claim. No labels or production setting released.
+Prepared separate replay5 before execution: five unchanged CFL20 updates from native602, require exact cached first-five history, four consecutive snapshots1-4 and original snapshots1-3 byte-identical. Only budget/output cadence change; timeout300 seconds and original early/inner-target/force checks remain. Two analytic/config tests pass including both output budgets. This is bounded coverage recovery, not physical convergence or parameter tuning. Original failed coverage remains recorded.
 
 ## Completed developed-state CFL discriminator - 2026-11-19
 

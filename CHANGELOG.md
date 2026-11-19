@@ -1060,3 +1060,9 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 
 - Four-update native602 CFL20 replay changes only budget/output cadence; require exact cached-prefix history, zero inner misses, finite/sign snapshots and unchanged source files.
 - Pinned pressure/traction definitions; preregistered final pressure/total printed-coefficient agreement1e-6 before component interpretation. Two analytic/config tests pass; timeout300 seconds with no extension. No physical or production release.
+
+
+## 2026-11-19 - Preserve missing-first-snapshot result and register coverage recovery
+
+- Four-update wall replay exactly matches cached history; available states and force reconciliation pass, but missing index0 fails the original four-state coverage gate. Preserve that failure.
+- Register separate five-update replay requiring four snapshots1-4, exact history prefix and original native/wall snapshots1-3 byte-identical. No physics/numerics change or threshold relaxation;300-second cap. Two analytic/config tests pass.
