@@ -917,3 +917,8 @@ Midpoint native/wall snapshot and frozen151-record history pass finite/sign, con
 ## 2026-11-18 - Verified freestream201 checkpoint
 
 The continuous fresh run passes native/wall finite/sign and consecutive frozen201-record checks, with exact pilot replay, zero inner-target misses, preserved earlier states and protected source hashes. Primary endpoints101/201 now support a full100-update wall comparison. Run continues to registered301 limit; no convergence or physical release.
+
+
+## 2026-11-18 - Verified freestream251 checkpoint
+
+Saved native/wall state and frozen251-record prefix pass finite/sign, exact pilot, consecutive-history and zero-inner-miss checks. Earlier snapshot identities and all protected pilot/warm sources remain unchanged. The continuous run remains active toward301 updates; no convergence or physical release.
