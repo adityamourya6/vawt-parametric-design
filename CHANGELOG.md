@@ -992,3 +992,8 @@ Native/wall checkpoint and frozen151-record history verified at lineage452, with
 ## 2026-11-19 - Verified continuous CFL200 primary201 checkpoint
 
 Finite/sign native/wall and frozen201-record checks pass at lineage502, with exact pilot10 replay, zero inner-target misses, earlier saved-state identities and protected source/pilot hashes preserved. Primary101/201 endpoints now permit the first100-update wall comparison. The continuous run remains active toward301; no convergence or physical release.
+
+
+## 2026-11-19 - Verified continuous CFL200 checkpoint251
+
+Native/wall checkpoint and frozen251-record history pass finite/sign, exact pilot replay, zero-inner-miss and preserved earlier/source identity checks at lineage552. Continuous run remains active toward301 updates; no convergence or physical release. Package: continuous301/verified_000250.
