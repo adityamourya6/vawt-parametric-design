@@ -1,0 +1,36 @@
+{
+  "source": "output\\e387_high_cfl_long\\20261119\\continuous301\\run",
+  "control": "output\\e387_scalar_limiter\\20261119\\matched10\\none",
+  "source_lineage": 602,
+  "updates": 10,
+  "threads": 1,
+  "timeout_s": 600,
+  "control_sha256": {
+    "case.cfg": "4bafee75128dbb7b6292204cd1b9a438350944d15e228a15991272f8c1d82006",
+    "history.csv": "82eb09210436df7f8c951571e5b29d704ce94ed296b429a435496dd7b5af582b",
+    "restart_input.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "restart_flow.dat": "6fd9ac3353b4db0b53b067e8ee35c4f271daa2859d447e4a156d50dc5b1fb1fe",
+    "surface_flow.vtk": "ffbcbdc518a8428e28412863aaadb4d0602331afd657fd0ad1b8b92dfd7a2673",
+    "run.json": "1e2226f5bd34ffe88c84242fbb763961be78c6486e75d3314965b403f6c1304f",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "source_sha256": {
+    "restart_flow.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "case.cfg": "76dd370942afbee4bba3a74e46c6aafcf9a3e78323a37cc09e3937a6f9cff7ef",
+    "history.csv": "5c7756995d610273b0596e344da3a92566ac5d111e873ca6f563b6ff5802ed53",
+    "run.json": "b2354b1ad51d3d51113b6f4e3efbd41b5c4ce5c05e82b7cb937421cac8a96cbb",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "control_analysis_sha256": "ca5c7f6568bc8412da783c3bb2508641acbfe78245409490800678393fd556e2",
+  "audit_sha256": "a9804c54de1b74766ef3705065d722a2ed1d74dbcd7016123687dfb0017daafd",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "hypothesis": "At the developed native602 state, decreasing fixed CFL200 to20 damps the observed short alternating component without changing the spatial operator. This does not test a physical oscillation or isolate mesh gradation as a cause.",
+  "execution": "Use immutable verified cached CFL200 control, run only CFL20 from identical native602. No timing or matched-physical-time comparison; ten pseudo-updates per branch.",
+  "feasibility": "Ten finite consecutive candidate records; zero flow/SST/LM linear-target misses; fixed CFL20; identical start and mesh; only CFL_NUMBER differs from cached control; finite/sign native612 and exact base/numbered wall/native identities. First Min/Max DT ratios must match0.1 within1e-8 relative.",
+  "damping_screen": "Both density-logRMS and CD fitted alternating peak-to-peak amplitudes over all ten records <=50% of cached control, using the already tested linear-trend-plus-alternating regression. A control amplitude<=1e-12 is non-identifiable and cannot pass.",
+  "residual_safeguards": "Last-three candidate-minus-control mean logRMS <=+0.05 density, <=+0.10 gamma and <=+0.10 transition-Re.",
+  "further_run_screen": "Feasibility, damping and safeguards plus a density mean logRMS improvement of at least0.05. All are prospective engineering triage, not replacements for original stationarity/physical criteria. No automatic long extension even if passed.",
+  "stop_rule": "Existing nonfinite/malformed/five-consecutive-inner-miss guard, solver failure,10 updates or600 seconds. Any single inner miss rejects feasibility.",
+  "limits": "Smaller pseudo-steps can trivially damp motion; reduced alternation does not demonstrate faster convergence, removal of slow drift, physical accuracy or mesh causation. No production setting, coefficients or optimizer labels released."
+}

@@ -4,6 +4,12 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Registered developed-state CFL damping discriminator - 2026-11-19
+
+Prepared output/e387_developed_cfl/20261119/matched10 after the requested one-minute response interval. Use protected cached CFL200 NONE control from native602; run only CFL20 from the identical native input with the same spatial operator, physics, mesh, cap200/1e-6 and ten-update budget. No repeated control or timing comparison. Two prospective configuration/screen tests pass. Timeout600 seconds, existing early guards, zero inner misses, finite/sign native612 and exact endpoint files; first Min/Max DT ratios must equal.1 within1e-8 relative.
+
+Prospective damping screen: density-logRMS and CD alternating peak-to-peak amplitudes <=50% of cached control, using the fixed10-record trend-plus-alternating fit. Residual safeguards allow at most+.05 density and+.10 gamma/transition-Re in final-three mean logRMS. Any further-test recommendation additionally requires density improvement>=.05 log units. These are engineering discriminator screens, not original convergence or accuracy criteria; smaller steps trivially damp motion and cannot establish speedup or resolve slow drift. No automatic long extension or promotion.
+
 ## Completed trailing-edge geometry and temporal audit - 2026-11-19
 
 Completed output/e387_trailing_edge_audit/20261119/end602 using saved inputs only. Three analytic/geometry/provenance tests pass; temporal_scales.png inspected; protected inputs unchanged. The uninterrupted last10 contains an alternating component: density/CD account for94.79/99.88% of linear-detrended variation but only13.77/54.06% of total variation. Across the last100 their total-variation shares fall to.3066/.1723%; nonlinear slow drift dominates. The zigzag predates the restart and is not a physical-time frequency. A time series at the spatial hotspot itself is unavailable.
