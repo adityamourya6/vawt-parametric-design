@@ -972,3 +972,8 @@ Both common-start ten-update cases pass finite/zero-inner-miss/fixed-CFL and nat
 ## 2026-11-19 - Registered continuous CFL200 stationarity test
 
 Prepared301 uninterrupted updates from original fresh301 input, fixed feasible CFL200/cap200/LU_SGS/tolerance1e-6 and unchanged physics/flux/mesh. Only budget/output frequency differ from pilot. Retained50-update native/wall checkpoints, exact pilot10 automatic integrity guard, existing inner/nonfinite guard and10800-second operational bound. Original three100-window force/density/transition screen unchanged. Two configuration/guard tests pass. No matched long-control speedup or physical/label release claimed; no automatic extension.
+
+
+## 2026-11-19 - Continuous CFL200 pilot replay verified
+
+First ten records of the active continuous study exactly replay the completed pilot; automatic replay/inner guard passes, copied native input matches the protected original fresh301 state and all source/pilot hashes remain unchanged. Frozen prefix/receipt saved in continuous301/verified_pilot10. This is prefix integrity only, not a saved new native endpoint, convergence or physical release.
