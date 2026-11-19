@@ -1,0 +1,97 @@
+{
+  "state": {
+    "local_inner_iter": 200,
+    "completed_branch_updates": 201,
+    "completed_lineage_updates": 201,
+    "restart_file": "restart_flow_000200.dat",
+    "wall_file": "surface_flow_000200.vtk",
+    "restart": {
+      "point_count": 175775,
+      "field_names": [
+        "x",
+        "y",
+        "Density",
+        "Momentum_x",
+        "Momentum_y",
+        "Energy",
+        "Turb_Kin_Energy",
+        "Omega",
+        "LM_gamma",
+        "LM_Re_t"
+      ],
+      "all_field_values_finite": true,
+      "field_ranges": {
+        "x": [
+          -29.5,
+          30.5
+        ],
+        "y": [
+          -30.0,
+          30.0
+        ],
+        "Density": [
+          0.996252764375158,
+          1.0077852368340854
+        ],
+        "Momentum_x": [
+          -0.0054272409145292,
+          0.07333201934533075
+        ],
+        "Momentum_y": [
+          -0.038191897552511296,
+          0.03518041893554319
+        ],
+        "Energy": [
+          1.7791493805479475,
+          1.7903070270790808
+        ],
+        "Turb_Kin_Energy": [
+          1e-10,
+          1.4425986340156795e-08
+        ],
+        "Omega": [
+          0.0001,
+          2407385.9341009785
+        ],
+        "LM_gamma": [
+          0.051352797239429517,
+          0.9999975548094842
+        ],
+        "LM_Re_t": [
+          600.866745208835,
+          1573.2025304160518
+        ]
+      },
+      "sha256": "9f97b672f417132d3ea108bb817b8249e32e1965d9dc82698537b1bfbc8efb80",
+      "scope": "Pinned-format, finite-state checkpoint screen; no restart trajectory or physical qualification"
+    },
+    "wall_sha256": "a0bdfbcae949205f1914c87af535cda6b2b73eff4c6644537927b8713ea56316",
+    "state_sign_checks": {
+      "positive_density": true,
+      "positive_energy_density": true,
+      "nonnegative_tke": true,
+      "positive_omega": true,
+      "positive_transition_reynolds": true,
+      "positive_wall_pressure": true,
+      "positive_wall_temperature": true
+    },
+    "max_y_plus": 0.5083212
+  },
+  "history_sha256": "b5f68725faeb326a230294d35290eb572c05508f0ccf81b007ea7239b8326690",
+  "linear_target_misses": {
+    "LinSolRes": 0,
+    "LinSolResTurb": 0,
+    "LinSolResTrans": 0
+  },
+  "protected": {
+    "case.cfg": true,
+    "history.csv": true,
+    "run.json": true,
+    "mesh.su2.gz": true,
+    "pilot_analysis": true,
+    "warm_analysis": true,
+    "warm_history": true
+  },
+  "aerodynamic_validated": false,
+  "qualified_coefficients": null
+}
