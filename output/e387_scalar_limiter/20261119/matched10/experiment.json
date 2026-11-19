@@ -1,0 +1,31 @@
+{
+  "source": "output\\e387_high_cfl_long\\20261119\\continuous301\\run",
+  "source_lineage": 602,
+  "source_sha256": {
+    "case.cfg": "76dd370942afbee4bba3a74e46c6aafcf9a3e78323a37cc09e3937a6f9cff7ef",
+    "history.csv": "5c7756995d610273b0596e344da3a92566ac5d111e873ca6f563b6ff5802ed53",
+    "restart_flow.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "surface_flow.vtk": "e97f96045534aeb7dfb9827542af8f3fb40fd55ad9ca698db3121001c792ee79",
+    "run.json": "b2354b1ad51d3d51113b6f4e3efbd41b5c4ce5c05e82b7cb937421cac8a96cbb",
+    "mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "audit_sha256": "e8d66641edb134ab100c61898d19098886633d7fd541eb2fc6a8244c8d86918a",
+  "export_analysis_sha256": "86d7d8e6d023e05847074fcd879c1baa0a31b3f518818207d3d0a06d6c573e8e",
+  "replay_history_sha256": "dd7e4d094519b2b205c62887a7c58d308e03b5a6418b01b872c53db0ddc50667",
+  "source_analysis_sha256": "df826cd2f29b2b7474db66beae8605a1976c0acb1209b534c1ed6ada3488c9f3",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "cases": {
+    "none": "NONE",
+    "venkat": "VENKATAKRISHNAN"
+  },
+  "updates_each": 10,
+  "threads": 1,
+  "timeout_s_each": 600,
+  "hypothesis": "Unlimited second-order SST/LM scalar reconstruction may contribute to persistent downstream transition residual and coupled transients. Activate scalar slope limiting alone; this affects both SST and LM.",
+  "feasibility": "Ten consecutive finite history records, fixed CFL200, zero flow/SST/LM inner-target misses, common exact native input, only declared config differences, finite/sign endpoint at612 and exact base/numbered native/wall identities. First control history record must exactly replay the prior isolated export update.",
+  "progress_screen": "Candidate final-three mean log10 RMS Re_theta at least0.20 lower than control; gamma and density final-three mean log10 RMS each no more than0.05 higher. These are prospective engineering triage values, not physical accuracy or original convergence criteria. Feasibility must also pass.",
+  "stop_rule": "Five consecutive inner-target misses, any nonfinite/malformed history, solver failure, ten updates or600 seconds per branch. Any single miss rejects feasibility. No automatic extension.",
+  "execution": "Serial NONE then VENKATAKRISHNAN. Same native602 and fixed mesh/physics/flow/CFL200/FGMRES/LU_SGS/1e-6/cap200; scalar MUSCL staysYES. This is a changed nonlinear spatial operator, not a matched-accuracy speed comparison.",
+  "limits": "No production promotion, physical accuracy, converged coefficients or optimizer labels. Short residual reduction does not qualify eventual convergence. No convection/diffusion/source split or reconstructed-face overshoot is measured."
+}

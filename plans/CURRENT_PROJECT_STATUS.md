@@ -4,6 +4,12 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Registered paired scalar-limiter probe - 2026-11-19
+
+Prepared output/e387_scalar_limiter/20261119/matched10. Serial NONE/VENKATAKRISHNAN SLOPE_LIMITER_TURB comparison from the same protected native602; ten updates each, fixed CFL200/cap200/target1e-6/LU_SGS, scalar MUSCL staysYES, and all physics/flow/mesh settings unchanged. This changes both SST and LM reconstruction. Two configuration/prospective-screen tests pass. Require exact first-record control replay, zero inner misses, finite/sign endpoint612, common inputs and source hashes, and exact base/numbered endpoints. Limit600 seconds per branch with existing early guards; no automatic extension.
+
+Prospective engineering progress screen: candidate final-three mean transition-Re logRMS at least0.20 lower than control, with gamma and density mean logRMS each no more than0.05 higher; feasibility also required. These values triage this short experiment and do not replace original convergence or physical validation. No coefficients or production setting will be promoted from this probe. Byte-preserving attributes retain audit/probe provenance across Git checkouts.
+
 ## Completed hotspot transport audit - 2026-11-19
 
 Read-only audit completed in output/e387_hotspot_transport/20261119/end602. Native input and exported fields are mapped to mesh order; all nine input hashes and original endpoint hashes are preserved. Four tagged source identities trace LM clipping, ghost boundary states, shared SST/LM settings and reconstruction. Two focused audit tests plus the prior four extraction tests pass. No new solve or label release.

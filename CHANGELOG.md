@@ -1021,3 +1021,9 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 - Read-only native/export neighborhood audit with pinned tagged source trace; source inputs preserved. LM fields stay inside implementation bounds; farfield ghost prescription is not boundary-node equality.
 - Identified shared unbounded second-order SST/LM reconstruction as a testable hypothesis, not an established cause. Net residual terms and face states remain unobserved.
 - Two audit tests and four prior extraction tests pass. Recorded a bounded paired scalar-limiter test as the next prospective experiment; no CFD or labels released in this audit.
+
+
+## 2026-11-19 - Register paired scalar-limiter test
+
+- Prepared common-native602 NONE/VENKATAKRISHNAN scalar-limiter comparison, ten updates each with600-second per-branch bounds and unchanged physics/flow/CFL200/linear targets. Scalar reconstruction change affects both SST and LM.
+- Preregistered feasibility and final-three residual progress screens before CFD; two tests pass. No automatic extension or physical/production promotion. Preserve audit/probe bytes across checkouts.
