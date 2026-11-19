@@ -3,6 +3,7 @@ import contextlib
 import gzip
 import io
 import json
+import math
 from pathlib import Path
 import shutil
 import statistics
@@ -19,8 +20,9 @@ ORDERS=[['lu_sgs','ilu0'],['ilu0','lu_sgs'],['lu_sgs','ilu0']]
 
 def timing_decision(pairs):
     """Runtime is the cost outcome; counts are descriptive across preconditioners."""
-    valid=len(pairs)==3 and all(p['valid'] for p in pairs)
-    ratios=[p['ilu_seconds']/p['lu_seconds'] for p in pairs]
+    times_valid=all(all(math.isfinite(p[k]) and p[k]>0 for k in ['lu_seconds','ilu_seconds']) for p in pairs)
+    valid=len(pairs)==3 and times_valid and all(p['valid'] for p in pairs)
+    ratios=[p['ilu_seconds']/p['lu_seconds'] for p in pairs] if times_valid else []
     median=statistics.median(ratios) if ratios else None
     all_faster=len(ratios)==3 and all(v<1 for v in ratios)
     material=median is not None and median<=.8

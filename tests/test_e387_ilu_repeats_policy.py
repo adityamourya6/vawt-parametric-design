@@ -19,3 +19,9 @@ class RepeatPolicyTests(unittest.TestCase):
     def test_small_consistent_gain_does_not_meet_materiality(self):
         p=[{'valid':True,'lu_seconds':100,'ilu_seconds':v} for v in [85,86,87]]
         self.assertFalse(timing_decision(p)['repeat_timing_screen_passed'])
+
+    def test_invalid_timings_cannot_produce_success(self):
+        for value in [0,float('inf'),float('nan')]:
+            p=[{'valid':True,'lu_seconds':100,'ilu_seconds':50} for _ in range(3)]
+            p[0]['lu_seconds']=value
+            self.assertFalse(timing_decision(p)['repeat_timing_screen_passed'])
