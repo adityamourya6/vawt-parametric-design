@@ -982,3 +982,8 @@ First ten records of the active continuous study exactly replay the completed pi
 ## 2026-11-19 - Verified first two continuous CFL200 saved states
 
 Native/wall and frozen-prefix checks pass at51/101 updates (lineages352/402), exact pilot10 replay and zero inner-target misses; protected sources and earlier saved identities remain unchanged. Fixed checkpoint discovery to distinguish history-only verified_pilot10 receipts from numeric native-state checkpoints; three configuration/guard/checkpoint tests pass. This verifier-only fix does not change the active solver/settings. Packages verified_000050/000100 retained; no convergence or physical release.
+
+
+## 2026-11-19 - Verified continuous CFL200 midpoint
+
+Native/wall checkpoint and frozen151-record history verified at lineage452, with finite/sign checks, exact pilot10 replay, zero inner-target misses and unchanged earlier saved/source identities. Solver remains active toward301 updates; no convergence/physical release. Package: continuous301/verified_000150.
