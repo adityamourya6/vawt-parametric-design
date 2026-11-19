@@ -927,3 +927,8 @@ Saved native/wall state and frozen251-record prefix pass finite/sign, exact pilo
 ## 2026-11-18 - Completed continuous freestream convergence study
 
 All301 uninterrupted fresh updates complete with exact pilot3 replay, zero inner-target misses, fixed CFL20, finite/sign saved states, final identities and preserved inputs. All six checkpoints and frozen histories verified. The original convergence screen FAILS: final100 CL/CD/CMz spans11.765/23.931/5.375% against0.1%, worst density/transition logRMS-8.964125/-2.053505 against-13/-6. Fresh startup does not resolve convergence within this budget; no setting, coefficients or labels promoted, no automatic extension. Four focused tests pass; full/late-window plots inspected. Evidence and decision: output/e387_fresh_convergence/20261118/continuous301/REPORT.md.
+
+
+## 2026-11-18 - Registered matched ILU0 efficiency diagnostic
+
+Prepared serial ten-update LU_SGS/ILU0 comparison from the same protected fresh301 state, with unchanged physics/flux/CFL20/FGMRES/tolerance1e-6/cap80. Three tagged source identities/excerpts archived. Predeclared finite/zero-miss, short-trajectory consistency and20% work/time benefit screens;300-second bounds and existing guard. Two configuration/decision tests pass. This tests computational economy, not a root cause or outer-convergence cure; no production or physical labels promoted.
