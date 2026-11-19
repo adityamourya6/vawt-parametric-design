@@ -902,3 +902,8 @@ Prepared301 continuous fresh updates at unchanged feasible CFL20/cap80 settings;
 ## 2026-11-18 - Verified freestream51 checkpoint
 
 Continuous fresh CFL20 run reaches the first immutable checkpoint at51 completed updates. Native/wall finite/sign checks pass, frozen history is consecutive and exactly replays the three-record pilot, all flow/SST/LM inner-target misses are zero and protected pilot/warm identities remain unchanged. Run remains active; no convergence or physical release. Evidence: output/e387_fresh_convergence/20261118/continuous301/verified_000050.
+
+
+## 2026-11-18 - Verified freestream101 checkpoint
+
+The continuous fresh run passes finite/sign and frozen-history checks at101 completed updates, with exact pilot3 replay, zero inner-target misses, unchanged earlier saved state and protected source identities. This is the first primary wall endpoint for later100-update comparisons; the run continues unchanged. No convergence/physical release.
