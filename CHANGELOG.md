@@ -987,3 +987,8 @@ Native/wall and frozen-prefix checks pass at51/101 updates (lineages352/402), ex
 ## 2026-11-19 - Verified continuous CFL200 midpoint
 
 Native/wall checkpoint and frozen151-record history verified at lineage452, with finite/sign checks, exact pilot10 replay, zero inner-target misses and unchanged earlier saved/source identities. Solver remains active toward301 updates; no convergence/physical release. Package: continuous301/verified_000150.
+
+
+## 2026-11-19 - Verified continuous CFL200 primary201 checkpoint
+
+Finite/sign native/wall and frozen201-record checks pass at lineage502, with exact pilot10 replay, zero inner-target misses, earlier saved-state identities and protected source/pilot hashes preserved. Primary101/201 endpoints now permit the first100-update wall comparison. The continuous run remains active toward301; no convergence or physical release.
