@@ -947,3 +947,8 @@ Prepared three serial common-start10-update pairs with alternating AB/BA/AB orde
 ## 2026-11-19 - Verified first repeated timing pair
 
 AB pair01 completes with both numerical-feasibility and short-trajectory consistency checks passing, exact prior histories and preserved protected inputs. LU_SGS67.14178s, ILU55.25427s; single-pair reduction17.705% is below the prospective20% materiality threshold, and aggregate decision remains pending. Four policy tests pass, including finite-positive timing rejection. No physical or production promotion.
+
+
+## 2026-11-19 - Verified reverse-order timing pair
+
+BA pair02 completes with both feasibility and consistency checks passing, exact prior history replay, preserved common starts and source hashes. ILU55.20163s thenLU_SGS66.50303s gives approximately17.0% lower ILU runtime. Final three-pair screen remains pending; no production or physical promotion.
