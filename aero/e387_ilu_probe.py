@@ -1,5 +1,6 @@
 """Matched-state preconditioner efficiency test, not an outer convergence cure."""
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -57,7 +58,7 @@ def prepare(destination):
     for relative,(sha,ranges) in FILES.items():
         url='https://raw.githubusercontent.com/su2code/SU2/v8.6.0/'+relative
         raw=urllib.request.urlopen(url,timeout=30).read()
-        if raw!=(CACHE/Path(relative).name).read_bytes() or __import__('hashlib').sha256(raw).hexdigest()!=sha:
+        if raw!=(CACHE/Path(relative).name).read_bytes() or hashlib.sha256(raw).hexdigest()!=sha:
             raise ValueError('Tagged source changed')
         lines=raw.decode().splitlines()
         sources.append({'url':url,'sha256':sha,'excerpts':[{'first_line':a,'last_line':b,'text':'\n'.join(lines[a-1:b])} for a,b in ranges]})

@@ -932,3 +932,8 @@ All301 uninterrupted fresh updates complete with exact pilot3 replay, zero inner
 ## 2026-11-18 - Registered matched ILU0 efficiency diagnostic
 
 Prepared serial ten-update LU_SGS/ILU0 comparison from the same protected fresh301 state, with unchanged physics/flux/CFL20/FGMRES/tolerance1e-6/cap80. Three tagged source identities/excerpts archived. Predeclared finite/zero-miss, short-trajectory consistency and20% work/time benefit screens;300-second bounds and existing guard. Two configuration/decision tests pass. This tests computational economy, not a root cause or outer-convergence cure; no production or physical labels promoted.
+
+
+## 2026-11-18 - Completed matched ILU0 efficiency diagnostic
+
+Both serial ten-update common-start cases pass finite/sign, zero-inner-miss, fixed-CFL, base/numbered and registered short-trajectory consistency checks at lineage311. Largest force difference2.451e-7 and native relativeL2 difference2.335e-7. ILU wall time71.892s versusLU_SGS93.953s is23.481% lower in this single ordered pair, but flow iteration totals514 versus490 increase4.898%. The preregistered joint work/time screen FAILS and candidate status remainsfalse; no retrospective threshold changes or production/physical labels. Four focused tests pass, figure inspected, protected sources preserved. Report/evidence: output/e387_ilu_probe/20261118/matched10. Repeated order-balanced prospective timing is needed before claiming reliable cost benefit.
