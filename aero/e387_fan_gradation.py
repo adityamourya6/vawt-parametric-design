@@ -2,7 +2,8 @@
 import gzip
 import json
 from pathlib import Path
-import shutil
+import subprocess
+import sys
 import numpy as np
 from scipy.spatial import cKDTree
 from aero.e387_boundary_mesh import campaign,read_su2,boundary_loop,PACKAGE
@@ -63,21 +64,53 @@ def protected(root):
     return checks
 
 
+def build_case(root, count):
+    folder = root / f'fan{count}'
+    if folder.exists():
+        raise FileExistsError(folder)
+    cmd = [sys.executable, '-m', 'aero.e387_boundary_mesh', str(folder),
+           '--resample', '--spacing-scale', '.5', '--smooth-spline',
+           '--layer-thickness', '.005', '--core-min-size', '.001', '--dense-reference',
+           '--fan-elements-per-pi', str(count)]
+    with (root / f'fan{count}_console.log').open('x') as log:
+        subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=180, check=True)
+
+
 def run_builds(destination):
-    import subprocess,sys
     root=Path(destination);spec=json.loads((root/'experiment.json').read_text())
     if binary_hash(GENERATOR)!=spec['generator_sha256']:raise ValueError('Registered generator differs')
     for count in [7,28]:
         protected(root);folder=root/f'fan{count}'
-        cmd=[sys.executable,'-m','aero.e387_boundary_mesh',str(folder),'--resample','--spacing-scale','.5','--smooth-spline',
-             '--layer-thickness','.005','--core-min-size','.001','--dense-reference','--fan-elements-per-pi',str(count)]
-        print('Building fan'+str(count),flush=True)
-        with (root/f'fan{count}_console.log').open('w') as log:
-            result=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=180)
-        if result.returncode:raise ValueError('Build failed; retain console and mesh artifacts')
+        build_case(root, count)
         if count==7 and binary_hash(folder/'mesh.su2')!=spec['baseline_sha256']['mesh.su2']:raise ValueError('Baseline replay not exact; stop before candidate')
         raw=folder/'mesh.su2';(folder/'mesh.su2.gz').write_bytes(gzip.compress(raw.read_bytes(),mtime=0))
     analyze(root)
+
+
+def amended_control(root):
+    amendment = json.loads((root / 'amendment.json').read_text())
+    for name, expected in amendment['input_sha256'].items():
+        if binary_hash(root / name) != expected:
+            raise ValueError(f'Amended control evidence changed: {name}')
+    audit = json.loads((root / 'control_audit.json').read_text())
+    spec = json.loads((root / 'experiment.json').read_text())
+    if not (audit['equivalent'] and audit['same_specification'] and audit['same_reference_contour_file']
+            and audit['registration_sha256'] == binary_hash(root / 'experiment.json')
+            and audit['original_sha256'] == spec['baseline_sha256']['mesh.su2']
+            and audit['replay_sha256'] == binary_hash(root / 'fan7/mesh.su2')
+            and spec['generator_sha256'] == binary_hash(GENERATOR)):
+        raise ValueError('Control mesh failed the amended replay check')
+    return True
+
+
+def run_candidate(destination):
+    root = Path(destination)
+    protected(root)
+    amended_control(root)
+    build_case(root, 28)
+    raw = root / 'fan28/mesh.su2'
+    raw.with_suffix('.su2.gz').write_bytes(gzip.compress(raw.read_bytes(), mtime=0))
+    return analyze(root)
 
 
 def analyze(destination):
@@ -93,9 +126,15 @@ def analyze(destination):
     candidate=data['28'];control=data['7'];replay=control['mesh_sha256']==spec['baseline_sha256']['mesh.su2']
     unchanged=all(v['same_count'] and v['one_to_one'] and v['maximum_distance']<=1e-12 for v in candidate['boundary_match'].values())
     ratio=candidate['box_metrics']['maximum']/control['box_metrics']['maximum']
-    passed=bool(replay and unchanged and candidate['geometry_topology_passed'] and candidate['minimum_scaled_corner']>=.1 and
+    alternate = amended_control(root) if (root/'amendment.json').exists() else False
+    control_spec = json.loads((root/'fan7/spec.json').read_text())
+    revised_spec = json.loads((root/'fan28/spec.json').read_text())
+    expected_spec = dict(control_spec, fan_elements_per_pi=28)
+    matched_settings = revised_spec == expected_spec and control_spec['fan_elements_per_pi'] == 7
+    passed=bool((replay or alternate) and matched_settings and unchanged and candidate['geometry_topology_passed'] and candidate['minimum_scaled_corner']>=.1 and
                 candidate['first_height_max']<=1.05e-5 and candidate['nodes']<=400000 and ratio<=.5 and candidate['box_metrics']['maximum']<=4)
-    result={'cases':data,'exact_baseline_reproduction':replay,'boundaries_preserved':unchanged,
+    result={'cases':data,'exact_baseline_reproduction':replay,'amended_control_equivalent':alternate,
+        'only_fan_setting_changed':matched_settings,'boundaries_preserved':unchanged,
         'candidate_to_baseline_maximum_area_ratio':ratio,'geometry_development_screen_passed':passed,
         'protected':protected(root),'cfd_mesh_accepted':False,'aerodynamic_validated':False,'root_cause_established':False,
         'qualified_coefficients':None,'limits':spec['limits']}
@@ -105,4 +144,4 @@ def analyze(destination):
 
 if __name__=='__main__':
     import sys
-    {'prepare':prepare,'run':run_builds,'analyze':analyze}[sys.argv[1]](sys.argv[2])
+    {'prepare':prepare,'run':run_builds,'candidate':run_candidate,'analyze':analyze}[sys.argv[1]](sys.argv[2])

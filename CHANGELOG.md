@@ -1080,3 +1080,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 - Traced abrupt mesh-size jumps to coarse trailing-edge fan quads against thin body-layer quads. Original generator/mesh/mesher identities pinned; no cause or physical claim.
 - Separate experiment/e387-fan-gradation branch exposes fan count with default7 unchanged. Register exact fan7 replay then single fan28 candidate with fixed geometry/settings and prospective boundary/topology/gradation/resource screens. No CFD or automatic sweep.
 - Three analytic/boundary/parameter tests pass. All original CAD and accepted reference artifacts preserved.
+
+## 2026-11-19 - Verify control mesh equivalence before fan28
+
+- Preserved failed exact-byte replay. Verified all nodes, oriented cell connectivity and directed marker edges after remapping. Registered a separate geometric control criterion before generating the candidate.

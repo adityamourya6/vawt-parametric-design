@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Fan7 control replay and amended geometry comparison - 2026-11-19
+
+The raw control SHA differs. The one-to-one mapping recovers all 252226 oriented cells and all 2450 directed boundary edges. Of 175775 nodes, 96555 changed ID and eight differ by roundoff (maximum 2.23e-16 chord). Before fan28, registered a geometry-only equivalence criterion. The original SHA failure and mesh files are preserved.
+
 ## Registered fan-gradation geometry experiment - 2026-11-19
 
 On separate experiment/e387-fan-gradation branch, prepared output/e387_fan_gradation/20261119/fan7_vs28. Mesh-source audit confirms the active generator exactly matched the archived pilot16 code before this parameter extension; pinned mesher binaries/contour and original mesh are preserved. Original .005-thick boundary layer has coarse fan quads adjoining much smaller body-layer quads near density hotspots. No causal claim.
