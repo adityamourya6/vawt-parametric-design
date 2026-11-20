@@ -1104,3 +1104,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Verify SU2 startup on the patched mesh
 
 - Exact control configuration, three complete updates, zero flow/turbulence/transition target misses, validated finite endpoint at 176956 points. Registered the matched continuous 301-update comparison with original acceptance gates.
+
+## 2026-11-19 - Complete matched continuous patched-mesh test
+
+- E387 patched-mesh comparison completed 301/301 updates in 19.9 minutes. Numerical screen did not pass. Physical validation remains open.

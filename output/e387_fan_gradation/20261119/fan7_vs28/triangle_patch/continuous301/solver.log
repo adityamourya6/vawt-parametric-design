@@ -1,0 +1,425 @@
+
+-------------------------------------------------------------------------
+|    ___ _   _ ___                                                      |
+|   / __| | | |_  )   Release 8.6.0 "Harrier"                           |
+|   \__ \ |_| |/ /                                                      |
+|   |___/\___//___|   Suite (Computational Fluid Dynamics Code)         |
+|                                                                       |
+-------------------------------------------------------------------------
+| SU2 Project Website: https://su2code.github.io                        |
+|                                                                       |
+| The SU2 Project is maintained by the SU2 Foundation                   |
+| (http://su2foundation.org)                                            |
+-------------------------------------------------------------------------
+| Copyright 2012-2026, SU2 Contributors                                 |
+|                                                                       |
+| SU2 is free software; you can redistribute it and/or                  |
+| modify it under the terms of the GNU Lesser General Public            |
+| License as published by the Free Software Foundation; either          |
+| version 2.1 of the License, or (at your option) any later version.    |
+|                                                                       |
+| SU2 is distributed in the hope that it will be useful,                |
+| but WITHOUT ANY WARRANTY; without even the implied warranty of        |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| Lesser General Public License for more details.                       |
+|                                                                       |
+| You should have received a copy of the GNU Lesser General Public      |
+| License along with SU2. If not, see <http://www.gnu.org/licenses/>.   |
+-------------------------------------------------------------------------
+
+Parsing config file for zone 0
+
+----------------- Physical Case Definition ( Zone 0 ) -------------------
+Compressible RANS equations.
+Turbulence model: Menter's k-omega SST-1994m with no production modification
+using default hard coded lower limit clipping.
+Transition model: Langtry and Menter's 4 equation model (2009)
+Correlation Functions: Menter and Langtry (2009)
+Hybrid RANS/LES: No Hybrid RANS/LES
+Mach number: 0.06.
+Angle of attack (AoA): 2.04 deg, and angle of sideslip (AoS): 0 deg.
+Reynolds number: 200000. Reference length 1.
+No restart solution, use the values at infinity (freestream).
+Non-Dimensional simulation (V=Mach, Rho=1.0, T=1.0 at the farfield).
+The reference area is 1 m^2.
+The semi-span will be computed using the max y(3D) value.
+The reference length is 1 m.
+Reference origin for moment evaluation is (0.25, 0, 0).
+Surface(s) where the force coefficients are evaluated: Airfoil.
+
+Surface(s) plotted in the output file: Airfoil.
+Input mesh file name: mesh.su2
+
+--------------- Space Numerical Integration ( Zone 0 ) ------------------
+Roe (with entropy fix = 0.001) solver for the flow inviscid terms.
+Standard Roe without low-dissipation function.
+Second order integration in space, with slope limiter.
+Venkatakrishnan slope-limiting method, with constant: 0.05.
+The reference element size is: 1. 
+Scalar upwind solver for the turbulence model.
+Second order integration in space, with slope limiter.
+No slope-limiting method. 
+Average of gradients with correction (viscous flow terms).
+Average of gradients with correction (viscous turbulence terms).
+Gradient for upwind reconstruction: inverse-distance weighted Least-Squares.
+Gradient for viscous and source terms: inverse-distance weighted Least-Squares.
+
+--------------- Time Numerical Integration  ( Zone 0 ) ------------------
+Local time stepping (steady state simulation).
+Euler implicit method for the flow equations.
+FGMRES is used for solving the linear system.
+Using LU-SGS preconditioning.
+Convergence criteria of the linear solver: 1e-06.
+Max number of linear iterations: 80.
+No CFL adaptation.
+Courant-Friedrichs-Lewy number:       20
+Euler implicit time integration for the turbulence model.
+
+------------------ Convergence Criteria  ( Zone 0 ) ---------------------
+Maximum number of solver subiterations: 301.
+Begin convergence monitoring at iteration 500.
+Residual minimum value: 1e-13.
+Cauchy series min. value: 1e-10.
+Number of Cauchy elements: 100.
+Begin windowed time average at iteration 0.
+
+-------------------- Output Information ( Zone 0 ) ----------------------
+File writing frequency: 
++------------------------------------+
+|                     File| Frequency|
++------------------------------------+
+|                  RESTART|        50|
+|   SURFACE_PARAVIEW_ASCII|        50|
++------------------------------------+
+Writing the convergence history file every 1 inner iterations.
+Writing the screen convergence history every 10 inner iterations.
+The tabular file format is CSV (.csv).
+Convergence history file name: history.
+Forces breakdown file name: forces_breakdown.dat.
+Surface file name: surface_flow.
+Volume file name: flow.
+Restart file name: restart_flow.
+
+------------- Config File Boundary Information ( Zone 0 ) ---------------
++-----------------------------------------------------------------------+
+|                        Marker Type|                        Marker Name|
++-----------------------------------------------------------------------+
+|                          Far-field|                           Farfield|
++-----------------------------------------------------------------------+
+|                     Heat flux wall|                            Airfoil|
++-----------------------------------------------------------------------+
+
+-------------------- Output Preprocessing ( Zone 0 ) --------------------
+
+WARNING: SURFACE_PRESSURE_DROP can only be computed for at least 2 surfaces (outlet, inlet, ...)
+
+Screen output fields: INNER_ITER, ITER_TIME, WALL_TIME, RMS_DENSITY, RMS_INTERMITTENCY, RMS_RE_THETA_T, LIFT, DRAG, LINSOL_ITER_TRANS, LINSOL_RESIDUAL_TRANS
+History output group(s): ITER, RMS_RES, AERO_COEFF, LINSOL, CFL_NUMBER
+Convergence field(s): RMS_DENSITY
+Warning: No (valid) fields chosen for time convergence monitoring. Time convergence monitoring inactive.
+Volume output fields: COORDINATES, SOLUTION, PRIMITIVE, RESIDUAL, TIMESTEP
+
+------------------- Geometry Preprocessing ( Zone 0 ) -------------------
+Two dimensional problem.
+176956 grid points.
+253748 volume elements.
+2 surface markers.
+2354 boundary elements in index 0 (Marker = Airfoil).
+96 boundary elements in index 1 (Marker = Farfield).
+156034 triangles.
+97714 quadrilaterals.
+Setting point connectivity.
+Renumbering points (Reverse Cuthill McKee Ordering).
+Recomputing point connectivity.
+Setting element connectivity.
+Checking the numerical grid orientation.
+All volume elements are correctly oriented.
+There has been a re-orientation of 2354 LINE surface elements.
+Identifying edges and vertices.
+Setting the control volume structure.
+Area of the computational grid: 2825.36.
+Searching for the closest normal neighbors to the surfaces.
+Storing a mapping from global to local point index.
+Compute the surface curvature.
+Max K: 8720.39. Mean K: 11.9734. Standard deviation K: 239.566.
+Computing mesh quality statistics for the dual control volumes.
++--------------------------------------------------------------+
+|           Mesh Quality Metric|        Minimum|        Maximum|
++--------------------------------------------------------------+
+|    Orthogonality Angle (deg.)|        52.8576|             90|
+|     CV Face Area Aspect Ratio|              1|        199.961|
+|           CV Sub-Volume Ratio|              1|        303.144|
+|                     CV Volume|    1.06126e-11|        4.45211|
++--------------------------------------------------------------+
+Finding max control volume width.
+Wetted area = 2.03104 m.
+Area projection in the x-plane = 0.101884 m, y-plane = 0.999999 m.
+Max. coordinate in the x-direction = 1 m, y-direction = 0.0825999 m.
+Min. coordinate in the x-direction = 4.29775e-07 m, y-direction = -0.01498 m.
+Computing wall distances.
+
+-------------------- Solver Preprocessing ( Zone 0 ) --------------------
+Viscous flow: Computing pressure using the ideal gas law
+based on the free-stream temperature and a density computed
+from the Reynolds number.
+Force coefficients computed using free-stream values.
+
+-- Models:
++------------------------------------------------------------------------------+
+|          Viscosity Model|        Conductivity Model|              Fluid Model|
++------------------------------------------------------------------------------+
+|               SUTHERLAND|          CONSTANT_PRANDTL|             STANDARD_AIR|
++------------------------------------------------------------------------------+
+-- Fluid properties:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|        Ref. Viscosity|     1.716e-05|       59.6433|   N.s/m^2|   2.87711e-07|
+|      Sutherland Temp.|        273.15|        288.15|         K|      0.947944|
+|     Sutherland Const.|         110.4|        288.15|         K|      0.383134|
++------------------------------------------------------------------------------+
+|        Prandtl (Lam.)|             -|             -|         -|          0.72|
+|       Prandtl (Turb.)|             -|             -|         -|           0.9|
++------------------------------------------------------------------------------+
+|          Gas Constant|       287.058|       401.881|  N.m/kg.K|      0.714286|
+|      Spec. Heat Ratio|             -|             -|         -|           1.4|
++------------------------------------------------------------------------------+
+-- Initial and free-stream conditions:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|       Static Pressure|       14497.4|       20296.4|        Pa|      0.714286|
+|               Density|      0.175268|      0.175268|    kg/m^3|             1|
+|           Temperature|        288.15|        288.15|         K|             1|
+|          Total Energy|        206998|        115802|   m^2/s^2|       1.78751|
+|            Velocity-X|       20.4049|       340.297|       m/s|      0.059962|
+|            Velocity-Y|      0.726817|       340.297|       m/s|    0.00213583|
+|    Velocity Magnitude|       20.4178|       340.297|       m/s|          0.06|
++------------------------------------------------------------------------------+
+|             Viscosity|    1.7893e-05|       59.6433|   N.s/m^2|         3e-07|
+|          Conductivity|             -|       23969.5|   W/m^2.K|             -|
+|     Turb. Kin. Energy|   0.000225119|        115802|   m^2/s^2|     1.944e-09|
+|     Spec. Dissipation|       2.20512|       340.297|       1/s|       0.00648|
+|         Intermittency|             -|             -|         -|             1|
+|     Moment. Thick. Re|             -|             -|         -|       1199.14|
++------------------------------------------------------------------------------+
+|           Mach Number|             -|             -|         -|          0.06|
+|       Reynolds Number|             -|             -|         -|        200000|
++------------------------------------------------------------------------------+
+All ranks use edge coloring.
+Among the ranks that use edge coloring,
+      the minimum efficiency is 1,
+      the maximum number of colors is 1,
+      the minimum edge color group size is 512.
+Initialize Jacobian structure (Navier-Stokes). MG level: 0.
+Initialize Jacobian structure (SST model).
+Initialize Jacobian structure (LM transition model).
+
+------------------- Numerics Preprocessing ( Zone 0 ) -------------------
+
+----------------- Integration Preprocessing ( Zone 0 ) ------------------
+
+------------------- Iteration Preprocessing ( Zone 0 ) ------------------
+Euler/Navier-Stokes/RANS fluid iteration.
+
+------------------------------ Begin Solver -----------------------------
+
+Simulation Run using the Single-zone Driver
++---------------------------------------------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|   Time(sec)|    rms[Rho]|   rms[LM_1]|   rms[LM_2]|          CL|          CD|LinSolIterTr|LinSolResTra|
++---------------------------------------------------------------------------------------------------------------------------------+
+|           0|   13.693000|  1.3693e+01|   -6.076561|   -4.999332|   -0.097217|   30.907732|   15.127128|           4|   -7.100484|
+|          10|    9.210000|  1.1873e+01|   -7.570296|   -5.208493|   -1.020191|    0.159616|    0.624645|           3|   -6.643374|
+|          20|    7.160000|  9.8811e+00|   -7.329066|   -5.080060|   -1.044986|    0.232595|    0.440248|           3|   -6.631626|
+|          30|    6.292000|  8.8731e+00|   -7.084470|   -4.966302|   -1.079998|    0.258653|    0.355104|           3|   -6.699426|
+|          40|    5.764000|  8.1983e+00|   -6.839831|   -4.898509|   -1.138136|    0.282090|    0.305018|           3|   -6.585735|
+|          50|    5.024000|  7.6738e+00|   -6.595575|   -4.869646|   -1.187547|    0.302320|    0.270593|           3|   -6.521641|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000050.dat            |
+|                                   |                     (2595.38 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000050.vtk            |
+|                                   |                         (inf MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|   Time(sec)|    rms[Rho]|   rms[LM_1]|   rms[LM_2]|          CL|          CD|LinSolIterTr|LinSolResTra|
++---------------------------------------------------------------------------------------------------------------------------------+
+|          60|    5.233000|  7.2703e+00|   -6.352370|   -4.871389|   -1.231057|    0.321781|    0.245445|           3|   -6.519128|
+|          70|    4.196000|  6.8921e+00|   -6.112395|   -4.903902|   -1.274794|    0.338756|    0.225614|           3|   -6.495111|
+|          80|    3.719000|  6.5444e+00|   -5.881834|   -4.969442|   -1.272848|    0.355462|    0.209896|           3|   -6.414727|
+|          90|    3.573000|  6.2360e+00|   -5.675972|   -5.062699|   -1.202221|    0.370380|    0.196553|           3|   -6.490027|
+|         100|    3.001000|  5.9557e+00|   -5.520812|   -5.169049|   -1.094402|    0.384899|    0.185402|           3|   -6.528090|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000100.dat            |
+|                                   |                     (3185.16 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000100.vtk            |
+|                                   |                         (inf MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|   Time(sec)|    rms[Rho]|   rms[LM_1]|   rms[LM_2]|          CL|          CD|LinSolIterTr|LinSolResTra|
++---------------------------------------------------------------------------------------------------------------------------------+
+|         110|    3.255000|  5.7155e+00|   -5.432803|   -5.269196|   -1.015029|    0.398547|    0.176109|           3|   -6.587713|
+|         120|    2.910000|  5.4997e+00|   -5.396044|   -5.338470|   -0.983638|    0.411858|    0.167646|           3|   -6.601460|
+|         130|    2.836000|  5.3096e+00|   -5.383530|   -5.365359|   -0.973804|    0.424309|    0.160432|           3|   -6.624508|
+|         140|    2.850000|  5.1503e+00|   -5.379644|   -5.366422|   -0.970906|    0.436415|    0.154164|           3|   -6.613080|
+|         150|    2.859000|  5.0227e+00|   -5.378475|   -5.357054|   -0.968206|    0.447879|    0.148514|           3|   -6.614296|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000150.dat            |
+|                                   |                     (2595.36 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000150.vtk            |
+|                                   |                     (461.905 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|   Time(sec)|    rms[Rho]|   rms[LM_1]|   rms[LM_2]|          CL|          CD|LinSolIterTr|LinSolResTra|
++---------------------------------------------------------------------------------------------------------------------------------+
+|         160|    2.760000|  4.9106e+00|   -5.378124|   -5.347681|   -0.968283|    0.458576|    0.143364|           3|   -6.615979|
+|         170|    2.679000|  4.7943e+00|   -5.378016|   -5.295055|   -0.969426|    0.468479|    0.138513|           3|   -6.621467|
+|         180|    2.676000|  4.6894e+00|   -5.377983|   -5.380243|   -0.970060|    0.477683|    0.134117|           3|   -6.621348|
+|         190|    2.660000|  4.5924e+00|   -5.377978|   -5.411522|   -0.969811|    0.486287|    0.130243|           3|   -6.628827|
+|         200|    2.675000|  4.5061e+00|   -5.377988|   -5.434066|   -0.968454|    0.494355|    0.126644|           3|   -6.640098|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000200.dat            |
+|                                   |                      (2831.3 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000200.vtk            |
+|                                   |                     (431.154 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|   Time(sec)|    rms[Rho]|   rms[LM_1]|   rms[LM_2]|          CL|          CD|LinSolIterTr|LinSolResTra|
++---------------------------------------------------------------------------------------------------------------------------------+
+|         210|    2.723000|  4.4312e+00|   -5.378010|   -5.444273|   -0.965880|    0.502094|    0.123291|           3|   -6.654887|
+|         220|    2.674000|  4.3624e+00|   -5.378043|   -5.454970|   -0.975041|    0.509411|    0.120002|           3|   -6.655439|
+|         230|    2.745000|  4.2962e+00|   -5.378085|   -5.455336|   -0.985597|    0.516395|    0.116707|           3|   -6.662449|
+|         240|    2.684000|  4.2346e+00|   -5.378135|   -5.464921|   -0.996958|    0.523303|    0.114104|           3|   -6.661280|
+|         250|    2.743000|  4.1805e+00|   -5.378191|   -5.477682|   -1.008109|    0.529809|    0.111222|           3|   -6.655945|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000250.dat            |
+|                                   |                      (3185.2 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000250.vtk            |
+|                                   |                     (616.107 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
++---------------------------------------------------------------------------------------------------------------------------------+
+|  Inner_Iter|   Time(sec)|   Time(sec)|    rms[Rho]|   rms[LM_1]|   rms[LM_2]|          CL|          CD|LinSolIterTr|LinSolResTra|
++---------------------------------------------------------------------------------------------------------------------------------+
+|         260|    2.760000|  4.1301e+00|   -5.378251|   -5.491433|   -1.017997|    0.536073|    0.108788|           3|   -6.668707|
+|         270|    2.723000|  4.0824e+00|   -5.378314|   -5.506192|   -1.027224|    0.542122|    0.106396|           3|   -6.680919|
+|         280|    2.777000|  4.0365e+00|   -5.378379|   -5.520788|   -1.035268|    0.547782|    0.104050|           3|   -6.683574|
+|         290|    2.801000|  3.9931e+00|   -5.378443|   -5.533844|   -1.042177|    0.553123|    0.101859|           3|   -6.707181|
+|         300|    2.688000|  3.9523e+00|   -5.378507|   -5.543610|   -1.047924|    0.558086|    0.099768|           3|   -6.724828|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000300.dat            |
+|                                   |                     (3185.16 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000300.vtk            |
+|                                   |                     (1232.71 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
+
+----------------------------- Solver Exit -------------------------------
+
+Maximum number of iterations reached (ITER = 301) before convergence.
++-----------------------------------------------------------------------+
+|      Convergence Field     |     Value    |   Criterion  |  Converged |
++-----------------------------------------------------------------------+
+|                    rms[Rho]|      -5.37851|         < -13|          No|
++-----------------------------------------------------------------------+
+-------------------------------------------------------------------------
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow.dat                   |
+|SU2 binary restart + iter          |restart_flow_000300.dat            |
+|                                   |                     (3185.27 MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
+|Paraview ASCII surface             |surface_flow.vtk                   |
+|Paraview ASCII surface + iter      |surface_flow_000300.vtk            |
+|                                   |                         (inf MB/s)|
+
+Writing the forces breakdown file (forces_breakdown.dat).
++-----------------------------------------------------------------------+
+
+--------------------------- Finalizing Solver ---------------------------
+Deleted CNumerics container.
+Deleted CIntegration container.
+Deleted CSolver container.
+Deleted CIteration container.
+Deleted CInterface container.
+Deleted CGeometry container.
+Deleted CFreeFormDefBox class.
+Deleted CSurfaceMovement class.
+Deleted CVolumetricMovement class.
+Deleted CConfig container.
+Deleted nInst container.
+Deleted COutput class.
+-------------------------------------------------------------------------
+
+
+-------------------------- Performance Summary --------------------------
+Simulation totals:
+   Wall-clock time (hrs):    0.331728 |            Core-hrs:    0.331728
+                   Cores:           1 |          DOFs/point:           8
+             Points/core:      176956 |   Ghost points/core:           0
+ Ghost/Owned Point Ratio:           0 | 
+
+Preprocessing phase:
+       Preproc. Time (s):        3.52 |   Preproc. Time (%):    0.294753
+
+Compute phase:
+        Compute Time (s):     1190.22 |    Compute Time (%):     99.6648
+         Iteration count:         301 |         Avg. s/iter:     3.95421
+     Core-s/iter/Mpoints:     22.3457 |           Mpoints/s:   0.0447513
+
+Output phase:
+         Output Time (s):       0.483 |     Output Time (%):   0.0404448
+            Output count:           1 |       Avg. s/output:       0.483
+ Restart Aggr. BW (MB/s):     20762.8 |           MB/s/core:     20762.8
+-------------------------------------------------------------------------
+
+
+------------------------- Exit Success (SU2_CFD) ------------------------
+
