@@ -1185,3 +1185,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Primary LLFVW + OYE dynamic stall, blade-only: predicted peak at the measured TSR 1.9, Cp 0.301 vs measured 0.262. It passes the peak location, level, shape and 2.5-degree/16-revolution checks. It fails the preregistered periodicity gate at TSR 2.2 (-0.0115 > 0.01), so the preregistered verdict is FAIL.
 - Labelled post-hoc amendment: 24-revolution reruns settle every point (max change 0.0019) and pass all gate values. With no dynamic stall the peak drops to 0.16; Gormont-Berg is unusable here.
 - Not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw/REPORT.md.
+
+## QBlade free-vortex route passes preregistered lower-Re check at 0.6 m/s - 2026-11-20
+
+- Preregistered (bef3305) before running: 24-revolution LLFVW + OYE, blade-only, NACA0021 polar, UNH-RVAT at 0.6 m/s (Re_c about 1.7e5).
+- All six gate checks pass with no amendment: periodicity (max 0.0037), 2.5-degree step (0.279 to 0.277), peak TSR 1.9 vs measured 2.0, peak Cp 0.279 in [0.22, 0.38], curve shape, and a peak below the 1.0 m/s peak (0.308; measured fall 0.025, predicted 0.029).
+- Same bias as at 1.0 m/s. Provisionally adequate for ranking straight high-solidity rotors over Re_c 1.7e5 to 2.8e5; not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw_u0p6/REPORT.md.

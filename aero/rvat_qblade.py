@@ -268,6 +268,85 @@ def plot(result, output=OUTPUT):
     fig.tight_layout(); fig.savefig(output/'comparison.png', dpi=140); plt.close(fig)
 
 
+OUTPUT_U06 = Path('output/rotor_validation/20261120/qblade_llfvw_u0p6')
+U06_REVS = 24
+U06_PEAK_MEASURED_TSR = 2.0
+U10_PEAK_24REV = OUTPUT/'amendment_24rev'/'summary.json'
+
+
+def campaign_u06(output=OUTPUT_U06):
+    """Preregistered 0.6 m/s cases (see qblade_llfvw_u0p6/PREREGISTRATION.md)."""
+    plan = [(t, 5.) for t in TSRS] + [(PEAK_TSR, 2.5)]
+    for tsr, dphi in plan:
+        folder = output/'cases'/case_name('oye', tsr, dphi, U06_REVS)
+        if (folder/'history.csv').exists():
+            continue
+        write_case(folder, tsr, speed=.6, dynstall='oye', dphi_deg=dphi, revolutions=U06_REVS)
+        print({'case': folder.name, **run_case(folder)}, flush=True)
+        for leftover in ('results.txt',):
+            (folder/leftover).unlink(missing_ok=True)
+        for sub in ('Polars', 'Airfoils'):
+            shutil.rmtree(folder/sub, ignore_errors=True)
+
+
+def evaluate_u06(output=OUTPUT_U06):
+    from aero.rvat_validation import load_curve
+    measured = load_curve('0.6')
+    points = []
+    for tsr in TSRS:
+        m = min(measured, key=lambda p: abs(p['tsr']-tsr))
+        folder = output/'cases'/case_name('oye', tsr, 5., U06_REVS)
+        entry = {'tsr': tsr, 'measured_tsr': m['tsr'], 'measured_cp': m['cp'], 'measured_unc': m['cp_expanded_uncertainty']}
+        entry.update(window_means(folder) if (folder/'history.csv').exists() else {'cp_last3': None})
+        points.append(entry)
+    gates = {'all_runs_complete': all(p['cp_last3'] is not None for p in points)}
+    if gates['all_runs_complete']:
+        peak = max(points, key=lambda p: p['cp_last3'])
+        fine = window_means(output/'cases'/case_name('oye', PEAK_TSR, 2.5, U06_REVS))
+        base = next(p for p in points if p['tsr'] == PEAK_TSR)
+        u10_peak = max(v['cp_last3'] for v in json.loads(U10_PEAK_24REV.read_text()).values())
+        gates.update({
+            'g1_periodic_all': all(abs(p['cp_change']) <= .01 for p in points),
+            'g1_refinement_at_1p9': abs(fine['cp_last3']-base['cp_last3']) <= .02,
+            'g2_peak_tsr_within_0p3': abs(peak['tsr']-U06_PEAK_MEASURED_TSR) <= .3 + 1e-9,
+            'g3_peak_cp_in_0p22_0p38': .22 <= peak['cp_last3'] <= .38,
+            'g4_shape_ends_below_peak': all(peak['cp_last3']-p['cp_last3'] >= .08 for p in points if p['tsr'] in (1.0, 2.8)),
+            'g5_peak_below_1p0_m_s_peak': peak['cp_last3'] < u10_peak})
+        gates['all_gates_pass'] = all(gates.values())
+        gates['predicted_peak'] = {'tsr': peak['tsr'], 'cp': peak['cp_last3']}
+        gates['u10_peak_24rev'] = u10_peak
+        gates['refinement'] = {'base_cp': base['cp_last3'], 'fine_cp': fine['cp_last3'], 'fine_change': fine['cp_change']}
+    result = {'study': 'rvat_qblade_llfvw_u0p6_v1', 'preregistration': 'PREREGISTRATION.md',
+              'speed_m_s': .6, 'revolutions': U06_REVS, 'points': points, 'gates': gates}
+    (output/'results.json').write_text(json.dumps(result, indent=1)+'\n')
+    return result
+
+
+def plot_u06(result, output=OUTPUT_U06):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from aero.rvat_validation import load_curve
+    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    u10 = json.loads(U10_PEAK_24REV.read_text())
+    for speed, color in (('0.6', 'k'), ('1.0', '0.6')):
+        meas = [p for p in load_curve(speed) if p['tsr'] >= .65]
+        ax.errorbar([p['tsr'] for p in meas], [p['cp'] for p in meas], yerr=[p['cp_expanded_uncertainty'] for p in meas],
+                    color=color, marker='.', lw=1, capsize=2, label=f'Measured UNH-RVAT, {speed} m/s')
+    ok = [p for p in result['points'] if p['cp_last3'] is not None]
+    ax.plot([p['tsr'] for p in ok], [p['cp_last3'] for p in ok], '-o', color='C0', ms=4, label='LLFVW + OYE, 0.6 m/s (this test)')
+    ax.plot([float(t) for t in u10], [v['cp_last3'] for v in u10.values()], '--', color='C0', alpha=.5, lw=1,
+            label='LLFVW + OYE, 1.0 m/s (24 rev)')
+    ax.axhspan(.22, .38, color='C0', alpha=.07, label='Preregistered peak-Cp band (0.6 m/s)')
+    ax.set_xlabel('TSR'); ax.set_ylabel('Cp (blade-only model vs whole-rotor measurement)')
+    ax.grid(alpha=.3); ax.legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(output/'comparison.png', dpi=140); plt.close(fig)
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'campaign_u06':
+    campaign_u06()
+    plot_u06(evaluate_u06())
+
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'campaign':
     campaign()
     plot(evaluate())

@@ -47,6 +47,13 @@ class RvatQBladeTests(unittest.TestCase):
         archived = json.loads(RESULTS.read_text())
         self.assertEqual(rq.evaluate()['gates'], archived['gates'])
 
+    @unittest.skipUnless((rq.OUTPUT_U06/'results.json').exists(), 'u0.6 campaign not archived')
+    def test_archived_u06_gates_recompute(self):
+        archived = json.loads((rq.OUTPUT_U06/'results.json').read_text())
+        self.assertEqual(rq.evaluate_u06()['gates'], archived['gates'])
+        self.assertEqual(archived['speed_m_s'], .6)
+        self.assertEqual(archived['revolutions'], 24)
+
 
 if __name__ == '__main__':
     unittest.main()

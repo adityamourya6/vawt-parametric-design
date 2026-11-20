@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## QBlade free-vortex route passes the preregistered lower-Re check - 2026-11-20
+
+At 0.6 m/s (Re_c ≈ 1.7e5) and 24 revolutions, every preregistered gate passes (bef3305) with no amendment. The predicted peak is at TSR 1.9 with Cp 0.279, against a measured 0.237 at TSR 2.0. The peak falls by 0.029 from 1.0 m/s, against a measured fall of 0.025. Bias is the same as at 1.0 m/s: about -0.04 below the peak and +0.05 to +0.09 above. The route is provisionally adequate for ranking straight high-solidity rotors across Re_c 1.7e5 to 2.8e5. This is not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw_u0p6/REPORT.md.
+
 ## QBlade free-vortex route reproduces the measured UNH-RVAT peak - 2026-11-20
 
 Preregistered test (d9ba7c1): QBlade CE lifting-line free vortex wake with OYE dynamic stall, blade-only, NACA0021 polar, at 1.0 m/s. It places the Cp peak at the measured TSR 1.9 with Cp 0.301 against a measured 0.262, inside the declared strut-loss allowance. It passes the location, level, shape and resolution gates. The preregistered verdict is FAIL because TSR 2.2 had not settled within 12 revolutions (window change -0.0115 > 0.01). A labelled post-hoc 24-revolution rerun passes every gate value. Without dynamic stall the peak collapses to 0.16. This is the first evaluator to pass a rotor-level measured comparison. It is not validation of the helical CAD rotor. Next: a preregistered lower-Re check, then helical-rotor feasibility in QBlade. See output/rotor_validation/20261120/qblade_llfvw/REPORT.md.
