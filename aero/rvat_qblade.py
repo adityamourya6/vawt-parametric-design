@@ -57,8 +57,23 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
     bld = ['QBlade VAWT blade written by aero/rvat_qblade.py', 'RVAT_BLADE OBJECTNAME', 'VAWT ROTORTYPE',
            'false INVERTEDFOILS', f'{blades} NUMBLADES',
            'HEIGHT_[m] CHORD_[m] RADIUS_[m] OFFSET_Y_[m] TWIST_[deg] CIRCANGLE_[deg] P_AXIS_Y_[-] POLAR_FILE']
-    for z, chord, radius, twist, circ, paxis in stations:
-        bld.append(f'{z:.6f} {chord:.6f} {radius:.6f} 0.00000 {twist:.4f} {circ:.4f} {paxis:.5f} Polars/{POLAR_NAME}')
+    extra = {}
+    for st in stations:
+        z, chord, radius, twist, circ, paxis = st[:6]
+        name = POLAR_NAME
+        if len(st) > 6:   # per-station (polar_path, airfoil_path); each polar gets its own airfoil file
+            p, a = Path(st[6][0]), Path(st[6][1])
+            key = str(p)
+            if key not in extra:
+                tag = f'p{len(extra)}'
+                text = p.read_text().splitlines()
+                text = [f'{"../Airfoils/"+tag+".afl":<70} FOILNAME           - airfoil file' if 'FOILNAME' in l else l
+                        for l in text]
+                (folder/'Polars'/f'{tag}_{p.name}').write_text('\n'.join(text)+'\n')
+                shutil.copyfile(a, folder/'Airfoils'/f'{tag}.afl')
+                extra[key] = f'{tag}_{p.name}'
+            name = extra[key]
+        bld.append(f'{z:.6f} {chord:.6f} {radius:.6f} 0.00000 {twist:.4f} {circ:.4f} {paxis:.5f} Polars/{name}')
     (folder/'rvat.bld').write_text('\n'.join(bld)+'\n')
     trb = ['----------------------------------------QBlade Turbine Definition File----------------------------------------------',
            '', '----------------------------------------Object Name-----------------------------------------------------------------',
