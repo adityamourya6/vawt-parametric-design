@@ -1144,3 +1144,7 @@ Across updates 201 to 301, integrated tangential skin friction accounts for abou
 ## First-layer velocity tracks the early shear drift - 2026-11-20
 
 Across ten original-mesh stations on both surfaces, the near-wall tangential speed and exported skin friction decrease at each saved state from update 201 to 251 to 301. Endpoint wall viscosity changes by less than 0.01% at each sample. The final 5% chord contributes 5.05% of absolute nodal shear drag change. Report and checked native/wall identities are in output/e387_fan_gradation/20261120/first_layer_drift. This accounts for early numerical evolution only.
+
+## Later E387 drag budget confirms continuing shear drift - 2026-11-20
+
+On the archived original-mesh CFL200 continuation, updates 502 to 602 give delta CD -0.00480277: wall shear -0.00486595, pressure +0.00006341 and remainder -0.00000023. Pressure reverses direction between the two 50-update halves; cancellation explains its small signed total. Verified six wall snapshots, endpoint and telescoping intervals. Coefficients remain unqualified. See output/e387_fan_gradation/20261120/developed_drag/REPORT.md.
