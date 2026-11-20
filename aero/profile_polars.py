@@ -116,8 +116,10 @@ def unwrap(station, r0=None, source=SOURCE):
     local = np.vstack([local, local[:1]])  # close at the TE for XFOIL
     qc_mapped = le+.25*chord*d
     qc_radius = float(r0*math.exp(qc_mapped[1]/r0))
+    qc_lead = float(math.degrees(phi[0]+qc_mapped[0]/r0))   # travel-direction azimuth of the mapped QC
     return {'foil': local, 'chord_m': chord, 'twist_le_out_deg': twist, 'r0_m': r0,
-            'qc_radius_m': qc_radius, 'height_m': st['height_m'], 'horizontal_chord_m': st['shape']['chord_m']}
+            'qc_radius_m': qc_radius, 'qc_lead_deg': qc_lead, 'height_m': st['height_m'],
+            'horizontal_chord_m': st['shape']['chord_m']}
 
 
 def xfoil_sweep(xy, reynolds, folder, alpha_end, step=.5, ncrit=9., panels=200, iterations=150, timeout=300,
