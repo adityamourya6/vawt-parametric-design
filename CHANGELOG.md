@@ -1152,3 +1152,7 @@ On the archived original-mesh CFL200 continuation, updates 502 to 602 give delta
 ## First-order flow reconstruction fails the short suppression test - 2026-11-20
 
 One new ten-update SU2 case from native602 passed all six integrity checks but failed the preregistered combined drag-oscillation screen. Sign reversals fell from eight to two; the fitted peak-to-peak term grew during a large operator-switch transient. Printed pressure explains 99.84% of the paired endpoint drag difference. Retain second-order flow reconstruction. See output/e387_fan_gradation/20261120/flow_reconstruction/REPORT.md.
+
+## Independent Fluent section benchmark readiness checked - 2026-11-20
+
+The 2026 R1 Student installer is present, but the inspected ANSYS program tree contains no Fluent launcher. The v241 Fluent folder contains only two web assets. C: had 32.33 GB free; Ansys lists 50 GB for Student. Prepared the hash-checked original E387 mesh/configuration mapping, verified reference Reynolds number 199999.27 from printed dimensional quantities, and identified the matching NASA reference row. No Fluent run or cross-solver validation occurred. See output/e387_fan_gradation/20261120/fluent_readiness/REPORT.md.
