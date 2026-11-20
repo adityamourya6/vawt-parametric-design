@@ -1124,3 +1124,7 @@ Repositioned 36 vertices inside a closed 671-cell cavity. Verified the 251555 ex
 ## Fixed-exterior mesh startup passed - 2026-11-19
 
 Three SU2 updates passed all inner targets and endpoint checks on the verified local patch. Registered the matching 301-update freestream test with identical original solver settings.
+
+## Controlled fixed-exterior E387 flow comparison
+
+Fixed-exterior E387 SU2 case completed 301/301 updates in 31.8 minutes. All run integrity checks passed: True. Steady numerical screen passed: False. Final 100-update spans for lift, drag and moment: 11.691%, 23.948%, 5.210%. See output/e387_fan_gradation/20261119/fixed_exterior/continuous301/REPORT.md. No aerodynamic coefficients released.
