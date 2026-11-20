@@ -1178,3 +1178,10 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Branch experiment/rotor-evaluator-validation. Archived the UNH-RVAT Reynolds-dependence Cp-TSR data (CC BY 4.0, pinned commit, hashes). Ran the unchanged straight DMS with the existing NACA0021 full-angle polar at five tow speeds and three closures; nothing was fitted.
 - DMS releases Cp at no more than 7 of 25 measured points per speed and none at 0.4 m/s. At the measured peak (TSR 1.9) it gives 0.07-0.10 against a measured 0.26-0.27, despite omitting strut losses. Streamtube refinement beyond 36 fails at an edge cell.
 - Conclusion: the current DMS is not qualified for this solidity (Nc/R=0.84), and the helical design is about Nc/R~2. Do not rank actual designs with it. Next: test a dynamic-stall/vortex evaluator against the same data with a preregistered target. See output/rotor_validation/20261120/REPORT.md. All tests pass; CAD and E387 work unchanged.
+
+## QBlade free-vortex wake reproduces measured UNH-RVAT peak (preregistered gate missed on run length) - 2026-11-20
+
+- Added a scripted QBlade CE SIL route (aero/rvat_qblade.py) that writes self-contained VAWT .sim/.trb/.bld cases and runs each in its own process. The acceptance gates were preregistered and pushed (d9ba7c1) before any run.
+- Primary LLFVW + OYE dynamic stall, blade-only: predicted peak at the measured TSR 1.9, Cp 0.301 vs measured 0.262. It passes the peak location, level, shape and 2.5-degree/16-revolution checks. It fails the preregistered periodicity gate at TSR 2.2 (-0.0115 > 0.01), so the preregistered verdict is FAIL.
+- Labelled post-hoc amendment: 24-revolution reruns settle every point (max change 0.0019) and pass all gate values. With no dynamic stall the peak drops to 0.16; Gormont-Berg is unusable here.
+- Not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw/REPORT.md.

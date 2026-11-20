@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## QBlade free-vortex route reproduces the measured UNH-RVAT peak - 2026-11-20
+
+Preregistered test (d9ba7c1): QBlade CE lifting-line free vortex wake with OYE dynamic stall, blade-only, NACA0021 polar, at 1.0 m/s. It places the Cp peak at the measured TSR 1.9 with Cp 0.301 against a measured 0.262, inside the declared strut-loss allowance. It passes the location, level, shape and resolution gates. The preregistered verdict is FAIL because TSR 2.2 had not settled within 12 revolutions (window change -0.0115 > 0.01). A labelled post-hoc 24-revolution rerun passes every gate value. Without dynamic stall the peak collapses to 0.16. This is the first evaluator to pass a rotor-level measured comparison. It is not validation of the helical CAD rotor. Next: a preregistered lower-Re check, then helical-rotor feasibility in QBlade. See output/rotor_validation/20261120/qblade_llfvw/REPORT.md.
+
 ## Rotor-level DMS check fails against measured UNH-RVAT data - 2026-11-20
 
 On branch experiment/rotor-evaluator-validation, the unchanged straight DMS with the existing NACA0021 full-angle polar was compared with measured UNH-RVAT Cp-TSR curves (five tow speeds, CC BY 4.0, no fitting). It converges at no more than 7 of 25 points per speed. At the measured peak it predicts Cp 0.07-0.10 against 0.26-0.27. The DMS is not qualified for high-solidity rotors, and the helical design (Nc/R about 2) is more solid. Rotor-level evaluator qualification against measured data is now the critical path, independent of E387 convergence. See output/rotor_validation/20261120/REPORT.md.
