@@ -1,0 +1,44 @@
+{
+ "source": "output\\aero_foundation\\20261109\\accepted_sections\\doe1105base.json",
+ "station": 8,
+ "method": "hybrid_xfoil_attached_sheldahl_stall_v1",
+ "placement": {
+  "chord_m": 0.10111526735275286,
+  "twist_le_out_deg": -1.253167795351849,
+  "r0_m": 0.12746705041983508,
+  "qc_radius_m": 0.12585176233387507,
+  "height_m": 0.205,
+  "horizontal_chord_m": 0.09800753390642503
+ },
+ "shape": {
+  "t_over_c": 0.13515001254998488,
+  "x_t": 0.295,
+  "camber": -0.01028939032622336,
+  "x_camber": 0.295,
+  "te_wedge_deg_from_95pct": 19.099441277851103,
+  "points": 201
+ },
+ "tables": {
+  "30000": {
+   "stall_angle_deg": 6.0,
+   "xfoil_points": 99,
+   "used": true
+  },
+  "60000": {
+   "stall_angle_deg": 8.0,
+   "xfoil_points": 99,
+   "used": true
+  },
+  "100000": {
+   "stall_angle_deg": 9.0,
+   "xfoil_points": 89,
+   "used": false
+  },
+  "200000": {
+   "stall_angle_deg": 10.0,
+   "xfoil_points": 94,
+   "used": true
+  }
+ },
+ "polar_file": "doe1105base_s8_hybrid.plr"
+}

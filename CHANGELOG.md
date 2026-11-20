@@ -1219,3 +1219,8 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 
 - XFOIL with the fixed recipe has no symmetric-foil Cl(0) bias, but at Re 6e4 shows sweep-dependent solutions (0.28 lift asymmetry on a symmetric foil). At Re 2.7e5 it matches measured lift to 12.6 degrees, then misses the measured stall (holds Cl 1.1 to 20 degrees against a measured drop to 0.4) and under-predicts post-stall drag 2-4x.
 - The XFOIL+Viterna polars therefore carry delayed stall into the 360-degree polar, likely the main polar error at TSR 1.5-2. Preregistered tests stay as specified; a hybrid XFOIL-attached plus measured-stall polar is the suggested next route. See output/profile_polars/20261120/xfoil_reliability/REPORT.md.
+
+## Corrected 3D QBlade retest of the helical rotor - 2026-11-20
+
+- Preregistered (61640e4): unwrapped placement, hybrid polars at three stations, 2-point off, 6 m/s. Now numerically stable (periodic; step and panel changes <= 0.0007), but F4 fails (circulation iterations reach the 100 cap at TSR 1.0 and 1.5).
+- Cp is negative at every TSR (-0.27 to -3.06). A matched 2D check at the operating Reynolds number gives -0.74 with the hybrid polar and +0.13 with the XFOIL-only polar, so low-Reynolds stall data decide the sign. At 6 m/s the blades run at Re about 4e4-9e4: a potential design-level limitation, not established. See output/helical_qblade/20261121/REPORT.md.
