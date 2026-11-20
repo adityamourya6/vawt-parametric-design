@@ -1160,3 +1160,7 @@ The 2026 R1 Student installer is present, but the inspected ANSYS program tree c
 ## Fluent mesh exported from the verified E387 grid - 2026-11-20
 
 The deterministic face-based export retains the original 175775 nodes, 252226 cells and two boundary markers. All 428001 serialized face records passed range and neighbor-count checks. Native Fluent import and independent cell reconstruction remain outstanding. See output/e387_fan_gradation/20261120/fluent_mesh/EXPORT.md.
+
+## Independent Fluent-format mesh reconstruction verified - 2026-11-20
+
+VTK 9.6.2 rebuilt every oriented cell of the E387 transfer mesh. The full-precision serialized coordinates and the exact membership of both boundary zones match the SU2 source. The readback uses float32 and preserves positive cell areas; see output/e387_fan_gradation/20261120/fluent_mesh/readback.json. Native Fluent import and flow validation remain pending.
