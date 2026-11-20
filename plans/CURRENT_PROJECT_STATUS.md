@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Rotor-level DMS check fails against measured UNH-RVAT data - 2026-11-20
+
+On branch experiment/rotor-evaluator-validation, the unchanged straight DMS with the existing NACA0021 full-angle polar was compared with measured UNH-RVAT Cp-TSR curves (five tow speeds, CC BY 4.0, no fitting). It converges at no more than 7 of 25 points per speed. At the measured peak it predicts Cp 0.07-0.10 against 0.26-0.27. The DMS is not qualified for high-solidity rotors, and the helical design (Nc/R about 2) is more solid. Rotor-level evaluator qualification against measured data is now the critical path, independent of E387 convergence. See output/rotor_validation/20261120/REPORT.md.
+
 ## Extracted Ansys Student media verified - 2026-11-20
 
 All 459 extracted files matched the archive by length and CRC-32. Windows validated the publisher signature on setup.exe. The only mounted local disk has under 7 GB free against the published 50 GB Student requirement. Native Fluent import awaits a working installation. See output/e387_fan_gradation/20261120/fluent_readiness/EXTRACTED_MEDIA.md.

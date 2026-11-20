@@ -1172,3 +1172,9 @@ The 2026 R1 journal imports the verified legacy mesh in 2D solver mode, requests
 ## Extracted Ansys Student media verified - 2026-11-20
 
 All 459 extracted files matched the archive by length and CRC-32. Windows validated the publisher signature on setup.exe. The only mounted local disk has under 7 GB free against the published 50 GB Student requirement. Native Fluent import awaits a working installation. See output/e387_fan_gradation/20261120/fluent_readiness/EXTRACTED_MEDIA.md.
+
+## Rotor-level DMS check against measured UNH-RVAT performance - 2026-11-20
+
+- Branch experiment/rotor-evaluator-validation. Archived the UNH-RVAT Reynolds-dependence Cp-TSR data (CC BY 4.0, pinned commit, hashes). Ran the unchanged straight DMS with the existing NACA0021 full-angle polar at five tow speeds and three closures; nothing was fitted.
+- DMS releases Cp at no more than 7 of 25 measured points per speed and none at 0.4 m/s. At the measured peak (TSR 1.9) it gives 0.07-0.10 against a measured 0.26-0.27, despite omitting strut losses. Streamtube refinement beyond 36 fails at an edge cell.
+- Conclusion: the current DMS is not qualified for this solidity (Nc/R=0.84), and the helical design is about Nc/R~2. Do not rank actual designs with it. Next: test a dynamic-stall/vortex evaluator against the same data with a preregistered target. See output/rotor_validation/20261120/REPORT.md. All tests pass; CAD and E387 work unchanged.
