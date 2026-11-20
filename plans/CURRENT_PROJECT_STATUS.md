@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Original-mesh inner-tolerance comparison completed - 2026-11-20
+
+Tightening the common linear tolerance from 1e-6 to 1e-8 had negligible impact over ten original-mesh updates from native301. Maximum paired lift and drag coefficient differences were 1.232e-7 and 1.992e-8; the moment difference was 9.459e-8. All controls, endpoint and target checks passed. Keep the original mesh and tolerance. The cause of the remaining nonlinear drift is unresolved; section coefficients remain unqualified.
+
 ## Registered inner-tolerance sensitivity on the original mesh - 2026-11-20
 
 The controlled trailing-edge edit did not bring forces close to stationarity. Use the original native301, mesh and matched ten-update control for a one-option test of linear tolerance 1e-6 versus 1e-8. Compare force differences against the control's observed ten-record drift. Two comparison tests pass.
