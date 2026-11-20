@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Fluent mesh exported from the verified E387 grid - 2026-11-20
+
+The deterministic face-based export retains the original 175775 nodes, 252226 cells and two boundary markers. All 428001 serialized face records passed range and neighbor-count checks. Native Fluent import and independent cell reconstruction remain outstanding. See output/e387_fan_gradation/20261120/fluent_mesh/EXPORT.md.
+
 ## Independent Fluent section benchmark readiness checked - 2026-11-20
 
 The 2026 R1 Student installer is present, but the inspected ANSYS program tree contains no Fluent launcher. The v241 Fluent folder contains only two web assets. C: had 32.33 GB free; Ansys lists 50 GB for Student. Prepared the hash-checked original E387 mesh/configuration mapping, verified reference Reynolds number 199999.27 from printed dimensional quantities, and identified the matching NASA reference row. No Fluent run or cross-solver validation occurred. See output/e387_fan_gradation/20261120/fluent_readiness/REPORT.md.
