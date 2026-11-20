@@ -240,16 +240,16 @@ def polar_table(xy, reynolds, folder, cd_max=2.0):
             'table': viterna_360(rows, cd_max=cd_max) if len(rows) > 5 else None}
 
 
-def build_unwrapped_polar(station, out, cd_max=2.0):
+def build_unwrapped_polar(station, out, cd_max=2.0, source=SOURCE):
     """XFOIL on the unwrapped section at every Reynolds number; writes .plr, .afl and coverage.json."""
     import json as _json
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    u = unwrap(station)
-    write_afl(out/'foil.afl', u['foil'], f'doe1105base_s{station}_unwrapped')
+    u = unwrap(station, source=source)
+    write_afl(out/'foil.afl', u['foil'], f'{Path(source).stem}_s{station}_unwrapped')
     results = {re: polar_table(u['foil'], re, out/'xfoil'/f're{int(re)}', cd_max) for re in REYNOLDS}
     usable = {re: r['table'] for re, r in results.items() if r['table'] is not None
               and r['coverage_deg'][0] <= -15 and r['coverage_deg'][1] >= 15 and r['max_gap_deg'] <= 2.}
-    name = f'doe1105base_s{station}_unwrapped_cdmax{cd_max:g}'
+    name = f'{Path(source).stem}_s{station}_unwrapped_cdmax{cd_max:g}'
     if usable:
         write_qblade_polar(out/f'{name}.plr', usable, name, 100*describe(u['foil'])['t_over_c'])
     coverage = {'station': station, 'cd_max': cd_max, 'placement': {k: v for k, v in u.items() if k != 'foil'},

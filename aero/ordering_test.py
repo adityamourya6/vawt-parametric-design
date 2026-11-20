@@ -104,8 +104,147 @@ def run_all(workers=2):
         list(pool.map(run_one, all_keys()))
 
 
+SEPARABLE = .02
+
+
+def concordance(ref, test, tol=SEPARABLE):
+    """Share of reference-separable pairs ordered the same way by test; None if no separable pairs."""
+    keys = list(ref)
+    pairs = [(a, b) for i, a in enumerate(keys) for b in keys[i+1:] if abs(ref[a]-ref[b]) > tol]
+    if not pairs:
+        return None, 0
+    same = sum((ref[a]-ref[b])*(test[a]-test[b]) > 0 for a, b in pairs)
+    return same/len(pairs), len(pairs)
+
+
+def best_ok(ref, test, tol=SEPARABLE):
+    best_ref = max(ref, key=ref.get)
+    tied = {d for d in ref if ref[best_ref]-ref[d] <= tol}
+    return max(test, key=test.get) in tied
+
+
+def su2_cp(design, tsr, reynolds=None):
+    """Cp on the design's outer radius from a completed SU2 case, or None."""
+    from aero.su2_rotor_campaign import history_steps
+    folder = OUTPUT/'cases'/name(design, tsr, reynolds)
+    done = folder/'done.json'
+    if not done.exists() or json.loads(done.read_text()).get('returncode') != 0:
+        return None
+    case = json.loads((folder/'case.json').read_text())
+    if history_steps(folder) != case['steps']:
+        return None
+    p = s2.power_coefficient(folder, revolutions=3)
+    f = case['spec']['cp_ref_factor']
+    return {'cp': p['cp_last']*f, 'change': (p['cp_last']-p['cp_prev'])*f}
+
+
+def evaluate(main_numerics_pass=None):
+    rows, gates = {}, {}
+    for d in DESIGNS:
+        rows[d] = {f'su2_tsr{t}': su2_cp(d, t) for t in TSRS}
+        rows[d]['su2_re_check'] = su2_cp(d, 1.5, RE_CHECK)
+        for route in ROUTES:
+            for t in TSRS:
+                f = OUTPUT/'qblade'/route/name(d, t)/'summary.json'
+                s = json.loads(f.read_text()) if f.exists() else None
+                rows[d][f'{route}_tsr{t}'] = s and {'cp': s['cp2d_last3'], 'change': s['cp2d_change']}
+    su2_all = [rows[d][k] for d in DESIGNS for k in [f'su2_tsr{t}' for t in TSRS]+['su2_re_check']]
+    gates['R1_reference_complete_periodic'] = all(x is not None and abs(x['change']) <= .01 for x in su2_all)
+    if all(x is not None for x in su2_all):
+        ref = {d: max(rows[d][f'su2_tsr{t}']['cp'] for t in TSRS) for d in DESIGNS}
+        op15 = {d: rows[d]['su2_tsr1.5']['cp'] for d in DESIGNS}
+        hi15 = {d: rows[d]['su2_re_check']['cp'] for d in DESIGNS}
+        c, n = concordance(op15, hi15)
+        gates['R2_reference_re_robust'] = c is not None and c >= .8
+        gates['R2_values'] = {'concordance': c, 'separable_pairs': n}
+        gates['R3_main_numerics_pass'] = main_numerics_pass
+        gates['reference_cp_star'] = ref
+        gates['reference_order'] = sorted(ref, key=ref.get, reverse=True)
+        valid = gates['R1_reference_complete_periodic'] and gates['R2_reference_re_robust'] and main_numerics_pass is True
+        for route in ROUTES:
+            ev = json.loads((OUTPUT/'polars'/'evaluability.json').read_text())
+            r = {'O0_all_evaluable': all(ev[d][route]['evaluable'] for d in DESIGNS)}
+            runs = [rows[d][f'{route}_tsr{t}'] for d in DESIGNS for t in TSRS]
+            if all(x is not None for x in runs):
+                test = {d: max(rows[d][f'{route}_tsr{t}']['cp'] for t in TSRS) for d in DESIGNS}
+                c, n = concordance(ref, test)
+                r.update({'cp_star': test, 'order': sorted(test, key=test.get, reverse=True),
+                          'O1_best_ok': best_ok(ref, test), 'O2_concordance': c, 'O2_separable_pairs': n,
+                          'O2_pass': c is not None and c >= .8,
+                          'qblade_periodic': all(abs(x['change']) <= .01 for x in runs)})
+                ok = r['O0_all_evaluable'] and r['O1_best_ok'] and r['O2_pass']
+                r['verdict'] = ('inconclusive_reference' if not valid else
+                                'inconclusive_no_separable_pairs' if c is None else 'pass' if ok else 'fail')
+            gates[route] = r
+    result = {'study': 'ordering_test_v1', 'preregistration': ['PREREGISTRATION.md', 'PREREGISTRATION_H.md'],
+              'cases': rows, 'gates': gates}
+    (OUTPUT/'results.json').write_text(json.dumps(result, indent=1, default=str)+'\n')
+    return result
+
+
+ROUTES = ('unwrapped', 'hybrid')   # PREREGISTRATION.md (original) and PREREGISTRATION_H.md (primary)
+
+
+def polar_dir(design, route):
+    return OUTPUT/'polars'/route/design
+
+
+def build_polars(design):
+    from aero import profile_polars as pp
+    source = SECTIONS/f'{design}.json'
+    out = {}
+    if not (polar_dir(design, 'unwrapped')/'coverage.json').exists():
+        pp.build_unwrapped_polar(STATION, polar_dir(design, 'unwrapped'), cd_max=2.0, source=source)
+    if not (polar_dir(design, 'hybrid')/'coverage.json').exists():
+        pp.build_hybrid_polar(STATION, polar_dir(design, 'hybrid'), source=source)
+    for route in ROUTES:
+        cov = json.loads((polar_dir(design, route)/'coverage.json').read_text())
+        qual = [re for re, t in cov['tables'].items() if t['used'] and int(re) <= 100000]
+        out[route] = {'polar_file': cov['polar_file'], 'qualifying_low_re_tables': qual, 'evaluable': len(qual) >= 2}
+    return out
+
+
+def run_qblade(design, tsr, route):
+    """QBlade 2D-equivalent matched to the SU2 ordering case (same omega, U, Re, Cp reference)."""
+    from aero import rvat_qblade as rq
+    from aero import qblade_2d_equivalent as q2
+    folder = OUTPUT/'qblade'/route/name(design, tsr)
+    if (folder/'summary.json').exists():
+        return json.loads((folder/'summary.json').read_text())
+    spec, g = case_spec(design, tsr), geometry(design)
+    cov = json.loads((polar_dir(design, route)/'coverage.json').read_text())
+    if not cov['polar_file']:
+        return None
+    pl, c_h = cov['placement'], g['chord_m']
+    chord, arm, twist = pl['chord_m']/c_h, pl['qc_radius_m']/c_h, pl['twist_le_out_deg']
+    speed = spec['reynolds_omegaRc']*q2.NU*g['r_ref_chords']/(tsr*g['r_qc_chords'])
+    stations = [(z, chord, arm, twist, 0., .25) for z in (0., q2.ASPECT)]
+    case = rq.write_case(folder, tsr, speed=speed, dynstall='oye', dphi_deg=5., revolutions=q2.REVS, panels=q2.PANELS,
+                         stations=stations, blades=3, rho=q2.RHO, nu=q2.NU, radius_ref=g['r_ref_chords'],
+                         store_blade=True, polar=polar_dir(design, route)/cov['polar_file'],
+                         airfoil=polar_dir(design, route)/'foil.afl', two_point=False)
+    status = rq.run_case(folder, timeout=7200)
+    summary = {'design': design, 'tsr_ref': tsr, 'route': route, 'status': status,
+               **q2.analyse(folder, case, g['r_ref_chords'], arm)}
+    (folder/'summary.json').write_text(json.dumps(summary, indent=1)+'\n')
+    (folder/'results.txt').unlink(missing_ok=True)
+    for sub in ('Polars', 'Airfoils'):
+        shutil.rmtree(folder/sub, ignore_errors=True)
+    print(json.dumps({k: summary[k] for k in ('design', 'tsr_ref', 'route', 'cp2d_last3', 'cp2d_change', 'torque_consistency')}), flush=True)
+    return summary
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'polars':
+        res = {d: build_polars(d) for d in DESIGNS}
+        (OUTPUT/'polars'/'evaluability.json').write_text(json.dumps(res, indent=1)+'\n')
+        print(json.dumps(res, indent=1))
+    elif cmd == 'qblade':
+        for route in ROUTES:
+            for d in DESIGNS:
+                for t in TSRS:
+                    run_qblade(d, t, route)
     if cmd == 'prepare':
         print(json.dumps(prepare_all(), indent=1, default=str))
     elif cmd == 'run':
