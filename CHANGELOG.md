@@ -1214,3 +1214,8 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 
 - XFOIL on the conformally unwrapped mid-height section with the fixed recipe: tables at Re 3e4, 6e4 and 2e5 meet the coverage rule (-15 to +15 degrees, gaps <= 2 degrees). 1e5 (4-degree gap) and 3.6e5 (6-degree gap) do not, so P1 (needs 3.6e5) fails. Cl(0) of -0.26 to -0.33 at low Re on a near-symmetric foil suggests XFOIL low-Re artefacts.
 - Information only, not qualifying: QBlade with the unwrapped polar (2-point off) gives 2D design Cp 0.251, 0.277 and 0.175 at TSR 1, 1.5 and 2 (periodic). The old NACA0021 + 12.8 degree representation gives 0.165 at TSR 1.5 and -0.222 at TSR 2. CD_max 1.5 changes Cp by <= 0.018. Comparison with SU2 on the real section is pending.
+
+## XFOIL reliability check on NACA 0021 - 2026-11-20
+
+- XFOIL with the fixed recipe has no symmetric-foil Cl(0) bias, but at Re 6e4 shows sweep-dependent solutions (0.28 lift asymmetry on a symmetric foil). At Re 2.7e5 it matches measured lift to 12.6 degrees, then misses the measured stall (holds Cl 1.1 to 20 degrees against a measured drop to 0.4) and under-predicts post-stall drag 2-4x.
+- The XFOIL+Viterna polars therefore carry delayed stall into the 360-degree polar, likely the main polar error at TSR 1.5-2. Preregistered tests stay as specified; a hybrid XFOIL-attached plus measured-stall polar is the suggested next route. See output/profile_polars/20261120/xfoil_reliability/REPORT.md.

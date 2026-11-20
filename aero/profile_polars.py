@@ -263,6 +263,44 @@ def build_unwrapped_polar(station, out, cd_max=2.0):
     return coverage
 
 
+def naca0021_contour(n=161):
+    """Closed-TE NACA 0021, TE -> upper -> LE -> lower -> TE (XFOIL order), closed."""
+    beta = np.linspace(0, math.pi, n)
+    x = .5*(1-np.cos(beta))
+    y = 5*.21*(.2969*np.sqrt(x)-.1260*x-.3516*x**2+.2843*x**3-.1036*x**4)
+    return np.vstack([np.column_stack([x[::-1], y[::-1]]), np.column_stack([x[1:], -y[1:]])])
+
+
+def xfoil_reliability_check(out=OUTPUT/'xfoil_reliability'):
+    """XFOIL with the fixed recipe on NACA 0021 vs archived measured data (Re 2.7e5), plus the
+    symmetric-foil Cl(0) = 0 check at the low Reynolds numbers used for the helical sections."""
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    foil = naca0021_contour()
+    ref = Path('references/aero/naca0021_nlr311')
+    meas_cl = np.loadtxt(ref/'cl_exp_data_Re_270k.txt', delimiter=',')
+    meas_cd = np.loadtxt(ref/'cd_exp_data_Re_270k.txt', delimiter=',')
+    result = {}
+    for re in (3e4, 6e4, 1e5, 2.7e5):
+        t = polar_table(foil, re, out/f're{int(re)}')
+        rows = t['rows']
+        a = np.array([r['alpha'] for r in rows]); cl = np.array([r['cl'] for r in rows]); cd = np.array([r['cd'] for r in rows])
+        entry = {'coverage_deg': t['coverage_deg'], 'max_gap_deg': t['max_gap_deg'], 'points': len(rows),
+                 'cl_at_0': float(np.interp(0, a, cl)) if len(a) else None,
+                 'cl_odd_asymmetry_max': float(max(abs(np.interp(x, a, cl)+np.interp(-x, a, cl)) for x in np.arange(0, 10.5, .5)))
+                 if len(a) and a.min() <= -10 and a.max() >= 10 else None}
+        if re == 2.7e5 and len(a):
+            m = (meas_cl[:, 0] >= max(0, a.min())) & (meas_cl[:, 0] <= a.max())
+            entry['measured_cl'] = [[float(x), float(y), float(np.interp(x, a, cl))] for x, y in meas_cl[m]]
+            md = (meas_cd[:, 0] >= max(0, a.min())) & (meas_cd[:, 0] <= a.max())
+            entry['measured_cd'] = [[float(x), float(y), float(np.interp(x, a, cd))] for x, y in meas_cd[md]]
+            entry['measured_clmax'] = float(meas_cl[:, 1].max())
+            entry['measured_clmax_alpha'] = float(meas_cl[np.argmax(meas_cl[:, 1]), 0])
+            entry['xfoil_clmax'] = float(cl.max()); entry['xfoil_clmax_alpha'] = float(a[np.argmax(cl)])
+        result[str(int(re))] = entry
+    (out/'summary.json').write_text(json.dumps(result, indent=1)+'\n')
+    return result
+
+
 def write_afl(path, xy, name='foil'):
     Path(path).write_text(name+'\n'+''.join(f'{x:.8f} {y:.8f}\n' for x, y in xy))
 
