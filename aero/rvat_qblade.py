@@ -29,18 +29,23 @@ def _fmt(value, key, note=''):
 
 
 def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=12, panels=20,
-               stations=None, blades=BLADES, polar=POLAR, store_blade=False, rho=RHO, nu=NU, radius_ref=None):
+               stations=None, blades=BLADES, polar=POLAR, store_blade=False, rho=RHO, nu=NU, radius_ref=None,
+               airfoil=None, two_point=True):
     """stations: optional list of (height, chord, radius, twist_deg, circ_deg, p_axis); default RVAT.
 
-    QBlade TWIST sign (inferred 2026-11-20 from AoA output, see helical feasibility report):
-    positive twist rotates the leading edge outward (toe-out).
+    QBlade TWIST sign (verified 2026-11-20 from panel kinematics): positive twist = leading edge outward.
     radius_ref sets TSR and the Cp reference area 2*radius_ref*height (default: max station radius).
+    polar/airfoil: polar file and the airfoil file it names (copied to Polars/ and Airfoils/).
+    two_point: QBlade 2-point lift/drag (flow-curvature) correction; off for conformally unwrapped polars.
     """
     folder = Path(folder)
+    polar = Path(polar)
+    airfoil = Path(airfoil) if airfoil else POLAR.parent.parent/'Airfoils'/'NACA_0021.afl'
     (folder/'Polars').mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(POLAR, folder/'Polars'/POLAR.name)
+    shutil.copyfile(polar, folder/'Polars'/polar.name)
     (folder/'Airfoils').mkdir(exist_ok=True)
-    shutil.copyfile(POLAR.parent.parent/'Airfoils'/'NACA_0021.afl', folder/'Airfoils'/'NACA_0021.afl')
+    shutil.copyfile(airfoil, folder/'Airfoils'/airfoil.name)
+    POLAR_NAME = polar.name
     if stations is None:
         stations = [(z, CHORD, R, 0., 0., PITCH_AXIS) for z in (0., H)]
     radius_ref = radius_ref or max(s[2] for s in stations)
@@ -53,7 +58,7 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
            'false INVERTEDFOILS', f'{blades} NUMBLADES',
            'HEIGHT_[m] CHORD_[m] RADIUS_[m] OFFSET_Y_[m] TWIST_[deg] CIRCANGLE_[deg] P_AXIS_Y_[-] POLAR_FILE']
     for z, chord, radius, twist, circ, paxis in stations:
-        bld.append(f'{z:.6f} {chord:.6f} {radius:.6f} 0.00000 {twist:.4f} {circ:.4f} {paxis:.5f} Polars/{POLAR.name}')
+        bld.append(f'{z:.6f} {chord:.6f} {radius:.6f} 0.00000 {twist:.4f} {circ:.4f} {paxis:.5f} Polars/{POLAR_NAME}')
     (folder/'rvat.bld').write_text('\n'.join(bld)+'\n')
     trb = ['----------------------------------------QBlade Turbine Definition File----------------------------------------------',
            '', '----------------------------------------Object Name-----------------------------------------------------------------',
@@ -68,7 +73,7 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
            _fmt(0.001, 'TOWERBOTRAD'),
            '----------------------------------------Aerodynamic Models----------------------------------------------------------',
            _fmt(DYNSTALL[dynstall], 'DYNSTALLTYPE'), _fmt(8, 'TF_OYE'), _fmt(6, 'AM_GB'), _fmt(3, 'TF_ATE'), _fmt(2, 'TP_ATE'),
-           _fmt(1, '2PLIFTDRAG'), _fmt(0, 'HIMMELSKAMP'), _fmt(0, 'TOWERSHADOW'), _fmt(0, 'TOWERDRAG'),
+           _fmt(1 if two_point else 0, '2PLIFTDRAG'), _fmt(0, 'HIMMELSKAMP'), _fmt(0, 'TOWERSHADOW'), _fmt(0, 'TOWERDRAG'),
            '----------------------------------------Wake Type------------------------------------------------------------------',
            _fmt(0, 'WAKETYPE'),
            '----------------------------------------Vortex Wake Parameters------------------------------------------------------',

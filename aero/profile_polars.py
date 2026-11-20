@@ -67,15 +67,69 @@ def conformity(station, source=SOURCE):
             'camber_line_radius_max_m': float(radii.max()), 'chord_m': c, 'te_reconstruction_error_m': float(te_check)}
 
 
-def xfoil_sweep(xy, reynolds, folder, alpha_end, step=.5, ncrit=9., panels=200, iterations=150, timeout=300):
-    """One XFOIL session sweeping from 0 deg to alpha_end; returns converged rows (alpha, cl, cd, cm)."""
+def global_contour(station, source=SOURCE):
+    """Section contour in global (x, z) metres, as exported (TE first)."""
+    xy, st = section(station, source)
+    le, te = np.array(st['leading_edge_m'])[[0, 2]], np.array(st['trailing_edge_m'])[[0, 2]]
+    c = st['shape']['chord_m']
+    ec = (te-le)/np.linalg.norm(te-le)
+    n3 = np.array(st['strip_frame']['normal'])[[0, 2]]
+    en = n3-ec*(n3@ec); en /= np.linalg.norm(en)
+    return le+np.outer(xy[:, 0]*c, ec)+np.outer(xy[:, 1]*c, en), st
+
+
+def unwrap(station, r0=None, source=SOURCE):
+    """Conformal map of the circular-path section to rectilinear flow.
+
+    (r, phi) -> (X, Y) = (r0 * phi, r0 * ln(r / r0)), phi = atan2(x, z) (approved travel direction), so the
+    circle r = r0 becomes the straight line Y = 0 and travel becomes +X. This is the standard
+    curvilinear-to-rectilinear transformation used for flow-curvature ("virtual camber") analysis.
+    Returns the unit-chord equivalent foil (TE first, LE at origin, chord on +x... see below) and placement:
+    twist_le_out_deg (chord angle in the mapped plane, LE above TE in Y = LE outward), and the
+    radius of the mapped quarter chord.
+    """
+    g, st = global_contour(station, source)
+    if np.allclose(g[0], g[-1]):
+        g = g[:-1]
+    r = np.hypot(g[:, 0], g[:, 1])
+    phi = np.unwrap(np.arctan2(g[:, 0], g[:, 1]))
+    if r0 is None:
+        r0 = float(np.mean(r))
+    X, Y = r0*(phi-phi[0]), r0*np.log(r/r0)
+    P = np.column_stack([X, Y])
+    te = P[0]
+    li = int(np.argmax(np.linalg.norm(P-te, axis=1)))
+    le = P[li]
+    chord = float(np.linalg.norm(le-te))
+    d = (te-le)/chord                                  # LE -> TE, points along -X (travel is +X)
+    twist = math.degrees(math.atan2(le[1]-te[1], abs(le[0]-te[0])))  # LE higher Y = LE outward
+    # Local foil frame: x along LE->TE; +y = rotate(d, +90 deg) which, with d ~ -X, points to -Y,
+    # i.e. toward the rotation axis. QBlade's non-inverted foil has its +y (suction at +alpha) side
+    # facing the axis (inferred from the verified twist/AoA sign probes), so this frame matches.
+    n = np.array([-d[1], d[0]])
+    if n[1] > 0:
+        raise ValueError('Unexpected chord orientation in mapped plane')
+    local = np.column_stack([(P-le)@d, (P-le)@n])/chord
+    # XFOIL order: TE -> upper (+y) -> LE -> lower -> TE.
+    if local[1:li, 1].mean() < local[li+1:, 1].mean():
+        local = np.vstack([local[:1], local[1:][::-1]])
+    local = np.vstack([local, local[:1]])  # close at the TE for XFOIL
+    qc_mapped = le+.25*chord*d
+    qc_radius = float(r0*math.exp(qc_mapped[1]/r0))
+    return {'foil': local, 'chord_m': chord, 'twist_le_out_deg': twist, 'r0_m': r0,
+            'qc_radius_m': qc_radius, 'height_m': st['height_m'], 'horizontal_chord_m': st['shape']['chord_m']}
+
+
+def xfoil_sweep(xy, reynolds, folder, alpha_end, step=.5, ncrit=9., panels=200, iterations=150, timeout=300,
+                alpha_start=0.):
+    """One XFOIL session sweeping from alpha_start to alpha_end; returns converged rows (alpha, cl, cd, cm)."""
     import subprocess
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     (folder/'foil.dat').write_text('section\n'+''.join(f'{x:.8f} {y:.8f}\n' for x, y in xy))
     (folder/'polar.txt').unlink(missing_ok=True)
     step = abs(step) if alpha_end > 0 else -abs(step)
     cmds = (f'PLOP\nG\n\nLOAD foil.dat\nPPAR\nN {panels}\n\n\nPANE\nOPER\nVISC {reynolds:.6g}\nVPAR\nN {ncrit}\n\n'
-            f'ITER {iterations}\nPACC\npolar.txt\n\nASEQ 0 {alpha_end} {step}\nPACC\n\nQUIT\n')
+            f'ITER {iterations}\nPACC\npolar.txt\n\nASEQ {alpha_start} {alpha_end} {step}\nPACC\n\nQUIT\n')
     (folder/'commands.in').write_text(cmds)
     try:
         p = subprocess.run([str(XFOIL)], input=cmds, cwd=folder, text=True, capture_output=True, timeout=timeout,
@@ -94,6 +148,123 @@ def xfoil_sweep(xy, reynolds, folder, alpha_end, step=.5, ncrit=9., panels=200, 
                 if len(v) >= 5:
                     rows.append({'alpha': float(v[0]), 'cl': float(v[1]), 'cd': float(v[2]), 'cm': float(v[4])})
     return rows
+
+
+def viterna_360(rows, cd_max=2.0, reverse_factor=.7, grid=None):
+    """Extend a converged XFOIL range to -180..180 deg (Viterna-Corrigan beyond the last converged
+    angles, reversed-flow mirror with a 0.7 lift factor beyond +/-90 deg). Cm is set to 0 outside the
+    XFOIL range (QBlade LLFVW does not use Cm for power). Returns (alpha, cl, cd, cm) arrays.
+    """
+    rows = sorted(rows, key=lambda r: r['alpha'])
+    a = np.array([r['alpha'] for r in rows]); cl = np.array([r['cl'] for r in rows])
+    cd = np.array([r['cd'] for r in rows]); cm = np.array([r['cm'] for r in rows])
+    grid = np.arange(-180., 180.01, .5) if grid is None else grid
+
+    def viterna(alpha, a_s, cl_s, cd_s):
+        s = math.radians(a_s)
+        A2 = (cl_s-cd_max*math.sin(s)*math.cos(s))*math.sin(s)/math.cos(s)**2
+        B2 = (cd_s-cd_max*math.sin(s)**2)/math.cos(s)
+        x = np.radians(alpha)
+        return cd_max/2*np.sin(2*x)+A2*np.cos(x)**2/np.sin(x), cd_max*np.sin(x)**2+B2*np.cos(x)
+
+    def positive_branch(alpha, a_s, cl_s, cd_s):
+        """Viterna on (a_s, 90], mirrored for (90, 180] (flow from the TE)."""
+        alpha = np.asarray(alpha, float)
+        out_cl, out_cd = np.empty_like(alpha), np.empty_like(alpha)
+        lo = alpha <= 90
+        out_cl[lo], out_cd[lo] = viterna(np.clip(alpha[lo], a_s+1e-6, 90), a_s, cl_s, cd_s)
+        m = 180-alpha[~lo]
+        vcl, vcd = viterna(np.clip(m, a_s+1e-6, 90), a_s, cl_s, cd_s)
+        small = m <= a_s   # near 180: reversed thin-foil behaviour from the attached data
+        vcl = np.where(small, np.interp(m, a, cl), vcl); vcd = np.where(small, np.interp(m, a, cd), vcd)
+        out_cl[~lo], out_cd[~lo] = -reverse_factor*vcl, vcd
+        return out_cl, out_cd
+
+    CL, CD, CM = np.interp(grid, a, cl), np.interp(grid, a, cd), np.interp(grid, a, cm)
+    hi, lo = grid > a[-1], grid < a[0]
+    CL[hi], CD[hi] = positive_branch(grid[hi], a[-1], cl[-1], cd[-1])
+    nl, nd = positive_branch(-grid[lo], -a[0], -cl[0], cd[0])
+    CL[lo], CD[lo] = -nl, nd
+    CM[hi | lo] = 0.
+    return grid, CL, CD, CM
+
+
+def write_qblade_polar(path, tables, name, thickness_pct, foil_name='../Airfoils/foil.afl'):
+    """Non-decomposed QBlade multi-Re polar: tables = {Re: (alpha, cl, cd, cm)} on a shared alpha grid."""
+    res = sorted(tables)
+    alpha = tables[res[0]][0]
+    head = ['----------------------------------------QBlade Multi RE Polar File--------------------------------------------------',
+            'Generated by aero/profile_polars.py', '',
+            '----------------------------------------Object Names----------------------------------------------------------------',
+            f'{name:<70} POLARNAME          - the polar name',
+            f'{foil_name:<70} FOILNAME           - the airfoil name to which the polar(s) belong OR path to airfoil file', '',
+            '----------------------------------------Parameters------------------------------------------------------------------',
+            f'{thickness_pct:<50.2f} THICKNESS          - the thickness of the airfoil in % of chord',
+            f'{"false":<50} ISDECOMPOSED       - is the polar decomposed (imports Cl_Sep, Cl_att and f_st columns) [bool]',
+            'REYNOLDS            '+''.join(f'{r:<20.4E}' for r in res)+'- the list of Reynolds numbers for the imported polars', '',
+            '----------------------------------------Polar Data------------------------------------------------------------------',
+            'AOA                 '+'CL                  CD                  CM                  '*len(res)]
+    body = []
+    for i, al in enumerate(alpha):
+        body.append(f'{al:<20.6f}'+''.join(f'{tables[r][1][i]:<20.6f}{tables[r][2][i]:<20.6f}{tables[r][3][i]:<20.6f}' for r in res))
+    Path(path).write_text('\n'.join(head+body)+'\n')
+
+
+REYNOLDS = (3e4, 6e4, 1e5, 2e5, 3.6e5)
+# Fixed deterministic recipe (developed on station 8, preregistered in PREREGISTRATION.md):
+# per side, try these (start, panels) variants in order and keep the one with most converged points.
+VARIANTS = ((0., 200), (3., 200), (3., 160))
+
+
+def converged_side(xy, reynolds, folder, sign):
+    best = []
+    for start, panels in VARIANTS:
+        rows = xfoil_sweep(xy, reynolds, Path(folder)/f'{"pos" if sign > 0 else "neg"}_s{start:g}_p{panels}',
+                           sign*25., alpha_start=sign*start if start else 0., panels=panels, iterations=300)
+        rows = [r for r in rows if sign*r['alpha'] >= 0]
+        if len(rows) > len(best):
+            best = rows
+    return best
+
+
+def polar_table(xy, reynolds, folder, cd_max=2.0):
+    pos, neg = converged_side(xy, reynolds, folder, 1), converged_side(xy, reynolds, folder, -1)
+    merged = {round(r['alpha'], 3): r for r in neg}
+    merged.update({round(r['alpha'], 3): r for r in pos})
+    rows = sorted(merged.values(), key=lambda r: r['alpha'])
+    a = [r['alpha'] for r in rows]
+    cover = (min(a), max(a)) if a else None
+    # Contiguity: largest gap between consecutive converged angles.
+    gap = max(np.diff(a)) if len(a) > 1 else None
+    return {'reynolds': reynolds, 'rows': rows, 'coverage_deg': cover, 'max_gap_deg': gap,
+            'table': viterna_360(rows, cd_max=cd_max) if len(rows) > 5 else None}
+
+
+def build_unwrapped_polar(station, out, cd_max=2.0):
+    """XFOIL on the unwrapped section at every Reynolds number; writes .plr, .afl and coverage.json."""
+    import json as _json
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    u = unwrap(station)
+    write_afl(out/'foil.afl', u['foil'], f'doe1105base_s{station}_unwrapped')
+    results = {re: polar_table(u['foil'], re, out/'xfoil'/f're{int(re)}', cd_max) for re in REYNOLDS}
+    usable = {re: r['table'] for re, r in results.items() if r['table'] is not None
+              and r['coverage_deg'][0] <= -15 and r['coverage_deg'][1] >= 15 and r['max_gap_deg'] <= 2.}
+    name = f'doe1105base_s{station}_unwrapped_cdmax{cd_max:g}'
+    if usable:
+        write_qblade_polar(out/f'{name}.plr', usable, name, 100*describe(u['foil'])['t_over_c'])
+    coverage = {'station': station, 'cd_max': cd_max, 'placement': {k: v for k, v in u.items() if k != 'foil'},
+                'shape': describe(u['foil']),
+                'tables': {str(int(re)): {'coverage_deg': r['coverage_deg'], 'max_gap_deg': r['max_gap_deg'],
+                                          'points': len(r['rows']), 'used': re in usable,
+                                          'cl_at_0': float(np.interp(0., [x['alpha'] for x in r['rows']], [x['cl'] for x in r['rows']])) if r['rows'] else None}
+                           for re, r in results.items()},
+                'polar_file': f'{name}.plr' if usable else None}
+    (out/'coverage.json').write_text(_json.dumps(coverage, indent=1)+'\n')
+    return coverage
+
+
+def write_afl(path, xy, name='foil'):
+    Path(path).write_text(name+'\n'+''.join(f'{x:.8f} {y:.8f}\n' for x, y in xy))
 
 
 def plot_sections(stations=(0, 8, 16), out=OUTPUT/'sections.png'):
