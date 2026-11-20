@@ -1108,3 +1108,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Complete matched continuous patched-mesh test
 
 - E387 patched-mesh comparison completed 301/301 updates in 19.9 minutes. Numerical screen did not pass. Physical validation remains open.
+
+## 2026-11-19 - Locate patched-mesh convergence failure downstream
+
+- Two isolated single-update residual exports, exact source preservation, six RMS checks against their own histories, two focused tests. Revised density peak at x/c=6.822; downstream share 99.99997%. Hold DMS labels and preserve original mesh.
