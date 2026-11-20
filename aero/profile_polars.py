@@ -263,6 +263,80 @@ def build_unwrapped_polar(station, out, cd_max=2.0):
     return coverage
 
 
+SHELDAHL = Path('output/qblade_reference/20261111/vendor_export/Polars/NACA_0021_MultiRePolar.plr')
+DEEP_STALL_DEG = 30.
+
+
+def sheldahl():
+    from aero.qblade_reference import QBladePolar
+    return QBladePolar(SHELDAHL, re_interpolation='log')
+
+
+def stall_angle(ref, reynolds):
+    """First local maximum of the Sheldahl NACA 0021 lift curve above 2 deg (log-Re interpolated)."""
+    grid = np.arange(2., 20.01, .25)
+    cl = np.array([ref.lookup(a, reynolds)['cl'] for a in grid])
+    for i in range(1, len(cl)-1):
+        if cl[i] >= cl[i-1] and cl[i] > cl[i+1]:
+            return float(grid[i])
+    return float(grid[np.argmax(cl)])
+
+
+def hybrid_table(rows, reynolds, ref=None, grid=None):
+    """XFOIL inside +/-alpha_s, Sheldahl stall/post-stall outside, offset-blended to 30 deg.
+
+    Returns (alpha, cl, cd, cm) and the stall angle; None if XFOIL does not cover +/-alpha_s with gaps <= 2 deg.
+    """
+    ref = ref or sheldahl()
+    grid = np.arange(-180., 180.01, .5) if grid is None else grid
+    a_s = stall_angle(ref, reynolds)
+    rows = sorted(rows, key=lambda r: r['alpha'])
+    a = np.array([r['alpha'] for r in rows])
+    inside = a[(a >= -a_s-1e-9) & (a <= a_s+1e-9)]
+    if len(inside) < 3 or inside.min() > -a_s+.5 or inside.max() < a_s-.5 or np.diff(inside).max() > 2.:
+        return None, a_s
+    xcl, xcd, xcm = (np.interp(grid, a, [r[k] for r in rows]) for k in ('cl', 'cd', 'cm'))
+    S = [ref.lookup(float(x), reynolds) for x in grid]
+    scl, scd = np.array([s['cl'] for s in S]), np.array([s['cd'] for s in S])
+    cl, cd, cm = scl.copy(), scd.copy(), np.zeros_like(grid)
+    att = np.abs(grid) <= a_s
+    cl[att], cd[att], cm[att] = xcl[att], xcd[att], xcm[att]
+    for sign in (1, -1):
+        edge = sign*a_s
+        dcl = np.interp(edge, a, [r['cl'] for r in rows])-ref.lookup(edge, reynolds)['cl']
+        dcd = np.interp(edge, a, [r['cd'] for r in rows])-ref.lookup(edge, reynolds)['cd']
+        band = (sign*grid > a_s) & (sign*grid < DEEP_STALL_DEG)
+        w = (DEEP_STALL_DEG-sign*grid[band])/(DEEP_STALL_DEG-a_s)
+        cl[band] += dcl*w; cd[band] += dcd*w
+    return (grid, cl, cd, cm), a_s
+
+
+def build_hybrid_polar(station, out, source=SOURCE, reynolds=(3e4, 6e4, 1e5, 2e5)):
+    """Hybrid polar for the unwrapped section of one design; reuses an existing XFOIL folder layout."""
+    import json as _json
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    u = unwrap(station, source=source)
+    write_afl(out/'foil.afl', u['foil'], 'unwrapped')
+    ref = sheldahl()
+    tables, info = {}, {}
+    for re in reynolds:
+        pos = converged_side(u['foil'], re, out/'xfoil'/f're{int(re)}', 1)
+        neg = converged_side(u['foil'], re, out/'xfoil'/f're{int(re)}', -1)
+        merged = {round(r['alpha'], 3): r for r in neg}; merged.update({round(r['alpha'], 3): r for r in pos})
+        table, a_s = hybrid_table(list(merged.values()), re, ref)
+        info[str(int(re))] = {'stall_angle_deg': a_s, 'xfoil_points': len(merged), 'used': table is not None}
+        if table is not None:
+            tables[re] = table
+    name = f'{Path(source).stem}_s{station}_hybrid'
+    if tables:
+        write_qblade_polar(out/f'{name}.plr', tables, name, 100*describe(u['foil'])['t_over_c'])
+    coverage = {'source': str(source), 'station': station, 'method': 'hybrid_xfoil_attached_sheldahl_stall_v1',
+                'placement': {k: v for k, v in u.items() if k != 'foil'}, 'shape': describe(u['foil']),
+                'tables': info, 'polar_file': f'{name}.plr' if tables else None}
+    (out/'coverage.json').write_text(_json.dumps(coverage, indent=1)+'\n')
+    return coverage
+
+
 def naca0021_contour(n=161):
     """Closed-TE NACA 0021, TE -> upper -> LE -> lower -> TE (XFOIL order), closed."""
     beta = np.linspace(0, math.pi, n)
