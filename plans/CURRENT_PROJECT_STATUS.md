@@ -4,6 +4,14 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Wrapped-blade finding, unwrapped-polar route and SU2 comparison in progress - 2026-11-20
+
+- **Operating conditions approved:** 6 m/s design, 4–10 m/s evaluation, current CAD size (`aero/operating_conditions.json`). Blade chord Reynolds number is about 3e4 to 2e5.
+- **The recovered sections are conformally wrapped:** the camber line lies 0.125–0.128 m from the axis, so the ~9% camber and the 12.8° chord angle are one geometric feature. The helical QBlade feasibility test used a symmetric stand-in polar with 12.8° twist, which misrepresents this.
+- **Conformal unwrapping** gives a near-symmetric equivalent foil (camber about ±1.5%, residual chord angle −0.4° to −1.3°) on which XFOIL converges far better. A fixed recipe and its QBlade check against SU2 on the real section are preregistered (`output/profile_polars/20261120/PREREGISTRATION.md`).
+- **SU2 2D vs QBlade comparison** (`d5323b8`, amendments A and B): running. Amendment B, prompted by an independent review, makes failed numerics give an inconclusive verdict, tightens completion checks and adds an inner-iteration gate.
+- **Before optimisation:** the chosen evaluator must preserve the ordering of several actual helical designs at the operating Reynolds number.
+
 ## QBlade places the helical geometry correctly - 2026-11-20
 
 Preregistered check (6e7e921) using QBlade's kinematic panel outputs. Runs anchored at the QC, LE and TE all put the evaluation point on the CAD quarter-chord line within 0.33 mm and 0.42 degrees over the full 122-degree wrap. This confirms that QBlade twist is LE-outward about the tangent at the pitch axis. A phase-wrap bug in the first evaluation was fixed with unchanged gates. The earlier feasibility failure is therefore not an input-mapping error but lifting-line model behaviour at c/R about 0.8. Next is an independent physics check at this chord/radius or a design-space decision. See output/helical_qblade/20261120/geometry_check/REPORT.md.

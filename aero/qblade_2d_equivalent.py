@@ -44,7 +44,9 @@ def run(name):
     return summary
 
 
-def analyse(folder, case, radius):
+def analyse(folder, case, radius, arm=None):
+    """radius: Cp/TSR reference radius; arm: torque arm of the panels (default = radius)."""
+    arm = arm or radius
     head, data = read_results(folder/'results.txt')
     col = {h: i for i, h in enumerate(head)}
     n = case['steps_per_rev']
@@ -53,11 +55,11 @@ def analyse(folder, case, radius):
     ft = lambda b, k: data[:, col[f'Tangential~Force~BLD_{b}~PAN_{k}~[N/m]']]
     height = lambda b, k: data[:, col[f'Height~BLD_{b}~PAN_{k}~[m]']]
     # 2D torque per metre at mid-span: average the two central panels, sum over blades.
-    q2d = sum(np.mean([ft(b, k) for k in mid], axis=0) for b in (1, 2, 3))*radius
+    q2d = sum(np.mean([ft(b, k) for k in mid], axis=0) for b in (1, 2, 3))*arm
     cp2d = q2d*omega/(.5*RHO*case['speed_m_s']**3*2*radius)
     # Consistency: integrate all panels (equal heights) and compare with QBlade's rotor torque.
     dz = ASPECT*CHORD/PANELS
-    q_int = sum(ft(b, k) for b in (1, 2, 3) for k in range(PANELS))*radius*dz
+    q_int = sum(ft(b, k) for b in (1, 2, 3) for k in range(PANELS))*arm*dz
     q_rep = data[:, col['Momentary~Aerodynamic~Torque~[Nm]']]
     last, prev = slice(-3*n, None), slice(-6*n, -3*n)
     per_rev = [float(cp2d[i*n:(i+1)*n].mean()) for i in range(len(cp2d)//n)]
@@ -70,8 +72,58 @@ def analyse(folder, case, radius):
             'cp2d_azimuth_last_rev': [float(x) for x in cp2d[-n:]]}
 
 
-QB_CASES = [n for n in CASES if not n.endswith(('_dphi1', '_fine'))]
+QB_CASES = [n for n in CASES if n.startswith(('target_tsr', 'control_')) and not n.endswith(('_dphi1', '_fine', '_inner40'))]
+
+POLAR_DIR = Path('output/profile_polars/20261120')
+
+
+def run_design(name, representation='unwrapped_cdmax2'):
+    """QBlade counterpart of an SU2 design-section case (PREREGISTRATION in profile_polars).
+
+    representation: 'unwrapped_cdmax2' / 'unwrapped_cdmax1.5' (XFOIL of the conformally unwrapped
+    section, 2-point off) or 'naca0021_pitch12.8' (old stand-in, 2-point on; information only).
+    Lengths in horizontal chords of the CAD section, matching the SU2 mesh scaling.
+    """
+    from aero.su2_rotor2d import cad_section_shapes
+    from aero.su2_rotor_campaign import SECTION_SOURCE
+    spec = CASES[name]
+    _, r_ref, info = cad_section_shapes(SECTION_SOURCE, spec['section'])
+    c_h = info['chord_m']
+    if representation.startswith('unwrapped'):
+        cdm = representation.split('cdmax')[1]
+        cov = json.loads((POLAR_DIR/f'station{spec["section"]}_cdmax{cdm}'/'coverage.json').read_text())
+        pl = cov['placement']
+        chord, arm, twist = pl['chord_m']/c_h, pl['qc_radius_m']/c_h, pl['twist_le_out_deg']
+        polar = POLAR_DIR/f'station{spec["section"]}_cdmax{cdm}'/cov['polar_file']
+        airfoil, two_point = polar.parent/'foil.afl', False
+    else:
+        chord, arm, twist, polar, airfoil, two_point = 1., r_ref, 12.8, rq.POLAR, None, True
+    speed = RE*NU/CHORD/spec['tsr']          # omega * r_ref * (1 chord) / nu = RE, as in SU2
+    stations = [(z, chord, arm, twist, 0., .25) for z in (0., ASPECT*CHORD)]
+    folder = OUTPUT/f'{name}__{representation}'
+    if (folder/'summary.json').exists():
+        return json.loads((folder/'summary.json').read_text())
+    case = rq.write_case(folder, spec['tsr'], speed=speed, dynstall='oye', dphi_deg=5., revolutions=REVS,
+                         panels=PANELS, stations=stations, blades=3, rho=RHO, nu=NU, radius_ref=r_ref,
+                         store_blade=True, polar=polar, airfoil=airfoil, two_point=two_point)
+    status = rq.run_case(folder, timeout=7200)
+    summary = {'name': name, 'representation': representation, 'status': status,
+               'placement': {'chord': chord, 'arm': arm, 'twist_le_out_deg': twist, 'two_point': two_point,
+                             'polar': str(polar)},
+               **analyse(folder, case, r_ref, arm)}
+    (folder/'summary.json').write_text(json.dumps(summary, indent=1)+'\n')
+    (folder/'results.txt').unlink(missing_ok=True)
+    for sub in ('Polars', 'Airfoils'):
+        shutil.rmtree(folder/sub, ignore_errors=True)
+    print(json.dumps({k: summary[k] for k in ('name', 'representation', 'cp2d_last3', 'cp2d_change', 'torque_consistency')}), flush=True)
+    return summary
 
 if __name__ == '__main__':
-    for name in (sys.argv[1:] or QB_CASES):
-        run(name)
+    if sys.argv[1:2] == ['design']:
+        from aero.su2_rotor_campaign import DESIGN_CASES
+        for rep in sys.argv[2:] or ('unwrapped_cdmax2', 'unwrapped_cdmax1.5', 'naca0021_pitch12.8'):
+            for name in DESIGN_CASES:
+                run_design(name, rep)
+    else:
+        for name in (sys.argv[1:] or QB_CASES):
+            run(name)
