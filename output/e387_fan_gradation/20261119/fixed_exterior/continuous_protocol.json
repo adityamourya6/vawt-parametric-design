@@ -1,0 +1,21 @@
+{
+  "control": "output\\e387_fresh_convergence\\20261118\\continuous301",
+  "control_hashes": {
+    "run/case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+    "run/run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+    "run/history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+    "analysis.json": "7fe4c9bf14283eb59178a12460f435a18b5b52c3a4dba2d983f7c5bc184fc60a"
+  },
+  "startup_sha256": "a896fcb3da388f228d9b8ba3ea612e7a440260bc2627bdc7a7623c2ab7bb450b",
+  "startup_history_sha256": "73bc3021615bab8c58bbdbbb9c9981b3ec33f587d5328d1196582ba2ffe6e7dc",
+  "geometry_sha256": "64daf144e8aa497dc6fba0717681be4c7636dd6971ce3e3c30368d785e7fbe1b",
+  "mesh_gzip_sha256": "40622b4a8e6d83b04556772a1fb53cf823cf35971ac7147b82dd2a8ae4c3023e",
+  "mesh_raw_sha256": "b50f8f1a4b14a68e8f01c83b454a56d36d701f2b69a9230ec1233fac5943cca6",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "purpose": "Isolate the 36 original-mesh trailing-edge vertex relocations. Compare 301 uninterrupted updates with the original 301-update freestream control; all other mesh coordinates, solver configuration and physical conditions are fixed.",
+  "updates": 301,
+  "timeout_s": 5400,
+  "initialization": "Start from freestream again. Verify the candidate three-update prefix. Reuse the original 301-update config exactly. No field transfer.",
+  "acceptance": "Finite consecutive history, all inner targets met on every update, correct mesh and exact solver configuration, candidate pilot prefix exact, six valid native/wall checkpoints (50,100,150,200,250,300), matching final base/numbered snapshots, archived source hashes unchanged. Apply original three-window force/residual criteria. Report per-field worst residuals and force spans on both meshes. A passed gate is numerical evidence only.",
+  "termination": "First failing five-consecutive-miss guard, malformed/nonfinite history, solver error, 301 updates or 90-minute time budget. Preserve incomplete evidence. No extension on same mesh from a failed comparison without a new physical or numerical hypothesis."
+}

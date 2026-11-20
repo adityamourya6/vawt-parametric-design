@@ -14,13 +14,17 @@ def report(root):
     passed = result["numerical_screen_passed"]
     integrity = all(result["checks"].values())
     count = result["records"]
+    geometry = json.loads((root / "analysis.json").read_text())
+    change = (f"The experiment moved {len(geometry['changed_node_ids'])} vertices inside a closed cavity "
+              "and verified identical exterior coordinates and cell connectivity."
+              if geometry.get("verified_exterior") else
+              "The candidate combines a changed fan mesh with three relocated interior vertices.")
     lines = ["# Patched E387 mesh at 301 requested updates", "",
              f"The revised mesh completed {count} of 301 requested updates in {minutes:.1f} minutes. "
              f"The solver and checkpoint integrity checks {'passed' if integrity else 'failed'}. "
              f"The combined steady numerical screen {'passed' if passed else 'did not pass'}.", "",
              "Both cases use the same freestream initialization, Reynolds number of 200000, "
-             "2.04-degree incidence and CFL of 20. The control is the archived original mesh. "
-             "The candidate combines a changed fan mesh with three relocated interior vertices.", ""]
+             "2.04-degree incidence and CFL of 20. The control is the archived original mesh. " + change, ""]
     if batch.get("stop_reason") or batch.get("timed_out"):
         lines.extend([f"Solver termination: {batch.get('stop_reason') or 'wall-time limit'}.", ""])
     if not integrity:
