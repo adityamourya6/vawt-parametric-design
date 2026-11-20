@@ -28,32 +28,43 @@ def _fmt(value, key, note=''):
     return f'{value!s:<40} {key:<18} - {note}'
 
 
-def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=12, panels=20):
+def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=12, panels=20,
+               stations=None, blades=BLADES, polar=POLAR, store_blade=False, rho=RHO, nu=NU, radius_ref=None):
+    """stations: optional list of (height, chord, radius, twist_deg, circ_deg, p_axis); default RVAT.
+
+    QBlade TWIST sign (inferred 2026-11-20 from AoA output, see helical feasibility report):
+    positive twist rotates the leading edge outward (toe-out).
+    radius_ref sets TSR and the Cp reference area 2*radius_ref*height (default: max station radius).
+    """
     folder = Path(folder)
     (folder/'Polars').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(POLAR, folder/'Polars'/POLAR.name)
     (folder/'Airfoils').mkdir(exist_ok=True)
     shutil.copyfile(POLAR.parent.parent/'Airfoils'/'NACA_0021.afl', folder/'Airfoils'/'NACA_0021.afl')
-    omega = tsr*speed/R
+    if stations is None:
+        stations = [(z, CHORD, R, 0., 0., PITCH_AXIS) for z in (0., H)]
+    radius_ref = radius_ref or max(s[2] for s in stations)
+    height = max(s[0] for s in stations)
+    omega = tsr*speed/radius_ref
     rpm = omega*60/(2*math.pi)
     dt = math.radians(dphi_deg)/omega
     steps = int(round(revolutions*360/dphi_deg))
-    bld = ['QBlade straight UNH-RVAT blade for LLFVW adequacy test', 'RVAT_BLADE OBJECTNAME', 'VAWT ROTORTYPE',
-           'false INVERTEDFOILS', f'{BLADES} NUMBLADES',
+    bld = ['QBlade VAWT blade written by aero/rvat_qblade.py', 'RVAT_BLADE OBJECTNAME', 'VAWT ROTORTYPE',
+           'false INVERTEDFOILS', f'{blades} NUMBLADES',
            'HEIGHT_[m] CHORD_[m] RADIUS_[m] OFFSET_Y_[m] TWIST_[deg] CIRCANGLE_[deg] P_AXIS_Y_[-] POLAR_FILE']
-    for z in (0., H):
-        bld.append(f'{z:.5f} {CHORD:.5f} {R:.5f} 0.00000 0.00 0.00 {PITCH_AXIS:.5f} Polars/{POLAR.name}')
+    for z, chord, radius, twist, circ, paxis in stations:
+        bld.append(f'{z:.6f} {chord:.6f} {radius:.6f} 0.00000 {twist:.4f} {circ:.4f} {paxis:.5f} Polars/{POLAR.name}')
     (folder/'rvat.bld').write_text('\n'.join(bld)+'\n')
     trb = ['----------------------------------------QBlade Turbine Definition File----------------------------------------------',
            '', '----------------------------------------Object Name-----------------------------------------------------------------',
            _fmt('RVAT', 'OBJECTNAME'),
            '----------------------------------------Rotor Definition------------------------------------------------------------',
-           _fmt('./rvat.bld', 'BLADEFILE'), _fmt(1, 'TURBTYPE'), _fmt(BLADES, 'NUMBLADES'), _fmt(0, 'ROTORCONFIG'),
+           _fmt('./rvat.bld', 'BLADEFILE'), _fmt(1, 'TURBTYPE'), _fmt(blades, 'NUMBLADES'), _fmt(0, 'ROTORCONFIG'),
            _fmt(0, 'ROTATIONALDIR'), _fmt(1, 'DISCTYPE'), _fmt(panels, 'NUMPANELS'),
            _fmt(10, 'NUMSTRUTPANELS'), _fmt(0, 'ISSTRUTLIFT'),
            '----------------------------------------Turbine Geometry Parameters-------------------------------------------------',
-           _fmt(0, 'OVERHANG'), _fmt(0, 'SHAFTTILT'), _fmt(0, 'ROTORCONE'), _fmt(f'{5*H:.4f}', 'CLEARANCE'),
-           _fmt(0, 'XTILT'), _fmt(0, 'YTILT'), _fmt(f'{5*H:.4f}', 'TOWERHEIGHT'), _fmt(0.001, 'TOWERTOPRAD'),
+           _fmt(0, 'OVERHANG'), _fmt(0, 'SHAFTTILT'), _fmt(0, 'ROTORCONE'), _fmt(f'{5*height:.4f}', 'CLEARANCE'),
+           _fmt(0, 'XTILT'), _fmt(0, 'YTILT'), _fmt(f'{5*height:.4f}', 'TOWERHEIGHT'), _fmt(0.001, 'TOWERTOPRAD'),
            _fmt(0.001, 'TOWERBOTRAD'),
            '----------------------------------------Aerodynamic Models----------------------------------------------------------',
            _fmt(DYNSTALL[dynstall], 'DYNSTALLTYPE'), _fmt(8, 'TF_OYE'), _fmt(6, 'AM_GB'), _fmt(3, 'TF_ATE'), _fmt(2, 'TP_ATE'),
@@ -95,17 +106,18 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
            _fmt(0, 'WNDTYPE'), _fmt('', 'WNDNAME'), _fmt(0, 'STITCHINGTYPE'), _fmt('true', 'WINDAUTOSHIFT'),
            _fmt(0, 'SHIFTTIME'), _fmt(f'{speed:.6f}', 'MEANINF'), _fmt(0, 'HORANGLE'), _fmt(0, 'VERTANGLE'),
            _fmt(0, 'PROFILETYPE'), _fmt(0, 'SHEAREXP'), _fmt(0.01, 'ROUGHLENGTH'), _fmt(0, 'DIRSHEAR'),
-           _fmt(f'{5.5*H:.3f}', 'REFHEIGHT'), _fmt('false', 'GROUNDEFFECT'),
+           _fmt(f'{5.5*height:.3f}', 'REFHEIGHT'), _fmt('false', 'GROUNDEFFECT'),
            _fmt(100, 'WATERDEPTH'), _fmt('', 'WAVEFILE'), _fmt(1, 'WAVESTRETCHING'),
            _fmt('', 'MOORINGSYSTEM'), _fmt(0, 'DWMSUMTYPE'),
-           _fmt(f'{RHO:.5f}', 'DENSITYAIR'), _fmt(f'{NU:.9f}', 'VISCOSITYAIR'),
+           _fmt(f'{rho:.5f}', 'DENSITYAIR'), _fmt(f'{nu:.9f}', 'VISCOSITYAIR'),
            _fmt('1025.0', 'DENSITYWATER'), _fmt('0.000001307', 'VISCOSITYWATER'), _fmt('9.80665', 'GRAVITY'),
-           _fmt(0, 'STOREFROM'), _fmt('false', 'STOREREPLAY'), _fmt('true', 'STOREAERO'), _fmt('false', 'STOREBLADE'),
+           _fmt(0, 'STOREFROM'), _fmt('false', 'STOREREPLAY'), _fmt('true', 'STOREAERO'),
+           _fmt('true' if store_blade else 'false', 'STOREBLADE'),
            _fmt('false', 'STORESTRUCT'), _fmt('true', 'STORESIM'), _fmt('false', 'STOREHYDRO'),
            _fmt('false', 'STORECONTROLLER'), _fmt('false', 'STOREDWM'), _fmt('', 'FILTERFILE'),
            _fmt('false', 'CALCMODAL'), _fmt('false', 'USEMBC'), _fmt(0, 'MINFREQ'), _fmt(0, 'DELTAFREQ'), _fmt(100, 'NUMFREQ')]
     (folder/'rvat.sim').write_text('\n'.join(sim)+'\n')
-    case = {'tsr': tsr, 'speed_m_s': speed, 'dynstall': dynstall, 'dphi_deg': dphi_deg,
+    case = {'tsr': tsr, 'radius_ref_m': radius_ref, 'height_m': height, 'blades': blades, 'area_m2': 2*radius_ref*height, 'rho_kg_m3': rho, 'nu_m2_s': nu, 'speed_m_s': speed, 'dynstall': dynstall, 'dphi_deg': dphi_deg,
             'revolutions': revolutions, 'panels': panels, 'rpm': rpm, 'timestep_s': dt, 'steps': steps,
             'steps_per_rev': int(round(360/dphi_deg))}
     (folder/'case.json').write_text(json.dumps(case, indent=1)+'\n')
@@ -162,7 +174,7 @@ def window_means(folder):
     """Mean Cp, own definition P/(0.5 rho D H U^3), over the last 3 and previous 3 revolutions."""
     case = json.loads((Path(folder)/'case.json').read_text())
     rows = list(csv.DictReader((Path(folder)/'history.csv').open()))
-    cp = [float(r['power_W'])/(.5*RHO*2*R*H*case['speed_m_s']**3) for r in rows]
+    cp = [float(r['power_W'])/(.5*case.get('rho_kg_m3', RHO)*case.get('area_m2', 2*R*H)*case['speed_m_s']**3) for r in rows]
     cpq = [float(r['cp_qblade']) for r in rows]
     n = case['steps_per_rev']*3
     mean = lambda v: sum(v)/len(v)

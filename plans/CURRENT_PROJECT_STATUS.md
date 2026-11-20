@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Helical rotor fails the preregistered QBlade feasibility test - 2026-11-20
+
+The accepted doe1105base helical rotor (17 stations, c/R ≈ 0.8, Nc/R ≈ 2.2) was run in QBlade LLFVW + OYE with a NACA0021 surrogate polar and a provisional 6 m/s wind (preregistered e588ce9). It fails two gates: the TSR 3 window drift is -0.154, and the 40-panel change at the peak is 0.021 against a 0.02 limit. Cp peaks at 0.134 at TSR 1.5 and is strongly negative above TSR 2. Flipping the twist sign is catastrophic, so pitch representation at this chord/radius dominates the result. The route cannot yet rank helical designs. Next: verify QBlade's blade geometry against CAD, then an independent CFD or measured check at c/R ≈ 0.8, before polar work. See output/helical_qblade/20261120/REPORT.md.
+
 ## QBlade free-vortex route passes the preregistered lower-Re check - 2026-11-20
 
 At 0.6 m/s (Re_c ≈ 1.7e5) and 24 revolutions, every preregistered gate passes (bef3305) with no amendment. The predicted peak is at TSR 1.9 with Cp 0.279, against a measured 0.237 at TSR 2.0. The peak falls by 0.029 from 1.0 m/s, against a measured fall of 0.025. Bias is the same as at 1.0 m/s: about -0.04 below the peak and +0.05 to +0.09 above. The route is provisionally adequate for ranking straight high-solidity rotors across Re_c 1.7e5 to 2.8e5. This is not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw_u0p6/REPORT.md.

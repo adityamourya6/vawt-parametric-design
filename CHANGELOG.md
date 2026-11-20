@@ -1191,3 +1191,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Preregistered (bef3305) before running: 24-revolution LLFVW + OYE, blade-only, NACA0021 polar, UNH-RVAT at 0.6 m/s (Re_c about 1.7e5).
 - All six gate checks pass with no amendment: periodicity (max 0.0037), 2.5-degree step (0.279 to 0.277), peak TSR 1.9 vs measured 2.0, peak Cp 0.279 in [0.22, 0.38], curve shape, and a peak below the 1.0 m/s peak (0.308; measured fall 0.025, predicted 0.029).
 - Same bias as at 1.0 m/s. Provisionally adequate for ranking straight high-solidity rotors over Re_c 1.7e5 to 2.8e5; not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw_u0p6/REPORT.md.
+
+## Helical CAD rotor fails preregistered QBlade feasibility test - 2026-11-20
+
+- Built QBlade cases from the accepted doe1105base strip export (17 stations; quarter-chord radius, horizontal chord, LE-outward pitch 11.7-13.9 deg, 122.3 deg wrap). The QBlade twist sign was inferred from its AoA output on a straight rotor. Preregistered as e588ce9.
+- With the NACA0021 surrogate polar and a provisional 6 m/s wind, two gates fail: TSR 3 window drift -0.154, and the 40-panel change at the peak is 0.021 > 0.02. Cp peaks at 0.134 at TSR 1.5 and is strongly negative above TSR 2; flipping the twist sign gives Cp down to -12.
+- c/R about 0.8 is far outside the validated RVAT range (0.28). The route cannot rank helical designs yet. Next: check QBlade blade geometry against CAD, then an independent check at this chord/radius. See output/helical_qblade/20261120/REPORT.md.

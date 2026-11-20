@@ -28,7 +28,8 @@ class RvatQBladeTests(unittest.TestCase):
         self.assertAlmostEqual(float(value(sim, 'VISCOSITYAIR')), 1e-6)
         self.assertAlmostEqual(float(value(sim, 'RPMPRESCRIBED')), 1.9*1/.5*60/(2*math.pi), places=5)
         self.assertEqual(case['steps'], 12*72)
-        self.assertIn('0.14000 0.50000 0.00000 0.00 0.00 0.50000', bld)
+        rows = [[float(x) for x in line.split()[:7]] for line in bld.splitlines()[6:]]
+        self.assertEqual(rows, [[0., .14, .5, 0., 0., 0., .5], [1., .14, .5, 0., 0., 0., .5]])
 
     def test_window_means_uses_full_revolutions_and_rotor_area(self):
         with tempfile.TemporaryDirectory() as tmp:
