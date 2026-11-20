@@ -22,7 +22,7 @@ DESIGNS = ('doe1105base', 'doe1105c02', 'doe1105c03', 'doe1105c05', 'doe1105c08'
 TSRS = (1.5, 2.0)
 STATION = 8
 WIND, NU = 6., 1.5e-5
-REVS = 10
+REVS = 16   # amendment R (was 10)
 
 
 def geometry(design):
@@ -100,6 +100,8 @@ def run_one(key, threads=8):
 
 
 def run_all(workers=2):
+    for d in DESIGNS:      # Gmsh only in the main thread
+        mesh(d)
     with ThreadPoolExecutor(workers) as pool:
         list(pool.map(run_one, all_keys()))
 
@@ -138,7 +140,28 @@ def su2_cp(design, tsr, reynolds=None):
     return {'cp': p['cp_last']*f, 'change': (p['cp_last']-p['cp_prev'])*f}
 
 
-def evaluate(main_numerics_pass=None):
+def target_geometry_numerics():
+    """Amendment R: main-study numerics on the c/R ~0.8 geometry class (N2, N4, target/design periodicity)."""
+    from aero import su2_rotor_campaign as camp
+    names = ['target_tsr1.0', 'target_tsr1.5', 'target_tsr2.0', 'target_tsr1.5_dphi1', 'target_tsr1.5_fine',
+             'target_tsr1.5_inner40'] + list(camp.DESIGN_CASES)
+    cp = {n: camp.cfd_cp(n) for n in names}
+    if not all(cp[n] and cp[n]['complete'] for n in names):
+        return {'pass': None, 'reason': 'main-study c/R 0.8 cases not all complete'}
+    base = cp['target_tsr1.5']['cp_last']
+    a, b = camp.last_rev_cp('target_tsr1.5'), camp.last_rev_cp('target_tsr1.5_inner40')
+    rms, p2p = float(np.sqrt(np.mean((a-b)**2))), float(a.max()-a.min())
+    periodic = [n for n in names if n.startswith(('target_tsr1.0', 'design_')) or n in ('target_tsr1.5', 'target_tsr2.0')]
+    out = {'N2_dphi1': abs(cp['target_tsr1.5_dphi1']['cp_last']-base) <= .02,
+           'N2_fine_mesh': abs(cp['target_tsr1.5_fine']['cp_last']-base) <= .02,
+           'N4_inner_mean': abs(cp['target_tsr1.5_inner40']['cp_last']-base) <= .01,
+           'N4_inner_azimuthal_rms': rms <= .1*p2p,
+           'periodic_target_and_design': all(abs(cp[n]['cp_last']-cp[n]['cp_prev']) <= .01 for n in periodic)}
+    out['pass'] = all(out.values())
+    return out
+
+
+def evaluate():
     rows, gates = {}, {}
     for d in DESIGNS:
         rows[d] = {f'su2_tsr{t}': su2_cp(d, t) for t in TSRS}
@@ -157,10 +180,10 @@ def evaluate(main_numerics_pass=None):
         c, n = concordance(op15, hi15)
         gates['R2_reference_re_robust'] = c is not None and c >= .8
         gates['R2_values'] = {'concordance': c, 'separable_pairs': n}
-        gates['R3_main_numerics_pass'] = main_numerics_pass
+        gates['R3_target_geometry_numerics'] = r3 = target_geometry_numerics()
         gates['reference_cp_star'] = ref
         gates['reference_order'] = sorted(ref, key=ref.get, reverse=True)
-        valid = gates['R1_reference_complete_periodic'] and gates['R2_reference_re_robust'] and main_numerics_pass is True
+        valid = gates['R1_reference_complete_periodic'] and gates['R2_reference_re_robust'] and r3['pass'] is True
         for route in ROUTES:
             ev = json.loads((OUTPUT/'polars'/'evaluability.json').read_text())
             r = {'O0_all_evaluable': all(ev[d][route]['evaluable'] for d in DESIGNS)}

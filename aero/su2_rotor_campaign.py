@@ -36,6 +36,8 @@ CASES.update(DESIGN_CASES)
 # Amendment B (PREREGISTRATION_B.md): inner-iteration sensitivity, matched to target_tsr1.5.
 CASES['target_tsr1.5_inner40'] = {**TARGET, 'tsr': 1.5, 'dphi': 2., 'mesh': 'base', 'inner': 40}
 QUEUED_AFTER_MAIN = list(DESIGN_CASES)+['target_tsr1.5_inner40']
+# Labelled extension (ordering_test PREREGISTRATION_R.md): the TSR 2.0 control did not settle in 10 revolutions.
+CASES['control_tsr2.0_long'] = {**CONTROL, 'tsr': 2.0, 'dphi': 2., 'mesh': 'base', 'revs': 20}
 
 
 def mesh_folder(spec):
@@ -63,14 +65,14 @@ def case_radius(spec):
     return 1/spec['c_over_r']
 
 
-def prepare(name, revolutions=REVS, folder=None):
+def prepare(name, revolutions=None, folder=None):
     spec = CASES[name]
     mesh = ensure_mesh(spec)
     folder = Path(folder or OUTPUT/'cases'/name)
     folder.mkdir(parents=True, exist_ok=True)
     shutil.copy(mesh/'mesh.su2', folder/'mesh.su2')
     case = s2.write_config(folder, case_radius(spec), spec['tsr'], RE, dphi_deg=spec['dphi'],
-                           revolutions=revolutions, inner_iter=spec.get('inner', 20), cfl=100.)
+                           revolutions=revolutions or spec.get('revs', REVS), inner_iter=spec.get('inner', 20), cfl=100.)
     case.update({'name': name, 'spec': spec, 'mesh_report': json.loads((mesh/'mesh_report.json').read_text())})
     (folder/'case.json').write_text(json.dumps(case, indent=1)+'\n')
     return folder
@@ -105,8 +107,11 @@ def history_steps(folder):
 
 
 def campaign(workers=2, names=None):
+    names = list(names or CASES)
+    for n in names:          # Gmsh must run in the main thread: build every mesh before the pool starts
+        ensure_mesh(CASES[n])
     with ThreadPoolExecutor(workers) as pool:
-        list(pool.map(run_one, names or CASES))
+        list(pool.map(run_one, names))
 
 
 def cfd_cp(name):
@@ -227,6 +232,11 @@ elif __name__ == '__main__':
         shutil.rmtree(folder)
     elif cmd == 'run':
         campaign(int(sys.argv[2]) if len(sys.argv) > 2 else 2)
+    elif cmd == 'run_main_rest':
+        campaign(2, ['target_tsr1.0', 'target_tsr1.5', 'target_tsr2.0', 'target_tsr1.5_dphi1', 'target_tsr1.5_fine']
+                 + QUEUED_AFTER_MAIN)
+    elif cmd == 'run_long':
+        campaign(1, ['control_tsr2.0_long'])
     elif cmd == 'run_design':
         campaign(2, QUEUED_AFTER_MAIN)
     elif cmd == 'mesh_design':
