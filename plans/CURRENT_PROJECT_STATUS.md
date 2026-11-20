@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Fan-gradation experiment closed - 2026-11-19
+
+The revised grid passed the geometry and startup checks. The matched 301-update steady comparison failed, and a paired residual export localized the new dominant density error downstream. A direct existing-edge splice that keeps the entire revised scoring window would include 134928 donor cells and all seven cells at the downstream peak. Keep the original reference and withhold section coefficients. A new localized remeshing experiment needs a cavity with a prescribed, verified identical exterior. See triangle_patch/paired_maps302/REPORT.md under output/e387_fan_gradation/20261119/fan7_vs28.
+
 ## Revised mesh failure localized downstream - 2026-11-19
 
 Matched diagnostic updates from both verified 301 endpoints place 99.99997% of revised raw squared density residual beyond x/chord=1.2, compared with 26.96% originally. Peak density and intermittency coincide at (6.82205, 0.74117). Do not promote this mesh. A clean causal comparison requires a common downstream mesh. Check whether existing triangles provide a closed matching interface on the two saved meshes before considering a new meshing strategy.

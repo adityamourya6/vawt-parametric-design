@@ -1112,3 +1112,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Locate patched-mesh convergence failure downstream
 
 - Two isolated single-update residual exports, exact source preservation, six RMS checks against their own histories, two focused tests. Revised density peak at x/c=6.822; downstream share 99.99997%. Hold DMS labels and preserve original mesh.
+
+## 2026-11-19 - Close fan-gradation trial with common-interface feasibility check
+
+- A cut along existing mesh edges cannot retain the complete revised window while preserving the original downstream hotspot neighborhood. Two synthetic connectivity tests pass. No new flow case or coefficient release.
