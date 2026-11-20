@@ -44,9 +44,45 @@ def blade_points(radius, azimuth_deg, pitch_le_out_deg, chord=1., t=.21, n=120):
     return np.array([qc+(.25-px)*chord*fwd+py*chord*nrm for px, py in xy])
 
 
+def cad_section_shapes(source, station, blades=3):
+    """CAD horizontal section placed exactly as exported, scaled to unit chord, in the 2D rotor plane.
+
+    Mapping (X, Y) = (z, x)/c keeps phi = atan2(x, z) = atan2(Y, X), so approved travel (+phi)
+    is counterclockwise, matching ROTATION_RATE +z. Returns (shape_fn, qc_radius_in_chords, info).
+    """
+    data = json.loads(Path(source).read_text())
+    st = data['stations'][station]
+    xy = np.array(st['shape']['coordinates'], float)
+    if np.allclose(xy[0], xy[-1]):
+        xy = xy[:-1]
+    le, te = np.array(st['leading_edge_m'])[[0, 2]], np.array(st['trailing_edge_m'])[[0, 2]]
+    c = st['shape']['chord_m']
+    ec = (te-le)/np.linalg.norm(te-le)
+    n3 = np.array(st['strip_frame']['normal'])[[0, 2]]
+    en = n3-ec*(n3@ec); en /= np.linalg.norm(en)
+    glob = le+np.outer(xy[:, 0]*c, ec)+np.outer(xy[:, 1]*c, en)       # (x, z) metres
+    plane = np.column_stack([glob[:, 1], glob[:, 0]])/c                  # (X, Y) chords
+    te_index = int(np.argmax(np.linalg.norm(xy-xy[np.argmin(xy[:, 0])], axis=1)))
+    plane = np.roll(plane, -te_index, axis=0)
+
+    def shape_fn(b):
+        a = 2*math.pi*b/blades
+        rot = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+        return plane@rot.T
+    qc = (le+.25*(te-le))/c
+    info = {'source': str(source), 'station': station, 'height_m': st['height_m'], 'chord_m': c,
+            'qc_radius_m': float(np.linalg.norm(qc)*c), 'qc_radius_chords': float(np.linalg.norm(qc)),
+            'geometry_hash': data.get('geometry_hash')}
+    return shape_fn, float(np.linalg.norm(qc)), info
+
+
 def build_mesh(folder, radius, pitch_deg, blades=3, chord=1., far_factor=40., surface_n=160,
-               first_layer=5e-5, growth=1.18, layers=28, rotor_size=.12, far_size=None):
-    """Gmsh unstructured mesh with blade boundary layers; writes mesh.su2 and mesh_report.json."""
+               first_layer=5e-5, growth=1.18, layers=28, rotor_size=.12, far_size=None, shape_fn=None):
+    """Gmsh unstructured mesh with blade boundary layers; writes mesh.su2 and mesh_report.json.
+
+    shape_fn(b) -> (N, 2) closed contour of blade b starting at the trailing edge (not repeated),
+    in mesh units; default: NACA 0021 placed by blade_points.
+    """
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(GMSH_DIR))
     import gmsh
@@ -57,7 +93,7 @@ def build_mesh(folder, radius, pitch_deg, blades=3, chord=1., far_factor=40., su
         geo = gmsh.model.geo
         loops, curves_all = [], []
         for b in range(blades):
-            pts = blade_points(radius, 360*b/blades, pitch_deg, chord, n=surface_n//2+1)
+            pts = shape_fn(b) if shape_fn else blade_points(radius, 360*b/blades, pitch_deg, chord, n=surface_n//2+1)
             tags = [geo.addPoint(x, y, 0) for x, y in pts]
             le = int(np.argmin([np.hypot(*(p-pts[0])) * -1 for p in pts]))  # farthest from TE
             up = geo.addSpline(tags[:le+1])
