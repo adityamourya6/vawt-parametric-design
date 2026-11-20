@@ -1197,3 +1197,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Built QBlade cases from the accepted doe1105base strip export (17 stations; quarter-chord radius, horizontal chord, LE-outward pitch 11.7-13.9 deg, 122.3 deg wrap). The QBlade twist sign was inferred from its AoA output on a straight rotor. Preregistered as e588ce9.
 - With the NACA0021 surrogate polar and a provisional 6 m/s wind, two gates fail: TSR 3 window drift -0.154, and the 40-panel change at the peak is 0.021 > 0.02. Cp peaks at 0.134 at TSR 1.5 and is strongly negative above TSR 2; flipping the twist sign gives Cp down to -12.
 - c/R about 0.8 is far outside the validated RVAT range (0.28). The route cannot rank helical designs yet. Next: check QBlade blade geometry against CAD, then an independent check at this chord/radius. See output/helical_qblade/20261120/REPORT.md.
+
+## QBlade helical geometry placement verified - 2026-11-20
+
+- Added a geometry probe (aero/qblade_geometry_probe.py) that recovers each QBlade panel radius and azimuth from induction-free kinematic outputs. It was developed on straight rotors, which also confirmed directly that positive QBlade twist puts the leading edge outward.
+- Preregistered (6e7e921): QC-, LE- and TE-anchored helical inputs all place the quarter chord within 0.33 mm and 0.42 degrees of the CAD over the 122-degree wrap. Twist is about the tangent at the pitch axis. A phase-wrap (360-degree) analysis bug was disclosed and fixed with unchanged gates.
+- The earlier helical feasibility failure is lifting-line model behaviour at c/R about 0.8, not geometry input. See output/helical_qblade/20261120/geometry_check/REPORT.md.
