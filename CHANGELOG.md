@@ -1209,3 +1209,8 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Acted on an independent review. The SU2 decision now returns "inconclusive" whenever numerical gates fail; previously agreement alone could set QBlade usable. A case is complete only with exit code 0, done.json and every expected time step in order. Failures write failed.json, and the final restart is kept.
 - Amendment B (preregistered before any target result): matched 40-inner-iteration case with gate N4 on mean Cp (<= 0.01) and torque against azimuth (RMS <= 10% of peak-to-peak). Amendment A: three SU2 cases on the actual wrapped mid-height CAD section.
 - Correction: the QBlade straight-rotor result passes all preregistered gates at 0.6 m/s but failed periodicity at 1.0 m/s, passing only post-hoc, and covers a single rotor. The pushed tag qblade-straight-rotor-validation-v1 overstates this; plans/HANDOFF.md carries the corrected statement.
+
+## Unwrapped-section polars built; preregistered polar gate P1 fails - 2026-11-20
+
+- XFOIL on the conformally unwrapped mid-height section with the fixed recipe: tables at Re 3e4, 6e4 and 2e5 meet the coverage rule (-15 to +15 degrees, gaps <= 2 degrees). 1e5 (4-degree gap) and 3.6e5 (6-degree gap) do not, so P1 (needs 3.6e5) fails. Cl(0) of -0.26 to -0.33 at low Re on a near-symmetric foil suggests XFOIL low-Re artefacts.
+- Information only, not qualifying: QBlade with the unwrapped polar (2-point off) gives 2D design Cp 0.251, 0.277 and 0.175 at TSR 1, 1.5 and 2 (periodic). The old NACA0021 + 12.8 degree representation gives 0.165 at TSR 1.5 and -0.222 at TSR 2. CD_max 1.5 changes Cp by <= 0.018. Comparison with SU2 on the real section is pending.
