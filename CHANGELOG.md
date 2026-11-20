@@ -1168,3 +1168,7 @@ VTK 9.6.2 rebuilt every oriented cell of the E387 transfer mesh. The full-precis
 ## Native Fluent mesh-check journal prepared - 2026-11-20
 
 The 2026 R1 journal imports the verified legacy mesh in 2D solver mode, requests mesh counts, zones and the native check, and records a transcript. Input identity and command sequence checked. No Fluent launcher was found in inspected locations. Native import and CFD remain blocked on a working installation. See output/e387_fan_gradation/20261120/fluent_mesh/EXPORT.md.
+
+## Extracted Ansys Student media verified - 2026-11-20
+
+All 459 extracted files matched the archive by length and CRC-32. Windows validated the publisher signature on setup.exe. The only mounted local disk has under 7 GB free against the published 50 GB Student requirement. Native Fluent import awaits a working installation. See output/e387_fan_gradation/20261120/fluent_readiness/EXTRACTED_MEDIA.md.
