@@ -1,0 +1,18 @@
+{
+  "control": "output\\e387_high_cfl_probe\\20261119\\matched10\\cfl20",
+  "input_sha256": {
+    "output\\e387_high_cfl_probe\\20261119\\matched10\\cfl20\\case.cfg": "0f8aa842bba535e7c457b7740f6eba4bed090bf75d8d6837e7f3bf715758c46d",
+    "output\\e387_high_cfl_probe\\20261119\\matched10\\cfl20\\history.csv": "bd9ed1392e2b918d5ee0af5b82862aad41ccd675664c2840766123066565e727",
+    "output\\e387_high_cfl_probe\\20261119\\matched10\\cfl20\\run.json": "e2d3791c88ec3f1f09ef18ac8c17e120a490bb436c01660f98a4755f747a1f60",
+    "output\\e387_high_cfl_probe\\20261119\\matched10\\cfl20\\mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551",
+    "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\restart_flow.dat": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656",
+    "output\\e387_high_cfl_probe\\20261119\\matched10\\cfl20\\restart_input.dat": "21a2f06f3471404f394b5b5e690c8d0e9f77d1edc1e56359bd4cd25143791656"
+  },
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "executable_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "question": "Does a 100-fold tighter linear-solver tolerance materially change the original mesh force drift?",
+  "controls": "Same native301, original mesh, CFL20, cap200, ten updates, one thread, 600-second limit.",
+  "analysis": "Compare all matched records. Require finite states, ten consecutive records, all inner targets met, and only LINEAR_SOLVER_ERROR changed. Treat trajectories as locally insensitive if every force difference is at most 1% of its control ten-record span and all three outer log-RMS differences are at most 0.05.",
+  "limits": "A short sensitivity diagnostic cannot establish steady convergence or experimental accuracy.",
+  "candidate_config_sha256": "ae4ac76046928a1934d0062aa506f2d3f433c21870d9d6a79c257a010f67fbb5"
+}

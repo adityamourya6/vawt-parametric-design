@@ -1128,3 +1128,7 @@ Three SU2 updates passed all inner targets and endpoint checks on the verified l
 ## Controlled fixed-exterior E387 flow comparison
 
 Fixed-exterior E387 SU2 case completed 301/301 updates in 31.8 minutes. All run integrity checks passed: True. Steady numerical screen passed: False. Final 100-update spans for lift, drag and moment: 11.691%, 23.948%, 5.210%. See output/e387_fan_gradation/20261119/fixed_exterior/continuous301/REPORT.md. No aerodynamic coefficients released.
+
+## Registered inner-tolerance sensitivity on the original mesh - 2026-11-20
+
+The controlled trailing-edge edit did not bring forces close to stationarity. Use the original native301, mesh and matched ten-update control for a one-option test of linear tolerance 1e-6 versus 1e-8. Compare force differences against the control's observed ten-record drift. Two comparison tests pass.

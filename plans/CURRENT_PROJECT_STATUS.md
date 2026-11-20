@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Registered inner-tolerance sensitivity on the original mesh - 2026-11-20
+
+The controlled trailing-edge edit did not bring forces close to stationarity. Use the original native301, mesh and matched ten-update control for a one-option test of linear tolerance 1e-6 versus 1e-8. Compare force differences against the control's observed ten-record drift. Two comparison tests pass.
+
 ## Controlled trailing-edge flow comparison
 
 Fixed-exterior E387 SU2 case completed 301/301 updates in 31.8 minutes. All run integrity checks passed: True. Steady numerical screen passed: False. Final 100-update spans for lift, drag and moment: 11.691%, 23.948%, 5.210%. See output/e387_fan_gradation/20261119/fixed_exterior/continuous301/REPORT.md. No aerodynamic coefficients released.
