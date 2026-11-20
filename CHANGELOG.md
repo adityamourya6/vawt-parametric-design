@@ -1203,3 +1203,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Added a geometry probe (aero/qblade_geometry_probe.py) that recovers each QBlade panel radius and azimuth from induction-free kinematic outputs. It was developed on straight rotors, which also confirmed directly that positive QBlade twist puts the leading edge outward.
 - Preregistered (6e7e921): QC-, LE- and TE-anchored helical inputs all place the quarter chord within 0.33 mm and 0.42 degrees of the CAD over the 122-degree wrap. Twist is about the tangent at the pitch axis. A phase-wrap (360-degree) analysis bug was disclosed and fixed with unchanged gates.
 - The earlier helical feasibility failure is lifting-line model behaviour at c/R about 0.8, not geometry input. See output/helical_qblade/20261120/geometry_check/REPORT.md.
+
+## Review fixes to the SU2 vs QBlade campaign; corrected QBlade summary - 2026-11-20
+
+- Acted on an independent review. The SU2 decision now returns "inconclusive" whenever numerical gates fail; previously agreement alone could set QBlade usable. A case is complete only with exit code 0, done.json and every expected time step in order. Failures write failed.json, and the final restart is kept.
+- Amendment B (preregistered before any target result): matched 40-inner-iteration case with gate N4 on mean Cp (<= 0.01) and torque against azimuth (RMS <= 10% of peak-to-peak). Amendment A: three SU2 cases on the actual wrapped mid-height CAD section.
+- Correction: the QBlade straight-rotor result passes all preregistered gates at 0.6 m/s but failed periodicity at 1.0 m/s, passing only post-hoc, and covers a single rotor. The pushed tag qblade-straight-rotor-validation-v1 overstates this; plans/HANDOFF.md carries the corrected statement.
