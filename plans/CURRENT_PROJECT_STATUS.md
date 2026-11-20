@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## First-layer velocity tracks the early shear drift - 2026-11-20
+
+Across ten original-mesh stations on both surfaces, the near-wall tangential speed and exported skin friction decrease at each saved state from update 201 to 251 to 301. Endpoint wall viscosity changes by less than 0.01% at each sample. The final 5% chord contributes 5.05% of absolute nodal shear drag change. Report and checked native/wall identities are in output/e387_fan_gradation/20261120/first_layer_drift. This accounts for early numerical evolution only.
+
 ## Slow E387 drag drift traced to wall shear - 2026-11-20
 
 Across updates 201 to 301, integrated tangential skin friction accounts for about 94% of the signed drag decline on both the original and fixed-exterior meshes. Twelve archived wall snapshots and both endpoint force reports were checked. The previous trailing-edge pressure finding describes a shorter oscillation. See output/e387_fan_gradation/20261120/slow_drag_accounting/REPORT.md. Section coefficients remain unqualified.
