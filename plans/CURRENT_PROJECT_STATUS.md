@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Fixed-exterior E387 mesh verified - 2026-11-19
+
+Repositioned 36 vertices inside a closed 671-cell cavity. Verified the 251555 exterior cells and all connectivity on the serialized mesh. Peak area ratio fell from 11.5113 to 3.8500. Two geometry tests passed and the rebuilt archive matched byte for byte. See output/e387_fan_gradation/20261119/fixed_exterior.
+
 ## Fan-gradation experiment closed - 2026-11-19
 
 The revised grid passed the geometry and startup checks. The matched 301-update steady comparison failed, and a paired residual export localized the new dominant density error downstream. A direct existing-edge splice that keeps the entire revised scoring window would include 134928 donor cells and all seven cells at the downstream peak. Keep the original reference and withhold section coefficients. A new localized remeshing experiment needs a cavity with a prescribed, verified identical exterior. See triangle_patch/paired_maps302/REPORT.md under output/e387_fan_gradation/20261119/fan7_vs28.

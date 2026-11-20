@@ -1116,3 +1116,7 @@ Prepared one diagnostic update from a copied CFL200 endpoint, unchanged settings
 ## 2026-11-19 - Close fan-gradation trial with common-interface feasibility check
 
 - A cut along existing mesh edges cannot retain the complete revised window while preserving the original downstream hotspot neighborhood. Two synthetic connectivity tests pass. No new flow case or coefficient release.
+
+## Fixed-exterior E387 mesh verified - 2026-11-19
+
+Repositioned 36 vertices inside a closed 671-cell cavity. Verified the 251555 exterior cells and all connectivity on the serialized mesh. Peak area ratio fell from 11.5113 to 3.8500. Two geometry tests passed and the rebuilt archive matched byte for byte. See output/e387_fan_gradation/20261119/fixed_exterior.
