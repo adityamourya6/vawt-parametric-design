@@ -1,0 +1,9 @@
+/file/set-tui-version "26.1"
+/file/start-transcript "e387_mesh_check.trn"
+/file/cff-files? no
+/file/read-case "e387.msh"
+/mesh/size-info
+/define/boundary-conditions/modify-zones/list-zones
+/mesh/check
+/file/stop-transcript
+/exit yes

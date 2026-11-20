@@ -4,6 +4,10 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Native Fluent mesh-check journal prepared - 2026-11-20
+
+The 2026 R1 journal imports the verified legacy mesh in 2D solver mode, requests mesh counts, zones and the native check, and records a transcript. Input identity and command sequence checked. No Fluent launcher was found in inspected locations. Native import and CFD remain blocked on a working installation. See output/e387_fan_gradation/20261120/fluent_mesh/EXPORT.md.
+
 ## Independent Fluent-format mesh reconstruction verified - 2026-11-20
 
 VTK 9.6.2 rebuilt every oriented cell of the E387 transfer mesh. The full-precision serialized coordinates and the exact membership of both boundary zones match the SU2 source. The readback uses float32 and preserves positive cell areas; see output/e387_fan_gradation/20261120/fluent_mesh/readback.json. Native Fluent import and flow validation remain pending.

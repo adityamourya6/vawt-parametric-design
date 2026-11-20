@@ -1164,3 +1164,7 @@ The deterministic face-based export retains the original 175775 nodes, 252226 ce
 ## Independent Fluent-format mesh reconstruction verified - 2026-11-20
 
 VTK 9.6.2 rebuilt every oriented cell of the E387 transfer mesh. The full-precision serialized coordinates and the exact membership of both boundary zones match the SU2 source. The readback uses float32 and preserves positive cell areas; see output/e387_fan_gradation/20261120/fluent_mesh/readback.json. Native Fluent import and flow validation remain pending.
+
+## Native Fluent mesh-check journal prepared - 2026-11-20
+
+The 2026 R1 journal imports the verified legacy mesh in 2D solver mode, requests mesh counts, zones and the native check, and records a transcript. Input identity and command sequence checked. No Fluent launcher was found in inspected locations. Native import and CFD remain blocked on a working installation. See output/e387_fan_gradation/20261120/fluent_mesh/EXPORT.md.
