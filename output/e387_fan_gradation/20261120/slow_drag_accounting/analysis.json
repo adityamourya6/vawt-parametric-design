@@ -1,0 +1,292 @@
+{
+  "original": {
+    "inputs_sha256": {
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\history.csv": "c6ed0e42e3d9928e7c1ae425b733598ded2ae69ca05962b340d682df24d80923",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\run.json": "e2a81054e394da3f8ca6eb23fc92029bf22586665e0046333cd0c01ffd4f5db1",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\forces_breakdown.dat": "513bd448c5f5b60162e5e8731df969e6718c4072ed4d2c08032d97be39bc1dc6",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\surface_flow_000050.vtk": "60db27909c89ac3e1b9939ad2a089715f4bc2ddafc52e47a1bfa42fba46f7c5a",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\surface_flow_000100.vtk": "9909b2f7e71f96e9541e869da8569c3052d7a4347aa7efcb5d43e9e10afa86dc",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\surface_flow_000150.vtk": "bdc1a7227526eb18b5d37e362874a56fc92034a8b4d492b29f214c0d7b0703a9",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\surface_flow_000200.vtk": "a0bdfbcae949205f1914c87af535cda6b2b73eff4c6644537927b8713ea56316",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\surface_flow_000250.vtk": "ff7926eabad1f7c2ba286ac2a33595762049c77fa171850be7b709c33797e414",
+      "output\\e387_fresh_convergence\\20261118\\continuous301\\run\\surface_flow_000300.vtk": "46161205177b83bb91759c0b56477b082710844b092333d3bd9ec474bbcf4f8e"
+    },
+    "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+    "endpoint_pressure_max_error": 4.590930986914793e-07,
+    "endpoint_total_max_error": 4.217000000306115e-07,
+    "intervals": {
+      "51-101": {
+        "total_delta_cd": -0.08511372519999999,
+        "pressure_delta_cd": 0.00011153791244182727,
+        "tangential_delta_cd": -0.08521443171289822,
+        "unresolved_remainder_delta_cd": -1.0831399543595466e-05,
+        "pressure_signed_by_bin": [
+          -0.0021014182896119207,
+          -4.998710778165592e-05,
+          0.001517241903621954,
+          0.000745701406213451
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.0038433724538008023,
+          0.002669962895347445,
+          0.001517241903621954,
+          0.0011491964178360328
+        ]
+      },
+      "101-151": {
+        "total_delta_cd": -0.0371127708,
+        "pressure_delta_cd": -6.467045300605516e-05,
+        "tangential_delta_cd": -0.03704276036954132,
+        "unresolved_remainder_delta_cd": -5.3399774526258215e-06,
+        "pressure_signed_by_bin": [
+          -0.0018175823954584378,
+          5.492728671315964e-05,
+          0.0011859968887312294,
+          0.0005119877670079971
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.003372993779163543,
+          0.0021481432035791296,
+          0.0011859968887312294,
+          0.0006682244731962013
+        ]
+      },
+      "151-201": {
+        "total_delta_cd": -0.021789790700000006,
+        "pressure_delta_cd": -3.663596162571713e-05,
+        "tangential_delta_cd": -0.021749780100440083,
+        "unresolved_remainder_delta_cd": -3.374637934205893e-06,
+        "pressure_signed_by_bin": [
+          -0.0013891306298217563,
+          0.00021435773691105147,
+          0.0009238114392125177,
+          0.0002143254920724696
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.003189738648153112,
+          0.0016785160320998015,
+          0.0009238114392125177,
+          0.000418233150453884
+        ]
+      },
+      "201-251": {
+        "total_delta_cd": -0.01531069539999999,
+        "pressure_delta_cd": -0.0006608622793686247,
+        "tangential_delta_cd": -0.014646353923937129,
+        "unresolved_remainder_delta_cd": -3.479196694236228e-06,
+        "pressure_signed_by_bin": [
+          -0.0014423031628731508,
+          0.00017892017080960683,
+          0.0005051539978388019,
+          9.736671485611787e-05
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.0041187792650589595,
+          0.0013097878712412451,
+          0.0005051539978388019,
+          0.00019490382408726925
+        ]
+      },
+      "251-301": {
+        "total_delta_cd": -0.011781939180000006,
+        "pressure_delta_cd": -0.001101592806609431,
+        "tangential_delta_cd": -0.010680728933231711,
+        "unresolved_remainder_delta_cd": 3.8255984113541586e-07,
+        "pressure_signed_by_bin": [
+          -0.0013966204284588675,
+          9.177658982692056e-05,
+          0.0002629919553014813,
+          -5.9740923278964527e-05
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.0039986773185686055,
+          0.0010218436985043483,
+          0.0002629919553014813,
+          0.00011594221680152322
+        ]
+      },
+      "201-301": {
+        "total_delta_cd": -0.027092634579999997,
+        "pressure_delta_cd": -0.0017624550859780545,
+        "tangential_delta_cd": -0.02532708285716884,
+        "unresolved_remainder_delta_cd": -3.0966368531025468e-06,
+        "pressure_signed_by_bin": [
+          -0.002838923591332018,
+          0.0002706967606365251,
+          0.0007681459531402822,
+          3.7625791577153366e-05
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.00811708044898865,
+          0.0023316315697455956,
+          0.0007681459531402822,
+          0.00020925722633973647
+        ]
+      },
+      "51-301": {
+        "total_delta_cd": -0.17110892128,
+        "pressure_delta_cd": -0.0017522235881679993,
+        "tangential_delta_cd": -0.16933405504004845,
+        "unresolved_remainder_delta_cd": -2.2642651783533196e-05,
+        "pressure_signed_by_bin": [
+          -0.008147054906224136,
+          0.0004899946764790835,
+          0.004395196184705984,
+          0.0015096404568710716
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.01804026380786907,
+          0.008828253700771976,
+          0.004395196184705984,
+          0.0022232957191245226
+        ]
+      }
+    }
+  },
+  "fixed_exterior": {
+    "inputs_sha256": {
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\case.cfg": "35d3a15eb8090ca037e260724274c2eb6b796e5be4794496ffc29179aa008bba",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\history.csv": "c45e31a077562d9c406a9125df2b3d7e18e11e82ffb83fbe595a7a16c9901c6e",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\run.json": "678472bd697f660fa62daf395f57cc5a668524d0f71373c071c4f802810f9b04",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\forces_breakdown.dat": "ae1e4de122a6f846b9db4bf8b6cccadc987908df1233ab81120d10d1bd1161db",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\surface_flow_000050.vtk": "e91d264d3e4a1eb111a1dd6c7fb24e3797dad13060e337dd73c9382507795484",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\surface_flow_000100.vtk": "10a5f9ac06e624929e18f41cbaaa4a872763721190f66fb9e0db18103952e9df",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\surface_flow_000150.vtk": "a1b8a67b6ef67bb6dc739a10992d7cce53354be10c39477181c392d639058e5e",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\surface_flow_000200.vtk": "9c315aa092d35b30ef561ae3a645da9273ae074fd40078e01f01f4e23e6ccd9e",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\surface_flow_000250.vtk": "91f4a0972d662b5328883304b045ad38c3c1ecf50800639c3949ba323675fb0b",
+      "output\\e387_fan_gradation\\20261119\\fixed_exterior\\continuous301\\surface_flow_000300.vtk": "ad850bbd857f257f77f29a54850b1edbf38bd7610082c3c72ea2a9c9ca7e181a"
+    },
+    "mesh_sha256": "b50f8f1a4b14a68e8f01c83b454a56d36d701f2b69a9230ec1233fac5943cca6",
+    "endpoint_pressure_max_error": 2.901450939507555e-07,
+    "endpoint_total_max_error": 4.243600000009007e-07,
+    "intervals": {
+      "51-101": {
+        "total_delta_cd": -0.08511445860000003,
+        "pressure_delta_cd": 0.0001108126031853264,
+        "tangential_delta_cd": -0.08521444079612346,
+        "unresolved_remainder_delta_cd": -1.0830407061887537e-05,
+        "pressure_signed_by_bin": [
+          -0.0021014126568476284,
+          -4.9914490253552486e-05,
+          0.001517436895477478,
+          0.0007447028548090328
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.003843359930809668,
+          0.002670049494137863,
+          0.001517436895477478,
+          0.0011476444232585916
+        ]
+      },
+      "101-151": {
+        "total_delta_cd": -0.0371147983,
+        "pressure_delta_cd": -6.684281571412202e-05,
+        "tangential_delta_cd": -0.03704248454591721,
+        "unresolved_remainder_delta_cd": -5.470938368674905e-06,
+        "pressure_signed_by_bin": [
+          -0.0018175716962724223,
+          5.486536052247953e-05,
+          0.0011858146014183534,
+          0.0005100489186174655
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.0033729700411565984,
+          0.0021480515956633617,
+          0.0011858146014183534,
+          0.0006674304231593411
+        ]
+      },
+      "151-201": {
+        "total_delta_cd": -0.02179188529999998,
+        "pressure_delta_cd": -4.036450363972366e-05,
+        "tangential_delta_cd": -0.021747261241997464,
+        "unresolved_remainder_delta_cd": -4.259554362791296e-06,
+        "pressure_signed_by_bin": [
+          -0.0013891840594496914,
+          0.00021470018628254073,
+          0.0009246176004443318,
+          0.0002095017690830961
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.0031898387246525267,
+          0.0016790171287125535,
+          0.0009246176004443318,
+          0.0004313828718665726
+        ]
+      },
+      "201-251": {
+        "total_delta_cd": -0.015363618700000012,
+        "pressure_delta_cd": -0.0007124805874975954,
+        "tangential_delta_cd": -0.014650492960062576,
+        "unresolved_remainder_delta_cd": -6.45152439840771e-07,
+        "pressure_signed_by_bin": [
+          -0.001442615161908087,
+          0.0001791606506982848,
+          0.0005054686111498431,
+          4.5505312562363394e-05
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.004119300396026169,
+          0.001310462376714465,
+          0.0005054686111498431,
+          0.00020629554549474175
+        ]
+      },
+      "251-301": {
+        "total_delta_cd": -0.011703590190000002,
+        "pressure_delta_cd": -0.001024757170154907,
+        "tangential_delta_cd": -0.010678175156995356,
+        "unresolved_remainder_delta_cd": -6.578628497389688e-07,
+        "pressure_signed_by_bin": [
+          -0.0013970152839697862,
+          9.162114199363223e-05,
+          0.00026275836166127936,
+          1.7878610159969073e-05
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.00399933696873632,
+          0.0010220095220865727,
+          0.00026275836166127936,
+          0.00012764269378273365
+        ]
+      },
+      "201-301": {
+        "total_delta_cd": -0.027067208890000014,
+        "pressure_delta_cd": -0.0017372377576525028,
+        "tangential_delta_cd": -0.02532866811705793,
+        "unresolved_remainder_delta_cd": -1.3030152895797398e-06,
+        "pressure_signed_by_bin": [
+          -0.002839630445877875,
+          0.0002707817926919178,
+          0.0007682269728111247,
+          6.338392272233253e-05
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.008118261519903719,
+          0.002332471898801044,
+          0.0007682269728111247,
+          0.00027821120590024563
+        ]
+      },
+      "51-301": {
+        "total_delta_cd": -0.17108835109000003,
+        "pressure_delta_cd": -0.0017336324738210212,
+        "tangential_delta_cd": -0.16933285470109607,
+        "unresolved_remainder_delta_cd": -2.1863915082936947e-05,
+        "pressure_signed_by_bin": [
+          -0.008147798858447613,
+          0.0004904328492433872,
+          0.0043960960701512845,
+          0.0015276374652319277
+        ],
+        "absolute_pressure_change_by_bin": [
+          0.0180415040660369,
+          0.00882959011731482,
+          0.0043960960701512845,
+          0.0021414245411205835
+        ]
+      }
+    }
+  }
+}
