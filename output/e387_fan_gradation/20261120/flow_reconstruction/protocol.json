@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "output\\e387_high_cfl_long\\20261119\\continuous301\\run\\restart_flow.dat": "3fe29204dae98893a319f470c1e2e22b1080951c8a161af62f605d474fc09280",
+    "output\\e387_developed_cfl\\20261119\\matched10\\cfl20\\history.csv": "9e306facecc36d54cdf783c52e9f4ba7a83f297eb6a899152c87280703be6fb8",
+    "output\\e387_developed_cfl\\20261119\\matched10\\cfl20\\case.cfg": "0f8aa842bba535e7c457b7740f6eba4bed090bf75d8d6837e7f3bf715758c46d",
+    "output\\e387_developed_cfl\\20261119\\matched10\\cfl20\\mesh.su2.gz": "0c3c752f84b4bd10ca6495dd5ff5d5820f709275b5fa1cf566a776fa7d893551"
+  },
+  "binary_sha256": "01f22d0c9de2e9a5feea666f67adf3957f503d2e14ca6fd998a9a28a11417bf7",
+  "mesh_sha256": "cb35531810d270d07ee429411e2bb5bd67ac6cc97d470476c2e77193840cbdcc",
+  "controls": "Ten serial CFL20 updates, same native602, 600 s limit, same scalar reconstruction and inner controls.",
+  "question": "Does first-order flow reconstruction suppress the short drag zigzag?",
+  "test": "Require all linear targets and valid positive endpoint checks. Require at most two drag increment sign reversals and at most half the control fitted alternating amplitude over all ten records. Check both to limit trend leakage.",
+  "limits": "Changing the spatial operator can create a startup transient and changes accuracy. No coefficient or production setting promotion."
+}

@@ -1148,3 +1148,7 @@ Across ten original-mesh stations on both surfaces, the near-wall tangential spe
 ## Later E387 drag budget confirms continuing shear drift - 2026-11-20
 
 On the archived original-mesh CFL200 continuation, updates 502 to 602 give delta CD -0.00480277: wall shear -0.00486595, pressure +0.00006341 and remainder -0.00000023. Pressure reverses direction between the two 50-update halves; cancellation explains its small signed total. Verified six wall snapshots, endpoint and telescoping intervals. Coefficients remain unqualified. See output/e387_fan_gradation/20261120/developed_drag/REPORT.md.
+
+## First-order flow reconstruction fails the short suppression test - 2026-11-20
+
+One new ten-update SU2 case from native602 passed all six integrity checks but failed the preregistered combined drag-oscillation screen. Sign reversals fell from eight to two; the fitted peak-to-peak term grew during a large operator-switch transient. Printed pressure explains 99.84% of the paired endpoint drag difference. Retain second-order flow reconstruction. See output/e387_fan_gradation/20261120/flow_reconstruction/REPORT.md.
