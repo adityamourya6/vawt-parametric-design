@@ -1253,3 +1253,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Information study (SCOPE written first): whole rotor scaled x2/x3/x4 at 6 m/s, TSR 1-2, both polar routes, 18 runs, all periodic. QBlade now selectable per OpenCL device; RTX 3060 matches the AMD iGPU to 1e-6.
 - Size helps but not enough: XFOIL-only rises to Cp 0.16 (x4, TSR 1.5); hybrid improves but stays negative everywhere (best -0.18). At TSR 1-2 the blades are deep-stalled, so post-stall data dominate.
 - Next information step: larger size combined with lower solidity (allows TSR 3+). See output/helical_qblade/20261121/size_whatif/REPORT.md.
+
+## Assumption register and revised plan - 2026-11-21
+
+- Graded every assumption by scientific backing (A-D) and impact; sourced or withdrew unsupported chat claims. See plans/ASSUMPTION_REGISTER.md.
+- Key finding: measured small high-solidity rotors produce Cp about 0.16-0.3 at TSR 1.1-1.6 (Energies 11(6):1517; Tullis et al.), contradicting the hybrid-polar QBlade prediction of negative Cp. The what-if conclusions are now provisional.
+- Next: qualify the evaluator against measured rotors closest to ours before any design-space decision or optimisation.
