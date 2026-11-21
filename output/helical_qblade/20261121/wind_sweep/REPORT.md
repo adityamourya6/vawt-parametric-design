@@ -41,3 +41,6 @@ Date: 2026-11-20. Scope: [SCOPE.md](SCOPE.md), information only with no gate. Co
 \* The circulation solver reached its iteration cap. At TSR 0.5 the blade Reynolds number (about 2e4) is below the lowest table (3e4), so QBlade clamps to it. The TSR 0.75 case folders are named `tsr0.8` because of one-decimal formatting; the inputs used TSR 0.75.
 
 **Conclusion:** there is no hidden peak at low TSR. In this model the current helical family's best is Cp ≈ 0.04 (optimistic polar) to negative (realistic polar). Within the approved bounds, the outcome is limited mainly by very high solidity at low Reynolds number. That makes the lower-solidity design-space question the main open decision.
+
+## Correction (2026-11-20, after the lower-solidity what-if)
+The lower-solidity what-if ([../solidity_whatif/REPORT.md](../solidity_whatif/REPORT.md)) found Cp at most about +0.05 even at σ ≈ 0.35. The statements above that solidity "appears to be" the dominant limitation are therefore **not supported**. In this model the main limit is low-Reynolds section drag and stall. Solidity is secondary.

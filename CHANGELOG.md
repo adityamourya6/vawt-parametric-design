@@ -1229,3 +1229,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 
 - 4/6/8/10 m/s x TSR 1.0/1.5/2.0, both polar routes (information only). Hybrid: Cp -0.20 to -1.68 everywhere. XFOIL-only (optimistic): at most +0.05 at TSR 1.0-1.5. Wind speed shifts Cp by 0.04-0.25; the polar choice by 0.3-1.5.
 - Very high solidity (sigma about 1.1) at low Reynolds number appears to be the dominant limitation; the peak may lie below TSR 1. Next: TSR 0.5/0.75, and a user decision on lower-solidity bounds. See output/helical_qblade/20261121/wind_sweep/REPORT.md.
+
+## Lower-solidity what-if of the corrected 3D helical model - 2026-11-20
+
+- Information study (SCOPE.md written before runs): same sections, radius scaled to c/R 0.50/0.35/0.25 (N=3) and 0.35 (N=2), TSR 1.5-3.0, 6 m/s, both polar routes, 32 runs, all periodic. No CAD, bounds or optimiser change.
+- Lower solidity does not rescue the sections: XFOIL-only best about +0.05 (unchanged from the current design); hybrid negative everywhere (best -0.19). Cp still falls with TSR from 1.5, so drag at Re 5e4-1e5 dominates.
+- Corrects the wind-sweep interpretation: low-Reynolds section aerodynamics, not solidity, is the main limit in this model. See output/helical_qblade/20261121/solidity_whatif/REPORT.md.
