@@ -199,7 +199,8 @@ def evaluate():
                 r['verdict'] = ('inconclusive_reference' if not valid else
                                 'inconclusive_no_separable_pairs' if c is None else 'pass' if ok else 'fail')
             gates[route] = r
-    result = {'study': 'ordering_test_v1', 'preregistration': ['PREREGISTRATION.md', 'PREREGISTRATION_H.md'],
+    result = {'study': 'ordering_test_v1', 'preregistration': ['PREREGISTRATION.md', 'PREREGISTRATION_H.md', 'PREREGISTRATION_H2.md',
+                                                            'PREREGISTRATION_R.md'],
               'cases': rows, 'gates': gates}
     (OUTPUT/'results.json').write_text(json.dumps(result, indent=1, default=str)+'\n')
     return result
@@ -273,7 +274,9 @@ if __name__ == '__main__':
             for d in DESIGNS:
                 for t in TSRS:
                     run_qblade(d, t, route)
-    if cmd == 'prepare':
+    elif cmd == 'prepare':
         print(json.dumps(prepare_all(), indent=1, default=str))
     elif cmd == 'run':
         run_all()
+    elif cmd == 'evaluate':
+        print(json.dumps(evaluate()['gates'], indent=1, default=str))
