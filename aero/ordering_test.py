@@ -269,7 +269,7 @@ if __name__ == '__main__':
         (OUTPUT/'polars'/'evaluability.json').write_text(json.dumps(res, indent=1)+'\n')
         print(json.dumps(res, indent=1))
     elif cmd == 'qblade':
-        for route in ROUTES:
+        for route in (sys.argv[2:] or ROUTES):
             for d in DESIGNS:
                 for t in TSRS:
                     run_qblade(d, t, route)
