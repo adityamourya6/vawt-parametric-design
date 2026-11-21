@@ -153,7 +153,8 @@ def _worker(folder):
     case = json.loads((folder/'case.json').read_text())
     os.chdir(folder)
     lib = QBladeLibrary(str(QBLADE_DIR/'QBladeCE_2.0.9.7.dll'))
-    lib.createInstance(1, 32)
+    # OpenCL device: 0 = CPU (OpenMP), 1 = AMD integrated GPU (used for all runs up to 2026-11-21), 2 = NVIDIA RTX 3060.
+    lib.createInstance(int(os.environ.get('QBLADE_DEVICE', '1')), 32)
     lib.setLogFile(b'qblade.log')
     lib.loadSimDefinition(b'rvat.sim')
     lib.initializeSimulation()
