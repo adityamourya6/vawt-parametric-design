@@ -154,10 +154,57 @@ def _read(rotor, cfg, t):
 def analyse():
     table = qblade_table()
     res = cross_validate(table)
+    res['lowspin_amendment_S'] = lowspin_cv(table)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT/'qblade_table.json').write_text(json.dumps({k: {r: {str(t): v for t, v in row.items()} for r, row in d.items()}
                                                         for k, d in table.items()}, indent=1)+'\n')
     (OUTPUT/'qblade_crossval.json').write_text(json.dumps(res, indent=1, default=str)+'\n')
+    return res
+
+
+LOW = {'helical': (.9, 1.14, 1.251, 1.46), 'hrotor': (.5, .75, 1., 1.25, 1.5)}
+
+
+def low_gates(rotor, cp):
+    meas = ROTORS[rotor]['meas']
+    ts = LOW[rotor]
+    if any(cp.get(t) is None for t in ts):
+        return {'valid': False, 'pass': False}
+    err = [cp[t]-meas[t] for t in ts]
+    rms = float(np.sqrt(np.mean(np.square(err))))
+    s3 = all(cp[b]-cp[a] >= -.01 for a, b in zip(ts, ts[1:]))
+    out = {'valid': True, 'rms': rms, 'S1': rms <= .04, 'S2': max(abs(e) for e in err) <= .06, 'S3': s3}
+    out['pass'] = out['S1'] and out['S2'] and out['S3']
+    return out
+
+
+def lowspin_cv(table):
+    """Amendment S (PREREGISTRATION_LOWSPIN.md): direct and correctable cross-validation on low-spin points."""
+    names = [n for n in table if all(low_gates(r, table[n][r])['valid'] for r in ROTORS)]
+    res = {'valid_configs': len(names), 'directions': {}}
+    if not names:
+        res.update(QUALIFIED_lowspin=False, CORRECTABLE_lowspin=False)
+        return res
+    for A, B in (('helical', 'hrotor'), ('hrotor', 'helical')):
+        sel = min(names, key=lambda n: low_gates(A, table[n][A])['rms'])
+        fits = {}
+        for n in names:
+            x = np.array([table[n][A][t] for t in LOW[A]]); y = np.array([ROTORS[A]['meas'][t] for t in LOW[A]])
+            s, b = np.polyfit(x, y, 1)
+            fits[n] = (float(np.sqrt(np.mean((s*x+b-y)**2))), float(s), float(b))
+        physical = [n for n in names if fits[n][1] > 0]
+        corr = None
+        if physical:
+            cn = min(physical, key=lambda n: fits[n][0])
+            _, s, b = fits[cn]
+            g = low_gates(B, {t: s*table[cn][B][t]+b for t in LOW[B]})
+            corr = {'config': cn, 's': s, 'b': b, 'on_B': g, 'pass': g['S1'] and g['S3']}
+        res['directions'][f'{A}->{B}'] = {'selected': sel, 'on_A': low_gates(A, table[sel][A]),
+                                          'on_B': low_gates(B, table[sel][B]), 'direct_pass': low_gates(B, table[sel][B])['pass'],
+                                          'correctable': corr}
+    d = res['directions'].values()
+    res['QUALIFIED_lowspin'] = all(v['direct_pass'] for v in d)
+    res['CORRECTABLE_lowspin'] = all(v['correctable'] and v['correctable']['pass'] for v in d)
     return res
 
 
