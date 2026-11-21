@@ -1270,3 +1270,8 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Preregistered (4a8d935). All three polar routes (XFOIL, hybrid, Sheldahl tables) fail against the measured 4-blade helical rotor (Nc/2R 0.95, chord Re 6.1e4; measured peak Cp 0.12 at TSR 1.8).
 - Every route collapses above TSR about 1.5 (to -0.4 to -0.7 at TSR 2.3 vs measured +0.04), so the error is model-level in this regime, not polar choice. Below TSR 1.5 the Sheldahl-table route fits well.
 - The hybrid route is not reliably pessimistic, so its negative Cp for our design is not evidence of no power. See output/rotor_validation/20261121/cheng_helical/REPORT.md.
+
+## H-rotor benchmark and blind low-speed test - 2026-11-21
+
+- Preregistered (b72cf72); amendment L committed blind (98e3ba0) before reading results. Hybrid route passes the straight H-rotor (RMS 0.029) but failed the helical rotor; Sheldahl tables fit the helical rotor below tip speed ratio 1.5 but fail here (RMS 0.098, amendment L fails).
+- No airfoil data set reproduces both measured rotors with the same settings; the fall-off above about 1.5 also occurs with straight blades. QBlade is not qualified in any range. See output/rotor_validation/20261121/weber_hdarrieus/REPORT.md.
