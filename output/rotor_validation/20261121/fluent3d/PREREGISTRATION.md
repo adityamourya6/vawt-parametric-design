@@ -7,6 +7,11 @@ Written before any Fluent run. Requested by the user: measure QBlade's error on 
 - **QBlade** uses the same sections, through the screening set-up (`aero/screen_evaluator.py`: OYE, 2-point correction off, unwrapped stations, Sheldahl NACA 0015).
 - **No struts or shaft in either tool.** The SolidWorks supported rotors are kept for a later support-loss study.
 
+### Declared geometry deviation (added before any Fluent run)
+- **Trailing edges are blunted at 99.5% chord** (`aero/rotor3d_geometry.py`, `TE_CUT`). The sharp, closed trailing edges of the sections could not be meshed. This is standard CFD meshing practice.
+- **Volume check:** volumes from tetrahedral meshes are within 0.3–0.5% of the exact section integrals for all four rotors (`geometry/volume_check.json`).
+- **QBlade is unaffected:** it uses chord and polars, not the trailing-edge shape.
+
 ## Fluent set-up (fixed)
 - **Version:** Ansys Student 2026 R1. Transient, pressure-based, sliding mesh.
 - **Domain:**

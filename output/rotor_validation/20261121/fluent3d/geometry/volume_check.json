@@ -1,0 +1,8 @@
+{
+ "method": "tetrahedral mesh volume (aero/rotor3d_check.py, size 4 mm) vs exact section-area x height-weight integral",
+ "cheng": {"blades": 4, "ratio_range": [0.99685, 0.99690]},
+ "doe1105base": {"blades": 3, "ratio_range": [0.99627, 0.99629]},
+ "doe1105c02": {"blades": 4, "ratio_range": [0.99481, 0.99493]},
+ "doe1105c08": {"blades": 2, "ratio_range": [0.99705, 0.99708]},
+ "note": "OCC getMass under-reports volume on these spline solids (straight extrusion of a known section: -9%); it is not used."
+}
