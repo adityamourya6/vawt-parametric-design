@@ -1,0 +1,166 @@
+{
+ "baseline": {
+  "1.14": {
+   "cp_last3": 0.3144719678745068,
+   "cp_prev3": 0.3123599106298095,
+   "cp_change": 0.0021120572446973185,
+   "cp_qblade_last3": 0.3144719398148148,
+   "max_gamma_iterations": 7.0
+  },
+  "2.3": {
+   "cp_last3": -0.3990652247926665,
+   "cp_prev3": -0.4580945581350972,
+   "cp_change": 0.05902933334243071,
+   "cp_qblade_last3": -0.3990652592592593,
+   "max_gamma_iterations": 31.0
+  }
+ },
+ "factors": {
+  "two_point_off": {
+   "1.14": {
+    "cp_last3": 0.4108137560274119,
+    "cp_prev3": 0.4095631977244484,
+    "cp_change": 0.0012505583029635003,
+    "cp_qblade_last3": 0.41081377314814815,
+    "max_gamma_iterations": 5.0,
+    "periodic": true
+   },
+   "2.3": {
+    "cp_last3": 0.15804822537080015,
+    "cp_prev3": 0.16956438114514197,
+    "cp_change": -0.011516155774341813,
+    "cp_qblade_last3": 0.15804824675925924,
+    "max_gamma_iterations": 57.0,
+    "periodic": false
+   }
+  },
+  "dynstall_off": {
+   "1.14": {
+    "cp_last3": 0.06546083435167031,
+    "cp_prev3": 0.06576290553514362,
+    "cp_change": -0.00030207118347330697,
+    "cp_qblade_last3": 0.06546084537037038,
+    "max_gamma_iterations": 6.0,
+    "periodic": true
+   },
+   "2.3": {
+    "cp_last3": -0.7786447981298581,
+    "cp_prev3": -0.779842937347767,
+    "cp_change": 0.0011981392179089,
+    "cp_qblade_last3": -0.7786448425925926,
+    "max_gamma_iterations": 5.0,
+    "periodic": true
+   }
+  },
+  "dphi_2p5": {
+   "1.14": {
+    "cp_last3": 0.3361868781095808,
+    "cp_prev3": 0.33493715237862454,
+    "cp_change": 0.0012497257309562748,
+    "cp_qblade_last3": 0.3361868634259259,
+    "max_gamma_iterations": 8.0,
+    "periodic": true
+   },
+   "2.3": {
+    "cp_last3": -0.5976119181592885,
+    "cp_prev3": -0.5284177065907507,
+    "cp_change": -0.06919421156853778,
+    "cp_qblade_last3": -0.5976119328703704,
+    "max_gamma_iterations": 27.0,
+    "periodic": false
+   }
+  },
+  "panels_40": {
+   "1.14": {
+    "cp_last3": 0.2919191650797288,
+    "cp_prev3": 0.2905056423393467,
+    "cp_change": 0.0014135227403820894,
+    "cp_qblade_last3": 0.29191916203703705,
+    "max_gamma_iterations": 7.0,
+    "periodic": true
+   },
+   "2.3": {
+    "cp_last3": -0.39130538568091217,
+    "cp_prev3": -0.3915090077508087,
+    "cp_change": 0.0002036220698965474,
+    "cp_qblade_last3": -0.391305412037037,
+    "max_gamma_iterations": 40.0,
+    "periodic": true
+   }
+  }
+ },
+ "summary": {
+  "two_point_off": {
+   "1.14": {
+    "baseline": 0.3144719678745068,
+    "factor": 0.4108137560274119,
+    "change": 0.09634178815290506,
+    "gap_to_measured": -0.24997196787450682,
+    "dominant": false,
+    "periodic": true
+   },
+   "2.3": {
+    "baseline": -0.3990652247926665,
+    "factor": 0.15804822537080015,
+    "change": 0.5571134501634667,
+    "gap_to_measured": 0.4386652247926665,
+    "dominant": true,
+    "periodic": false
+   }
+  },
+  "dynstall_off": {
+   "1.14": {
+    "baseline": 0.3144719678745068,
+    "factor": 0.06546083435167031,
+    "change": -0.2490111335228365,
+    "gap_to_measured": -0.24997196787450682,
+    "dominant": true,
+    "periodic": true
+   },
+   "2.3": {
+    "baseline": -0.3990652247926665,
+    "factor": -0.7786447981298581,
+    "change": -0.3795795733371916,
+    "gap_to_measured": 0.4386652247926665,
+    "dominant": true,
+    "periodic": true
+   }
+  },
+  "dphi_2p5": {
+   "1.14": {
+    "baseline": 0.3144719678745068,
+    "factor": 0.3361868781095808,
+    "change": 0.021714910235073992,
+    "gap_to_measured": -0.24997196787450682,
+    "dominant": false,
+    "periodic": true
+   },
+   "2.3": {
+    "baseline": -0.3990652247926665,
+    "factor": -0.5976119181592885,
+    "change": -0.198546693366622,
+    "gap_to_measured": 0.4386652247926665,
+    "dominant": false,
+    "periodic": false
+   }
+  },
+  "panels_40": {
+   "1.14": {
+    "baseline": 0.3144719678745068,
+    "factor": 0.2919191650797288,
+    "change": -0.022552802794778004,
+    "gap_to_measured": -0.24997196787450682,
+    "dominant": false,
+    "periodic": true
+   },
+   "2.3": {
+    "baseline": -0.3990652247926665,
+    "factor": -0.39130538568091217,
+    "change": 0.007759839111754319,
+    "gap_to_measured": 0.4386652247926665,
+    "dominant": false,
+    "periodic": true
+   }
+  }
+ }
+}
