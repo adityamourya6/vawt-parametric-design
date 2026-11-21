@@ -4,6 +4,13 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Corrected 3D model predicts little or no power; polar route is the deciding uncertainty - 2026-11-20
+
+- **Corrected 3D helical QBlade retest:** numerically stable, but fails F4 (circulation cap). Cp is negative at every TSR with the hybrid polars.
+- **Information sweeps:** wind 4–10 m/s, TSR 0.5–2.0 and solidity 0.35–1.1. The hybrid polar gives negative Cp everywhere. The XFOIL-only polar gives at most about +0.05. Lowering solidity does not help, so in this model the limit is low-Reynolds section drag and stall.
+- **Ordering test fast routes:** the design ranking flips with the polar choice. The SU2 reference runs after the main study.
+- **Open:** measured NACA 0018 polars at Re 3e4–1.6e5 are identified (`plans/LOW_RE_POLAR_SOURCES.md`, download pending approval). The design-space change is held until SU2 reports. No CAD or bounds have changed.
+
 ## Wrapped-blade finding, unwrapped-polar route and SU2 comparison in progress - 2026-11-20
 
 - **Operating conditions approved:** 6 m/s design, 4–10 m/s evaluation, current CAD size (`aero/operating_conditions.json`). Blade chord Reynolds number is about 3e4 to 2e5.
