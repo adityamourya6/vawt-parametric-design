@@ -203,12 +203,13 @@ def plot(result):
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8), sharey=False)
     for ax, group, title in ((axes[0], 'control_', 'Control: c/R = 0.28, pitch 0'),
                              (axes[1], 'target_tsr', 'Target: c/R = 0.8, pitch 12.8 deg LE-out')):
-        names = [n for n in result['cases'] if n.startswith(group) and not n.endswith(('_dphi1', '_fine'))]
+        names = [n for n in result['cases'] if n.startswith(group) and not n.endswith(('_dphi1', '_fine', '_inner40', '_long'))
+                 and result['cases'][n]['cfd_cp'] is not None]
         tsr = [result['cases'][n]['tsr'] for n in names]
         for key, color, label in (('cfd_cp', 'k', 'SU2 2D URANS (SA, fully turbulent)'), ('qblade_cp', 'C0', 'QBlade LLFVW + OYE, mid-span')):
             vals = [result['cases'][n][key] for n in names]
             ax.plot(tsr, vals, '-o', color=color, ms=4, label=label)
-        for n, m in (('target_tsr1.5_dphi1', 's'), ('target_tsr1.5_fine', '^')):
+        for n, m in (('target_tsr1.5_dphi1', 's'), ('target_tsr1.5_fine', '^'), ('target_tsr1.5_inner40', 'v')):
             if group == 'target_tsr' and result['cases'][n]['cfd_cp'] is not None:
                 ax.plot([1.5], [result['cases'][n]['cfd_cp']], m, color='k', mfc='none', label=n.split('_')[-1]+' (SU2 check)')
         ax.axhline(0, color='k', lw=.5); ax.grid(alpha=.3); ax.set_title(title, fontsize=9); ax.set_xlabel('TSR')

@@ -1,0 +1,6055 @@
+WARNING: Setting WINDOW_START_ITER = RESTART_ITER for meaningful running average.
+
+-------------------------------------------------------------------------
+|    ___ _   _ ___                                                      |
+|   / __| | | |_  )   Release 8.6.0 "Harrier"                           |
+|   \__ \ |_| |/ /                                                      |
+|   |___/\___//___|   Suite (Computational Fluid Dynamics Code)         |
+|                                                                       |
+-------------------------------------------------------------------------
+| SU2 Project Website: https://su2code.github.io                        |
+|                                                                       |
+| The SU2 Project is maintained by the SU2 Foundation                   |
+| (http://su2foundation.org)                                            |
+-------------------------------------------------------------------------
+| Copyright 2012-2026, SU2 Contributors                                 |
+|                                                                       |
+| SU2 is free software; you can redistribute it and/or                  |
+| modify it under the terms of the GNU Lesser General Public            |
+| License as published by the Free Software Foundation; either          |
+| version 2.1 of the License, or (at your option) any later version.    |
+|                                                                       |
+| SU2 is distributed in the hope that it will be useful,                |
+| but WITHOUT ANY WARRANTY; without even the implied warranty of        |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| Lesser General Public License for more details.                       |
+|                                                                       |
+| You should have received a copy of the GNU Lesser General Public      |
+| License along with SU2. If not, see <http://www.gnu.org/licenses/>.   |
+-------------------------------------------------------------------------
+WARNING: Setting WINDOW_START_ITER = RESTART_ITER for meaningful running average.
+
+Parsing config file for zone 0
+WARNING: Setting WINDOW_START_ITER = RESTART_ITER for meaningful running average.
+
+----------------- Physical Case Definition ( Zone 0 ) -------------------
+Compressible RANS equations.
+Turbulence model: Spalart-Allmaras-noft2
+Hybrid RANS/LES: No Hybrid RANS/LES
+Mach number: 0.05.
+Angle of attack (AoA): 0 deg, and angle of sideslip (AoS): 0 deg.
+Reynolds number: 360000. Reference length 1.
+Performing a dynamic mesh simulation: rigid mesh motion.
+No restart solution, use the values at infinity (freestream).
+Dimensional simulation.
+The reference area is 1 m^2.
+The semi-span will be computed using the max y(3D) value.
+The reference length is 1 m.
+Reference origin for moment evaluation is (0, 0, 0).
+Surface(s) where the force coefficients are evaluated: blades.
+
+Surface(s) plotted in the output file: blades.
+Input mesh file name: mesh.su2
+
+--------------- Space Numerical Integration ( Zone 0 ) ------------------
+Roe (with entropy fix = 0.001) solver for the flow inviscid terms.
+Standard Roe without low-dissipation function.
+Second order integration in space, with slope limiter.
+Venkatakrishnan slope-limiting method, with constant: 0.05.
+The reference element size is: 1. 
+Scalar upwind solver for the turbulence model.
+First order integration in space.
+Average of gradients with correction (viscous flow terms).
+Average of gradients with correction (viscous turbulence terms).
+Gradient for upwind reconstruction: Green-Gauss.
+Gradient for viscous and source terms: Green-Gauss.
+
+--------------- Time Numerical Integration  ( Zone 0 ) ------------------
+Unsteady simulation, dual time stepping strategy (second order in time).
+Unsteady time step provided by the user (s): 0.00254766.
+Euler implicit method for the flow equations.
+FGMRES is used for solving the linear system.
+Using ILU(0) preconditioning.
+Convergence criteria of the linear solver: 0.0001.
+Max number of linear iterations: 20.
+No CFL adaptation.
+Courant-Friedrichs-Lewy number:      100
+Euler implicit time integration for the turbulence model.
+
+------------------ Convergence Criteria  ( Zone 0 ) ---------------------
+Maximum number of solver subiterations: 20.
+Maximum number of physical time-steps: 1800.
+Begin convergence monitoring at iteration 0.
+Residual minimum value: 1e-8.
+Cauchy series min. value: 1e-10.
+Number of Cauchy elements: 100.
+Begin windowed time average at iteration 0.
+
+-------------------- Output Information ( Zone 0 ) ----------------------
+File writing frequency: 
++------------------------------------+
+|                     File| Frequency|
++------------------------------------+
+|                  RESTART|       180|
++------------------------------------+
+Writing the convergence history file every 0 inner iterations.
+Writing the convergence history file every 1 time iterations.
+Writing the screen convergence history every 1000 inner iterations.
+Writing the screen convergence history every 36 time iterations.
+The tabular file format is CSV (.csv).
+Convergence history file name: history.
+Forces breakdown file name: forces_breakdown.dat.
+Surface file name: surface.
+Volume file name: vol_solution.
+Restart file name: restart_flow.dat.
+
+------------- Config File Boundary Information ( Zone 0 ) ---------------
++-----------------------------------------------------------------------+
+|                        Marker Type|                        Marker Name|
++-----------------------------------------------------------------------+
+|                          Far-field|                           farfield|
++-----------------------------------------------------------------------+
+|                     Heat flux wall|                             blades|
++-----------------------------------------------------------------------+
+
+-------------------- Output Preprocessing ( Zone 0 ) --------------------
+
+WARNING: SURFACE_PRESSURE_DROP can only be computed for at least 2 surfaces (outlet, inlet, ...)
+
+Screen output fields: TIME_ITER, INNER_ITER, RMS_DENSITY, RMS_NU_TILDE, MOMENT_Z
+History output group(s): TIME_ITER, INNER_ITER, RMS_RES, AERO_COEFF, WALL_TIME
+Convergence field(s): RMS_DENSITY
+Warning: No (valid) fields chosen for time convergence monitoring. Time convergence monitoring inactive.
+Volume output fields: COORDINATES, SOLUTION, PRIMITIVE, GRID_VELOCITY
+
+------------------- Geometry Preprocessing ( Zone 0 ) -------------------
+Two dimensional problem.
+19483 grid points.
+28498 volume elements.
+2 surface markers.
+474 boundary elements in index 0 (Marker = blades).
+44 boundary elements in index 1 (Marker = farfield).
+18544 triangles.
+9954 quadrilaterals.
+Setting point connectivity.
+Renumbering points (Reverse Cuthill McKee Ordering).
+Recomputing point connectivity.
+Setting element connectivity.
+Checking the numerical grid orientation.
+All volume elements are correctly oriented.
+There has been a re-orientation of 474 LINE surface elements.
+Identifying edges and vertices.
+Setting the control volume structure.
+Area of the computational grid: 7725.05.
+Searching for the closest normal neighbors to the surfaces.
+Storing a mapping from global to local point index.
+Compute the surface curvature.
+Max K: 493.274. Mean K: 6.17161. Standard deviation K: 39.4272.
+Computing mesh quality statistics for the dual control volumes.
++--------------------------------------------------------------+
+|           Mesh Quality Metric|        Minimum|        Maximum|
++--------------------------------------------------------------+
+|    Orthogonality Angle (deg.)|        70.9059|             90|
+|     CV Face Area Aspect Ratio|              1|         690.16|
+|           CV Sub-Volume Ratio|              1|        11.9458|
+|                     CV Volume|    3.85888e-08|        45.9961|
++--------------------------------------------------------------+
+Finding max control volume width.
+Wetted area = 6.36456 m.
+Area projection in the x-plane = 2.00542 m, y-plane = 2.04761 m.
+Max. coordinate in the x-direction = 1.33905 m, y-direction = 1.35581 m.
+Min. coordinate in the x-direction = -1.26498 m, y-direction = -1.12406 m.
+Computing wall distances.
+
+-------------------- Solver Preprocessing ( Zone 0 ) --------------------
+Viscous flow: Computing pressure using the ideal gas law
+based on the free-stream temperature and a density computed
+from the Reynolds number.
+Force coefficients computed using MACH_MOTION.
+
+-- Models:
++------------------------------------------------------------------------------+
+|          Viscosity Model|        Conductivity Model|              Fluid Model|
++------------------------------------------------------------------------------+
+|               SUTHERLAND|          CONSTANT_PRANDTL|             STANDARD_AIR|
++------------------------------------------------------------------------------+
+-- Fluid properties:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|        Ref. Viscosity|     1.716e-05|             1|   N.s/m^2|     1.716e-05|
+|      Sutherland Temp.|        273.15|             1|         K|        273.15|
+|     Sutherland Const.|         110.4|             1|         K|         110.4|
++------------------------------------------------------------------------------+
+|        Prandtl (Lam.)|             -|             -|         -|          0.72|
+|       Prandtl (Turb.)|             -|             -|         -|           0.9|
++------------------------------------------------------------------------------+
+|          Gas Constant|       287.058|             1|  N.m/kg.K|       287.058|
+|      Spec. Heat Ratio|             -|             -|         -|           1.4|
++------------------------------------------------------------------------------+
+-- Initial and free-stream conditions:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|       Static Pressure|       31314.5|             1|        Pa|       31314.5|
+|               Density|      0.378579|             1|    kg/m^3|      0.378579|
+|           Temperature|        288.15|             1|         K|        288.15|
+|          Total Energy|        206934|             1|   m^2/s^2|        206934|
+|            Velocity-X|       17.0149|             1|       m/s|       17.0149|
+|            Velocity-Y|             0|             1|       m/s|             0|
+|    Velocity Magnitude|       17.0149|             1|       m/s|       17.0149|
++------------------------------------------------------------------------------+
+|             Viscosity|    1.7893e-05|             1|   N.s/m^2|    1.7893e-05|
+|          Conductivity|             -|             1|   W/m^2.K|             -|
+|     Turb. Kin. Energy|       1.08564|             1|   m^2/s^2|       1.08564|
+|     Spec. Dissipation|          2297|             1|       1/s|          2297|
++------------------------------------------------------------------------------+
+|           Mach Number|             -|             -|         -|          0.05|
+|       Reynolds Number|             -|             -|         -|        360000|
++------------------------------------------------------------------------------+
+-- Unsteady conditions
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|            Total Time|       4.63165|             1|         s|       4.63165|
+|             Time Step|    0.00254766|             1|         s|    0.00254766|
++------------------------------------------------------------------------------+
+All ranks use edge coloring.
+Among the ranks that use edge coloring,
+      the minimum efficiency is 0.976217,
+      the maximum number of colors is 4,
+      the minimum edge color group size is 512.
+Initialize Jacobian structure (Navier-Stokes). MG level: 0.
+Initialize Jacobian structure (SA model).
+
+------------------- Numerics Preprocessing ( Zone 0 ) -------------------
+
+----------------- Integration Preprocessing ( Zone 0 ) ------------------
+
+------------------- Iteration Preprocessing ( Zone 0 ) ------------------
+Euler/Navier-Stokes/RANS fluid iteration.
+Setting dynamic mesh structure for zone 1.
+
+------------------------------ Begin Solver -----------------------------
+
+Simulation Run using the Single-zone Driver
+The simulation will run for 1800 time steps.
+
+ Performing rigid mesh transformation.
+ New physical time: 0 seconds.
+ Translational velocity: (0, 0, 0) m/s.
+ Plunging frequency: (0, 0, 0) rad/s.
+ Plunging amplitude: (0, 0, 0) m.
+ Pitching frequency: (0, 0, 0) rad/s.
+ Pitching amplitude: (0, 0, 0) degrees.
+ Pitching phase lag: (0, 0, 0) degrees.
+ Angular velocity: (0, 0, 13.7014) rad/s.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|           0|           0|   -1.990062|   -5.190047|  -27.369963|
+|           0|          19|   -4.708216|   -7.148439|   -2.662160|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00000.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.00254766 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.00509533 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.00764299 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0101907 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0127383 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.015286 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0178336 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0203813 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.022929 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0254766 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0280243 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.030572 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0331196 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0356673 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0382149 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0407626 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0433103 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0458579 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0484056 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0509533 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0535009 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0560486 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0585963 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0611439 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0636916 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0662392 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0687869 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0713346 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0738822 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0764299 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0789776 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0815252 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0840729 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0866206 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0891682 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0917159 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|          36|           0|   -2.214325|   -3.334304|   -0.080118|
+|          36|          19|   -5.288566|   -6.540783|   -0.280237|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0942635 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0968112 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.0993589 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.101907 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.104454 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.107002 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.10955 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.112097 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.114645 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.117193 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.11974 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.122288 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.124836 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.127383 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.129931 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.132478 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.135026 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.137574 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.140121 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.142669 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.145217 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.147764 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.150312 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.15286 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.155407 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.157955 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.160503 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.16305 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.165598 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.168146 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.170693 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.173241 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.175789 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.178336 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.180884 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.183432 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|          72|           0|   -2.563534|   -2.642608|    0.524575|
+|          72|          19|   -5.283629|   -6.788679|    0.241711|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.185979 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.188527 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.191075 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.193622 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.19617 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.198718 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.201265 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.203813 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.206361 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.208908 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.211456 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.214004 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.216551 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.219099 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.221647 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.224194 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.226742 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.22929 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.231837 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.234385 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.236933 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.23948 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.242028 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.244576 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.247123 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.249671 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.252219 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.254766 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.257314 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.259862 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.262409 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.264957 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.267505 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.270052 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.2726 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.275148 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         108|           0|   -2.651439|   -2.336005|    0.528914|
+|         108|          19|   -5.237342|   -4.811652|    0.193178|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.277695 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.280243 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.282791 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.285338 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.287886 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.290434 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.292981 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.295529 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.298077 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.300624 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.303172 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.30572 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.308267 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.310815 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.313363 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.31591 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.318458 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.321006 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.323553 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.326101 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.328649 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.331196 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.333744 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.336292 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.338839 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.341387 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.343935 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.346482 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.34903 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.351578 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.354125 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.356673 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.359221 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.361768 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.364316 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.366864 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         144|           0|   -2.578761|   -1.963115|    1.589309|
+|         144|          19|   -5.198342|   -4.662572|    1.124870|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.369411 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.371959 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.374507 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.377054 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.379602 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.382149 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.384697 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.387245 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.389792 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.39234 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.394888 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.397435 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.399983 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.402531 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.405078 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.407626 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.410174 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.412721 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.415269 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.417817 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.420364 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.422912 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.42546 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.428007 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.430555 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.433103 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.43565 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.438198 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.440746 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.443293 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.445841 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.448389 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.450936 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.453484 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.456032 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00179.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.458579 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         180|           0|   -2.629088|   -1.812757|    0.170392|
+|         180|          19|   -5.432212|   -4.778288|   -0.110015|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00180.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.461127 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.463675 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.466222 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.46877 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.471318 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.473865 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.476413 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.478961 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.481508 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.484056 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.486604 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.489151 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.491699 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.494247 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.496794 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.499342 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.50189 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.504437 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.506985 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.509533 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.51208 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.514628 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.517176 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.519723 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.522271 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.524819 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.527366 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.529914 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.532462 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.535009 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.537557 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.540105 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.542652 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.5452 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.547748 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.550295 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         216|           0|   -2.571072|   -1.757734|    1.415997|
+|         216|          19|   -5.186923|   -2.238437|    1.012741|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.552843 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.555391 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.557938 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.560486 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.563034 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.565581 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.568129 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.570677 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.573224 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.575772 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.57832 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.580867 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.583415 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.585963 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.58851 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.591058 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.593606 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.596153 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.598701 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.601249 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.603796 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.606344 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.608892 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.611439 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.613987 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.616535 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.619082 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.62163 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.624178 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.626725 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.629273 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.63182 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.634368 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.636916 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.639463 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.642011 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         252|           0|   -2.584059|   -1.720095|    0.322925|
+|         252|          19|   -5.631889|   -2.234913|    0.127761|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.644559 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.647106 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.649654 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.652202 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.654749 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.657297 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.659845 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.662392 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.66494 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.667488 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.670035 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.672583 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.675131 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.677678 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.680226 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.682774 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.685321 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.687869 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.690417 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.692964 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.695512 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.69806 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.700607 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.703155 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.705703 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.70825 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.710798 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.713346 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.715893 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.718441 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.720989 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.723536 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.726084 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.728632 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.731179 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.733727 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         288|           0|   -2.503767|   -1.768467|    0.740356|
+|         288|          19|   -5.569266|   -3.912493|    0.452302|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.736275 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.738822 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.74137 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.743918 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.746465 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.749013 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.751561 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.754108 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.756656 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.759204 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.761751 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.764299 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.766847 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.769394 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.771942 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.77449 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.777037 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.779585 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.782133 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.78468 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.787228 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.789776 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.792323 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.794871 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.797419 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.799966 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.802514 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.805062 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.807609 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.810157 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.812705 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.815252 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.8178 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.820348 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.822895 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.825443 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         324|           0|   -2.437329|   -1.711599|    0.954134|
+|         324|          19|   -5.499170|   -4.647232|    0.665466|
+
+ Performing rigid mesh transformation.
+ New physical time: 0.827991 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.830538 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.833086 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.835634 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.838181 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.840729 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.843277 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.845824 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.848372 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.85092 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.853467 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.856015 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.858563 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.86111 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.863658 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.866206 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.868753 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.871301 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.873849 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.876396 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.878944 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.881491 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.884039 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.886587 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.889134 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.891682 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.89423 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.896777 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.899325 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.901873 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.90442 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.906968 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.909516 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.912063 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.914611 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00359.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.917159 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         360|           0|   -2.389998|   -1.663548|    0.297821|
+|         360|          19|   -5.575203|   -4.770471|    0.072461|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00360.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.919706 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 0.922254 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.924802 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.927349 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.929897 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.932445 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.934992 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.93754 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.940088 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.942635 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.945183 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.947731 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.950278 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.952826 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.955374 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.957921 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.960469 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.963017 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.965564 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.968112 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.97066 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.973207 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.975755 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.978303 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.98085 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.983398 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.985946 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.988493 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.991041 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.993589 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.996136 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 0.998684 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.00123 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.00378 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.00633 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.00887 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         396|           0|   -2.330998|   -1.610905|    1.611987|
+|         396|          19|   -5.366991|   -2.525723|    1.288241|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.01142 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.01397 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.01652 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.01907 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.02161 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.02416 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.02671 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.02926 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.0318 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.03435 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.0369 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.03945 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.04199 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.04454 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.04709 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.04964 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.05218 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.05473 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.05728 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.05983 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.06238 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.06492 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.06747 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.07002 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.07257 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.07511 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.07766 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.08021 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.08276 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.0853 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.08785 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.0904 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.09295 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.0955 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.09804 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.10059 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         432|           0|   -2.320797|   -1.589578|    0.220678|
+|         432|          19|   -5.585623|   -2.323684|    0.015992|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.10314 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.10569 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.10823 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.11078 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.11333 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.11588 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.11842 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.12097 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.12352 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.12607 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.12861 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.13116 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.13371 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.13626 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.13881 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.14135 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.1439 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.14645 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.149 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.15154 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.15409 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.15664 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.15919 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.16173 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.16428 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.16683 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.16938 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.17193 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.17447 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.17702 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.17957 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.18212 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.18466 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.18721 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.18976 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.19231 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         468|           0|   -2.300780|   -1.626246|    0.824843|
+|         468|          19|   -5.596821|   -3.887443|    0.557866|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.19485 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.1974 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.19995 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.2025 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.20504 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.20759 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.21014 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.21269 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.21524 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.21778 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.22033 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.22288 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.22543 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.22797 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.23052 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.23307 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.23562 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.23816 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.24071 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.24326 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.24581 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.24836 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.2509 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.25345 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.256 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.25855 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.26109 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.26364 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.26619 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.26874 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.27128 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.27383 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.27638 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.27893 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.28147 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.28402 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         504|           0|   -2.243126|   -1.621162|    0.827610|
+|         504|          19|   -5.363253|   -4.649049|    0.566370|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.28657 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.28912 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.29167 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.29421 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.29676 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.29931 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.30186 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.3044 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.30695 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.3095 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.31205 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.31459 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.31714 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.31969 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.32224 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.32478 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.32733 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.32988 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.33243 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.33498 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.33752 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.34007 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.34262 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.34517 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.34771 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.35026 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.35281 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.35536 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.3579 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.36045 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.363 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.36555 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.3681 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.37064 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.37319 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00539.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 1.37574 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         540|           0|   -2.235463|   -1.598749|    0.347974|
+|         540|          19|   -5.679566|   -4.767993|    0.129513|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00540.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 1.37829 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 1.38083 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.38338 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.38593 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.38848 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.39102 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.39357 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.39612 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.39867 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.40121 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.40376 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.40631 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.40886 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.41141 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.41395 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.4165 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.41905 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.4216 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.42414 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.42669 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.42924 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.43179 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.43433 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.43688 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.43943 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.44198 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.44453 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.44707 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.44962 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.45217 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.45472 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.45726 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.45981 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.46236 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.46491 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.46745 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         576|           0|   -2.226396|   -1.582672|    1.546826|
+|         576|          19|   -5.369385|   -2.543374|    1.239291|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.47 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.47255 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.4751 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.47764 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.48019 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.48274 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.48529 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.48784 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.49038 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.49293 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.49548 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.49803 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.50057 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.50312 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.50567 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.50822 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.51076 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.51331 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.51586 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.51841 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.52095 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.5235 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.52605 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.5286 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.53115 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.53369 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.53624 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.53879 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.54134 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.54388 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.54643 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.54898 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.55153 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.55407 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.55662 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.55917 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         612|           0|   -2.206402|   -1.577833|    0.250065|
+|         612|          19|   -5.588495|   -2.583077|    0.053738|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.56172 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.56427 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.56681 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.56936 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.57191 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.57446 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.577 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.57955 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.5821 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.58465 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.58719 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.58974 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.59229 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.59484 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.59738 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.59993 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.60248 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.60503 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.60758 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.61012 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.61267 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.61522 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.61777 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.62031 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.62286 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.62541 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.62796 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.6305 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.63305 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.6356 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.63815 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.6407 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.64324 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.64579 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.64834 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.65089 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         648|           0|   -2.191730|   -1.591915|    0.833075|
+|         648|          19|   -5.552616|   -4.083708|    0.562590|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.65343 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.65598 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.65853 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.66108 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.66362 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.66617 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.66872 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.67127 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.67381 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.67636 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.67891 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.68146 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.68401 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.68655 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.6891 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.69165 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.6942 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.69674 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.69929 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.70184 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.70439 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.70693 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.70948 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.71203 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.71458 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.71713 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.71967 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.72222 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.72477 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.72732 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.72986 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.73241 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.73496 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.73751 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.74005 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.7426 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         684|           0|   -2.161491|   -1.601323|    0.897745|
+|         684|          19|   -5.402695|   -4.638593|    0.621733|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.74515 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.7477 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.75024 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.75279 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.75534 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.75789 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.76044 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.76298 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.76553 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.76808 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.77063 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.77317 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.77572 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.77827 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.78082 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.78336 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.78591 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.78846 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.79101 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.79355 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.7961 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.79865 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.8012 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.80375 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.80629 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.80884 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.81139 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.81394 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.81648 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.81903 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.82158 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.82413 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.82667 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.82922 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.83177 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00719.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 1.83432 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         720|           0|   -2.139616|   -1.608043|    0.334015|
+|         720|          19|   -5.643952|   -4.748136|    0.102655|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00720.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 1.83687 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 1.83941 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.84196 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.84451 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.84706 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.8496 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.85215 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.8547 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.85725 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.85979 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.86234 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.86489 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.86744 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.86998 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.87253 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.87508 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.87763 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.88018 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.88272 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.88527 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.88782 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.89037 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.89291 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.89546 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.89801 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.90056 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.9031 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.90565 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.9082 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.91075 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.9133 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.91584 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.91839 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.92094 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.92349 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.92603 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         756|           0|   -2.167033|   -1.617831|    1.630266|
+|         756|          19|   -5.387162|   -2.704480|    1.304304|
+
+ Performing rigid mesh transformation.
+ New physical time: 1.92858 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.93113 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.93368 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.93622 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.93877 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.94132 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.94387 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.94641 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.94896 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.95151 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.95406 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.95661 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.95915 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.9617 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.96425 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.9668 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.96934 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.97189 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.97444 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.97699 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.97953 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.98208 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.98463 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.98718 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.98973 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.99227 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.99482 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.99737 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 1.99992 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.00246 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.00501 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.00756 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.01011 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.01265 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.0152 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.01775 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         792|           0|   -2.141925|   -1.627125|    0.254134|
+|         792|          19|   -5.599445|   -2.620481|    0.052026|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.0203 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.02284 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.02539 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.02794 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.03049 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.03304 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.03558 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.03813 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.04068 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.04323 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.04577 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.04832 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.05087 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.05342 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.05596 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.05851 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.06106 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.06361 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.06615 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.0687 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.07125 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.0738 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.07635 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.07889 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.08144 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.08399 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.08654 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.08908 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.09163 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.09418 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.09673 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.09927 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.10182 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.10437 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.10692 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.10947 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         828|           0|   -2.119589|   -1.644359|    0.777968|
+|         828|          19|   -5.533763|   -4.000529|    0.548489|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.11201 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.11456 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.11711 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.11966 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.1222 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.12475 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.1273 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.12985 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.13239 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.13494 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.13749 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.14004 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.14258 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.14513 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.14768 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.15023 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.15278 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.15532 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.15787 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.16042 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.16297 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.16551 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.16806 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.17061 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.17316 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.1757 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.17825 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.1808 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.18335 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.1859 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.18844 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.19099 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.19354 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.19609 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.19863 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.20118 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         864|           0|   -2.121576|   -1.650423|    0.903422|
+|         864|          19|   -5.380955|   -4.604859|    0.619462|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.20373 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.20628 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.20882 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.21137 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.21392 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.21647 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.21901 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.22156 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.22411 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.22666 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.22921 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.23175 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.2343 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.23685 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.2394 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.24194 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.24449 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.24704 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.24959 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.25213 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.25468 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.25723 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.25978 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.26232 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.26487 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.26742 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.26997 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.27252 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.27506 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.27761 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.28016 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.28271 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.28525 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.2878 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.29035 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00899.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 2.2929 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         900|           0|   -2.072365|   -1.654193|    0.322618|
+|         900|          19|   -5.586848|   -4.709649|    0.095384|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_00900.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 2.29544 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 2.29799 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.30054 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.30309 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.30564 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.30818 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.31073 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.31328 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.31583 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.31837 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.32092 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.32347 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.32602 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.32856 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.33111 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.33366 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.33621 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.33875 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.3413 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.34385 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.3464 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.34895 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.35149 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.35404 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.35659 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.35914 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.36168 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.36423 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.36678 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.36933 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.37187 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.37442 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.37697 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.37952 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.38207 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.38461 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         936|           0|   -2.067151|   -1.661293|    1.636338|
+|         936|          19|   -5.362784|   -2.749930|    1.311184|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.38716 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.38971 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.39226 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.3948 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.39735 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.3999 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.40245 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.40499 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.40754 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.41009 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.41264 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.41518 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.41773 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.42028 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.42283 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.42538 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.42792 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.43047 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.43302 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.43557 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.43811 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.44066 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.44321 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.44576 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.4483 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.45085 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.4534 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.45595 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.4585 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.46104 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.46359 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.46614 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.46869 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.47123 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.47378 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.47633 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|         972|           0|   -2.057949|   -1.667814|    0.268087|
+|         972|          19|   -5.573220|   -2.727094|    0.065879|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.47888 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.48142 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.48397 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.48652 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.48907 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.49161 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.49416 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.49671 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.49926 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.50181 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.50435 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.5069 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.50945 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.512 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.51454 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.51709 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.51964 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.52219 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.52473 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.52728 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.52983 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.53238 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.53492 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.53747 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.54002 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.54257 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.54512 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.54766 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.55021 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.55276 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.55531 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.55785 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.5604 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.56295 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.5655 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.56804 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1008|           0|   -2.028330|   -1.681208|    0.792013|
+|        1008|          19|   -4.584590|   -3.978680|    0.547206|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.57059 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.57314 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.57569 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.57824 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.58078 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.58333 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.58588 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.58843 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.59097 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.59352 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.59607 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.59862 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.60116 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.60371 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.60626 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.60881 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.61135 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.6139 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.61645 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.619 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.62155 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.62409 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.62664 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.62919 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.63174 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.63428 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.63683 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.63938 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.64193 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.64447 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.64702 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.64957 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.65212 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.65467 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.65721 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.65976 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1044|           0|   -2.038060|   -1.689828|    0.915990|
+|        1044|          19|   -5.486670|   -4.551138|    0.628397|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.66231 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.66486 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.6674 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.66995 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.6725 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.67505 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.67759 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.68014 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.68269 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.68524 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.68778 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.69033 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.69288 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.69543 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.69798 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.70052 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.70307 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.70562 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.70817 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.71071 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.71326 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.71581 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.71836 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.7209 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.72345 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.726 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.72855 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.7311 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.73364 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.73619 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.73874 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.74129 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.74383 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.74638 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.74893 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01079.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 2.75148 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1080|           0|   -1.976711|   -1.694581|    0.321560|
+|        1080|          19|   -5.622776|   -4.657485|    0.092272|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01080.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 2.75402 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 2.75657 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.75912 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.76167 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.76421 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.76676 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.76931 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.77186 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.77441 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.77695 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.7795 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.78205 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.7846 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.78714 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.78969 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.79224 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.79479 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.79733 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.79988 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.80243 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.80498 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.80752 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.81007 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.81262 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.81517 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.81772 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.82026 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.82281 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.82536 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.82791 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.83045 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.833 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.83555 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.8381 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.84064 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.84319 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1116|           0|   -2.043518|   -1.702105|    1.614836|
+|        1116|          19|   -5.363550|   -2.735083|    1.286704|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.84574 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.84829 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.85084 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.85338 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.85593 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.85848 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.86103 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.86357 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.86612 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.86867 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.87122 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.87376 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.87631 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.87886 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.88141 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.88395 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.8865 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.88905 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.8916 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.89415 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.89669 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.89924 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.90179 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.90434 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.90688 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.90943 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.91198 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.91453 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.91707 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.91962 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.92217 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.92472 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.92727 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.92981 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.93236 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.93491 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1152|           0|   -2.025174|   -1.706837|    0.261960|
+|        1152|          19|   -5.597186|   -2.776229|    0.061663|
+
+ Performing rigid mesh transformation.
+ New physical time: 2.93746 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.94 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.94255 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.9451 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.94765 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.95019 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.95274 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.95529 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.95784 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.96038 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.96293 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.96548 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.96803 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.97058 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.97312 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.97567 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.97822 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.98077 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.98331 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.98586 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.98841 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.99096 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.9935 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.99605 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 2.9986 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.00115 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.00369 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.00624 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.00879 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.01134 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.01389 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.01643 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.01898 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.02153 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.02408 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.02662 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1188|           0|   -2.034298|   -1.719232|    0.792473|
+|        1188|          19|   -4.699513|   -4.037498|    0.544303|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.02917 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.03172 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.03427 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.03681 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.03936 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.04191 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.04446 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.04701 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.04955 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.0521 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.05465 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.0572 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.05974 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.06229 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.06484 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.06739 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.06993 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.07248 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.07503 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.07758 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.08012 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.08267 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.08522 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.08777 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.09032 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.09286 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.09541 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.09796 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.10051 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.10305 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.1056 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.10815 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.1107 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.11324 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.11579 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.11834 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1224|           0|   -2.041895|   -1.725998|    0.902993|
+|        1224|          19|   -5.497805|   -4.489946|    0.620692|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.12089 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.12344 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.12598 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.12853 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.13108 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.13363 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.13617 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.13872 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.14127 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.14382 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.14636 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.14891 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.15146 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.15401 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.15655 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.1591 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.16165 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.1642 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.16675 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.16929 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.17184 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.17439 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.17694 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.17948 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.18203 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.18458 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.18713 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.18967 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.19222 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.19477 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.19732 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.19987 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.20241 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.20496 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.20751 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01259.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 3.21006 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1260|           0|   -2.021313|   -1.728589|    0.325076|
+|        1260|          19|   -5.623568|   -4.599717|    0.092006|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01260.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 3.2126 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 3.21515 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.2177 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.22025 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.22279 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.22534 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.22789 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.23044 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.23298 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.23553 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.23808 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.24063 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.24318 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.24572 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.24827 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.25082 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.25337 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.25591 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.25846 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.26101 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.26356 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.2661 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.26865 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.2712 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.27375 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.27629 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.27884 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.28139 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.28394 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.28649 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.28903 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.29158 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.29413 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.29668 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.29922 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.30177 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1296|           0|   -2.016841|   -1.736064|    1.618760|
+|        1296|          19|   -5.422012|   -2.746101|    1.298731|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.30432 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.30687 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.30941 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.31196 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.31451 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.31706 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.31961 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.32215 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.3247 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.32725 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.3298 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.33234 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.33489 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.33744 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.33999 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.34253 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.34508 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.34763 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.35018 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.35272 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.35527 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.35782 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.36037 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.36292 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.36546 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.36801 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.37056 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.37311 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.37565 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.3782 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.38075 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.3833 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.38584 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.38839 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.39094 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.39349 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1332|           0|   -2.034343|   -1.742589|    0.256196|
+|        1332|          19|   -5.569618|   -2.726023|    0.055621|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.39604 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.39858 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.40113 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.40368 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.40623 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.40877 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.41132 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.41387 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.41642 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.41896 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.42151 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.42406 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.42661 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.42915 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.4317 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.43425 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.4368 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.43935 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.44189 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.44444 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.44699 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.44954 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.45208 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.45463 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.45718 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.45973 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.46227 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.46482 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.46737 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.46992 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.47247 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.47501 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.47756 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.48011 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.48266 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.4852 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1368|           0|   -2.024203|   -1.756226|    0.794431|
+|        1368|          19|   -5.533396|   -3.957883|    0.546792|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.48775 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.4903 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.49285 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.49539 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.49794 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.50049 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.50304 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.50558 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.50813 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.51068 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.51323 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.51578 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.51832 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.52087 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.52342 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.52597 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.52851 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.53106 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.53361 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.53616 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.5387 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.54125 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.5438 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.54635 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.54889 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.55144 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.55399 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.55654 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.55909 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.56163 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.56418 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.56673 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.56928 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.57182 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.57437 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.57692 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1404|           0|   -2.031840|   -1.761204|    0.878903|
+|        1404|          19|   -5.466357|   -4.433756|    0.597296|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.57947 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.58201 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.58456 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.58711 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.58966 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.59221 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.59475 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.5973 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.59985 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.6024 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.60494 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.60749 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.61004 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.61259 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.61513 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.61768 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.62023 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.62278 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.62532 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.62787 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.63042 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.63297 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.63552 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.63806 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.64061 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.64316 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.64571 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.64825 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.6508 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.65335 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.6559 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.65844 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.66099 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.66354 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.66609 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01439.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 3.66864 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1440|           0|   -2.043550|   -1.759761|    0.332676|
+|        1440|          19|   -5.596677|   -4.547047|    0.104363|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01440.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 3.67118 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 3.67373 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.67628 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.67883 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.68137 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.68392 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.68647 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.68902 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.69156 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.69411 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.69666 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.69921 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.70175 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.7043 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.70685 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.7094 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.71195 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.71449 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.71704 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.71959 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.72214 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.72468 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.72723 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.72978 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.73233 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.73487 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.73742 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.73997 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.74252 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.74507 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.74761 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.75016 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.75271 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.75526 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.7578 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.76035 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1476|           0|   -2.067877|   -1.761755|    1.593300|
+|        1476|          19|   -5.415366|   -2.755343|    1.279366|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.7629 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.76545 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.76799 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.77054 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.77309 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.77564 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.77818 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.78073 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.78328 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.78583 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.78838 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.79092 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.79347 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.79602 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.79857 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.80111 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.80366 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.80621 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.80876 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.8113 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.81385 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.8164 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.81895 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.82149 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.82404 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.82659 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.82914 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.83169 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.83423 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.83678 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.83933 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.84188 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.84442 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.84697 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.84952 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.85207 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1512|           0|   -2.046176|   -1.763933|    0.254445|
+|        1512|          19|   -5.355418|   -2.804056|    0.053794|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.85461 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.85716 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.85971 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.86226 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.86481 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.86735 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.8699 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.87245 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.875 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.87754 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.88009 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.88264 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.88519 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.88773 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.89028 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.89283 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.89538 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.89792 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.90047 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.90302 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.90557 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.90812 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.91066 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.91321 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.91576 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.91831 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.92085 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.9234 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.92595 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.9285 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.93104 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.93359 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.93614 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.93869 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.94124 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.94378 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1548|           0|   -2.021805|   -1.774431|    0.806905|
+|        1548|          19|   -5.431822|   -4.017573|    0.550246|
+
+ Performing rigid mesh transformation.
+ New physical time: 3.94633 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.94888 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.95143 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.95397 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.95652 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.95907 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.96162 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.96416 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.96671 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.96926 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.97181 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.97435 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.9769 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.97945 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.982 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.98455 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.98709 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.98964 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.99219 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.99474 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.99728 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 3.99983 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.00238 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.00493 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.00747 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.01002 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.01257 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.01512 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.01766 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.02021 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.02276 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.02531 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.02786 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.0304 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.03295 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.0355 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1584|           0|   -2.033422|   -1.779362|    0.879179|
+|        1584|          19|   -5.490111|   -4.388378|    0.600045|
+
+ Performing rigid mesh transformation.
+ New physical time: 4.03805 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.04059 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.04314 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.04569 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.04824 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.05078 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.05333 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.05588 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.05843 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.06098 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.06352 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.06607 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.06862 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.07117 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.07371 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.07626 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.07881 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.08136 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.0839 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.08645 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.089 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.09155 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.09409 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.09664 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.09919 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.10174 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.10429 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.10683 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.10938 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.11193 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.11448 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.11702 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.11957 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.12212 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.12467 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01619.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 4.12721 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1620|           0|   -2.033910|   -1.778994|    0.334018|
+|        1620|          19|   -5.548646|   -4.505038|    0.101316|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01620.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 4.12976 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 4.13231 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.13486 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.13741 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.13995 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.1425 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.14505 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.1476 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.15014 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.15269 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.15524 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.15779 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.16033 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.16288 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.16543 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.16798 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.17052 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.17307 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.17562 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.17817 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.18072 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.18326 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.18581 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.18836 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.19091 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.19345 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.196 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.19855 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.2011 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.20364 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.20619 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.20874 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.21129 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.21384 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.21638 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.21893 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1656|           0|   -2.070366|   -1.782059|    1.590137|
+|        1656|          19|   -5.439553|   -2.761200|    1.277304|
+
+ Performing rigid mesh transformation.
+ New physical time: 4.22148 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.22403 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.22657 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.22912 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.23167 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.23422 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.23676 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.23931 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.24186 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.24441 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.24695 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.2495 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.25205 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.2546 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.25715 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.25969 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.26224 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.26479 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.26734 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.26988 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.27243 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.27498 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.27753 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.28007 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.28262 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.28517 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.28772 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.29026 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.29281 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.29536 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.29791 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.30046 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.303 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.30555 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.3081 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.31065 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1692|           0|   -2.064290|   -1.784777|    0.247958|
+|        1692|          19|   -5.615445|   -2.744205|    0.047637|
+
+ Performing rigid mesh transformation.
+ New physical time: 4.31319 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.31574 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.31829 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.32084 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.32338 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.32593 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.32848 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.33103 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.33358 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.33612 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.33867 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.34122 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.34377 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.34631 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.34886 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.35141 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.35396 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.3565 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.35905 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.3616 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.36415 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.36669 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.36924 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.37179 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.37434 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.37689 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.37943 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.38198 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.38453 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.38708 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.38962 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.39217 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.39472 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.39727 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.39981 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.40236 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1728|           0|   -2.058099|   -1.796503|    0.804341|
+|        1728|          19|   -5.520634|   -3.967730|    0.550445|
+
+ Performing rigid mesh transformation.
+ New physical time: 4.40491 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.40746 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.41001 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.41255 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.4151 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.41765 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.4202 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.42274 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.42529 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.42784 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.43039 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.43293 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.43548 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.43803 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.44058 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.44312 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.44567 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.44822 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.45077 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.45332 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.45586 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.45841 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.46096 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.46351 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.46605 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.4686 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.47115 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.4737 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.47624 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.47879 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.48134 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.48389 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.48644 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.48898 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.49153 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.49408 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1764|           0|   -2.091168|   -1.797588|    0.859854|
+|        1764|          19|   -5.415603|   -4.355407|    0.582997|
+
+ Performing rigid mesh transformation.
+ New physical time: 4.49663 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.49917 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.50172 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.50427 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.50682 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.50936 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.51191 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.51446 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.51701 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.51955 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.5221 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.52465 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.5272 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.52975 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.53229 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.53484 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.53739 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.53994 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.54248 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.54503 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.54758 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.55013 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.55267 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.55522 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.55777 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.56032 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.56286 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.56541 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.56796 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.57051 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.57306 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.5756 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.57815 seconds.
+
+ Performing rigid mesh transformation.
+ New physical time: 4.5807 seconds.
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01798.dat             |
++-----------------------------------------------------------------------+
+
+ Performing rigid mesh transformation.
+ New physical time: 4.58325 seconds.
++----------------------------------------------------------------+
+|   Time_Iter|  Inner_Iter|    rms[Rho]|     rms[nu]|         CMz|
++----------------------------------------------------------------+
+|        1799|           0|   -2.055497|   -1.793382|    0.374667|
+|        1799|          19|   -5.681941|   -4.467122|    0.139100|
+
+----------------------------- Solver Exit -------------------------------
+Maximum number of time iterations reached (TIME_ITER = 1800).
+-------------------------------------------------------------------------
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_flow_01799.dat             |
++-----------------------------------------------------------------------+
+
+--------------------------- Finalizing Solver ---------------------------
+Deleted CNumerics container.
+Deleted CIntegration container.
+Deleted CSolver container.
+Deleted CIteration container.
+Deleted CInterface container.
+Deleted CGeometry container.
+Deleted CFreeFormDefBox class.
+Deleted CSurfaceMovement class.
+Deleted CVolumetricMovement class.
+Deleted CConfig container.
+Deleted nInst container.
+Deleted COutput class.
+-------------------------------------------------------------------------
+
+------------------------- Exit Success (SU2_CFD) ------------------------
+

@@ -1241,3 +1241,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Archived Rogowski et al. 2025 (CC BY 4.0, hashed); used only values stated in its text. Preregistered (da0e0df) before the run.
 - No route is consistent: XFOIL-only, hybrid 0021 and hybrid 0015 all over-predict Clmax below Re 1e5 (about 0.9 vs measured 0.435 at Re 5e4). The hybrids match Clmax at 1e5-1.6e5 but stall 3-5 deg early.
 - The measurement is from a tunnel with turbulence below 0.1%, likely a pessimistic bound for a rotor. Supports low operating Re as the main limit. See output/profile_polars/20261120/low_re_measured_check/REPORT.md.
+
+## SU2 2D vs QBlade at c/R 0.8: inconclusive (numerics) - 2026-11-21
+
+- All 11 preregistered cases completed. Verdict inconclusive: N1 periodicity (control TSR 2.0 -0.019, dphi1 +0.0106), N4 inner-iteration mean (40 vs 20 inner: -0.033) and AN1 (design TSR 1.5 -0.014) fail. Mesh and time step pass. No gate changed.
+- For information: QBlade falls off faster with TSR than SU2; both pick TSR 1.0 on the target. The real wrapped section gives less 2D power than the pitched NACA 0021 (amendment-A prediction not supported), near zero by TSR 2.0 even at Re 3.6e5.
+- Ordering-test R3 therefore fails; the ordering test can only return inconclusive unless amended. Plot fixed to show the inner40 check as a marker. See output/su2_rotor2d/20261120/REPORT.md.

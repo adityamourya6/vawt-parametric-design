@@ -30,7 +30,7 @@ Every test was **preregistered**: criteria were committed and pushed before resu
 
 ## Running (results pending)
 - **SU2 2D URANS vs QBlade** at c/R 0.8 with a c/R 0.28 control, plus amendments: A (the actual wrapped CAD section) and B (inner-iteration gate; decision logic fixed so failed numerics give "inconclusive").
-  6 of 11 cases complete. A dry run on partial data shows the periodicity gate N1 will fail (control TSR 2.0: −0.019; dφ 1°: 0.0106), so the verdict is expected to be "inconclusive (numerics)". Gates are not being retuned.
+  **Done: inconclusive (numerics).** N1, the N4 inner-iteration mean (−0.033) and AN1 fail. The real wrapped section gives less 2D power than the pitched NACA 0021. `output/su2_rotor2d/20261120/REPORT.md`.
 - **Ordering test SU2 reference** (amendment R: 16 revolutions; R3 on the c/R 0.8 numerics). It runs after the main study. The fast-route QBlade runs are complete.
 
 ## Open decisions (user)

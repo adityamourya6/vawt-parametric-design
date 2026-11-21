@@ -1,0 +1,51 @@
+{
+ "solver": "compressible_RANS_SA",
+ "mach": 0.05,
+ "radius": 1.2418319356850762,
+ "tsr": 1.0,
+ "reynolds_omegaRc": 360000.0,
+ "reynolds_freestream": 360000.0,
+ "omega": 13.701412364147,
+ "dt": 0.002547663270921468,
+ "dphi_deg": 2.0,
+ "steps": 1800,
+ "steps_per_rev": 180,
+ "inner_iter": 20,
+ "cfl": 100.0,
+ "chord": 1.0,
+ "U": 17.014851437788106,
+ "name": "design_s8_tsr1.0",
+ "spec": {
+  "section": 8,
+  "tsr": 1.0,
+  "dphi": 2.0,
+  "mesh": "base"
+ },
+ "mesh_report": {
+  "gmsh_version": "4.15.2",
+  "cells": 28498,
+  "nodes": 20078,
+  "min_scaled_jacobian": 0.25830252556202216,
+  "radius": 1.2418319356850762,
+  "pitch_le_out_deg": null,
+  "chord": 1.0,
+  "chord_over_radius": 0.8052619450862601,
+  "blades": 3,
+  "farfield_radius": 49.67327742740305,
+  "first_layer": 5e-05,
+  "growth": 1.18,
+  "layers": 28,
+  "surface_nodes_per_side": 80,
+  "rotor_size": 0.12,
+  "mesh_sha256": "b401277627f5300359c2c5048c1b21ef071eee02daec413aa12dfc5b36ad0425",
+  "cad_section": {
+   "source": "output\\aero_foundation\\20261109\\accepted_sections\\doe1105base.json",
+   "station": 8,
+   "height_m": 0.205,
+   "chord_m": 0.09800753390642503,
+   "qc_radius_m": 0.12170888554273653,
+   "qc_radius_chords": 1.2418319356850762,
+   "geometry_hash": "a0e13f7869b803bbbd10dd623217ca88dcb494bbd89dbac5434923b026bbf645"
+  }
+ }
+}
