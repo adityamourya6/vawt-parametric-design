@@ -1275,3 +1275,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 
 - Preregistered (b72cf72); amendment L committed blind (98e3ba0) before reading results. Hybrid route passes the straight H-rotor (RMS 0.029) but failed the helical rotor; Sheldahl tables fit the helical rotor below tip speed ratio 1.5 but fail here (RMS 0.098, amendment L fails).
 - No airfoil data set reproduces both measured rotors with the same settings; the fall-off above about 1.5 also occurs with straight blades. QBlade is not qualified in any range. See output/rotor_validation/20261121/weber_hdarrieus/REPORT.md.
+
+## One-day evaluator qualification: not qualified - 2026-11-21
+
+- Preregistered (561f066; low-spin amendment c489b6e before reading). 12 QBlade configurations (dynamic stall x curvature correction x 3 polars) on both measured rotors, reformulated DMS (12 configurations), and a curved-blade consistency check.
+- No fast evaluator passes on both rotors, in full or low-spin range, directly or with a linear correction. Configurations that fit one rotor miss the other by 0.06-0.3 in Cp. Reformulated DMS and curved-blade check also fail.
+- Per the preregistration, the best fast model may only rank designs (labelled unvalidated) with validated CFD confirming winners. See output/rotor_validation/20261121/evaluator_day/REPORT.md.
