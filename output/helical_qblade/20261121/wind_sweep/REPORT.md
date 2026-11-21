@@ -31,3 +31,13 @@ Date: 2026-11-20. Scope: [SCOPE.md](SCOPE.md), information only with no gate. Co
 ## Suggested next steps
 1. **Cheap:** extend the same model to TSR 0.5 and 0.75 at 6 m/s, both routes, to find where (or whether) the power peak lies.
 2. **Design decision (user):** consider widening the design space toward lower solidity (a larger guide radius relative to chord, a smaller chord scale, or 2 blades), where small Darrieus rotors are known to work better. This changes approved bounds and so needs your approval.
+
+## Addendum: low TSR at 6 m/s (`results_with_low_tsr.json`, `cp_vs_tsr_6ms.png`)
+| TSR | 0.5 | 0.75 | 1.0 | 1.5 | 2.0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hybrid | −0.070* | −0.155* | −0.265* | −0.710* | −1.679 |
+| XFOIL-only | 0.000 | +0.004 | +0.044 | +0.008 | −0.191 |
+
+\* The circulation solver reached its iteration cap. At TSR 0.5 the blade Reynolds number (about 2e4) is below the lowest table (3e4), so QBlade clamps to it. The TSR 0.75 case folders are named `tsr0.8` because of one-decimal formatting; the inputs used TSR 0.75.
+
+**Conclusion:** there is no hidden peak at low TSR. In this model the current helical family's best is Cp ≈ 0.04 (optimistic polar) to negative (realistic polar). Within the approved bounds, the outcome is limited mainly by very high solidity at low Reynolds number. That makes the lower-solidity design-space question the main open decision.

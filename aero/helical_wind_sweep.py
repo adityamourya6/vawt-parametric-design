@@ -84,5 +84,35 @@ def plot(out):
     fig.tight_layout(); fig.savefig(OUTPUT/'cp_vs_wind.png', dpi=140); plt.close(fig)
 
 
+LOW_TSRS = (0.5, 0.75)
+
+
+def low_tsr():
+    """Extension (information): TSR 0.5 and 0.75 at the 6 m/s design wind, both routes."""
+    out = {route: {str(t): run(route, 6., t) for t in LOW_TSRS} for route in ROUTES}
+    full = json.loads((OUTPUT/'results.json').read_text())
+    for route in ROUTES:
+        full[route]['6.0'].update(out[route])
+    (OUTPUT/'results_with_low_tsr.json').write_text(json.dumps(full, indent=1)+'\n')
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6.4, 4))
+    for route, color in zip(ROUTES, ('C3', 'C0')):
+        pts = full[route]['6.0']
+        ts = sorted(pts, key=float)
+        ax.plot([float(t) for t in ts], [pts[t]['cp_last3'] for t in ts], '-o', color=color, ms=4,
+                label={'hybrid': 'Hybrid (realistic low-Re stall)', 'unwrapped': 'XFOIL-only (optimistic stall)'}[route])
+    ax.axhline(0, color='k', lw=.5); ax.grid(alpha=.3); ax.legend(fontsize=8)
+    ax.set_xlabel('TSR (R_ref 0.134 m)'); ax.set_ylabel('Cp, blade-only QBlade 3D')
+    ax.set_title('doe1105base at 6 m/s including low TSR (TSR 0.5: Re below lowest table, clamped)', fontsize=9)
+    fig.tight_layout(); fig.savefig(OUTPUT/'cp_vs_tsr_6ms.png', dpi=140); plt.close(fig)
+    return out
+
+
 if __name__ == '__main__':
-    plot(sweep())
+    import sys
+    if sys.argv[1:] == ['low_tsr']:
+        print(json.dumps(low_tsr(), indent=1))
+    else:
+        plot(sweep())
