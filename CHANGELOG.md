@@ -1259,3 +1259,8 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Graded every assumption by scientific backing (A-D) and impact; sourced or withdrew unsupported chat claims. See plans/ASSUMPTION_REGISTER.md.
 - Key finding: measured small high-solidity rotors produce Cp about 0.16-0.3 at TSR 1.1-1.6 (Energies 11(6):1517; Tullis et al.), contradicting the hybrid-polar QBlade prediction of negative Cp. The what-if conclusions are now provisional.
 - Next: qualify the evaluator against measured rotors closest to ours before any design-space decision or optimisation.
+
+## Combined size and solidity what-if (provisional) - 2026-11-21
+
+- 24 runs (chord and height x2, c/R 0.35/0.25, 2-3 blades, TSR 2-3.5), all periodic. Hybrid negative everywhere; XFOIL-only at most +0.07 at TSR 2; Cp falls with TSR.
+- Confounded by strongly inclined blades (fixed wrap angle on a larger radius). Marked provisional: the running helical benchmark shows QBlade's TSR dependence is wrong for this rotor class. See output/helical_qblade/20261121/combined_whatif/REPORT.md.
