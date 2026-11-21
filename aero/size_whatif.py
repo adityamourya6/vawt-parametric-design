@@ -30,7 +30,7 @@ def run(route, k, tsr):
         for sub in ('Polars', 'Airfoils'):
             shutil.rmtree(folder/sub, ignore_errors=True)
     m = rq.window_means(folder)
-    re_blade = tsr*WIND*h.R_REF*k*.1*k/h.NU     # omega*R*c/nu with c about 0.10 m at k = 1
+    re_blade = tsr*WIND*.1*k/h.NU     # omega*R*c/nu = TSR*U*c/nu, with c about 0.10 m at k = 1
     return {**m, 'periodic': abs(m['cp_change']) <= .01, 'gamma_capped': m['max_gamma_iterations'] >= 100,
             're_blade_approx': re_blade, 'above_2e5_table': re_blade > 2e5}
 

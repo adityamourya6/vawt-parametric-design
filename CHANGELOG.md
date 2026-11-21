@@ -1247,3 +1247,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - All 11 preregistered cases completed. Verdict inconclusive: N1 periodicity (control TSR 2.0 -0.019, dphi1 +0.0106), N4 inner-iteration mean (40 vs 20 inner: -0.033) and AN1 (design TSR 1.5 -0.014) fail. Mesh and time step pass. No gate changed.
 - For information: QBlade falls off faster with TSR than SU2; both pick TSR 1.0 on the target. The real wrapped section gives less 2D power than the pitched NACA 0021 (amendment-A prediction not supported), near zero by TSR 2.0 even at Re 3.6e5.
 - Ordering-test R3 therefore fails; the ordering test can only return inconclusive unless amended. Plot fixed to show the inner40 check as a marker. See output/su2_rotor2d/20261120/REPORT.md.
+
+## Size what-if of the corrected 3D helical model - 2026-11-21
+
+- Information study (SCOPE written first): whole rotor scaled x2/x3/x4 at 6 m/s, TSR 1-2, both polar routes, 18 runs, all periodic. QBlade now selectable per OpenCL device; RTX 3060 matches the AMD iGPU to 1e-6.
+- Size helps but not enough: XFOIL-only rises to Cp 0.16 (x4, TSR 1.5); hybrid improves but stays negative everywhere (best -0.18). At TSR 1-2 the blades are deep-stalled, so post-stall data dominate.
+- Next information step: larger size combined with lower solidity (allows TSR 3+). See output/helical_qblade/20261121/size_whatif/REPORT.md.
