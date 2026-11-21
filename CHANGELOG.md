@@ -1235,3 +1235,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Information study (SCOPE.md written before runs): same sections, radius scaled to c/R 0.50/0.35/0.25 (N=3) and 0.35 (N=2), TSR 1.5-3.0, 6 m/s, both polar routes, 32 runs, all periodic. No CAD, bounds or optimiser change.
 - Lower solidity does not rescue the sections: XFOIL-only best about +0.05 (unchanged from the current design); hybrid negative everywhere (best -0.19). Cp still falls with TSR from 1.5, so drag at Re 5e4-1e5 dominates.
 - Corrects the wind-sweep interpretation: low-Reynolds section aerodynamics, not solidity, is the main limit in this model. See output/helical_qblade/20261121/solidity_whatif/REPORT.md.
+
+## Polar routes vs measured NACA 0018 at low Re - 2026-11-20
+
+- Archived Rogowski et al. 2025 (CC BY 4.0, hashed); used only values stated in its text. Preregistered (da0e0df) before the run.
+- No route is consistent: XFOIL-only, hybrid 0021 and hybrid 0015 all over-predict Clmax below Re 1e5 (about 0.9 vs measured 0.435 at Re 5e4). The hybrids match Clmax at 1e5-1.6e5 but stall 3-5 deg early.
+- The measurement is from a tunnel with turbulence below 0.1%, likely a pessimistic bound for a rotor. Supports low operating Re as the main limit. See output/profile_polars/20261120/low_re_measured_check/REPORT.md.
