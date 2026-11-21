@@ -161,6 +161,40 @@ def analyse():
     return res
 
 
+def parse_cname(name):
+    r, ds, tp = name.split('_')
+    return (ds.split('-')[1], tp.split('-')[1] == 'on', r)
+
+
+def confirm_jobs():
+    """Preregistered finer-time-step confirmation: the configuration(s) selected by each direction, at 2.5 deg."""
+    cv = json.loads((OUTPUT/'qblade_crossval.json').read_text())
+    names = {d['selected'] for d in cv['directions'].values()}
+    return [(rotor, parse_cname(n), t) for n in sorted(names) for rotor, spec in ROTORS.items() for t in spec['tsrs']]
+
+
+def confirm(worker, n):
+    for i, (rotor, cfg, t) in enumerate(confirm_jobs()):
+        if i % n == worker:
+            run(rotor, cfg, t, dphi=2.5)
+
+
+def confirm_report():
+    cv = json.loads((OUTPUT/'qblade_crossval.json').read_text())
+    out = {}
+    for rotor, cfg, t in confirm_jobs():
+        f5, f25 = folder(rotor, cfg, t), folder(rotor, cfg, t, 2.5)
+        a, b = rq.window_means(f5), rq.window_means(f25)
+        out.setdefault(cname(cfg), {}).setdefault(rotor, {})[str(t)] = {
+            'cp_5deg': a['cp_last3'], 'cp_2p5deg': b['cp_last3'], 'diff': b['cp_last3']-a['cp_last3'],
+            'periodic_2p5': abs(b['cp_change']) <= .01}
+    for name, d in out.items():
+        diffs = [abs(p['diff']) for r in d.values() for p in r.values()]
+        d['converged_in_time'] = max(diffs) <= .03
+    (OUTPUT/'qblade_timestep_confirm.json').write_text(json.dumps(out, indent=1)+'\n')
+    return out
+
+
 # --- reformulated DMS family -----------------------------------------------------------------------------------------
 
 DMS_CONFIGS = [(th, k, r) for th in ('rf', 'sh') for k in (1, 4) for r in ROUTES]
@@ -212,6 +246,10 @@ if __name__ == '__main__':
     if sys.argv[1] == 'dms':
         r = analyse_dms()
         print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != 'metrics'} for k, v in r.items()}, indent=1, default=str))
+    elif sys.argv[1] == 'confirm':
+        confirm(int(sys.argv[2]), int(sys.argv[3]))
+    elif sys.argv[1] == 'confirm_report':
+        print(json.dumps(confirm_report(), indent=1))
     elif sys.argv[1] == 'sweep':
         sweep(int(sys.argv[2]), int(sys.argv[3]))
     elif sys.argv[1] == 'analyse':
