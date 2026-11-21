@@ -127,16 +127,25 @@ def xfoil_sweep(xy, reynolds, folder, alpha_end, step=.5, ncrit=9., panels=200, 
     """One XFOIL session sweeping from alpha_start to alpha_end; returns converged rows (alpha, cl, cd, cm)."""
     import subprocess
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
-    (folder/'foil.dat').write_text('section\n'+''.join(f'{x:.8f} {y:.8f}\n' for x, y in xy))
-    (folder/'polar.txt').unlink(missing_ok=True)
+    foil = 'section\n'+''.join(f'{x:.8f} {y:.8f}\n' for x, y in xy)
     step = abs(step) if alpha_end > 0 else -abs(step)
     cmds = (f'PLOP\nG\n\nLOAD foil.dat\nPPAR\nN {panels}\n\n\nPANE\nOPER\nVISC {reynolds:.6g}\nVPAR\nN {ncrit}\n\n'
             f'ITER {iterations}\nPACC\npolar.txt\n\nASEQ {alpha_start} {alpha_end} {step}\nPACC\n\nQUIT\n')
-    (folder/'commands.in').write_text(cmds)
+    # Reuse a completed sweep only when the foil and commands are byte-identical (XFOIL is deterministic).
+    cached = all((folder/f).exists() for f in ('foil.dat', 'commands.in', 'polar.txt', 'xfoil.log')) and \
+        (folder/'foil.dat').read_text() == foil and (folder/'commands.in').read_text() == cmds
+    if not cached:
+        (folder/'foil.dat').write_text(foil)
+        (folder/'polar.txt').unlink(missing_ok=True)
+        (folder/'commands.in').write_text(cmds)
     try:
+        if cached:
+            raise FileExistsError
         p = subprocess.run([str(XFOIL)], input=cmds, cwd=folder, text=True, capture_output=True, timeout=timeout,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         (folder/'xfoil.log').write_text(p.stdout)
+    except FileExistsError:
+        pass
     except subprocess.TimeoutExpired:
         (folder/'xfoil.log').write_text('TIMEOUT')
     rows = []
@@ -313,13 +322,17 @@ def hybrid_table(rows, reynolds, ref=None, grid=None):
     return (grid, cl, cd, cm), a_s
 
 
-def build_hybrid_polar(station, out, source=SOURCE, reynolds=(3e4, 6e4, 1e5, 2e5)):
+def build_hybrid_polar(station, out, source=SOURCE, reynolds=(3e4, 6e4, 1e5, 2e5), stall_source='qblade_naca0021'):
     """Hybrid polar for the unwrapped section of one design; reuses an existing XFOIL folder layout."""
     import json as _json
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     u = unwrap(station, source=source)
     write_afl(out/'foil.afl', u['foil'], 'unwrapped')
-    ref = sheldahl()
+    if stall_source == 'qblade_naca0021':
+        ref = sheldahl()
+    else:
+        from aero.cactus_polars import CactusPolar, verify
+        verify(); ref = CactusPolar(stall_source)
     tables, info = {}, {}
     for re in reynolds:
         pos = converged_side(u['foil'], re, out/'xfoil'/f're{int(re)}', 1)
@@ -329,10 +342,10 @@ def build_hybrid_polar(station, out, source=SOURCE, reynolds=(3e4, 6e4, 1e5, 2e5
         info[str(int(re))] = {'stall_angle_deg': a_s, 'xfoil_points': len(merged), 'used': table is not None}
         if table is not None:
             tables[re] = table
-    name = f'{Path(source).stem}_s{station}_hybrid'
+    name = f'{Path(source).stem}_s{station}_hybrid'+('' if stall_source == 'qblade_naca0021' else '_'+stall_source.lower())
     if tables:
         write_qblade_polar(out/f'{name}.plr', tables, name, 100*describe(u['foil'])['t_over_c'])
-    coverage = {'source': str(source), 'station': station, 'method': 'hybrid_xfoil_attached_sheldahl_stall_v1',
+    coverage = {'source': str(source), 'station': station, 'method': 'hybrid_xfoil_attached_sheldahl_stall_v1', 'stall_source': stall_source,
                 'placement': {k: v for k, v in u.items() if k != 'foil'}, 'shape': describe(u['foil']),
                 'tables': info, 'polar_file': f'{name}.plr' if tables else None}
     (out/'coverage.json').write_text(_json.dumps(coverage, indent=1)+'\n')

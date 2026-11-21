@@ -205,7 +205,7 @@ def evaluate():
     return result
 
 
-ROUTES = ('unwrapped', 'hybrid')   # PREREGISTRATION.md (original) and PREREGISTRATION_H.md (primary)
+ROUTES = ('unwrapped', 'hybrid', 'hybrid15')   # PREREGISTRATION.md, _H.md (primary), _H2.md (thickness-matched stall)
 
 
 def polar_dir(design, route):
@@ -220,6 +220,11 @@ def build_polars(design):
         pp.build_unwrapped_polar(STATION, polar_dir(design, 'unwrapped'), cd_max=2.0, source=source)
     if not (polar_dir(design, 'hybrid')/'coverage.json').exists():
         pp.build_hybrid_polar(STATION, polar_dir(design, 'hybrid'), source=source)
+    if not (polar_dir(design, 'hybrid15')/'coverage.json').exists():
+        src = polar_dir(design, 'hybrid')/'xfoil'      # identical XFOIL inputs: copy so the cache is reused
+        if src.exists() and not (polar_dir(design, 'hybrid15')/'xfoil').exists():
+            shutil.copytree(src, polar_dir(design, 'hybrid15')/'xfoil')
+        pp.build_hybrid_polar(STATION, polar_dir(design, 'hybrid15'), source=source, stall_source='NACA_0015')
     for route in ROUTES:
         cov = json.loads((polar_dir(design, route)/'coverage.json').read_text())
         qual = [re for re, t in cov['tables'].items() if t['used'] and int(re) <= 100000]
