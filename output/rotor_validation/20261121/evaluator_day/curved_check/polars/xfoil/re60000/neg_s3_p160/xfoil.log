@@ -1,0 +1,3192 @@
+
+ ===================================================
+  XFOIL Version 6.99
+  Copyright (C) 2000   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ File  xfoil.def  not found
+
+   QUIT    Exit program
+
+  .OPER    Direct operating point(s)
+  .MDES    Complex mapping design routine
+  .QDES    Surface speed design routine
+  .GDES    Geometry design routine
+
+   SAVE f  Write airfoil to labeled coordinate file
+   PSAV f  Write airfoil to plain coordinate file
+   ISAV f  Write airfoil to ISES coordinate file
+   MSAV f  Write airfoil to MSES coordinate file
+   REVE    Reverse written-airfoil node ordering
+
+   LOAD f  Read buffer airfoil from coordinate file
+   NACA i  Set NACA 4,5-digit airfoil and buffer airfoil
+   INTE    Set buffer airfoil by interpolating two airfoils
+   NORM    Buffer airfoil normalization toggle
+   XYCM rr Change CM reference location, currently  0.25000 0.00000
+
+   BEND    Display structural properties of current airfoil
+
+   PCOP    Set current-airfoil panel nodes directly from buffer airfoil points
+   PANE    Set current-airfoil panel nodes ( 160 ) based on curvature
+  .PPAR    Show/change paneling
+
+  .PLOP    Plotting options
+
+   WDEF f  Write  current-settings file
+   RDEF f  Reread current-settings file
+   NAME s  Specify new airfoil name
+   NINC    Increment name version number
+
+   Z       Zoom    | (available in all menus)
+   U       Unzoom  | 
+
+ XFOIL   c>   ...............................................
+
+  G raphics-enable flag:        T
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>   ...............................................
+
+  G raphics-enable flag:        F
+  S ize of plot object          10.00"
+  A spect ratio of plot object   0.5500
+  P age dimensions              11.00 x  8.50"
+  M argins from page edges       0.00",  0.00"
+  F ont size (relative)          0.0150
+  W indow/screen size fraction   0.8000
+  B lowup input method:        Cursor    
+  O rientation of plot:        Landscape 
+  C olor PostScript output?     F
+
+      Option, Value   (or <Return>)    c>  
+ XFOIL   c>  
+ Labeled airfoil file.  Name:  section                                         
+
+ Number of input coordinate points: 321
+ Counterclockwise ordering
+ Max thickness =     0.185828  at x =   0.295
+ Max camber    =     0.058011  at x =   0.518
+
+  LE  x,y  =  -0.00002   0.00112  |   Chord =   1.00002
+  TE  x,y  =   1.00000   0.00000  |
+
+ Current airfoil nodes set from buffer airfoil nodes ( 321 )
+
+ XFOIL   c>  
+    Present paneling parameters...
+  N  i   Number of panel nodes       160
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.150
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+
+Change what ? (<cr> if nothing else)   c>  
+Change what ? (<cr> if nothing else)   c>  
+ Sharp trailing edge
+
+ Maximum panel corner angle =  4.443   at  i,x,y  =  90   0.0034  -0.0141
+
+    Present paneling parameters...
+  N  i   Number of panel nodes       160
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.150
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+
+Change what ? (<cr> if nothing else)   c>  
+ XFOIL   c>  
+ Sharp trailing edge
+
+ Paneling parameters used...
+   Number of panel nodes       160
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.150
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+.OPERi   c>  
+ M  =    0.0000
+ Re =     60000
+
+.OPERv   c>  
+ Xtr/c     =  1.0000    top    side
+ Xtr/c     =  1.0000    bottom side
+ Ncrit     =    9.00   ( 0.070 % turb. level )
+ Vacc      =  0.0100
+
+ Klag  =  5.6000     Uxwt  =    1.00
+ A     =  6.7000     B     =  0.7500       KCt = 0.01485
+ CtiniK=  1.8000     CtiniX=  3.3000
+
+..VPAR   c>  
+..VPAR   c>  
+.OPERv   c>  
+.OPERv   c>  
+ Polar  1 newly created for accumulation
+ Airfoil archived with polar: section                                         
+
+Enter  polar save filename  OR  <return> for no file   s>  
+ New polar save file available
+
+Enter  polar dump filename  OR  <return> for no file   s>  
+ Polar dump file will NOT be written
+
+ Polar accumulation enabled
+
+.OPERva   c>   Calculating unit vorticity distributions ...
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Initializing BL ...
+    side            1  ...
+ MRCHUE: Inverse mode at  59     Hk =   3.800
+ MRCHUE: Inverse mode at  60     Hk =   4.098
+ MRCHUE: Inverse mode at  61     Hk =   4.389
+ MRCHUE: Inverse mode at  62     Hk =   4.673
+ MRCHUE: Inverse mode at  63     Hk =   4.951
+ MRCHUE: Inverse mode at  64     Hk =   5.224
+ MRCHUE: Inverse mode at  65     Hk =   5.492
+ MRCHUE: Inverse mode at  66     Hk =   5.755
+ MRCHUE: Inverse mode at  67     Hk =   6.014
+ MRCHUE: Inverse mode at  68     Hk =   6.269
+ MRCHUE: Inverse mode at  69     Hk =   6.520
+ MRCHUE: Inverse mode at  70     Hk =   6.766
+ MRCHUE: Inverse mode at  71     Hk =   7.008
+ MRCHUE: Inverse mode at  72     Hk =   7.246
+ MRCHUE: Inverse mode at  73     Hk =   7.477
+ MRCHUE: Inverse mode at  74     Hk =   7.702
+ MRCHUE: Inverse mode at  75     Hk =   7.918
+ MRCHUE: Inverse mode at  76     Hk =   8.126
+ MRCHUE: Inverse mode at  77     Hk =   8.322
+ MRCHUE: Inverse mode at  78     Hk =   8.505
+ MRCHUE: Inverse mode at  79     Hk =   8.675
+ MRCHUE: Inverse mode at  80     Hk =   8.831
+ MRCHUE: Inverse mode at  81     Hk =   8.927
+    side            2  ...
+ MRCHUE: Inverse mode at  37     Hk =   3.921
+ MRCHUE: Inverse mode at  38     Hk =   4.269
+ MRCHUE: Inverse mode at  39     Hk =   4.624
+ MRCHUE: Inverse mode at  40     Hk =   4.989
+ MRCHUE: Inverse mode at  41     Hk =   5.363
+ MRCHUE: Inverse mode at  42     Hk =   5.746
+ MRCHUE: Inverse mode at  43     Hk =   6.136
+ MRCHUE: Inverse mode at  44     Hk =   6.532
+ MRCHUE: Inverse mode at  45     Hk =   6.933
+ MRCHUE: Inverse mode at  46     Hk =   7.337
+ MRCHUE: Inverse mode at  47     Hk =   7.742
+ MRCHUE: Inverse mode at  48     Hk =   8.147
+ MRCHUE: Inverse mode at  49     Hk =   8.550
+ MRCHUE: Inverse mode at  50     Hk =   8.951
+ MRCHUE: Inverse mode at  51     Hk =   9.348
+ MRCHUE: Inverse mode at  52     Hk =   9.741
+ MRCHUE: Inverse mode at  53     Hk =   9.871
+ MRCHUE: Inverse mode at  54     Hk =   8.069
+ MRCHUE: Inverse mode at  55     Hk =   6.915
+ MRCHUE: Inverse mode at  56     Hk =   6.050
+ MRCHUE: Inverse mode at  57     Hk =   5.354
+ MRCHUE: Inverse mode at  58     Hk =   4.770
+ MRCHUE: Inverse mode at  59     Hk =   4.269
+ MRCHUE: Inverse mode at  60     Hk =   3.830
+ MRCHUE: Inverse mode at  61     Hk =   3.439
+ MRCHUE: Inverse mode at  62     Hk =   3.083
+ MRCHUE: Inverse mode at  63     Hk =   2.753
+ MRCHUE: Inverse mode at  64     Hk =   2.500
+ MRCHUE: Inverse mode at  65     Hk =   2.500
+ MRCHUE: Inverse mode at  66     Hk =   2.500
+ MRCHUE: Inverse mode at  67     Hk =   2.500
+ MRCHUE: Inverse mode at  68     Hk =   2.500
+ MRCHUE: Inverse mode at  69     Hk =   2.500
+ MRCHUE: Inverse mode at  70     Hk =   2.500
+ MRCHUE: Inverse mode at  78     Hk =   2.500
+ MRCHUE: Inverse mode at  79     Hk =   2.500
+ MRCHUE: Inverse mode at  80     Hk =   2.500
+ MRCHUE: Convergence failed at  81  side 2    Res =  0.4051E+01
+
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.1427E+01
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2  free  transition at x/c =  0.4257   53
+
+   1   rms: 0.2023E+01   max: 0.1222E+02   D at   83  2   RLX: 0.096
+       a = -3.000      CL =  0.5390
+      Cm = -0.2374     CD =  0.01425   =>   CDf =  0.00921    CDp =  0.00503
+
+ Side 1 forced transition at x/c =  1.0000   82
+ Side 2  free  transition at x/c =  0.3941   51
+ idif Ue xi dudx           2  0.18092053      5.69653511E-03   31.759748    
+ Uenew xinew           3  9.66201723E-02  3.04222107E-03
+
+   2   rms: 0.1455E+01   max: 0.1033E+02   T at   51  2   RLX: 0.105
+       a = -3.000      CL =  0.3860
+      Cm = -0.2105     CD =  0.01956   =>   CDf =  0.00938    CDp =  0.01018
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2  free  transition at x/c =  0.3572   51
+
+   3   rms: 0.9323E+00   max: 0.6438E+01   T at   51  2   RLX: 0.137
+       a = -3.000      CL =  0.3399
+      Cm = -0.1791     CD =  0.02868   =>   CDf =  0.00860    CDp =  0.02009
+
+ Side 1 forced transition at x/c =  1.0000   80
+ Side 2  free  transition at x/c =  0.3372   51
+
+   4   rms: 0.5184E+01   max: -.2344E+02   T at   51  2   RLX: 0.021
+       a = -3.000      CL =  0.4476
+      Cm = -0.1835     CD =  0.03517   =>   CDf =  0.00818    CDp =  0.02699
+
+ Side 1 forced transition at x/c =  1.0000   81
+ Side 2  free  transition at x/c =  0.3484   50
+ idif Ue xi dudx           1  0.13724473      4.04667854E-03   33.915401    
+ Uenew xinew           2  4.46714498E-02  1.31714344E-03
+
+   5   rms: 0.1108E+01   max: 0.8602E+01   T at   50  2   RLX: 0.151
+       a = -3.000      CL =  0.2395
+      Cm = -0.1501     CD =  0.04019   =>   CDf =  0.00858    CDp =  0.03161
+
+ Side 1  free  transition at x/c =  0.9852   79
+ Side 2  free  transition at x/c =  0.3193   50
+ idif Ue xi dudx           2  0.18956046      5.95653057E-03   31.823971    
+ Uenew xinew           3  0.10007815      3.14474106E-03
+
+   6   rms: 0.6492E+00   max: 0.4539E+01   T at   50  2   RLX: 0.330
+       a = -3.000      CL =  0.0261
+      Cm = -0.1302     CD =  0.04846   =>   CDf =  0.00816    CDp =  0.04030
+
+ Side 1  free  transition at x/c =  0.9611   75
+ Side 2  free  transition at x/c =  0.2933   50
+
+   7   rms: 0.5484E+00   max: 0.3666E+01   T at   50  2   RLX: 0.239
+       a = -3.000      CL = -0.0242
+      Cm = -0.0964     CD =  0.05725   =>   CDf =  0.00745    CDp =  0.04981
+
+ Side 1  free  transition at x/c =  0.9511   75
+ Side 2  free  transition at x/c =  0.2850   49
+ idif Ue xi dudx           2  0.16481639      6.03580475E-03   27.306450    
+ Uenew xinew           3  8.56080428E-02  3.13508511E-03
+
+   8   rms: 0.8695E+00   max: 0.8330E+01   D at    2  1   RLX: 0.143
+       a = -3.000      CL = -0.1392
+      Cm = -0.0845     CD =  0.06090   =>   CDf =  0.00733    CDp =  0.05357
+
+ Side 1  free  transition at x/c =  0.9480   73
+ Side 2  free  transition at x/c =  0.2685   50
+
+   9   rms: 0.3626E+00   max: -.4125E+01   T at    2  2   RLX: 0.121
+       a = -3.000      CL = -0.1918
+      Cm = -0.0714     CD =  0.06570   =>   CDf =  0.00690    CDp =  0.05880
+
+ Side 1  free  transition at x/c =  0.9472   73
+ Side 2  free  transition at x/c =  0.2625   50
+ idif Ue xi dudx           1  0.15569714      6.04915619E-03   25.738653    
+ Uenew xinew           2  7.58449733E-02  2.94673443E-03
+
+  10   rms: 0.4556E+00   max: 0.3050E+01   T at   50  2   RLX: 0.450
+       a = -3.000      CL = -0.4053
+      Cm = -0.0529     CD =  0.06421   =>   CDf =  0.00684    CDp =  0.05737
+
+ Side 1 forced transition at x/c =  1.0000   76
+ Side 2  free  transition at x/c =  0.2357   50
+ idif Ue xi dudx           1  0.16222386      5.95736504E-03   27.230808    
+ Uenew xinew           2  7.46325850E-02  2.74074078E-03
+
+  11   rms: 0.1306E+01   max: 0.6435E+01   T at   50  2   RLX: 0.132
+       a = -3.000      CL = -0.5173
+      Cm = -0.0560     CD =  0.05036   =>   CDf =  0.00640    CDp =  0.04396
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2294   50
+
+  12   rms: 0.1725E+00   max: 0.1227E+01   D at   75  1
+       a = -3.000      CL = -0.5366
+      Cm = -0.0331     CD =  0.05830   =>   CDf =  0.00745    CDp =  0.05085
+
+ Side 1  free  transition at x/c =  0.9767   73
+ Side 2  free  transition at x/c =  0.2186   50
+
+  13   rms: 0.5993E-01   max: -.4817E+00   D at   75  1
+       a = -3.000      CL = -0.4910
+      Cm = -0.0436     CD =  0.06291   =>   CDf =  0.00725    CDp =  0.05566
+
+ Side 1  free  transition at x/c =  0.9741   73
+ Side 2  free  transition at x/c =  0.2211   50
+
+  14   rms: 0.8296E-02   max: -.7704E-01   D at   73  1
+       a = -3.000      CL = -0.4854
+      Cm = -0.0454     CD =  0.06327   =>   CDf =  0.00747    CDp =  0.05579
+
+ Side 1  free  transition at x/c =  0.9757   73
+ Side 2  free  transition at x/c =  0.2217   50
+
+  15   rms: 0.2570E-03   max: -.2103E-02   D at  103  2
+       a = -3.000      CL = -0.4852
+      Cm = -0.0454     CD =  0.06333   =>   CDf =  0.00749    CDp =  0.05585
+
+ Side 1  free  transition at x/c =  0.9756   73
+ Side 2  free  transition at x/c =  0.2217   50
+
+  16   rms: 0.1154E-04   max: -.6240E-04   D at   56  2
+       a = -3.000      CL = -0.4852
+      Cm = -0.0454     CD =  0.06333   =>   CDf =  0.00749    CDp =  0.05584
+ plradd ia,ip,cpol            1           0  1.71744674E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.9756   73
+ Side 2  free  transition at x/c =  0.2217   50
+
+   1   rms: 0.7538E-01   max: -.8475E+00   T at   73  1   RLX: 0.523
+       a = -3.500      CL = -0.5081
+      Cm = -0.0450     CD =  0.06354   =>   CDf =  0.00749    CDp =  0.05604
+
+ Side 1  free  transition at x/c =  0.9763   73
+ Side 2  free  transition at x/c =  0.2164   50
+ idif Ue xi dudx           1  0.10863583      4.43398952E-03   24.500696    
+ Uenew xinew           2  2.67887581E-02  1.09338760E-03
+
+   2   rms: 0.8508E-01   max: -.3092E+00   D at   60  2
+       a = -3.500      CL = -0.5137
+      Cm = -0.0510     CD =  0.06057   =>   CDf =  0.00743    CDp =  0.05314
+
+ Side 1  free  transition at x/c =  0.9930   74
+ Side 2  free  transition at x/c =  0.2151   50
+
+   3   rms: 0.1227E+00   max: 0.5208E+00   D at   53  2
+       a = -3.500      CL = -0.5126
+      Cm = -0.0465     CD =  0.06726   =>   CDf =  0.00818    CDp =  0.05908
+
+ Side 1  free  transition at x/c =  0.9891   73
+ Side 2  free  transition at x/c =  0.2138   50
+
+   4   rms: 0.6799E-01   max: 0.3054E+00   D at   74  1
+       a = -3.500      CL = -0.5339
+      Cm = -0.0410     CD =  0.06750   =>   CDf =  0.00756    CDp =  0.05994
+
+ Side 1  free  transition at x/c =  0.9827   73
+ Side 2  free  transition at x/c =  0.2122   50
+
+   5   rms: 0.1394E-01   max: -.1492E+00   D at   73  1
+       a = -3.500      CL = -0.5291
+      Cm = -0.0403     CD =  0.06858   =>   CDf =  0.00694    CDp =  0.06164
+
+ Side 1  free  transition at x/c =  0.9845   73
+ Side 2  free  transition at x/c =  0.2126   50
+
+   6   rms: 0.3827E-02   max: -.1641E-01   D at   58  2
+       a = -3.500      CL = -0.5292
+      Cm = -0.0407     CD =  0.06820   =>   CDf =  0.00692    CDp =  0.06129
+
+ Side 1  free  transition at x/c =  0.9845   73
+ Side 2  free  transition at x/c =  0.2125   50
+
+   7   rms: 0.9743E-04   max: -.4162E-03   D at   55  2
+       a = -3.500      CL = -0.5291
+      Cm = -0.0407     CD =  0.06821   =>   CDf =  0.00694    CDp =  0.06127
+ plradd ia,ip,cpol            2           0  1.71744674E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.9845   73
+ Side 2  free  transition at x/c =  0.2126   50
+
+   1   rms: 0.1751E+00   max: 0.6356E+00   D at   87  2   RLX: 0.531
+       a = -4.000      CL = -0.5552
+      Cm = -0.0326     CD =  0.07646   =>   CDf =  0.00695    CDp =  0.06951
+
+ Side 1  free  transition at x/c =  0.9889   73
+ Side 2  free  transition at x/c =  0.2113   50
+
+   2   rms: 0.6012E-01   max: -.3207E+00   T at   73  1
+       a = -4.000      CL = -0.5690
+      Cm = -0.0260     CD =  0.08335   =>   CDf =  0.00631    CDp =  0.07704
+
+ Side 1  free  transition at x/c =  0.9905   73
+ Side 2  free  transition at x/c =  0.2125   50
+
+   3   rms: 0.1019E-01   max: -.1724E+00   D at   73  1
+       a = -4.000      CL = -0.5649
+      Cm = -0.0267     CD =  0.08308   =>   CDf =  0.00603    CDp =  0.07705
+
+ Side 1  free  transition at x/c =  0.9958   74
+ Side 2  free  transition at x/c =  0.2123   50
+
+   4   rms: 0.1108E-01   max: 0.1804E+00   D at   74  1
+       a = -4.000      CL = -0.5669
+      Cm = -0.0264     CD =  0.08295   =>   CDf =  0.00603    CDp =  0.07692
+
+ Side 1  free  transition at x/c =  0.9931   74
+ Side 2  free  transition at x/c =  0.2122   50
+
+   5   rms: 0.9397E-03   max: 0.1135E-01   T at   74  1
+       a = -4.000      CL = -0.5670
+      Cm = -0.0262     CD =  0.08307   =>   CDf =  0.00601    CDp =  0.07706
+
+ Side 1  free  transition at x/c =  0.9929   74
+ Side 2  free  transition at x/c =  0.2123   50
+
+   6   rms: 0.3725E-04   max: -.2210E-03   D at   78  2
+       a = -4.000      CL = -0.5670
+      Cm = -0.0262     CD =  0.08306   =>   CDf =  0.00601    CDp =  0.07705
+ plradd ia,ip,cpol            3           0  1.71744674E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.9929   74
+ Side 2  free  transition at x/c =  0.2123   50
+
+   1   rms: 0.9919E-01   max: -.6175E+00   T at   74  1   RLX: 0.554
+       a = -4.500      CL = -0.5874
+      Cm = -0.0192     CD =  0.08989   =>   CDf =  0.00602    CDp =  0.08387
+
+ Side 1  free  transition at x/c =  0.9970   74
+ Side 2  free  transition at x/c =  0.2186   51
+
+   2   rms: 0.4315E-01   max: -.2800E+00   T at   74  1
+       a = -4.500      CL = -0.6053
+      Cm = -0.0208     CD =  0.08959   =>   CDf =  0.00584    CDp =  0.08374
+
+ Side 1  free  transition at x/c =  0.9991   74
+ Side 2  free  transition at x/c =  0.2158   50
+
+   3   rms: 0.1316E-01   max: -.1135E+00   D at   74  1
+       a = -4.500      CL = -0.6017
+      Cm = -0.0211     CD =  0.09050   =>   CDf =  0.00581    CDp =  0.08469
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2159   50
+
+   4   rms: 0.1044E-02   max: -.9411E-02   D at   74  1
+       a = -4.500      CL = -0.6007
+      Cm = -0.0212     CD =  0.09071   =>   CDf =  0.00586    CDp =  0.08485
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2159   50
+
+   5   rms: 0.5507E-04   max: 0.2908E-03   T at   50  2
+       a = -4.500      CL = -0.6007
+      Cm = -0.0212     CD =  0.09069   =>   CDf =  0.00586    CDp =  0.08483
+ plradd ia,ip,cpol            4           0  1.45266606E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2159   50
+ idif Ue xi dudx           1  8.82769004E-02  3.66723537E-03   24.071785    
+ Uenew xinew           2  4.60567651E-03  1.91330910E-04
+
+   1   rms: 0.5431E-01   max: -.2425E+00   T at   50  2   RLX: 0.588
+       a = -5.000      CL = -0.6094
+      Cm = -0.0242     CD =  0.09298   =>   CDf =  0.00590    CDp =  0.08708
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2160   51
+
+   2   rms: 0.7046E-01   max: 0.7397E+00   D at    2  2
+       a = -5.000      CL = -0.6176
+      Cm = -0.0264     CD =  0.09557   =>   CDf =  0.00599    CDp =  0.08958
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2154   51
+
+   3   rms: 0.9046E-01   max: -.4280E+00   T at   51  2
+       a = -5.000      CL = -0.6174
+      Cm = -0.0267     CD =  0.09677   =>   CDf =  0.00611    CDp =  0.09066
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2161   51
+
+   4   rms: 0.3924E-01   max: -.2936E+00   D at   51  2
+       a = -5.000      CL = -0.6299
+      Cm = -0.0291     CD =  0.09284   =>   CDf =  0.00590    CDp =  0.08694
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2138   51
+
+   5   rms: 0.1291E+00   max: -.1056E+01   T at   51  2   RLX: 0.474
+       a = -5.000      CL = -0.6272
+      Cm = -0.0284     CD =  0.08719   =>   CDf =  0.00616    CDp =  0.08102
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2109   51
+
+   6   rms: 0.2526E+00   max: 0.8974E+00   D at   58  2   RLX: 0.694
+       a = -5.000      CL = -0.5805
+      Cm = -0.0134     CD =  0.10973   =>   CDf =  0.00592    CDp =  0.10381
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2131   50
+
+   7   rms: 0.5116E-01   max: -.5827E+00   D at   50  2   RLX: 0.858
+       a = -5.000      CL = -0.5921
+      Cm = -0.0181     CD =  0.10395   =>   CDf =  0.00566    CDp =  0.09829
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2397   52
+ idif Ue xi dudx           1  0.11979131      5.48994541E-03   21.820127    
+ Uenew xinew           2  4.39466313E-02  2.01404095E-03
+
+   8   rms: 0.2760E+00   max: 0.1625E+01   T at   52  2   RLX: 0.923
+       a = -5.000      CL = -0.6327
+      Cm = -0.0317     CD =  0.08936   =>   CDf =  0.00696    CDp =  0.08240
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2093   51
+
+   9   rms: 0.3667E+00   max: -.4523E+01   T at   51  2   RLX: 0.111
+       a = -5.000      CL = -0.6824
+      Cm = -0.0123     CD =  0.08802   =>   CDf =  0.00580    CDp =  0.08222
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2137   51
+
+  10   rms: 0.1025E+00   max: 0.6096E+00   T at   52  2   RLX: 0.883
+       a = -5.000      CL = -0.6226
+      Cm = -0.0152     CD =  0.10714   =>   CDf =  0.00567    CDp =  0.10148
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2340   52
+
+  11   rms: 0.2796E+00   max: 0.1016E+01   D at   68  2   RLX: 0.731
+       a = -5.000      CL = -0.6206
+      Cm = -0.0287     CD =  0.08980   =>   CDf =  0.00701    CDp =  0.08280
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2269   52
+
+  12   rms: 0.3572E+00   max: -.1708E+01   T at   52  2   RLX: 0.293
+       a = -5.000      CL = -0.6198
+      Cm = -0.0119     CD =  0.09739   =>   CDf =  0.00581    CDp =  0.09158
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2269   51
+
+  13   rms: 0.2246E+00   max: -.1185E+01   T at    2  1   RLX: 0.422
+       a = -5.000      CL = -0.5880
+      Cm = -0.0015     CD =  0.10970   =>   CDf =  0.00556    CDp =  0.10414
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2311   51
+
+  14   rms: 0.5512E-01   max: -.5554E+00   D at   51  2   RLX: 0.900
+       a = -5.000      CL = -0.5933
+      Cm = -0.0099     CD =  0.11127   =>   CDf =  0.00548    CDp =  0.10579
+
+ TRCHEK2: N2 convergence failed.
+ x:  0.43830  0.45921  0.46125  N:  8.985  9.000  9.001  Nx:   3.936   dN:-0.291E-01
+ TRCHEK2: N2 convergence failed.
+ x:  0.43830  0.44219  0.46125  N:  8.985  9.000  9.100  Nx:  12.674   dN: 0.787E+01
+ MRCHDU: Convergence failed at  60  side 2    Res =  0.5043E+02
+ MRCHDU: Convergence failed at  61  side 2    Res =  0.4634E+01
+ MRCHDU: Convergence failed at  62  side 2    Res =  0.5319E+01
+ MRCHDU: Convergence failed at  63  side 2    Res =  0.4275E+01
+ MRCHDU: Convergence failed at  64  side 2    Res =  0.8267E+01
+ MRCHDU: Convergence failed at  65  side 2    Res =  0.2163E+02
+ MRCHDU: Convergence failed at  66  side 2    Res =  0.3445E+03
+ MRCHDU: Convergence failed at  67  side 2    Res =  0.4960E+02
+ MRCHDU: Convergence failed at  68  side 2    Res =  0.4020E+02
+ MRCHDU: Convergence failed at  69  side 2    Res =  0.5571E+02
+ MRCHDU: Convergence failed at  70  side 2    Res =  0.1111E+03
+ MRCHDU: Convergence failed at  71  side 2    Res =  0.1369E+04
+ MRCHDU: Convergence failed at  72  side 2    Res =  0.2014E+03
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.1651E+03
+ MRCHDU: Convergence failed at  74  side 2    Res =  0.2842E+03
+ MRCHDU: Convergence failed at  75  side 2    Res =  0.6822E+03
+ MRCHDU: Convergence failed at  76  side 2    Res =  0.1320E+03
+ MRCHDU: Convergence failed at  77  side 2    Res =  0.6583E+02
+ MRCHDU: Convergence failed at  78  side 2    Res =  0.4225E+02
+ MRCHDU: Convergence failed at  79  side 2    Res =  0.3064E+02
+ MRCHDU: Convergence failed at  80  side 2    Res =  0.2467E+02
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.2057E+02
+ MRCHDU: Convergence failed at  82  side 2    Res =  0.1794E+02
+ MRCHDU: Convergence failed at  83  side 2    Res =  0.1594E+02
+ MRCHDU: Convergence failed at  84  side 2    Res =  0.1464E+02
+ MRCHDU: Convergence failed at  85  side 2    Res =  0.1365E+02
+ MRCHDU: Convergence failed at  86  side 2    Res =  0.1308E+02
+ MRCHDU: Convergence failed at  87  side 2    Res =  0.1324E+02
+ MRCHDU: Convergence failed at  88  side 2    Res =  0.1449E+02
+ MRCHDU: Convergence failed at  97  side 2    Res =  0.6485E+01
+ MRCHDU: Convergence failed at  98  side 2    Res =  0.7013E+01
+ MRCHDU: Convergence failed at  99  side 2    Res =  0.1703E+02
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.3833   59
+
+  15   rms: 0.5083E+00   max: 0.3585E+01   D at   93  2   RLX: 0.304
+       a = -5.000      CL = -0.9306
+      Cm =  0.1332     CD =  0.02962   =>   CDf =  0.00496    CDp =  0.02466
+
+ MRCHDU: Convergence failed at  93  side 2    Res =  0.4489E+01
+ MRCHDU: Convergence failed at  94  side 2    Res =  0.4956E+01
+ MRCHDU: Convergence failed at  95  side 2    Res =  0.3493E+02
+ MRCHDU: Convergence failed at  96  side 2    Res =  0.5382E+01
+ MRCHDU: Convergence failed at  97  side 2    Res =  0.3124E+01
+ MRCHDU: Convergence failed at  98  side 2    Res =  0.2313E+01
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.3952   59
+
+  16   rms: 0.9010E+00   max: 0.1839E+02   T at   59  2   RLX: 0.082
+       a = -5.000      CL = -0.8093
+      Cm =  0.0599     CD =  0.06637   =>   CDf =  0.00556    CDp =  0.06081
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.3232   56
+
+  17   rms: 0.5152E+00   max: 0.1061E+02   T at   56  2   RLX: 0.141
+       a = -5.000      CL = -0.8707
+      Cm =  0.0803     CD =  0.08264   =>   CDf =  0.00552    CDp =  0.07712
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.3172   56
+ idif Ue xi dudx           1  0.12605956      5.88369370E-03   21.425241    
+ Uenew xinew           2  5.15874662E-02  2.40778923E-03
+
+  18   rms: 0.4135E+00   max: 0.3512E+01   T at   56  2   RLX: 0.427
+       a = -5.000      CL = -0.8278
+      Cm =  0.0276     CD =  0.09126   =>   CDf =  0.00549    CDp =  0.08577
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2993   56
+ idif Ue xi dudx           1  9.75544304E-02  4.89199162E-03   19.941660    
+ Uenew xinew           2  2.52961162E-02  1.26850605E-03
+
+  19   rms: 0.5938E+00   max: 0.8225E+01   T at   56  2   RLX: 0.182
+       a = -5.000      CL = -0.9241
+      Cm =  0.0339     CD =  0.07887   =>   CDf =  0.00554    CDp =  0.07333
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2923   56
+
+  20   rms: 0.1951E+01   max: -.1506E+02   T at   56  2   RLX: 0.033
+       a = -5.000      CL = -0.9621
+      Cm =  0.0325     CD =  0.07209   =>   CDf =  0.00599    CDp =  0.06610
+
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.1544E+01
+ MRCHDU: Convergence failed at  74  side 2    Res =  0.1840E+01
+ MRCHDU: Convergence failed at  75  side 2    Res =  0.2152E+01
+ MRCHDU: Convergence failed at  76  side 2    Res =  0.2470E+01
+ MRCHDU: Convergence failed at  77  side 2    Res =  0.2805E+01
+ MRCHDU: Convergence failed at  78  side 2    Res =  0.3141E+01
+ MRCHDU: Convergence failed at  79  side 2    Res =  0.3466E+01
+ MRCHDU: Convergence failed at  80  side 2    Res =  0.3795E+01
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.4075E+01
+ MRCHDU: Convergence failed at  82  side 2    Res =  0.4296E+01
+ MRCHDU: Convergence failed at  83  side 2    Res =  0.4390E+01
+ MRCHDU: Convergence failed at  84  side 2    Res =  0.4240E+01
+ MRCHDU: Convergence failed at  87  side 2    Res =  0.2144E+01
+ MRCHDU: Convergence failed at  88  side 2    Res =  0.1130E+01
+ MRCHDU: Convergence failed at  89  side 2    Res =  0.1129E+01
+ MRCHDU: Convergence failed at  90  side 2    Res =  0.1594E+01
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2723   55
+
+  21   rms: 0.4891E+00   max: 0.4053E+01   T at   56  2   RLX: 0.229
+       a = -5.000      CL = -0.9909
+      Cm =  0.0747     CD =  0.04789   =>   CDf =  0.00588    CDp =  0.04201
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2517   54
+
+  22   rms: 0.9348E+00   max: 0.1282E+02   T at   55  2   RLX: 0.049
+       a = -5.000      CL = -0.9772
+      Cm =  0.0704     CD =  0.04734   =>   CDf =  0.00630    CDp =  0.04104
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2377   54
+
+  23   rms: 0.7919E+00   max: 0.1719E+02   T at   54  2   RLX: 0.087
+       a = -5.000      CL = -0.9437
+      Cm =  0.0604     CD =  0.04871   =>   CDf =  0.00648    CDp =  0.04223
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2174   53
+
+  24   rms: 0.3747E+00   max: 0.3285E+01   T at   53  2   RLX: 0.457
+       a = -5.000      CL = -0.8525
+      Cm =  0.0346     CD =  0.06708   =>   CDf =  0.00671    CDp =  0.06036
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2108   52
+
+  25   rms: 0.3184E+00   max: -.2098E+01   T at   52  2   RLX: 0.238
+       a = -5.000      CL = -0.8185
+      Cm =  0.0222     CD =  0.06372   =>   CDf =  0.00694    CDp =  0.05678
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2127   52
+
+  26   rms: 0.2112E+00   max: 0.7402E+00   D at   58  2
+       a = -5.000      CL = -0.6349
+      Cm = -0.0113     CD =  0.10261   =>   CDf =  0.00615    CDp =  0.09646
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2200   52
+
+  27   rms: 0.1613E+01   max: -.9450E+01   T at   52  2   RLX: 0.053
+       a = -5.000      CL = -0.6150
+      Cm = -0.0101     CD =  0.08357   =>   CDf =  0.00634    CDp =  0.07723
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2259   51
+
+  28   rms: 0.2332E+00   max: -.2465E+01   T at   51  2   RLX: 0.203
+       a = -5.000      CL = -0.6176
+      Cm = -0.0005     CD =  0.10059   =>   CDf =  0.00559    CDp =  0.09499
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2326   51
+ idif Ue xi dudx           1  0.10789350      4.86087799E-03   22.196299    
+ Uenew xinew           2  3.07412855E-02  1.38497353E-03
+
+  29   rms: 0.2156E+00   max: -.9701E+00   T at   51  2   RLX: 0.515
+       a = -5.000      CL = -0.6951
+      Cm = -0.0016     CD =  0.11197   =>   CDf =  0.00547    CDp =  0.10650
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2290   52
+
+  30   rms: 0.2045E+00   max: 0.7482E+00   D at   66  2   RLX: 0.918
+       a = -5.000      CL = -0.5525
+      Cm = -0.0109     CD =  0.11582   =>   CDf =  0.00563    CDp =  0.11019
+
+ TRCHEK2: N2 convergence failed.
+ x:  0.64211  0.66437  0.66437  N:  8.865  9.000  9.016  Nx:   6.765   dN: 0.158E-01
+ MRCHDU: Convergence failed at  70  side 2    Res =  0.2257E+03
+ MRCHDU: Convergence failed at  71  side 2    Res =  0.2411E+03
+ MRCHDU: Convergence failed at  72  side 2    Res =  0.4294E+03
+ MRCHDU: Convergence failed at  73  side 2    Res =  0.1816E+03
+ MRCHDU: Convergence failed at  74  side 2    Res =  0.2771E+03
+ MRCHDU: Convergence failed at  75  side 2    Res =  0.7060E+02
+ MRCHDU: Convergence failed at  76  side 2    Res =  0.2797E+03
+ MRCHDU: Convergence failed at  77  side 2    Res =  0.7944E+03
+ MRCHDU: Convergence failed at  78  side 2    Res =  0.8799E+04
+ MRCHDU: Convergence failed at  79  side 2    Res =  0.3026E+03
+ MRCHDU: Convergence failed at  80  side 2    Res =  0.3018E+03
+ MRCHDU: Convergence failed at  81  side 2    Res =  0.3126E+03
+ MRCHDU: Convergence failed at  82  side 2    Res =  0.8577E+02
+ MRCHDU: Convergence failed at  83  side 2    Res =  0.2014E+03
+ MRCHDU: Convergence failed at  84  side 2    Res =  0.3140E+03
+ MRCHDU: Convergence failed at  85  side 2    Res =  0.8437E+02
+ MRCHDU: Convergence failed at  86  side 2    Res =  0.1023E+04
+ MRCHDU: Convergence failed at  87  side 2    Res =  0.8503E+03
+ MRCHDU: Convergence failed at  88  side 2    Res =  0.8679E+02
+ MRCHDU: Convergence failed at  96  side 2    Res =  0.5929E+01
+ MRCHDU: Convergence failed at  97  side 2    Res =  0.3131E+01
+ MRCHDU: Convergence failed at  98  side 2    Res =  0.1599E+02
+ MRCHDU: Convergence failed at  99  side 2    Res =  0.3707E+02
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.6275   69
+
+  31   rms: 0.1834E+01   max: 0.3654E+02   T at   69  2   RLX: 0.026
+       a = -5.000      CL = -1.0816
+      Cm =  0.2271     CD =  0.01973   =>   CDf =  0.00483    CDp =  0.01490
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.6503   70
+
+  32   rms: 0.1276E+01   max: -.1104E+02   T at   70  2   RLX: 0.045
+       a = -5.000      CL = -1.0291
+      Cm =  0.1966     CD =  0.06656   =>   CDf =  0.00496    CDp =  0.06160
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.6473   70
+
+  33   rms: 0.6025E+00   max: 0.3314E+01   D at   94  2   RLX: 0.453
+       a = -5.000      CL = -0.6921
+      Cm =  0.1108     CD =  0.08411   =>   CDf =  0.00497    CDp =  0.07914
+
+ MRCHDU: Convergence failed at  92  side 2    Res =  0.4656E+01
+ MRCHDU: Convergence failed at  93  side 2    Res =  0.6456E+01
+ MRCHDU: Convergence failed at  94  side 2    Res =  0.3809E+01
+ MRCHDU: Convergence failed at  95  side 2    Res =  0.3150E+01
+ MRCHDU: Convergence failed at  96  side 2    Res =  0.6015E+01
+ MRCHDU: Convergence failed at  97  side 2    Res =  0.3707E+02
+ MRCHDU: Convergence failed at  98  side 2    Res =  0.1191E+02
+ MRCHDU: Convergence failed at  99  side 2    Res =  0.1161E+02
+ MRCHDU: Convergence failed at 100  side 2    Res =  0.5412E+01
+ MRCHDU: Convergence failed at 101  side 2    Res =  0.3440E+01
+ MRCHDU: Convergence failed at 102  side 2    Res =  0.2447E+01
+ MRCHDU: Convergence failed at 103  side 2    Res =  0.1822E+01
+ MRCHDU: Convergence failed at 104  side 2    Res =  0.2467E+01
+ MRCHDU: Convergence failed at 105  side 2    Res =  0.2850E+01
+ MRCHDU: Convergence failed at 106  side 2    Res =  0.3211E+01
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.3669   57
+
+  34   rms: 0.3140E+00   max: 0.2429E+01   T at   57  2   RLX: 0.598
+       a = -5.000      CL = -0.4071
+      Cm =  0.0272     CD =  0.06761   =>   CDf =  0.00612    CDp =  0.06150
+
+ Side 1 forced transition at x/c =  1.0000   76
+ Side 2  free  transition at x/c =  0.3422   55
+
+  35   rms: 0.2191E+00   max: 0.1735E+01   T at   55  2   RLX: 0.661
+       a = -5.000      CL = -0.3567
+      Cm =  0.0028     CD =  0.10691   =>   CDf =  0.00641    CDp =  0.10050
+
+ Side 1 forced transition at x/c =  1.0000   76
+ Side 2  free  transition at x/c =  0.3277   54
+
+  36   rms: 0.1331E+00   max: 0.7425E+00   T at   54  2   RLX: 0.822
+       a = -5.000      CL = -0.3862
+      Cm = -0.0011     CD =  0.11752   =>   CDf =  0.00607    CDp =  0.11145
+
+ Side 1 forced transition at x/c =  1.0000   76
+ Side 2  free  transition at x/c =  0.3102   53
+ idif Ue xi dudx           1  8.20634440E-02  4.03988361E-03   20.313318    
+ Uenew xinew           2  1.67231299E-02  8.23259354E-04
+
+  37   rms: 0.8927E-01   max: -.4466E+00   D at  104  2
+       a = -5.000      CL = -0.4456
+      Cm =  0.0026     CD =  0.11255   =>   CDf =  0.00581    CDp =  0.10675
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.3061   54
+
+  38   rms: 0.2824E-01   max: -.2357E+00   D at  105  2
+       a = -5.000      CL = -0.4703
+      Cm =  0.0054     CD =  0.11992   =>   CDf =  0.00549    CDp =  0.11443
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.3038   54
+
+  39   rms: 0.3419E-02   max: -.4521E-01   D at  105  2
+       a = -5.000      CL = -0.4700
+      Cm =  0.0053     CD =  0.12066   =>   CDf =  0.00541    CDp =  0.11525
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.3040   54
+
+  40   rms: 0.4825E-03   max: -.2867E-02   D at  105  2
+       a = -5.000      CL = -0.4706
+      Cm =  0.0053     CD =  0.12076   =>   CDf =  0.00541    CDp =  0.11535
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.3040   54
+
+  41   rms: 0.1953E-04   max: -.5577E-04   D at  105  2
+       a = -5.000      CL = -0.4706
+      Cm =  0.0053     CD =  0.12077   =>   CDf =  0.00540    CDp =  0.11537
+ plradd ia,ip,cpol            5           0  1.45266606E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.3040   54
+
+   1   rms: 0.4128E-01   max: 0.6665E+00   T at   54  2   RLX: 0.793
+       a = -5.500      CL = -0.4615
+      Cm =  0.0024     CD =  0.12416   =>   CDf =  0.00541    CDp =  0.11875
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2935   53
+ idif Ue xi dudx           1  7.23854303E-02  3.37135792E-03   21.470705    
+ Uenew xinew           2  6.60352933E-04  3.07559967E-05
+
+   2   rms: 0.6648E-01   max: -.3036E+00   D at   54  2
+       a = -5.500      CL = -0.5027
+      Cm =  0.0018     CD =  0.12448   =>   CDf =  0.00556    CDp =  0.11892
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2936   54
+
+   3   rms: 0.3231E-01   max: -.4630E+00   T at    2  2
+       a = -5.500      CL = -0.5183
+      Cm =  0.0037     CD =  0.12743   =>   CDf =  0.00544    CDp =  0.12199
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2930   54
+
+   4   rms: 0.7158E-02   max: -.5785E-01   D at    4  2
+       a = -5.500      CL = -0.5149
+      Cm =  0.0036     CD =  0.12790   =>   CDf =  0.00539    CDp =  0.12251
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2932   54
+
+   5   rms: 0.1145E-02   max: -.3024E-02   T at   54  2
+       a = -5.500      CL = -0.5157
+      Cm =  0.0035     CD =  0.12747   =>   CDf =  0.00540    CDp =  0.12208
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2932   54
+
+   6   rms: 0.9218E-04   max: -.4786E-03   D at  104  2
+       a = -5.500      CL = -0.5157
+      Cm =  0.0035     CD =  0.12752   =>   CDf =  0.00540    CDp =  0.12213
+ plradd ia,ip,cpol            6           0  1.21003250E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2932   54
+
+   1   rms: 0.1487E+00   max: -.3470E+00   T at   55  2
+       a = -6.000      CL = -0.3504
+      Cm = -0.0054     CD =  0.13096   =>   CDf =  0.00530    CDp =  0.12566
+
+ Side 1 forced transition at x/c =  1.0000   76
+ Side 2  free  transition at x/c =  0.2862   52
+ idif Ue xi dudx           1  0.10507594      4.85551357E-03   21.640541    
+ Uenew xinew           2  3.54664512E-02  1.63888931E-03
+
+   2   rms: 0.7124E-01   max: 0.2854E+00   T at    2  1
+       a = -6.000      CL = -0.4089
+      Cm = -0.0030     CD =  0.12308   =>   CDf =  0.00581    CDp =  0.11727
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2831   53
+
+   3   rms: 0.2307E-01   max: -.1113E+00   D at  105  2
+       a = -6.000      CL = -0.4314
+      Cm = -0.0016     CD =  0.12739   =>   CDf =  0.00563    CDp =  0.12176
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2818   53
+
+   4   rms: 0.2154E-02   max: -.1839E-01   D at  104  2
+       a = -6.000      CL = -0.4327
+      Cm = -0.0015     CD =  0.12837   =>   CDf =  0.00558    CDp =  0.12279
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2816   53
+
+   5   rms: 0.6041E-04   max: -.5171E-03   D at  104  2
+       a = -6.000      CL = -0.4327
+      Cm = -0.0015     CD =  0.12842   =>   CDf =  0.00557    CDp =  0.12284
+ plradd ia,ip,cpol            7           0  1.45266606E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2816   53
+
+   1   rms: 0.4818E-01   max: 0.6974E+00   T at   53  2
+       a = -6.500      CL = -0.4380
+      Cm = -0.0045     CD =  0.13253   =>   CDf =  0.00557    CDp =  0.12696
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2721   52
+ idif Ue xi dudx           1  0.10139555      4.21810150E-03   24.038195    
+ Uenew xinew           2  2.10935064E-02  8.77499580E-04
+
+   2   rms: 0.4835E-01   max: -.1577E+00   D at   54  2
+       a = -6.500      CL = -0.4708
+      Cm = -0.0051     CD =  0.13297   =>   CDf =  0.00573    CDp =  0.12724
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2733   53
+
+   3   rms: 0.1966E-01   max: -.8473E-01   D at  105  2
+       a = -6.500      CL = -0.4868
+      Cm = -0.0040     CD =  0.13528   =>   CDf =  0.00559    CDp =  0.12969
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2730   53
+
+   4   rms: 0.3251E-02   max: 0.8970E-02   D at   54  2
+       a = -6.500      CL = -0.4846
+      Cm = -0.0039     CD =  0.13648   =>   CDf =  0.00556    CDp =  0.13092
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2730   53
+
+   5   rms: 0.4430E-03   max: 0.2755E-02   D at  105  2
+       a = -6.500      CL = -0.4846
+      Cm = -0.0039     CD =  0.13625   =>   CDf =  0.00555    CDp =  0.13070
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2730   53
+
+   6   rms: 0.5634E-04   max: -.1234E-03   D at   66  2
+       a = -6.500      CL = -0.4846
+      Cm = -0.0039     CD =  0.13624   =>   CDf =  0.00556    CDp =  0.13069
+ plradd ia,ip,cpol            8           0  1.21003250E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2730   53
+
+   1   rms: 0.1500E+00   max: -.3928E+00   T at   54  2
+       a = -7.000      CL = -0.3334
+      Cm = -0.0090     CD =  0.13902   =>   CDf =  0.00550    CDp =  0.13352
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2631   52
+
+   2   rms: 0.6620E-01   max: -.2904E+00   D at   52  2
+       a = -7.000      CL = -0.3807
+      Cm = -0.0080     CD =  0.13005   =>   CDf =  0.00585    CDp =  0.12420
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2633   52
+ idif Ue xi dudx           1  7.02568740E-02  3.39496136E-03   20.694454    
+ Uenew xinew           2  1.12493883E-03  5.43594360E-05
+
+   3   rms: 0.2282E-01   max: -.1161E+00   D at  105  2
+       a = -7.000      CL = -0.4025
+      Cm = -0.0067     CD =  0.13516   =>   CDf =  0.00587    CDp =  0.12929
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2624   53
+
+   4   rms: 0.1829E-02   max: -.1739E-01   D at  106  2
+       a = -7.000      CL = -0.4027
+      Cm = -0.0067     CD =  0.13602   =>   CDf =  0.00574    CDp =  0.13029
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2623   53
+
+   5   rms: 0.3083E-03   max: 0.4248E-02   D at    4  2
+       a = -7.000      CL = -0.4027
+      Cm = -0.0067     CD =  0.13604   =>   CDf =  0.00573    CDp =  0.13031
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2623   53
+
+   6   rms: 0.3116E-05   max: 0.2767E-04   D at    4  2
+       a = -7.000      CL = -0.4027
+      Cm = -0.0067     CD =  0.13604   =>   CDf =  0.00573    CDp =  0.13031
+ plradd ia,ip,cpol            9           0  1.21003250E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2623   53
+
+   1   rms: 0.4564E-01   max: 0.6743E+00   T at   53  2
+       a = -7.500      CL = -0.4025
+      Cm = -0.0093     CD =  0.14039   =>   CDf =  0.00573    CDp =  0.13466
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2520   52
+
+   2   rms: 0.5149E-01   max: -.1929E+00   D at   54  2
+       a = -7.500      CL = -0.4320
+      Cm = -0.0106     CD =  0.13973   =>   CDf =  0.00583    CDp =  0.13390
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2537   53
+ idif Ue xi dudx           1  7.44815022E-02  3.78525257E-03   19.676760    
+ Uenew xinew           2  6.08696835E-03  3.09348106E-04
+
+   3   rms: 0.7175E-01   max: 0.2526E+00   T at   53  2
+       a = -7.500      CL = -0.4957
+      Cm = -0.0105     CD =  0.14561   =>   CDf =  0.00582    CDp =  0.13978
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2537   54
+
+   4   rms: 0.9269E-01   max: 0.4943E+00   T at   54  2
+       a = -7.500      CL = -0.5492
+      Cm = -0.0079     CD =  0.15639   =>   CDf =  0.00563    CDp =  0.15076
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2522   53
+
+   5   rms: 0.2764E+00   max: 0.8627E+00   D at   88  2
+       a = -7.500      CL = -0.3773
+      Cm =  0.0085     CD =  0.17417   =>   CDf =  0.00546    CDp =  0.16871
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2477   51
+ idif Ue xi dudx           1  0.10875219      4.17447090E-03   26.051731    
+ Uenew xinew           2  2.17237305E-02  8.33868980E-04
+
+   6   rms: 0.7813E-01   max: -.4385E+00   T at   51  2
+       a = -7.500      CL = -0.4098
+      Cm = -0.0095     CD =  0.14227   =>   CDf =  0.00591    CDp =  0.13636
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2505   52
+
+   7   rms: 0.2608E-01   max: -.2540E+00   D at   52  2
+       a = -7.500      CL = -0.4253
+      Cm = -0.0099     CD =  0.14210   =>   CDf =  0.00580    CDp =  0.13630
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2529   52
+
+   8   rms: 0.3418E-01   max: -.7192E-01   D at   53  2
+       a = -7.500      CL = -0.4535
+      Cm = -0.0104     CD =  0.14225   =>   CDf =  0.00577    CDp =  0.13648
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2534   52
+
+   9   rms: 0.7379E-02   max: -.4117E-01   D at  105  2
+       a = -7.500      CL = -0.4570
+      Cm = -0.0100     CD =  0.14394   =>   CDf =  0.00573    CDp =  0.13820
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2533   52
+
+  10   rms: 0.8726E-03   max: -.3875E-02   D at  106  2
+       a = -7.500      CL = -0.4565
+      Cm = -0.0099     CD =  0.14442   =>   CDf =  0.00572    CDp =  0.13870
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2533   52
+
+  11   rms: 0.8146E-04   max: 0.5307E-03   D at  104  2
+       a = -7.500      CL = -0.4565
+      Cm = -0.0099     CD =  0.14439   =>   CDf =  0.00572    CDp =  0.13867
+ plradd ia,ip,cpol           10           0  1.21003250E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2533   52
+
+   1   rms: 0.1582E+00   max: -.4730E+00   T at   53  2
+       a = -8.000      CL = -0.3169
+      Cm = -0.0112     CD =  0.14585   =>   CDf =  0.00566    CDp =  0.14019
+
+ Side 1 forced transition at x/c =  1.0000   75
+ Side 2  free  transition at x/c =  0.2426   51
+ idif Ue xi dudx           1  8.01643208E-02  3.88574600E-03   20.630356    
+ Uenew xinew           2  1.12465164E-02  5.45144081E-04
+
+   2   rms: 0.7295E-01   max: -.3202E+00   D at   51  2
+       a = -8.000      CL = -0.3501
+      Cm = -0.0128     CD =  0.13422   =>   CDf =  0.00610    CDp =  0.12812
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2444   52
+
+   3   rms: 0.3388E-01   max: -.1603E+00   D at  106  2
+       a = -8.000      CL = -0.3804
+      Cm = -0.0113     CD =  0.14205   =>   CDf =  0.00597    CDp =  0.13608
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2436   52
+
+   4   rms: 0.3113E-02   max: -.3106E-01   D at  106  2
+       a = -8.000      CL = -0.3804
+      Cm = -0.0112     CD =  0.14348   =>   CDf =  0.00590    CDp =  0.13758
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2434   52
+
+   5   rms: 0.1337E-03   max: 0.9843E-03   D at  104  2
+       a = -8.000      CL = -0.3802
+      Cm = -0.0112     CD =  0.14342   =>   CDf =  0.00589    CDp =  0.13753
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2434   52
+
+   6   rms: 0.7532E-05   max: 0.4814E-04   D at  106  2
+       a = -8.000      CL = -0.3802
+      Cm = -0.0112     CD =  0.14341   =>   CDf =  0.00589    CDp =  0.13752
+ plradd ia,ip,cpol           11           0  1.21003250E-02
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2434   52
+
+   1   rms: 0.3970E-01   max: 0.6015E+00   T at   52  2
+       a = -8.500      CL = -0.3770
+      Cm = -0.0134     CD =  0.14793   =>   CDf =  0.00589    CDp =  0.14204
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2340   51
+ idif Ue xi dudx           1  7.66940340E-02  3.57449055E-03   21.455935    
+ Uenew xinew           2  2.11525662E-03  9.85860825E-05
+
+   2   rms: 0.8864E-01   max: -.3315E+00   D at   52  2
+       a = -8.500      CL = -0.4262
+      Cm = -0.0164     CD =  0.14756   =>   CDf =  0.00608    CDp =  0.14148
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2345   53
+
+   3   rms: 0.1152E+00   max: -.1842E+01   T at    2  2   RLX: 0.271
+       a = -8.500      CL = -0.4005
+      Cm = -0.0246     CD =  0.15481   =>   CDf =  0.00584    CDp =  0.14897
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2347   52
+
+   4   rms: 0.5160E-01   max: -.6344E+00   T at    2  1   RLX: 0.788
+       a = -8.500      CL = -0.4053
+      Cm = -0.0162     CD =  0.15193   =>   CDf =  0.00591    CDp =  0.14603
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2352   52
+
+   5   rms: 0.9831E-02   max: -.6265E-01   T at   52  2
+       a = -8.500      CL = -0.4062
+      Cm = -0.0145     CD =  0.14910   =>   CDf =  0.00591    CDp =  0.14319
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2355   52
+
+   6   rms: 0.1223E-02   max: -.5080E-02   D at   52  2
+       a = -8.500      CL = -0.4070
+      Cm = -0.0145     CD =  0.14912   =>   CDf =  0.00591    CDp =  0.14321
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2355   52
+
+   7   rms: 0.3556E-03   max: 0.1600E-02   T at   52  2
+       a = -8.500      CL = -0.4073
+      Cm = -0.0145     CD =  0.14927   =>   CDf =  0.00591    CDp =  0.14336
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2355   52
+
+   8   rms: 0.1491E-04   max: -.8903E-04   D at  106  2
+       a = -8.500      CL = -0.4073
+      Cm = -0.0145     CD =  0.14928   =>   CDf =  0.00591    CDp =  0.14337
+ plradd ia,ip,cpol           12           0  9.89693403E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2355   52
+ idif Ue xi dudx           2  0.16047494      8.22746754E-03   19.504780    
+ Uenew xinew           3  9.26781893E-02  4.75156307E-03
+
+   1   rms: 0.1859E+00   max: 0.1131E+01   T at   52  2
+       a = -9.000      CL = -0.5211
+      Cm = -0.0194     CD =  0.16198   =>   CDf =  0.00606    CDp =  0.15592
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.2317   53
+
+   2   rms: 0.4881E+00   max: 0.1480E+01   D at   54  2
+       a = -9.000      CL = -0.1589
+      Cm = -0.0102     CD =  0.20926   =>   CDf =  0.00564    CDp =  0.20362
+
+ Side 1 forced transition at x/c =  1.0000   76
+ Side 2  free  transition at x/c =  0.2296   49
+ idif Ue xi dudx           2  0.14838018      7.29060173E-03   20.352253    
+ Uenew xinew           3  8.29146206E-02  4.07397747E-03
+
+   3   rms: 0.1447E+01   max: 0.1238E+02   T at   49  2   RLX: 0.101
+       a = -9.000      CL = -0.1828
+      Cm = -0.0462     CD =  0.12789   =>   CDf =  0.00702    CDp =  0.12087
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2149   50
+ idif Ue xi dudx           1  0.11674742      5.84805012E-03   19.963478    
+ Uenew xinew           2  4.73562777E-02  2.37214565E-03
+
+   4   rms: 0.3509E+00   max: 0.2825E+01   D at   76  2   RLX: 0.531
+       a = -9.000      CL = -0.4642
+      Cm = -0.0056     CD =  0.14670   =>   CDf =  0.00635    CDp =  0.14036
+
+ MRCHDU: Convergence failed at  77  side 2    Res =  0.2277E+01
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2115   51
+
+   5   rms: 0.1281E+00   max: -.1215E+01   T at   51  2   RLX: 0.412
+       a = -9.000      CL = -0.4559
+      Cm =  0.0028     CD =  0.14201   =>   CDf =  0.00587    CDp =  0.13613
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2108   51
+
+   6   rms: 0.8427E-01   max: 0.6271E+00   D at   76  2
+       a = -9.000      CL = -0.3627
+      Cm = -0.0181     CD =  0.15597   =>   CDf =  0.00586    CDp =  0.15011
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2341   51
+
+   7   rms: 0.6792E-01   max: -.3236E+00   T at   52  2
+       a = -9.000      CL = -0.3490
+      Cm = -0.0152     CD =  0.14814   =>   CDf =  0.00605    CDp =  0.14209
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2270   51
+
+   8   rms: 0.2617E-01   max: -.2275E+00   D at   51  2
+       a = -9.000      CL = -0.3578
+      Cm = -0.0158     CD =  0.14771   =>   CDf =  0.00608    CDp =  0.14162
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2284   51
+
+   9   rms: 0.6926E-02   max: -.4574E-01   D at  106  2
+       a = -9.000      CL = -0.3632
+      Cm = -0.0153     CD =  0.15072   =>   CDf =  0.00607    CDp =  0.14465
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2281   51
+
+  10   rms: 0.3957E-03   max: -.3152E-02   D at  107  2
+       a = -9.000      CL = -0.3630
+      Cm = -0.0153     CD =  0.15091   =>   CDf =  0.00606    CDp =  0.14486
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2281   51
+
+  11   rms: 0.1071E-04   max: 0.8082E-04   D at  105  2
+       a = -9.000      CL = -0.3630
+      Cm = -0.0153     CD =  0.15091   =>   CDf =  0.00605    CDp =  0.14485
+ plradd ia,ip,cpol           13           0  9.89693403E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2281   51
+
+   1   rms: 0.4594E-01   max: 0.8055E+00   T at   51  2
+       a = -9.500      CL = -0.3435
+      Cm = -0.0165     CD =  0.15505   =>   CDf =  0.00605    CDp =  0.14899
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2161   50
+ idif Ue xi dudx           1  9.88335833E-02  4.90665436E-03   20.142765    
+ Uenew xinew           2  2.88192593E-02  1.43074989E-03
+
+   2   rms: 0.1149E+00   max: -.4583E+00   D at   52  2
+       a = -9.500      CL = -0.3931
+      Cm = -0.0216     CD =  0.15304   =>   CDf =  0.00628    CDp =  0.14676
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2164   52
+
+   3   rms: 0.8574E-01   max: 0.4621E+00   D at   52  2
+       a = -9.500      CL = -0.3701
+      Cm = -0.0162     CD =  0.16390   =>   CDf =  0.00611    CDp =  0.15780
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2178   52
+
+   4   rms: 0.1767E-01   max: -.1065E+00   T at   52  2
+       a = -9.500      CL = -0.3667
+      Cm = -0.0184     CD =  0.15284   =>   CDf =  0.00608    CDp =  0.14676
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2186   52
+
+   5   rms: 0.6191E-02   max: -.3230E-01   D at  107  2
+       a = -9.500      CL = -0.3716
+      Cm = -0.0181     CD =  0.15453   =>   CDf =  0.00611    CDp =  0.14842
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2185   52
+
+   6   rms: 0.8480E-03   max: -.5886E-02   D at  107  2
+       a = -9.500      CL = -0.3721
+      Cm = -0.0181     CD =  0.15505   =>   CDf =  0.00610    CDp =  0.14895
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2185   52
+
+   7   rms: 0.3319E-04   max: -.1567E-03   D at  109  2
+       a = -9.500      CL = -0.3721
+      Cm = -0.0181     CD =  0.15508   =>   CDf =  0.00610    CDp =  0.14898
+ plradd ia,ip,cpol           14           0  9.89693403E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2185   52
+
+   1   rms: 0.9603E-01   max: 0.7691E+00   T at   52  2
+       a =-10.000      CL = -0.4165
+      Cm = -0.0220     CD =  0.16245   =>   CDf =  0.00610    CDp =  0.15635
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2149   51
+
+   2   rms: 0.8920E-01   max: 0.3917E+00   D at   52  2
+       a =-10.000      CL = -0.3614
+      Cm = -0.0179     CD =  0.17093   =>   CDf =  0.00611    CDp =  0.16481
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2127   51
+
+   3   rms: 0.2281E-01   max: -.1219E+00   D at   51  2
+       a =-10.000      CL = -0.3589
+      Cm = -0.0191     CD =  0.16183   =>   CDf =  0.00616    CDp =  0.15567
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2139   51
+
+   4   rms: 0.4569E-02   max: -.3039E-01   T at   51  2
+       a =-10.000      CL = -0.3604
+      Cm = -0.0196     CD =  0.15925   =>   CDf =  0.00619    CDp =  0.15306
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2142   51
+
+   5   rms: 0.3292E-03   max: -.2311E-02   D at  107  2
+       a =-10.000      CL = -0.3606
+      Cm = -0.0196     CD =  0.15937   =>   CDf =  0.00620    CDp =  0.15317
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2142   51
+
+   6   rms: 0.4000E-04   max: -.2267E-03   D at  108  2
+       a =-10.000      CL = -0.3606
+      Cm = -0.0196     CD =  0.15940   =>   CDf =  0.00620    CDp =  0.15320
+ plradd ia,ip,cpol           15           0  9.89693403E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2142   51
+
+   1   rms: 0.1340E+00   max: 0.9775E+00   T at   51  2   RLX: 0.775
+       a =-10.500      CL = -0.2991
+      Cm = -0.0184     CD =  0.15972   =>   CDf =  0.00612    CDp =  0.15360
+
+ Side 1 forced transition at x/c =  1.0000   74
+ Side 2  free  transition at x/c =  0.2033   50
+ idif Ue xi dudx           1  7.56805688E-02  3.71170044E-03   20.389730    
+ Uenew xinew           2  4.80781635E-03  2.35795975E-04
+
+   2   rms: 0.7966E-01   max: -.4429E+00   D at   51  2
+       a =-10.500      CL = -0.3052
+      Cm = -0.0227     CD =  0.14553   =>   CDf =  0.00645    CDp =  0.13909
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2048   51
+
+   3   rms: 0.5081E-01   max: 0.4469E+00   T at    2  2
+       a =-10.500      CL = -0.3422
+      Cm = -0.0213     CD =  0.15904   =>   CDf =  0.00639    CDp =  0.15265
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2046   51
+
+   4   rms: 0.7588E-02   max: -.6722E-01   D at  108  2
+       a =-10.500      CL = -0.3438
+      Cm = -0.0211     CD =  0.16115   =>   CDf =  0.00630    CDp =  0.15485
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2044   51
+
+   5   rms: 0.3281E-03   max: -.4186E-02   D at  108  2
+       a =-10.500      CL = -0.3437
+      Cm = -0.0211     CD =  0.16131   =>   CDf =  0.00629    CDp =  0.15503
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2044   51
+
+   6   rms: 0.3521E-05   max: 0.2239E-04   D at  107  2
+       a =-10.500      CL = -0.3437
+      Cm = -0.0211     CD =  0.16131   =>   CDf =  0.00629    CDp =  0.15503
+ plradd ia,ip,cpol           16           0  9.89693403E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.2044   51
+
+   1   rms: 0.4804E-01   max: 0.5878E+00   T at   51  2
+       a =-11.000      CL = -0.3532
+      Cm = -0.0237     CD =  0.16622   =>   CDf =  0.00628    CDp =  0.15994
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1979   50
+ idif Ue xi dudx           1  6.64747804E-02  3.95488739E-03   16.808262    
+ Uenew xinew           2  5.57028875E-03  3.31401825E-04
+
+   2   rms: 0.3277E-01   max: -.1205E+00   D at   52  2
+       a =-11.000      CL = -0.3668
+      Cm = -0.0248     CD =  0.16602   =>   CDf =  0.00645    CDp =  0.15957
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1989   51
+
+   3   rms: 0.2100E-01   max: -.1319E+00   T at    2  2
+       a =-11.000      CL = -0.3786
+      Cm = -0.0247     CD =  0.16836   =>   CDf =  0.00635    CDp =  0.16201
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1988   51
+
+   4   rms: 0.3364E-02   max: -.2592E-01   D at  109  2
+       a =-11.000      CL = -0.3786
+      Cm = -0.0244     CD =  0.17034   =>   CDf =  0.00632    CDp =  0.16402
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1987   51
+
+   5   rms: 0.3568E-03   max: 0.1136E-02   D at   52  2
+       a =-11.000      CL = -0.3783
+      Cm = -0.0244     CD =  0.17038   =>   CDf =  0.00631    CDp =  0.16407
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1987   51
+
+   6   rms: 0.5740E-04   max: 0.3988E-03   D at  108  2
+       a =-11.000      CL = -0.3783
+      Cm = -0.0244     CD =  0.17034   =>   CDf =  0.00631    CDp =  0.16403
+ plradd ia,ip,cpol           17           0  9.89693403E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1987   51
+
+   1   rms: 0.1470E+00   max: -.5543E+00   T at   52  2   RLX: 0.902
+       a =-11.500      CL = -0.2897
+      Cm = -0.0225     CD =  0.16909   =>   CDf =  0.00624    CDp =  0.16285
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1904   50
+
+   2   rms: 0.6856E-01   max: -.2970E+00   D at   51  2
+       a =-11.500      CL = -0.3062
+      Cm = -0.0259     CD =  0.15463   =>   CDf =  0.00651    CDp =  0.14811
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1919   50
+
+   3   rms: 0.2941E-01   max: -.1646E+00   D at  109  2
+       a =-11.500      CL = -0.3303
+      Cm = -0.0245     CD =  0.16680   =>   CDf =  0.00654    CDp =  0.16026
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1914   50
+
+   4   rms: 0.3688E-02   max: -.4231E-01   D at  108  2
+       a =-11.500      CL = -0.3305
+      Cm = -0.0244     CD =  0.16828   =>   CDf =  0.00647    CDp =  0.16182
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1913   50
+
+   5   rms: 0.1400E-03   max: -.1036E-02   D at  108  2
+       a =-11.500      CL = -0.3304
+      Cm = -0.0244     CD =  0.16830   =>   CDf =  0.00646    CDp =  0.16184
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1913   50
+
+   6   rms: 0.9829E-05   max: 0.7767E-04   D at  108  2
+       a =-11.500      CL = -0.3304
+      Cm = -0.0244     CD =  0.16829   =>   CDf =  0.00646    CDp =  0.16183
+ plradd ia,ip,cpol           18           0  7.91869219E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   73
+ Side 2  free  transition at x/c =  0.1913   50
+ idif Ue xi dudx           1  8.22693184E-02  4.27615643E-03   19.239080    
+ Uenew xinew           2  1.25567876E-02  6.52670860E-04
+
+   1   rms: 0.3662E-01   max: 0.5683E+00   T at   50  2
+       a =-12.000      CL = -0.3279
+      Cm = -0.0259     CD =  0.17314   =>   CDf =  0.00654    CDp =  0.16660
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1833   51
+
+   2   rms: 0.5677E-01   max: -.2821E+00   D at   51  2
+       a =-12.000      CL = -0.3205
+      Cm = -0.0277     CD =  0.16301   =>   CDf =  0.00654    CDp =  0.15647
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1846   51
+
+   3   rms: 0.2605E-01   max: -.1331E+00   D at  109  2
+       a =-12.000      CL = -0.3348
+      Cm = -0.0273     CD =  0.16927   =>   CDf =  0.00657    CDp =  0.16270
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1850   51
+
+   4   rms: 0.6280E-02   max: -.5257E-01   D at  109  2
+       a =-12.000      CL = -0.3388
+      Cm = -0.0270     CD =  0.17244   =>   CDf =  0.00653    CDp =  0.16591
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1849   51
+
+   5   rms: 0.5574E-03   max: -.6058E-02   D at  109  2
+       a =-12.000      CL = -0.3388
+      Cm = -0.0269     CD =  0.17276   =>   CDf =  0.00651    CDp =  0.16625
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1849   51
+
+   6   rms: 0.1533E-04   max: -.1448E-03   D at  109  2
+       a =-12.000      CL = -0.3388
+      Cm = -0.0269     CD =  0.17277   =>   CDf =  0.00651    CDp =  0.16626
+ plradd ia,ip,cpol           19           0  7.91869219E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1849   51
+
+   1   rms: 0.7956E-01   max: 0.6723E+00   T at   51  2
+       a =-12.500      CL = -0.3679
+      Cm = -0.0304     CD =  0.18051   =>   CDf =  0.00651    CDp =  0.17400
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1813   50
+
+   2   rms: 0.6788E-01   max: 0.3319E+00   D at   51  2
+       a =-12.500      CL = -0.3329
+      Cm = -0.0269     CD =  0.18747   =>   CDf =  0.00655    CDp =  0.18092
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1805   50
+
+   3   rms: 0.1628E-01   max: 0.9183E-01   D at  109  2
+       a =-12.500      CL = -0.3330
+      Cm = -0.0280     CD =  0.17911   =>   CDf =  0.00657    CDp =  0.17253
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1812   50
+
+   4   rms: 0.3097E-02   max: -.1946E-01   T at   50  2
+       a =-12.500      CL = -0.3332
+      Cm = -0.0284     CD =  0.17701   =>   CDf =  0.00660    CDp =  0.17041
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1813   50
+
+   5   rms: 0.2211E-03   max: -.1224E-02   D at  108  2
+       a =-12.500      CL = -0.3334
+      Cm = -0.0284     CD =  0.17705   =>   CDf =  0.00661    CDp =  0.17044
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1813   50
+
+   6   rms: 0.2526E-04   max: -.2019E-03   D at  109  2
+       a =-12.500      CL = -0.3334
+      Cm = -0.0284     CD =  0.17707   =>   CDf =  0.00661    CDp =  0.17047
+ plradd ia,ip,cpol           20           0  7.91869219E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1813   50
+
+   1   rms: 0.1169E+00   max: 0.8427E+00   T at   50  2   RLX: 0.793
+       a =-13.000      CL = -0.2898
+      Cm = -0.0269     CD =  0.17713   =>   CDf =  0.00660    CDp =  0.17053
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1722   50
+
+   2   rms: 0.7186E-01   max: -.4114E+00   D at   51  2
+       a =-13.000      CL = -0.2916
+      Cm = -0.0309     CD =  0.16169   =>   CDf =  0.00674    CDp =  0.15496
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1734   50
+
+   3   rms: 0.3615E-01   max: -.1893E+00   D at  110  2
+       a =-13.000      CL = -0.3193
+      Cm = -0.0297     CD =  0.17638   =>   CDf =  0.00679    CDp =  0.16959
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1732   50
+
+   4   rms: 0.5171E-02   max: -.6326E-01   D at  110  2
+       a =-13.000      CL = -0.3206
+      Cm = -0.0294     CD =  0.17856   =>   CDf =  0.00671    CDp =  0.17186
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1731   50
+
+   5   rms: 0.3332E-03   max: -.4075E-02   D at  110  2
+       a =-13.000      CL = -0.3205
+      Cm = -0.0294     CD =  0.17866   =>   CDf =  0.00670    CDp =  0.17196
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1731   50
+
+   6   rms: 0.9704E-05   max: 0.8067E-04   D at  109  2
+       a =-13.000      CL = -0.3205
+      Cm = -0.0294     CD =  0.17865   =>   CDf =  0.00670    CDp =  0.17196
+ plradd ia,ip,cpol           21           0  7.91869219E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1731   50
+ idif Ue xi dudx           1  7.77003840E-02  3.79431248E-03   20.478119    
+ Uenew xinew           2  2.09941645E-04  1.02519989E-05
+
+   1   rms: 0.4361E-01   max: 0.5691E+00   T at   50  2   RLX: 0.961
+       a =-13.500      CL = -0.3267
+      Cm = -0.0315     CD =  0.18364   =>   CDf =  0.00678    CDp =  0.17687
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1675   50
+
+   2   rms: 0.6463E+00   max: -.1162E+02   D at    2  2   RLX: 0.043
+       a =-13.500      CL = -0.3487
+      Cm = -0.0232     CD =  0.19367   =>   CDf =  0.00672    CDp =  0.18695
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1675   49
+ idif Ue xi dudx           1  8.47716033E-02  3.92222404E-03   21.613146    
+ Uenew xinew           2  2.98614940E-03  1.38163567E-04
+
+   3   rms: 0.2735E+00   max: 0.4851E+01   D at    2  1   RLX: 0.285
+       a =-13.500      CL = -0.3481
+      Cm = -0.0264     CD =  0.19064   =>   CDf =  0.00687    CDp =  0.18377
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1676   50
+
+   4   rms: 0.2655E+00   max: 0.4634E+01   T at    2  2   RLX: 0.266
+       a =-13.500      CL = -0.3490
+      Cm = -0.0288     CD =  0.19210   =>   CDf =  0.00679    CDp =  0.18531
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1677   50
+
+   5   rms: 0.4043E-01   max: -.1414E+00   D at   51  2
+       a =-13.500      CL = -0.3595
+      Cm = -0.0341     CD =  0.18551   =>   CDf =  0.00678    CDp =  0.17873
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1719   51
+
+   6   rms: 0.1422E+00   max: 0.1015E+01   D at   51  2
+       a =-13.500      CL = -0.3197
+      Cm = -0.0281     CD =  0.21164   =>   CDf =  0.00663    CDp =  0.20501
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1665   49
+ idif Ue xi dudx           1  9.17691365E-02  4.74750996E-03   19.329952    
+ Uenew xinew           2  1.86234321E-02  9.63449478E-04
+
+   7   rms: 0.5620E-01   max: 0.4098E+00   T at    2  1
+       a =-13.500      CL = -0.3461
+      Cm = -0.0326     CD =  0.18883   =>   CDf =  0.00680    CDp =  0.18202
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1701   51
+
+   8   rms: 0.6868E-01   max: 0.4766E+00   D at   51  2
+       a =-13.500      CL = -0.3433
+      Cm = -0.0310     CD =  0.19682   =>   CDf =  0.00671    CDp =  0.19011
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1675   50
+
+   9   rms: 0.3385E-01   max: 0.1172E+00   T at   51  2
+       a =-13.500      CL = -0.3592
+      Cm = -0.0336     CD =  0.18741   =>   CDf =  0.00672    CDp =  0.18069
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1715   51
+
+  10   rms: 0.1290E+00   max: 0.9139E+00   D at   51  2
+       a =-13.500      CL = -0.3255
+      Cm = -0.0287     CD =  0.20861   =>   CDf =  0.00662    CDp =  0.20198
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1668   49
+ idif Ue xi dudx           1  9.37225148E-02  4.93121147E-03   19.005981    
+ Uenew xinew           2  2.18027309E-02  1.14715099E-03
+
+  11   rms: 0.7366E-01   max: 0.1026E+01   D at    2  1
+       a =-13.500      CL = -0.3493
+      Cm = -0.0327     CD =  0.18876   =>   CDf =  0.00680    CDp =  0.18196
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1678   51
+
+  12   rms: 0.2179E-01   max: -.1584E+00   T at    2  2
+       a =-13.500      CL = -0.3447
+      Cm = -0.0328     CD =  0.18548   =>   CDf =  0.00672    CDp =  0.17876
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1681   51
+
+  13   rms: 0.6088E-02   max: -.6749E-01   D at    4  2
+       a =-13.500      CL = -0.3464
+      Cm = -0.0327     CD =  0.18636   =>   CDf =  0.00673    CDp =  0.17963
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1681   51
+
+  14   rms: 0.7422E-03   max: -.4927E-02   D at  110  2
+       a =-13.500      CL = -0.3468
+      Cm = -0.0327     CD =  0.18689   =>   CDf =  0.00672    CDp =  0.18017
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1681   51
+
+  15   rms: 0.3860E-04   max: -.3468E-03   D at  111  2
+       a =-13.500      CL = -0.3468
+      Cm = -0.0327     CD =  0.18692   =>   CDf =  0.00672    CDp =  0.18020
+ plradd ia,ip,cpol           22           0  6.16801204E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1681   51
+ idif Ue xi dudx           1  8.91772434E-02  5.28848171E-03   16.862541    
+ Uenew xinew           2  2.24073827E-02  1.32882595E-03
+
+   1   rms: 0.1600E+00   max: 0.9271E+00   T at   51  2
+       a =-14.000      CL = -0.4211
+      Cm = -0.0370     CD =  0.20549   =>   CDf =  0.00679    CDp =  0.19870
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1662   51
+
+   2   rms: 0.3643E+00   max: 0.1461E+01   D at   52  2
+       a =-14.000      CL = -0.2315
+      Cm = -0.0201     CD =  0.25604   =>   CDf =  0.00656    CDp =  0.24948
+
+ Side 1 forced transition at x/c =  1.0000   72
+ Side 2  free  transition at x/c =  0.1572   49
+ idif Ue xi dudx           1  7.93274343E-02  4.30107117E-03   18.443645    
+ Uenew xinew           2  9.53556225E-03  5.17010689E-04
+
+   3   rms: 0.1516E+00   max: -.4876E+00   T at   49  2
+       a =-14.000      CL = -0.3091
+      Cm = -0.0316     CD =  0.18963   =>   CDf =  0.00697    CDp =  0.18266
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1636   50
+
+   4   rms: 0.2304E-01   max: -.1751E+00   D at   51  2
+       a =-14.000      CL = -0.3105
+      Cm = -0.0330     CD =  0.18132   =>   CDf =  0.00686    CDp =  0.17446
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1642   50
+
+   5   rms: 0.7801E-02   max: -.4795E-01   D at  111  2
+       a =-14.000      CL = -0.3162
+      Cm = -0.0325     CD =  0.18538   =>   CDf =  0.00688    CDp =  0.17850
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1641   50
+
+   6   rms: 0.7184E-03   max: -.7405E-02   D at  111  2
+       a =-14.000      CL = -0.3161
+      Cm = -0.0324     CD =  0.18599   =>   CDf =  0.00686    CDp =  0.17913
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1641   50
+
+   7   rms: 0.2164E-04   max: 0.1855E-03   D at  109  2
+       a =-14.000      CL = -0.3161
+      Cm = -0.0324     CD =  0.18598   =>   CDf =  0.00686    CDp =  0.17912
+ plradd ia,ip,cpol           23           0  6.16801204E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1641   50
+
+   1   rms: 0.4602E-01   max: 0.6761E+00   T at   50  2   RLX: 0.749
+       a =-14.500      CL = -0.3080
+      Cm = -0.0327     CD =  0.18939   =>   CDf =  0.00686    CDp =  0.18253
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1578   50
+
+   2   rms: 0.2379E-01   max: -.1526E+00   D at   51  2
+       a =-14.500      CL = -0.3107
+      Cm = -0.0345     CD =  0.18457   =>   CDf =  0.00693    CDp =  0.17764
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1575   50
+
+   3   rms: 0.7452E-02   max: -.4550E-01   D at  111  2
+       a =-14.500      CL = -0.3161
+      Cm = -0.0341     CD =  0.18848   =>   CDf =  0.00696    CDp =  0.18152
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1574   50
+
+   4   rms: 0.7819E-03   max: -.8522E-02   D at  111  2
+       a =-14.500      CL = -0.3162
+      Cm = -0.0341     CD =  0.18915   =>   CDf =  0.00694    CDp =  0.18221
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1574   50
+
+   5   rms: 0.2558E-04   max: -.2869E-03   D at  112  2
+       a =-14.500      CL = -0.3161
+      Cm = -0.0341     CD =  0.18917   =>   CDf =  0.00694    CDp =  0.18223
+ plradd ia,ip,cpol           24           0  6.16801204E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1574   50
+
+   1   rms: 0.4959E-01   max: 0.5776E+00   T at   50  2   RLX: 0.705
+       a =-15.000      CL = -0.3236
+      Cm = -0.0357     CD =  0.19328   =>   CDf =  0.00693    CDp =  0.18635
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1537   49
+ idif Ue xi dudx           1  6.02696761E-02  4.31954861E-03   13.952772    
+ Uenew xinew           2  5.02150273E-03  3.59892845E-04
+
+   2   rms: 0.3756E-01   max: -.2280E+00   D at   50  2
+       a =-15.000      CL = -0.3286
+      Cm = -0.0377     CD =  0.18895   =>   CDf =  0.00708    CDp =  0.18187
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1536   50
+
+   3   rms: 0.1259E-01   max: -.1016E+00   D at    2  2
+       a =-15.000      CL = -0.3363
+      Cm = -0.0368     CD =  0.19696   =>   CDf =  0.00703    CDp =  0.18992
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1536   50
+
+   4   rms: 0.1329E-02   max: -.9867E-02   D at  112  2
+       a =-15.000      CL = -0.3357
+      Cm = -0.0367     CD =  0.19745   =>   CDf =  0.00699    CDp =  0.19045
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1536   50
+
+   5   rms: 0.1536E-03   max: 0.1295E-02   D at  111  2
+       a =-15.000      CL = -0.3356
+      Cm = -0.0368     CD =  0.19732   =>   CDf =  0.00699    CDp =  0.19033
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1536   50
+
+   6   rms: 0.2121E-04   max: 0.1393E-03   D at  112  2
+       a =-15.000      CL = -0.3357
+      Cm = -0.0368     CD =  0.19731   =>   CDf =  0.00699    CDp =  0.19031
+ plradd ia,ip,cpol           25           0  6.16801204E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1536   50
+
+   1   rms: 0.1264E+00   max: -.5981E+00   T at   51  2   RLX: 0.608
+       a =-15.500      CL = -0.2993
+      Cm = -0.0354     CD =  0.19524   =>   CDf =  0.00692    CDp =  0.18832
+
+ Side 1 forced transition at x/c =  1.0000   71
+ Side 2  free  transition at x/c =  0.1497   49
+ idif Ue xi dudx           1  6.43663853E-02  4.13739681E-03   15.557219    
+ Uenew xinew           2  2.76515633E-03  1.77741051E-04
+
+   2   rms: 0.3143E-01   max: 0.1846E+00   T at   49  2
+       a =-15.500      CL = -0.3071
+      Cm = -0.0371     CD =  0.18947   =>   CDf =  0.00718    CDp =  0.18230
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1483   50
+
+   3   rms: 0.8007E-02   max: -.6166E-01   D at  112  2
+       a =-15.500      CL = -0.3119
+      Cm = -0.0365     CD =  0.19535   =>   CDf =  0.00714    CDp =  0.18821
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1483   50
+
+   4   rms: 0.9799E-03   max: -.1206E-01   D at  112  2
+       a =-15.500      CL = -0.3121
+      Cm = -0.0364     CD =  0.19598   =>   CDf =  0.00711    CDp =  0.18888
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1483   50
+
+   5   rms: 0.4515E-04   max: -.4586E-03   D at  112  2
+       a =-15.500      CL = -0.3120
+      Cm = -0.0364     CD =  0.19601   =>   CDf =  0.00710    CDp =  0.18890
+ plradd ia,ip,cpol           26           0  6.16801204E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1483   50
+
+   1   rms: 0.3276E-01   max: 0.5048E+00   T at   50  2   RLX: 0.588
+       a =-16.000      CL = -0.3118
+      Cm = -0.0369     CD =  0.19916   =>   CDf =  0.00710    CDp =  0.19206
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1447   50
+
+   2   rms: 0.1660E-01   max: 0.1703E+00   T at   50  2
+       a =-16.000      CL = -0.3155
+      Cm = -0.0381     CD =  0.19877   =>   CDf =  0.00715    CDp =  0.19162
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1432   50
+
+   3   rms: 0.4751E-02   max: -.2977E-01   D at   50  2
+       a =-16.000      CL = -0.3167
+      Cm = -0.0382     CD =  0.19881   =>   CDf =  0.00718    CDp =  0.19163
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1433   50
+
+   4   rms: 0.1234E-02   max: -.1005E-01   D at  112  2
+       a =-16.000      CL = -0.3174
+      Cm = -0.0381     CD =  0.19977   =>   CDf =  0.00718    CDp =  0.19260
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1433   50
+
+   5   rms: 0.1209E-03   max: -.1249E-02   D at  112  2
+       a =-16.000      CL = -0.3174
+      Cm = -0.0381     CD =  0.19989   =>   CDf =  0.00717    CDp =  0.19271
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1433   50
+
+   6   rms: 0.1872E-05   max: -.2193E-04   D at  113  2
+       a =-16.000      CL = -0.3174
+      Cm = -0.0381     CD =  0.19989   =>   CDf =  0.00717    CDp =  0.19272
+ plradd ia,ip,cpol           27           0  6.16801204E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1433   50
+
+   1   rms: 0.5397E-01   max: 0.5472E+00   T at   50  2   RLX: 0.559
+       a =-16.500      CL = -0.3244
+      Cm = -0.0393     CD =  0.20360   =>   CDf =  0.00717    CDp =  0.19643
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1410   50
+
+   2   rms: 0.5892E-01   max: 0.3109E+00   T at   50  2
+       a =-16.500      CL = -0.3459
+      Cm = -0.0420     CD =  0.20541   =>   CDf =  0.00721    CDp =  0.19820
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1407   49
+
+   3   rms: 0.6117E-01   max: 0.3353E+00   D at   50  2
+       a =-16.500      CL = -0.3235
+      Cm = -0.0381     CD =  0.21825   =>   CDf =  0.00723    CDp =  0.21101
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1401   49
+
+   4   rms: 0.1762E-01   max: 0.9525E-01   D at  112  2
+       a =-16.500      CL = -0.3279
+      Cm = -0.0396     CD =  0.20800   =>   CDf =  0.00722    CDp =  0.20078
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1405   49
+
+   5   rms: 0.2844E-02   max: 0.1275E-01   T at   50  2
+       a =-16.500      CL = -0.3285
+      Cm = -0.0399     CD =  0.20620   =>   CDf =  0.00724    CDp =  0.19895
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1406   49
+
+   6   rms: 0.3293E-03   max: -.2241E-02   D at  111  2
+       a =-16.500      CL = -0.3287
+      Cm = -0.0399     CD =  0.20644   =>   CDf =  0.00725    CDp =  0.19919
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1406   49
+
+   7   rms: 0.3600E-04   max: -.2778E-03   D at  113  2
+       a =-16.500      CL = -0.3286
+      Cm = -0.0399     CD =  0.20647   =>   CDf =  0.00725    CDp =  0.19922
+ plradd ia,ip,cpol           28           0  4.64589661E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1406   49
+
+   1   rms: 0.1092E+00   max: -.5940E+00   T at   50  2   RLX: 0.501
+       a =-17.000      CL = -0.3083
+      Cm = -0.0387     CD =  0.20585   =>   CDf =  0.00724    CDp =  0.19860
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1376   49
+
+   2   rms: 0.2391E-01   max: 0.2609E+00   T at   49  2
+       a =-17.000      CL = -0.3124
+      Cm = -0.0399     CD =  0.20237   =>   CDf =  0.00731    CDp =  0.19506
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1351   49
+
+   3   rms: 0.6923E-02   max: -.4801E-01   D at   49  2
+       a =-17.000      CL = -0.3148
+      Cm = -0.0397     CD =  0.20503   =>   CDf =  0.00737    CDp =  0.19767
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1352   49
+
+   4   rms: 0.1538E-02   max: -.1398E-01   D at  112  2
+       a =-17.000      CL = -0.3156
+      Cm = -0.0396     CD =  0.20631   =>   CDf =  0.00735    CDp =  0.19896
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1352   49
+
+   5   rms: 0.1487E-03   max: -.1560E-02   D at  112  2
+       a =-17.000      CL = -0.3156
+      Cm = -0.0395     CD =  0.20646   =>   CDf =  0.00735    CDp =  0.19911
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1352   49
+
+   6   rms: 0.2466E-05   max: 0.1847E-04   D at  111  2
+       a =-17.000      CL = -0.3156
+      Cm = -0.0395     CD =  0.20646   =>   CDf =  0.00735    CDp =  0.19911
+ plradd ia,ip,cpol           29           0  4.64589661E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   70
+ Side 2  free  transition at x/c =  0.1352   49
+ idif Ue xi dudx           1  7.31274188E-02  4.19986248E-03   17.411860    
+ Uenew xinew           2  8.38564767E-04  4.81605530E-05
+
+   1   rms: 0.3509E-01   max: 0.5581E+00   T at   49  2   RLX: 0.485
+       a =-17.500      CL = -0.3167
+      Cm = -0.0399     CD =  0.20911   =>   CDf =  0.00741    CDp =  0.20170
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1322   50
+
+   2   rms: 0.5678E+00   max: 0.1015E+02   D at    2  2   RLX: 0.126
+       a =-17.500      CL = -0.3196
+      Cm = -0.0391     CD =  0.20901   =>   CDf =  0.00737    CDp =  0.20164
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1320   50
+
+   3   rms: 0.2303E-01   max: 0.2307E+00   T at   50  2
+       a =-17.500      CL = -0.3231
+      Cm = -0.0411     CD =  0.20997   =>   CDf =  0.00737    CDp =  0.20259
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1303   50
+
+   4   rms: 0.7920E-02   max: -.4864E-01   D at   50  2
+       a =-17.500      CL = -0.3239
+      Cm = -0.0413     CD =  0.20902   =>   CDf =  0.00741    CDp =  0.20161
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1305   50
+
+   5   rms: 0.2147E-02   max: -.1650E-01   D at  113  2
+       a =-17.500      CL = -0.3252
+      Cm = -0.0411     CD =  0.21081   =>   CDf =  0.00741    CDp =  0.20340
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1304   50
+
+   6   rms: 0.2099E-03   max: -.2306E-02   D at  114  2
+       a =-17.500      CL = -0.3252
+      Cm = -0.0411     CD =  0.21103   =>   CDf =  0.00740    CDp =  0.20362
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1304   50
+
+   7   rms: 0.4880E-05   max: -.6029E-04   D at  114  2
+       a =-17.500      CL = -0.3252
+      Cm = -0.0411     CD =  0.21103   =>   CDf =  0.00740    CDp =  0.20363
+ plradd ia,ip,cpol           30           0  4.64589661E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1304   50
+
+   1   rms: 0.6754E-01   max: 0.6172E+00   T at   50  2   RLX: 0.467
+       a =-18.000      CL = -0.3331
+      Cm = -0.0421     CD =  0.21487   =>   CDf =  0.00739    CDp =  0.20748
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1291   49
+
+   2   rms: 0.3946E-01   max: -.1976E+00   T at   50  2
+       a =-18.000      CL = -0.3253
+      Cm = -0.0421     CD =  0.21121   =>   CDf =  0.00744    CDp =  0.20377
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1280   49
+
+   3   rms: 0.5804E-02   max: -.6814E-01   D at   49  2
+       a =-18.000      CL = -0.3285
+      Cm = -0.0417     CD =  0.21497   =>   CDf =  0.00751    CDp =  0.20747
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1283   49
+
+   4   rms: 0.5115E-03   max: -.5946E-02   D at  113  2
+       a =-18.000      CL = -0.3286
+      Cm = -0.0417     CD =  0.21546   =>   CDf =  0.00749    CDp =  0.20797
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1283   49
+
+   5   rms: 0.3645E-04   max: -.3551E-03   D at  114  2
+       a =-18.000      CL = -0.3286
+      Cm = -0.0417     CD =  0.21550   =>   CDf =  0.00749    CDp =  0.20801
+ plradd ia,ip,cpol           31           0  4.64589661E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1283   49
+
+   1   rms: 0.8019E-01   max: 0.5544E+00   T at   49  2   RLX: 0.429
+       a =-18.500      CL = -0.3201
+      Cm = -0.0408     CD =  0.21637   =>   CDf =  0.00748    CDp =  0.20889
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1260   49
+
+   2   rms: 0.2176E-01   max: 0.2752E+00   T at   49  2
+       a =-18.500      CL = -0.3233
+      Cm = -0.0414     CD =  0.21517   =>   CDf =  0.00753    CDp =  0.20765
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1235   49
+
+   3   rms: 0.6663E-02   max: -.4878E-01   D at   50  2
+       a =-18.500      CL = -0.3246
+      Cm = -0.0415     CD =  0.21569   =>   CDf =  0.00758    CDp =  0.20811
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1237   49
+
+   4   rms: 0.1744E-02   max: -.1317E-01   D at  113  2
+       a =-18.500      CL = -0.3256
+      Cm = -0.0413     CD =  0.21708   =>   CDf =  0.00757    CDp =  0.20951
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1236   49
+
+   5   rms: 0.1684E-03   max: -.1924E-02   D at  114  2
+       a =-18.500      CL = -0.3256
+      Cm = -0.0413     CD =  0.21724   =>   CDf =  0.00757    CDp =  0.20967
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1236   49
+
+   6   rms: 0.2638E-05   max: -.2220E-04   D at  114  2
+       a =-18.500      CL = -0.3256
+      Cm = -0.0413     CD =  0.21724   =>   CDf =  0.00757    CDp =  0.20967
+ plradd ia,ip,cpol           32           0  3.35130654E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1236   49
+
+   1   rms: 0.3297E-01   max: 0.4947E+00   T at   49  2   RLX: 0.414
+       a =-19.000      CL = -0.3270
+      Cm = -0.0414     CD =  0.21960   =>   CDf =  0.00756    CDp =  0.21204
+
+ Side 1 forced transition at x/c =  1.0000   69
+ Side 2  free  transition at x/c =  0.1215   49
+ idif Ue xi dudx           1  7.71741495E-02  5.48064709E-03   14.081211    
+ Uenew xinew           2  1.57520864E-02  1.11865997E-03
+
+   2   rms: 0.2350E-01   max: 0.2959E+00   T at   49  2
+       a =-19.000      CL = -0.3340
+      Cm = -0.0421     CD =  0.22137   =>   CDf =  0.00765    CDp =  0.21372
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1190   50
+
+   3   rms: 0.1781E-01   max: -.1200E+00   D at   50  2
+       a =-19.000      CL = -0.3335
+      Cm = -0.0427     CD =  0.21727   =>   CDf =  0.00762    CDp =  0.20964
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1194   50
+
+   4   rms: 0.5523E-02   max: -.3586E-01   D at  115  2
+       a =-19.000      CL = -0.3366
+      Cm = -0.0424     CD =  0.22122   =>   CDf =  0.00763    CDp =  0.21359
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1193   50
+
+   5   rms: 0.6512E-03   max: -.8153E-02   D at  115  2
+       a =-19.000      CL = -0.3367
+      Cm = -0.0424     CD =  0.22195   =>   CDf =  0.00762    CDp =  0.21433
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1193   50
+
+   6   rms: 0.3299E-04   max: -.4217E-03   D at  115  2
+       a =-19.000      CL = -0.3367
+      Cm = -0.0424     CD =  0.22198   =>   CDf =  0.00761    CDp =  0.21436
+ plradd ia,ip,cpol           33           0  3.35130654E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1193   50
+
+   1   rms: 0.7445E-01   max: 0.6874E+00   T at   50  2   RLX: 0.402
+       a =-19.500      CL = -0.3438
+      Cm = -0.0431     CD =  0.22549   =>   CDf =  0.00761    CDp =  0.21789
+
+ MRCHDU: Convergence failed at  49  side 2    Res =  0.2800E-03
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1182   49
+
+   2   rms: 0.4733E-01   max: -.2583E+00   T at   50  2
+       a =-19.500      CL = -0.3355
+      Cm = -0.0422     CD =  0.22218   =>   CDf =  0.00765    CDp =  0.21453
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1167   49
+
+   3   rms: 0.9654E-02   max: -.9895E-01   D at   49  2
+       a =-19.500      CL = -0.3387
+      Cm = -0.0422     CD =  0.22322   =>   CDf =  0.00772    CDp =  0.21550
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1172   49
+
+   4   rms: 0.2093E-02   max: -.1837E-01   D at  115  2
+       a =-19.500      CL = -0.3397
+      Cm = -0.0421     CD =  0.22545   =>   CDf =  0.00771    CDp =  0.21774
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1171   49
+
+   5   rms: 0.1984E-03   max: -.2480E-02   D at  115  2
+       a =-19.500      CL = -0.3397
+      Cm = -0.0421     CD =  0.22568   =>   CDf =  0.00770    CDp =  0.21797
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1171   49
+
+   6   rms: 0.5010E-05   max: 0.4055E-04   D at  113  2
+       a =-19.500      CL = -0.3397
+      Cm = -0.0421     CD =  0.22567   =>   CDf =  0.00770    CDp =  0.21797
+ plradd ia,ip,cpol           34           0  3.35130654E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1171   49
+
+   1   rms: 0.6850E-01   max: 0.6628E+00   T at   49  2   RLX: 0.376
+       a =-20.000      CL = -0.3357
+      Cm = -0.0413     CD =  0.22704   =>   CDf =  0.00769    CDp =  0.21935
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1151   49
+
+   2   rms: 0.2050E-01   max: 0.2951E+00   T at   49  2
+       a =-20.000      CL = -0.3405
+      Cm = -0.0414     CD =  0.22683   =>   CDf =  0.00773    CDp =  0.21911
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1125   49
+
+   3   rms: 0.6814E-02   max: -.5003E-01   D at   50  2
+       a =-20.000      CL = -0.3414
+      Cm = -0.0415     CD =  0.22630   =>   CDf =  0.00778    CDp =  0.21852
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1128   49
+
+   4   rms: 0.2000E-02   max: -.1543E-01   D at  115  2
+       a =-20.000      CL = -0.3425
+      Cm = -0.0414     CD =  0.22803   =>   CDf =  0.00777    CDp =  0.22026
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1127   49
+
+   5   rms: 0.2429E-03   max: -.3021E-02   D at  115  2
+       a =-20.000      CL = -0.3425
+      Cm = -0.0414     CD =  0.22834   =>   CDf =  0.00777    CDp =  0.22057
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1127   49
+
+   6   rms: 0.7374E-05   max: -.1018E-03   D at  115  2
+       a =-20.000      CL = -0.3425
+      Cm = -0.0414     CD =  0.22834   =>   CDf =  0.00777    CDp =  0.22058
+ plradd ia,ip,cpol           35           0  3.35130654E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   68
+ Side 2  free  transition at x/c =  0.1127   49
+ idif Ue xi dudx           1  6.39268979E-02  4.64451313E-03   13.763961    
+ Uenew xinew           2  7.20307697E-04  5.23328781E-05
+
+   1   rms: 0.3375E-01   max: 0.4325E+00   T at   49  2   RLX: 0.364
+       a =-20.500      CL = -0.3443
+      Cm = -0.0413     CD =  0.23068   =>   CDf =  0.00782    CDp =  0.22286
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1113   50
+
+   2   rms: 0.1191E+00   max: 0.2105E+01   D at    2  2   RLX: 0.650
+       a =-20.500      CL = -0.3501
+      Cm = -0.0412     CD =  0.23213   =>   CDf =  0.00777    CDp =  0.22435
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1098   50
+
+   3   rms: 0.1936E-01   max: 0.2186E+00   D at    4  2
+       a =-20.500      CL = -0.3532
+      Cm = -0.0417     CD =  0.23176   =>   CDf =  0.00780    CDp =  0.22396
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1093   50
+
+   4   rms: 0.2743E-02   max: -.1422E-01   D at   50  2
+       a =-20.500      CL = -0.3540
+      Cm = -0.0417     CD =  0.23230   =>   CDf =  0.00781    CDp =  0.22449
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1093   50
+
+   5   rms: 0.6296E-03   max: -.5780E-02   D at  116  2
+       a =-20.500      CL = -0.3543
+      Cm = -0.0417     CD =  0.23302   =>   CDf =  0.00781    CDp =  0.22521
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1093   50
+
+   6   rms: 0.5834E-04   max: -.7319E-03   D at  116  2
+       a =-20.500      CL = -0.3543
+      Cm = -0.0417     CD =  0.23310   =>   CDf =  0.00781    CDp =  0.22529
+ plradd ia,ip,cpol           36           0  3.35130654E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1093   50
+
+   1   rms: 0.6674E-01   max: 0.6353E+00   T at   50  2   RLX: 0.354
+       a =-21.000      CL = -0.3596
+      Cm = -0.0420     CD =  0.23615   =>   CDf =  0.00780    CDp =  0.22835
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1084   50
+
+   2   rms: 0.7302E-01   max: 0.5201E+00   T at   50  2
+       a =-21.000      CL = -0.3827
+      Cm = -0.0438     CD =  0.24279   =>   CDf =  0.00782    CDp =  0.23497
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1078   49
+
+   3   rms: 0.1105E+00   max: 0.5971E+00   D at   50  2
+       a =-21.000      CL = -0.3487
+      Cm = -0.0375     CD =  0.26282   =>   CDf =  0.00783    CDp =  0.25499
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1059   49
+
+   4   rms: 0.3254E-01   max: -.1399E+00   D at   49  2
+       a =-21.000      CL = -0.3585
+      Cm = -0.0407     CD =  0.23746   =>   CDf =  0.00785    CDp =  0.22961
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1073   49
+
+   5   rms: 0.4826E-02   max: -.2705E-01   D at   50  2
+       a =-21.000      CL = -0.3597
+      Cm = -0.0409     CD =  0.23588   =>   CDf =  0.00788    CDp =  0.22800
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1073   49
+
+   6   rms: 0.9567E-03   max: -.7687E-02   D at  116  2
+       a =-21.000      CL = -0.3602
+      Cm = -0.0408     CD =  0.23693   =>   CDf =  0.00789    CDp =  0.22904
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1073   49
+
+   7   rms: 0.9353E-04   max: -.1007E-02   D at  116  2
+       a =-21.000      CL = -0.3601
+      Cm = -0.0408     CD =  0.23703   =>   CDf =  0.00789    CDp =  0.22914
+ plradd ia,ip,cpol           37           0  2.28033937E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1073   49
+
+   1   rms: 0.6537E-01   max: 0.6363E+00   T at   49  2   RLX: 0.335
+       a =-21.500      CL = -0.3578
+      Cm = -0.0399     CD =  0.23844   =>   CDf =  0.00788    CDp =  0.23056
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1056   49
+
+   2   rms: 0.2308E-01   max: 0.3608E+00   T at   49  2
+       a =-21.500      CL = -0.3639
+      Cm = -0.0394     CD =  0.23915   =>   CDf =  0.00790    CDp =  0.23125
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1028   49
+
+   3   rms: 0.9277E-02   max: -.7149E-01   D at   50  2
+       a =-21.500      CL = -0.3641
+      Cm = -0.0397     CD =  0.23699   =>   CDf =  0.00795    CDp =  0.22904
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1031   49
+
+   4   rms: 0.2748E-02   max: -.1841E-01   D at  116  2
+       a =-21.500      CL = -0.3657
+      Cm = -0.0395     CD =  0.23944   =>   CDf =  0.00795    CDp =  0.23150
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1030   49
+
+   5   rms: 0.2360E-03   max: -.3068E-02   D at  116  2
+       a =-21.500      CL = -0.3656
+      Cm = -0.0395     CD =  0.23982   =>   CDf =  0.00794    CDp =  0.23188
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1030   49
+
+   6   rms: 0.4545E-05   max: 0.3979E-04   D at  116  2
+       a =-21.500      CL = -0.3656
+      Cm = -0.0395     CD =  0.23982   =>   CDf =  0.00794    CDp =  0.23188
+ plradd ia,ip,cpol           38           0  2.28033937E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   67
+ Side 2  free  transition at x/c =  0.1030   49
+ idif Ue xi dudx           1  5.64887561E-02  5.05411625E-03   11.176782    
+ Uenew xinew           2  2.33832025E-03  2.09212303E-04
+
+   1   rms: 0.3348E-01   max: 0.4541E+00   T at   49  2   RLX: 0.326
+       a =-22.000      CL = -0.3675
+      Cm = -0.0392     CD =  0.24187   =>   CDf =  0.00798    CDp =  0.23389
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.1018   50
+
+   2   rms: 0.2562E-01   max: 0.3026E+00   T at   50  2
+       a =-22.000      CL = -0.3774
+      Cm = -0.0389     CD =  0.24512   =>   CDf =  0.00794    CDp =  0.23718
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0997   50
+
+   3   rms: 0.1586E-01   max: -.1086E+00   D at   50  2
+       a =-22.000      CL = -0.3762
+      Cm = -0.0394     CD =  0.23988   =>   CDf =  0.00798    CDp =  0.23190
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.1000   50
+
+   4   rms: 0.4705E-02   max: -.2992E-01   D at  117  2
+       a =-22.000      CL = -0.3788
+      Cm = -0.0392     CD =  0.24409   =>   CDf =  0.00799    CDp =  0.23610
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0999   50
+
+   5   rms: 0.3749E-03   max: -.4929E-02   D at  117  2
+       a =-22.000      CL = -0.3789
+      Cm = -0.0391     CD =  0.24478   =>   CDf =  0.00798    CDp =  0.23680
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0999   50
+
+   6   rms: 0.1688E-04   max: 0.1145E-03   D at  100  2
+       a =-22.000      CL = -0.3789
+      Cm = -0.0391     CD =  0.24478   =>   CDf =  0.00797    CDp =  0.23681
+ plradd ia,ip,cpol           39           0  2.28033937E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0999   50
+
+   1   rms: 0.6600E-01   max: 0.6164E+00   T at   50  2   RLX: 0.318
+       a =-22.500      CL = -0.3832
+      Cm = -0.0392     CD =  0.24756   =>   CDf =  0.00797    CDp =  0.23959
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0992   50
+
+   2   rms: 0.6672E-01   max: 0.4957E+00   T at   50  2
+       a =-22.500      CL = -0.4040
+      Cm = -0.0402     CD =  0.25479   =>   CDf =  0.00798    CDp =  0.24682
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0987   49
+
+   3   rms: 0.9138E-01   max: 0.5119E+00   D at   50  2
+       a =-22.500      CL = -0.3812
+      Cm = -0.0351     CD =  0.27227   =>   CDf =  0.00800    CDp =  0.26427
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0975   49
+
+   4   rms: 0.2429E-01   max: 0.1220E+00   D at  117  2
+       a =-22.500      CL = -0.3858
+      Cm = -0.0376     CD =  0.24961   =>   CDf =  0.00800    CDp =  0.24161
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0984   49
+
+   5   rms: 0.3755E-02   max: -.1947E-01   D at   50  2
+       a =-22.500      CL = -0.3865
+      Cm = -0.0377     CD =  0.24793   =>   CDf =  0.00803    CDp =  0.23989
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0984   49
+
+   6   rms: 0.7369E-03   max: -.6237E-02   D at  117  2
+       a =-22.500      CL = -0.3869
+      Cm = -0.0377     CD =  0.24876   =>   CDf =  0.00804    CDp =  0.24072
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0984   49
+
+   7   rms: 0.6721E-04   max: -.7499E-03   D at  117  2
+       a =-22.500      CL = -0.3868
+      Cm = -0.0377     CD =  0.24887   =>   CDf =  0.00804    CDp =  0.24083
+ plradd ia,ip,cpol           40           0  2.28033937E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0984   49
+
+   1   rms: 0.5697E-01   max: 0.4966E+00   T at   49  2   RLX: 0.304
+       a =-23.000      CL = -0.3855
+      Cm = -0.0367     CD =  0.25039   =>   CDf =  0.00803    CDp =  0.24236
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0974   49
+
+   2   rms: 0.2534E-01   max: 0.3568E+00   T at   49  2
+       a =-23.000      CL = -0.3925
+      Cm = -0.0354     CD =  0.25258   =>   CDf =  0.00805    CDp =  0.24453
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0945   49
+
+   3   rms: 0.1145E-01   max: -.9099E-01   D at   50  2
+       a =-23.000      CL = -0.3917
+      Cm = -0.0359     CD =  0.24778   =>   CDf =  0.00809    CDp =  0.23969
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0949   49
+
+   4   rms: 0.3744E-02   max: -.2363E-01   D at  117  2
+       a =-23.000      CL = -0.3938
+      Cm = -0.0357     CD =  0.25103   =>   CDf =  0.00809    CDp =  0.24293
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0948   49
+
+   5   rms: 0.3273E-03   max: -.4763E-02   D at  117  2
+       a =-23.000      CL = -0.3937
+      Cm = -0.0356     CD =  0.25170   =>   CDf =  0.00809    CDp =  0.24362
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0948   49
+
+   6   rms: 0.6842E-05   max: 0.3721E-04   D at  105  2
+       a =-23.000      CL = -0.3937
+      Cm = -0.0356     CD =  0.25170   =>   CDf =  0.00808    CDp =  0.24362
+ plradd ia,ip,cpol           41           0  1.42566382E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0948   49
+
+   1   rms: 0.3329E-01   max: 0.4745E+00   T at   49  2   RLX: 0.296
+       a =-23.500      CL = -0.3952
+      Cm = -0.0352     CD =  0.25371   =>   CDf =  0.00808    CDp =  0.24563
+
+ Side 1 forced transition at x/c =  1.0000   66
+ Side 2  free  transition at x/c =  0.0937   49
+ idif Ue xi dudx           1  7.92815015E-02  6.53791428E-03   12.126421    
+ Uenew xinew           2  1.71648413E-02  1.41549110E-03
+
+   2   rms: 0.2568E-01   max: 0.3412E+00   T at   49  2
+       a =-23.500      CL = -0.4061
+      Cm = -0.0343     CD =  0.25733   =>   CDf =  0.00812    CDp =  0.24921
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0912   50
+
+   3   rms: 0.2103E-01   max: -.1405E+00   D at   50  2
+       a =-23.500      CL = -0.4042
+      Cm = -0.0349     CD =  0.24925   =>   CDf =  0.00812    CDp =  0.24114
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0915   50
+
+   4   rms: 0.7595E-02   max: -.4501E-01   D at    4  2
+       a =-23.500      CL = -0.4074
+      Cm = -0.0347     CD =  0.25502   =>   CDf =  0.00813    CDp =  0.24689
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0915   50
+
+   5   rms: 0.6973E-03   max: -.1060E-01   D at  118  2
+       a =-23.500      CL = -0.4075
+      Cm = -0.0346     CD =  0.25650   =>   CDf =  0.00811    CDp =  0.24839
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0915   50
+
+   6   rms: 0.3220E-04   max: -.3750E-03   D at  118  2
+       a =-23.500      CL = -0.4075
+      Cm = -0.0346     CD =  0.25655   =>   CDf =  0.00811    CDp =  0.24844
+ plradd ia,ip,cpol           42           0  1.42566382E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0915   50
+
+   1   rms: 0.6650E-01   max: 0.6172E+00   T at   50  2   RLX: 0.289
+       a =-24.000      CL = -0.4109
+      Cm = -0.0345     CD =  0.25908   =>   CDf =  0.00810    CDp =  0.25098
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0909   50
+
+   2   rms: 0.6472E-01   max: 0.5073E+00   T at   50  2
+       a =-24.000      CL = -0.4301
+      Cm = -0.0349     CD =  0.26555   =>   CDf =  0.00811    CDp =  0.25744
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0903   49
+
+   3   rms: 0.7714E-01   max: 0.4520E+00   D at   50  2
+       a =-24.000      CL = -0.4153
+      Cm = -0.0305     CD =  0.28311   =>   CDf =  0.00813    CDp =  0.27498
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0894   49
+
+   4   rms: 0.1868E-01   max: 0.1136E+00   D at  118  2
+       a =-24.000      CL = -0.4164
+      Cm = -0.0326     CD =  0.26277   =>   CDf =  0.00813    CDp =  0.25465
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0900   49
+
+   5   rms: 0.2764E-02   max: -.1407E-01   D at   50  2
+       a =-24.000      CL = -0.4172
+      Cm = -0.0327     CD =  0.26002   =>   CDf =  0.00816    CDp =  0.25186
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0901   49
+
+   6   rms: 0.5640E-03   max: -.4377E-02   D at  118  2
+       a =-24.000      CL = -0.4174
+      Cm = -0.0327     CD =  0.26068   =>   CDf =  0.00816    CDp =  0.25251
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0901   49
+
+   7   rms: 0.5658E-04   max: -.6521E-03   D at  118  2
+       a =-24.000      CL = -0.4174
+      Cm = -0.0327     CD =  0.26079   =>   CDf =  0.00816    CDp =  0.25262
+ plradd ia,ip,cpol           43           0  1.42566382E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0901   49
+
+   1   rms: 0.5490E-01   max: 0.4749E+00   T at   49  2   RLX: 0.279
+       a =-24.500      CL = -0.4166
+      Cm = -0.0317     CD =  0.26234   =>   CDf =  0.00815    CDp =  0.25418
+
+ Side 1 forced transition at x/c =  1.0000   65
+ Side 2  free  transition at x/c =  0.0893   49
+ idif Ue xi dudx           1  5.57235554E-02  5.46717644E-03   10.192383    
+ Uenew xinew           2  4.09464003E-04  4.01735306E-05
+
+   2   rms: 0.2660E-01   max: 0.3524E+00   T at   49  2
+       a =-24.500      CL = -0.4249
+      Cm = -0.0298     CD =  0.26529   =>   CDf =  0.00819    CDp =  0.25710
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0868   50
+
+   3   rms: 0.1184E-01   max: -.9078E-01   D at   51  2
+       a =-24.500      CL = -0.4238
+      Cm = -0.0303     CD =  0.25938   =>   CDf =  0.00819    CDp =  0.25119
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0871   50
+
+   4   rms: 0.3999E-02   max: -.2459E-01   D at  119  2
+       a =-24.500      CL = -0.4259
+      Cm = -0.0301     CD =  0.26306   =>   CDf =  0.00820    CDp =  0.25485
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0871   50
+
+   5   rms: 0.3474E-03   max: -.5067E-02   D at  119  2
+       a =-24.500      CL = -0.4258
+      Cm = -0.0301     CD =  0.26380   =>   CDf =  0.00819    CDp =  0.25560
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0871   50
+
+   6   rms: 0.1029E-04   max: 0.6368E-04   D at  103  2
+       a =-24.500      CL = -0.4258
+      Cm = -0.0301     CD =  0.26379   =>   CDf =  0.00819    CDp =  0.25560
+ plradd ia,ip,cpol           44           0  1.42566382E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0871   50
+
+   1   rms: 0.2943E-01   max: 0.4007E+00   T at   50  2   RLX: 0.272
+       a =-25.000      CL = -0.4269
+      Cm = -0.0295     CD =  0.26567   =>   CDf =  0.00818    CDp =  0.25749
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0862   50
+
+   2   rms: 0.2231E-01   max: 0.2872E+00   T at   50  2
+       a =-25.000      CL = -0.4383
+      Cm = -0.0280     CD =  0.26984   =>   CDf =  0.00819    CDp =  0.26164
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0841   50
+
+   3   rms: 0.1034E-01   max: -.8142E-01   D at   50  2
+       a =-25.000      CL = -0.4371
+      Cm = -0.0284     CD =  0.26452   =>   CDf =  0.00822    CDp =  0.25631
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0843   50
+
+   4   rms: 0.3384E-02   max: -.2035E-01   D at  119  2
+       a =-25.000      CL = -0.4388
+      Cm = -0.0282     CD =  0.26740   =>   CDf =  0.00823    CDp =  0.25917
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0843   50
+
+   5   rms: 0.3098E-03   max: -.4551E-02   D at  119  2
+       a =-25.000      CL = -0.4387
+      Cm = -0.0282     CD =  0.26810   =>   CDf =  0.00822    CDp =  0.25988
+
+ Side 1 forced transition at x/c =  1.0000   64
+ Side 2  free  transition at x/c =  0.0843   50
+
+   6   rms: 0.1054E-04   max: 0.6713E-04   D at  103  2
+       a =-25.000      CL = -0.4387
+      Cm = -0.0282     CD =  0.26811   =>   CDf =  0.00822    CDp =  0.25989
+ plradd ia,ip,cpol           45           0  1.42566382E-03
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+ Polar accumulation disabled
+
+.OPERv   c>  
+ XFOIL   c>  
