@@ -89,6 +89,14 @@ def unwrap(station, r0=None, source=SOURCE):
     radius of the mapped quarter chord.
     """
     g, st = global_contour(station, source)
+    out = unwrap_contour(g, r0)
+    out.update({'height_m': st['height_m'], 'horizontal_chord_m': st['shape']['chord_m']})
+    return out
+
+
+def unwrap_contour(g, r0=None):
+    """Core of `unwrap` for any global contour g = [(x, z)], TE first, travel direction +atan2(x, z)."""
+    g = np.asarray(g, float)
     if np.allclose(g[0], g[-1]):
         g = g[:-1]
     r = np.hypot(g[:, 0], g[:, 1])
@@ -118,8 +126,7 @@ def unwrap(station, r0=None, source=SOURCE):
     qc_radius = float(r0*math.exp(qc_mapped[1]/r0))
     qc_lead = float(math.degrees(phi[0]+qc_mapped[0]/r0))   # travel-direction azimuth of the mapped QC
     return {'foil': local, 'chord_m': chord, 'twist_le_out_deg': twist, 'r0_m': r0,
-            'qc_radius_m': qc_radius, 'qc_lead_deg': qc_lead, 'height_m': st['height_m'],
-            'horizontal_chord_m': st['shape']['chord_m']}
+            'qc_radius_m': qc_radius, 'qc_lead_deg': qc_lead}
 
 
 def xfoil_sweep(xy, reynolds, folder, alpha_end, step=.5, ncrit=9., panels=200, iterations=150, timeout=300,
