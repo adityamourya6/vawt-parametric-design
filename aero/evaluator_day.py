@@ -161,8 +161,58 @@ def analyse():
     return res
 
 
+# --- reformulated DMS family -----------------------------------------------------------------------------------------
+
+DMS_CONFIGS = [(th, k, r) for th in ('rf', 'sh') for k in (1, 4) for r in ROUTES]
+GEOM = {'helical': dict(U=cb.SPEED, R=cb.RADIUS, c=cb.CHORD, N=cb.BLADES, nu=cb.NU),
+        'hrotor': dict(U=wb.SPEED, R=wb.RADIUS, c=wb.CHORD, N=wb.BLADES, nu=wb.NU)}
+
+
+def dms_tables():
+    """Strict table (preregistered: any unsolved tube or negative wake fails the point) and a labelled post-hoc
+    lenient table that exempts up to two unsolved edge tubes (|cos phi| near 0, where the tube width vanishes)."""
+    from aero import dmst_sh as d
+    from aero.qblade_reference import QBladePolar
+    pol = {r: QBladePolar(cb.OUTPUT/'polars'/f'naca0018_{r}.plr', re_interpolation='log') for r in ROUTES}
+    strict, lenient, detail = {}, {}, {}
+    for th, k, r in DMS_CONFIGS:
+        name = f'DMS_{th}_k{k}_{r}'
+        strict[name], lenient[name], detail[name] = {}, {}, {}
+        for rotor, spec in ROTORS.items():
+            s_row, l_row, det = {}, {}, {}
+            for t in spec['tsrs']:
+                g = GEOM[rotor]
+                out = d.power_coefficient(pol[r], t, g['U'], g['R'], g['c'], g['N'], g['nu'], theory=th, kappa=k)
+                cp, bad_wake = float(out['cp']), out['negative_wake_tubes'] > 0
+                s_row[t] = cp if out['unsolved_tubes'] == 0 and not bad_wake else None
+                l_row[t] = cp if out['unsolved_tubes'] <= 2 and not bad_wake else None
+                det[str(t)] = {'cp': cp, 'unsolved_tubes': out['unsolved_tubes'], 'negative_wake_tubes': out['negative_wake_tubes']}
+            strict[name][rotor], lenient[name][rotor], detail[name][rotor] = s_row, l_row, det
+    return strict, lenient, detail
+
+
+def _safe_cv(table):
+    try:
+        return cross_validate(table)
+    except ValueError as error:            # no configuration valid on both rotors
+        return {'error': str(error), 'QUALIFIED_direct': False, 'CORRECTABLE': False}
+
+
+def analyse_dms():
+    strict, lenient, detail = dms_tables()
+    res = {'strict_preregistered': _safe_cv(strict), 'lenient_post_hoc': _safe_cv(lenient)}
+    ser = lambda tab: {k: {r: {str(t): v for t, v in row.items()} for r, row in d.items()} for k, d in tab.items()}
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT/'dms_table.json').write_text(json.dumps({'strict': ser(strict), 'lenient': ser(lenient), 'detail': detail}, indent=1)+'\n')
+    (OUTPUT/'dms_crossval.json').write_text(json.dumps(res, indent=1, default=str)+'\n')
+    return res
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'sweep':
+    if sys.argv[1] == 'dms':
+        r = analyse_dms()
+        print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != 'metrics'} for k, v in r.items()}, indent=1, default=str))
+    elif sys.argv[1] == 'sweep':
         sweep(int(sys.argv[2]), int(sys.argv[3]))
     elif sys.argv[1] == 'analyse':
         r = analyse()
