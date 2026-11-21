@@ -135,7 +135,13 @@ def make_manifest(n, workers, evaluator_id, settings=None, seed=0, space=None, n
 
 # --- slice runner -------------------------------------------------------------------------------------------------
 
-EVALUATORS = {'standin': op.standin_evaluator}     # the qualified physical evaluator is registered after Phase 1
+def _screen(geometry, params):
+    from aero import screen_evaluator
+    return screen_evaluator.evaluate(geometry, params)
+
+
+# 'qblade-screen-v1' is an UNVALIDATED screen (plans/SCREEN_AND_CONFIRM.md): it ranks designs; Fluent confirms finalists.
+EVALUATORS = {'standin': op.standin_evaluator, 'qblade-screen-v1': _screen}
 
 
 def run_slice(manifest, worker, out_dir, env, evaluator=None, gate=op.geometry_gate, space=None):
