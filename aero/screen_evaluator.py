@@ -20,10 +20,11 @@ ROOT = Path('output/screening')
 POLAR = ROOT/'polars'/'naca0015_S.plr'
 FOIL = ROOT/'polars'/'naca0015.afl'
 TSRS = (1.0, 1.25, 1.5, 1.75, 2.0)
+OBJECTIVE_TSRS = (1.0, 1.25, 1.5, 1.75)
 WIND, RHO, NU = 6., 1.225, 1.5e-5
 RE_TABLES = (2e4, 4e4, 8e4, 1.6e5, 3.6e5, 7e5)
 SETUP = {'dynstall': 'oye', 'two_point': False, 'dphi_deg': 5., 'revolutions': 24, 'panels': 20,
-         'polar': 'Sheldahl NACA 0015', 'id': 'qblade-screen-v1'}
+         'polar': 'Sheldahl NACA 0015', 'id': 'qblade-screen-v1', 'objective': 'mean Cp, TSR 1.0-1.75 (A1)'}
 
 
 def build_polar():
@@ -85,10 +86,11 @@ def evaluate(geometry, params, workdir=None, tsrs=TSRS, wind=WIND):
         m = rq.window_means(f)
         points[str(t)] = {'cp': float(m['cp_last3']), 'change': float(m['cp_change']),
                           'periodic': abs(m['cp_change']) <= .01}
-    good = {t: p['cp'] for t, p in points.items() if p['periodic']}
-    if not good:
+    # Amendment A1 (plans/SCREEN_AND_CONFIRM.md): objective = mean Cp over the low-spin points, all must be periodic.
+    used = [str(t) for t in OBJECTIVE_TSRS if str(t) in points]
+    if len(used) < len(OBJECTIVE_TSRS) or not all(points[t]['periodic'] for t in used):
         return {'objective': float('nan'), 'valid': False, 'details': {'points': points, 'setup': SETUP}}
-    best = max(good, key=good.get)
-    return {'objective': good[best], 'valid': True,
-            'details': {'best_tsr': float(best), 'points': points, 'setup': SETUP, 'r_ref_m': r_ref,
+    return {'objective': float(np.mean([points[t]['cp'] for t in used])), 'valid': True,
+            'details': {'objective_definition': 'mean Cp over TSR 1.0-1.75 (amendment A1)', 'points': points,
+                        'setup': SETUP, 'r_ref_m': r_ref,
                         'label': 'QBlade screen, unvalidated (RMS 0.06-0.3 on measured rotors); rank only'}}

@@ -14,6 +14,15 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Objective:** maximum Cp over tip speed ratio ∈ {1.0, 1.25, 1.5, 1.75, 2.0} at the design wind. A point counts only if periodic (change ≤ 0.01). A design with no periodic point is marked invalid.
 - **Label:** every screening number is "QBlade screen, unvalidated (RMS error 0.06–0.3 on measured rotors)". **It is never quoted as performance.**
 
+### Amendment A1 (2026-11-21, before any design was screened)
+- **Trigger:** the only screening run so far, the baseline probe (`output/screening/baseline_probe.json`), produced a non-smooth curve over tip speed ratio:
+  - −0.026, **0.004**, −0.072, −0.009 at 1.0 / 1.25 / 1.5 / 1.75;
+  - 0.037 at 2.0, not periodic.
+- **Problem:** a maximum over single points would partly rank designs by point-to-point model noise.
+- **New objective:** the **mean Cp over tip speed ratio 1.0, 1.25, 1.5 and 1.75**. This is the low-spin range where QBlade's error on the measured helical rotor was smallest.
+- **Validity rule:** all four points must be periodic, otherwise the design is invalid.
+- **Unchanged:** the tip speed ratio 2.0 point is still run and reported, but does not enter the objective. All other rules are unchanged.
+
 ## 2. Dataset and optimisation
 - **Design space:** **pending the user's decision** (size, wind, solidity bounds). Screening starts only after the bounds are recorded in `designs/`.
 - **Initial dataset:** Sobol designs over the bounds, generated with `aero/distributed.py`.
