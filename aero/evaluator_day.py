@@ -1,0 +1,169 @@
+"""One-day evaluator qualification: QBlade configuration sweep on the two measured rotors, and the analysis.
+
+Preregistration: output/rotor_validation/20261121/evaluator_day/PREREGISTRATION.md
+Usage:
+  python -m aero.evaluator_day sweep <worker> <n_workers>   (set QBLADE_DEVICE per worker)
+  python -m aero.evaluator_day analyse
+"""
+import itertools
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from aero import cheng_benchmark as cb
+from aero import rvat_qblade as rq
+from aero import weber_benchmark as wb
+
+OUTPUT = Path('output/rotor_validation/20261121/evaluator_day')
+DS, TP, ROUTES = ('oye', 'none'), (True, False), ('X', 'H', 'S')
+CONFIGS = [(d, t, r) for d, t, r in itertools.product(DS, TP, ROUTES)]
+ROTORS = {
+    'helical': {'tsrs': cb.TSRS, 'meas': {p['tsr']: p['cp'] for p in cb.REF['measured']}},
+    'hrotor': {'tsrs': (.5, .75, 1., 1.25, 1.5), 'meas': {p['tsr']: p['cp'] for p in wb.REF['measured_curve_samples']}},
+}
+
+
+def cname(cfg):
+    d, t, r = cfg
+    return f"{r}_ds-{d}_2pt-{'on' if t else 'off'}"
+
+
+def folder(rotor, cfg, tsr, dphi=5.):
+    d, t, r = cfg
+    if d == 'oye' and t and dphi == 5.:                          # preregistered baselines, reused
+        return (cb.OUTPUT/'cases'/f'{r}_tsr{tsr:.3f}') if rotor == 'helical' else (wb.OUTPUT/'cases'/f'{r}_tsr{tsr:.2f}')
+    tag = '' if dphi == 5. else f'_dphi{dphi:g}'
+    return OUTPUT/'cases'/rotor/f'{cname(cfg)}{tag}_tsr{tsr:.3f}'
+
+
+def run(rotor, cfg, tsr, dphi=5.):
+    d, t, r = cfg
+    f = folder(rotor, cfg, tsr, dphi)
+    if not (f/'history.csv').exists():
+        if rotor == 'helical':
+            kw = dict(speed=cb.SPEED, stations=cb.stations(), blades=cb.BLADES, rho=cb.RHO, nu=cb.NU, radius_ref=cb.RADIUS)
+        else:
+            kw = dict(speed=wb.SPEED, stations=wb.stations(), blades=wb.BLADES, rho=wb.RHO, nu=wb.NU, radius_ref=wb.RADIUS)
+        rq.write_case(f, tsr, dynstall=d, dphi_deg=dphi, revolutions=24, panels=20, two_point=t,
+                      polar=cb.OUTPUT/'polars'/f'naca0018_{r}.plr', airfoil=cb.OUTPUT/'polars'/'foil.afl', **kw)
+        print({'case': f'{rotor}/{f.name}', **rq.run_case(f, timeout=7200)}, flush=True)
+        (f/'results.txt').unlink(missing_ok=True)
+        for sub in ('Polars', 'Airfoils'):
+            shutil.rmtree(f/sub, ignore_errors=True)
+    m = rq.window_means(f)
+    return {'cp': m['cp_last3'], 'change': m['cp_change'], 'periodic': abs(m['cp_change']) <= .01}
+
+
+def jobs():
+    """Deterministic list (independent of what already exists), so workers partition it identically."""
+    return [(rotor, cfg, t) for cfg in CONFIGS if not (cfg[0] == 'oye' and cfg[1])
+            for rotor, spec in ROTORS.items() for t in spec['tsrs']]
+
+
+def sweep(worker, n):
+    for i, (rotor, cfg, t) in enumerate(jobs()):
+        if i % n == worker:
+            run(rotor, cfg, t)
+
+
+# --- analysis (shared with the DMS family) -------------------------------------------------------------------------
+
+def metrics(rotor, cp):
+    """cp: {tsr: value or None}. Returns rms, peak checks per the preregistered gates."""
+    meas = ROTORS[rotor]['meas']
+    if any(cp[t] is None for t in meas):
+        return {'valid': False}
+    err = [cp[t]-meas[t] for t in meas]
+    peak_t = max(cp, key=cp.get)
+    out = {'valid': True, 'rms': float(np.sqrt(np.mean(np.square(err)))), 'model_peak_tsr': peak_t,
+           'model_peak_cp': cp[peak_t]}
+    if rotor == 'helical':
+        out['peak_loc'] = peak_t in (1.46, 1.801, 2.3)
+        out['peak_level'] = abs(cp[peak_t]-.1198) <= .04
+        out['pass'] = out['peak_loc'] and out['peak_level'] and out['rms'] <= .04
+    else:
+        out['peak_loc'] = True                       # W1 dropped (measured curve ends at 1.66), preregistered
+        out['peak_level'] = abs(max(cp.values())-.222) <= .04
+        out['pass'] = out['peak_level'] and out['rms'] <= .04
+    return out
+
+
+def correctability(cpA, rotorA, cpB, rotorB):
+    mA, mB = ROTORS[rotorA]['meas'], ROTORS[rotorB]['meas']
+    x = np.array([cpA[t] for t in mA]); y = np.array([mA[t] for t in mA])
+    s, b = np.polyfit(x, y, 1)
+    corr = {t: s*cpB[t]+b for t in cpB}
+    m = metrics(rotorB, corr)
+    return {'s': float(s), 'b': float(b), 'rms_B': m['rms'], 'peak_loc_B': m['peak_loc'],
+            'pass': m['rms'] <= .04 and m['peak_loc']}
+
+
+def cross_validate(table):
+    """table: {config_name: {rotor: {tsr: cp or None}}}. Returns the preregistered direct and correctable verdicts."""
+    names = list(table)
+    met = {n: {r: metrics(r, table[n][r]) for r in ROTORS} for n in names}
+    res = {'metrics': met, 'directions': {}}
+    for A, B in (('helical', 'hrotor'), ('hrotor', 'helical')):
+        ok = [n for n in names if met[n][A]['valid'] and met[n][B]['valid']]
+        selA = min(ok, key=lambda n: met[n][A]['rms'])
+        corr = {n: correctability(table[n][A], A, table[n][B], B) for n in ok}
+        best_fit = min(ok, key=lambda n: _fit_rms(table[n][A], A))
+        res['directions'][f'{A}->{B}'] = {'selected': selA, 'selected_rms_A': met[selA][A]['rms'],
+                                          'selected_on_B': met[selA][B], 'direct_pass': met[selA][B]['pass'],
+                                          'correctable_selected': best_fit, 'correction': corr[best_fit]}
+    d = res['directions']
+    res['QUALIFIED_direct'] = all(v['direct_pass'] for v in d.values())
+    res['CORRECTABLE'] = all(v['correction']['pass'] for v in d.values())
+    return res
+
+
+def _fit_rms(cp, rotor):
+    m = ROTORS[rotor]['meas']
+    x = np.array([cp[t] for t in m]); y = np.array([m[t] for t in m])
+    s, b = np.polyfit(x, y, 1)
+    return float(np.sqrt(np.mean((s*x+b-y)**2)))
+
+
+def qblade_table():
+    table = {}
+    for cfg in CONFIGS:
+        table[cname(cfg)] = {}
+        for rotor, spec in ROTORS.items():
+            row = {}
+            for t in spec['tsrs']:
+                try:
+                    r = _read(rotor, cfg, t)
+                except FileNotFoundError:
+                    r = None
+                row[t] = r['cp'] if r and r['periodic'] else None
+            table[cname(cfg)][rotor] = row
+    return table
+
+
+def _read(rotor, cfg, t):
+    f = folder(rotor, cfg, t)
+    if not (f/'history.csv').exists():
+        raise FileNotFoundError(f)
+    m = rq.window_means(f)
+    return {'cp': m['cp_last3'], 'change': m['cp_change'], 'periodic': abs(m['cp_change']) <= .01}
+
+
+def analyse():
+    table = qblade_table()
+    res = cross_validate(table)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT/'qblade_table.json').write_text(json.dumps({k: {r: {str(t): v for t, v in row.items()} for r, row in d.items()}
+                                                        for k, d in table.items()}, indent=1)+'\n')
+    (OUTPUT/'qblade_crossval.json').write_text(json.dumps(res, indent=1, default=str)+'\n')
+    return res
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'sweep':
+        sweep(int(sys.argv[2]), int(sys.argv[3]))
+    elif sys.argv[1] == 'analyse':
+        r = analyse()
+        print(json.dumps({k: v for k, v in r.items() if k != 'metrics'}, indent=1, default=str))
