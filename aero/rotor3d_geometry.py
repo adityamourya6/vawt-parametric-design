@@ -101,7 +101,36 @@ def build_step(blades, out):
         gmsh.finalize()
 
 
-def build_domain(blades, out, R, H, chord):
+def naca_closed(t, n=161):
+    """NACA 00xx with a closed (sharp) trailing edge (-0.1036 -> -0.1015), TE first, upper side first, not repeated."""
+    beta = np.linspace(0, math.pi, n)
+    x = .5*(1-np.cos(beta))
+    y = 5*t*(.2969*np.sqrt(x)-.1260*x-.3516*x**2+.2843*x**3-.1015*x**4)
+    return np.vstack([np.column_stack([x[::-1], y[::-1]]), np.column_stack([x[1:-1], -y[1:-1]])])
+
+
+def cheng_blades_sharp(n_st=21):
+    """Cheng rotor sections with a sharp trailing edge (amendment after the blunt strip failed to surface-mesh)."""
+    c, R, H, phase, N = .10, .21, .54, math.radians(70.), 4
+    f = naca_closed(.18)
+    blade = []
+    for h in np.linspace(0., H, n_st):
+        th = phase*h/H
+        er, et = np.array([math.sin(th), math.cos(th)]), np.array([math.cos(th), -math.sin(th)])
+        xz = np.outer(R-f[:, 1]*c, er)+np.outer((.25-f[:, 0])*c, et)
+        blade.append(np.column_stack([xz[:, 0], np.full(len(xz), h), xz[:, 1]]))
+    return [[_rot_y(P, 2*math.pi*k/N) for P in blade] for k in range(N)]
+
+
+def _wire(occ, P, sharp):
+    pts = [occ.addPoint(*p) for p in P]
+    if not sharp:                                       # blunt: spline + straight TE segment
+        return occ.addWire([occ.addSpline(pts), occ.addLine(pts[-1], pts[0])])
+    le = len(P)//2                                      # sharp: upper TE->LE and lower LE->TE splines sharing LE, TE
+    return occ.addWire([occ.addSpline(pts[:le+1]), occ.addSpline(pts[le:]+[pts[0]])])
+
+
+def build_domain(blades, out, R, H, chord, sharp=False):
     """Two fluid bodies for a sliding-mesh CFD (preregistered domain, fluent3d/PREREGISTRATION.md):
     rotor = cylinder (radius 1.5 R, y from -chord to H + chord) minus the blades;
     stator = box (x from -10 R to +20 R, z within +/-10 R, y from -3 H to +4 H) minus the cylinder.
@@ -116,10 +145,7 @@ def build_domain(blades, out, R, H, chord):
         occ = gmsh.model.occ
         bl = []
         for sections in blades:
-            wires = []
-            for P in sections:
-                pts = [occ.addPoint(*p) for p in P]
-                wires.append(occ.addWire([occ.addSpline(pts), occ.addLine(pts[-1], pts[0])]))
+            wires = [_wire(occ, P, sharp) for P in sections]
             bl += [t for d, t in occ.addThruSections(wires, makeSolid=True, makeRuled=False) if d == 3]
         rc, y0, hc = 1.5*R, -chord, H+2*chord
         cyl = occ.addCylinder(0, y0, 0, 0, hc, 0, rc)
@@ -143,7 +169,9 @@ def build_domain(blades, out, R, H, chord):
 if __name__ == '__main__':
     which, out = sys.argv[1], sys.argv[2]
     blades = cheng_blades() if which == 'cheng' else design_blades(which)
-    if len(sys.argv) > 3 and sys.argv[3] == 'domain':
+    if len(sys.argv) > 3 and sys.argv[3] == 'domain_sharp' and which == 'cheng':
+        print(json.dumps(build_domain(cheng_blades_sharp(), out, .21, .54, .10, sharp=True), indent=1))
+    elif len(sys.argv) > 3 and sys.argv[3] == 'domain':
         if which == 'cheng':
             R, H, chord = .21, .54, .10
         else:
