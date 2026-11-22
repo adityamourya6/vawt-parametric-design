@@ -27,6 +27,14 @@
 - **Blade surface:** 3 mm, with curvature refinement at the leading and trailing edges.
 - **Prism layers:** 10. The first-layer height is chosen so blade y+ is about 30–60 at ωR. This is a wall-function target, and the arithmetic is recorded.
 - **Far field:** coarsened (maximum size 1600 mm, growth up to 1.3) so the total stays ≤ 1,000,000 cells. If it is still over the cap, only the far-field settings are coarsened further. Blade and interface sizes are not touched.
+- **Fallback order** (added before any mesh B attempt). A rough count gives about 0.44 m² of blade surface: at 3 mm that is about 110k faces, or about 1.1M prism cells with 10 layers. That is over the cap (estimate). If the cap is exceeded, try in this order and use the first that fits:
+  1. 3 mm with 10 layers;
+  2. 4 mm with 10 layers;
+  3. 4 mm with 8 layers;
+  4. 5 mm with 8 layers.
+
+  All of these are finer than the first mesh, which had 8 mm and 5 layers.
+- **Layer heights:** the mesh script's layers use smooth transition from the surface cell size, not a set first height. The y+ obtained is measured after the run and reported.
 - **Solver:** everything else identical to amendment A, plus residual criteria disabled so every step uses all 15 iterations.
 - **Run:** Cheng at tip speed ratio 1.46 to the same settle rule.
 
