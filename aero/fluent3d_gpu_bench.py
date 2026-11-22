@@ -27,6 +27,12 @@ def main(server, case, out_json, U, R, H, tsr, dphi, steps, label):
         fl = setup.cell_zone_conditions.fluid
         rotor = [z for z in fl.keys() if fl[z].mesh_motion.enable()][0]
         omega = tsr*U/R
+        for k, getter in (('mesh_motion_as_saved', lambda: fl[rotor].mesh_motion.get_state()),
+                          ('torque_report', lambda: sol.report_definitions.moment['torque'].get_state())):
+            try:                        # sign check: rotation axis/direction and torque axis (diagnostic only)
+                rep[k] = getter()
+            except Exception as e:
+                rep[k] = f'unreadable: {e}'
         fl[rotor].mesh_motion.mgrid_omega.value = omega
         sol.run_calculation.transient_controls.time_step_size = math.radians(dphi)/omega
         sol.run_calculation.transient_controls.max_iter_per_time_step = 15
