@@ -44,7 +44,7 @@ def setargs(task, values):
         getattr(task, k).set_state(v)
 
 
-def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None):
+def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None, first_height=None):
     folder, step, out_mesh = Path(folder).resolve(), Path(step).resolve(), Path(out_mesh).resolve()
     m = pf.connect_to_fluent(server_info_file_name=str(folder/'server_info.txt'))
     wt = m.watertight()
@@ -123,8 +123,12 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
         setargs(ur, {'region_name_list': names, 'region_type_list': types})
     ur()
     bl = wt.add_boundary_layers
-    setargs(bl, {'add_child': 'yes', 'control_name': 'blade-layers', 'offset_method_type': 'smooth-transition',
-                            'number_of_layers': n_layers, 'transition_ratio': .272, 'rate': 1.2})
+    if first_height:                                  # amendment B: set wall-function first height directly
+        setargs(bl, {'add_child': 'yes', 'control_name': 'blade-layers', 'offset_method_type': 'uniform',
+                     'number_of_layers': n_layers, 'first_height': first_height, 'rate': 1.2})
+    else:
+        setargs(bl, {'add_child': 'yes', 'control_name': 'blade-layers', 'offset_method_type': 'smooth-transition',
+                     'number_of_layers': n_layers, 'transition_ratio': .272, 'rate': 1.2})
     bl.add_child_and_update()
     vm = wt.create_volume_mesh_wtm
     vm.volume_fill.set_state('poly-hexcore')
@@ -144,4 +148,5 @@ if __name__ == '__main__':
     main(a[0], a[1], float(a[2]), float(a[3]), float(a[4]), float(a[5]), a[6], sharp='sharp' in a[7:],
          interface_size=float(kw['interface']) if 'interface' in kw else None,
          max_size=float(kw['max']) if 'max' in kw else None, n_layers=int(kw.get('layers', 5)),
-         min_size=float(kw['min']) if 'min' in kw else None)
+         min_size=float(kw['min']) if 'min' in kw else None,
+         first_height=float(kw['fh']) if 'fh' in kw else None)

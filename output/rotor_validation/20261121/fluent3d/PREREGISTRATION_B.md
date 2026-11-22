@@ -38,6 +38,18 @@
 - **Solver:** everything else identical to amendment A, plus residual criteria disabled so every step uses all 15 iterations.
 - **Run:** Cheng at tip speed ratio 1.46 to the same settle rule.
 
+## Revision after step 1 (written before any mesh B attempt)
+- **Step 1 results** (`diag_cheng/yplus_mesh1.json`, `aero/fluent3d_diag.py`):
+  - **Blade y+:** median 10.9, 5th percentile 3.0, 95th percentile 29.2; 96% of the faces are below 30. The wall cells sit in the buffer layer, where wall functions are least accurate.
+  - **Blade faces:** 29,938.
+  - **Inner iterations:** most steps stopped at about 9 of 15, ended early by the default 1e-3 continuity criterion (from the transcript).
+  - **Torque check:** the report covers all 4 blades' surfaces about +y. The rotating mesh turns at +63.4 rad/s about +y.
+- **Changed prism layers.** Smooth transition is replaced by a **uniform first height of 1.0 mm**, with **6 layers at growth 1.2**, about 10 mm in total.
+  - Arithmetic (estimate): relative speed about ωR = 13.3 m/s; chord Reynolds number about 9e4; flat-plate Cf = 0.0592·Re^-0.2 = 0.0059; friction velocity 0.72 m/s.
+  - y+ = 30 at the cell centre needs a centre distance of 0.61 mm, so a first height of about 1.2 mm. 1.0 mm is chosen so the low-speed side of the revolution is not pushed far below 30.
+  - With wall functions, more layers add nothing at this y+, so the layer counts in the fallback order above are superseded.
+- **Revised fallback order:** blade surface 3 mm, then 4, 5, 6 mm, always with the 1.0 mm / 6-layer prisms. The first that fits under the cap is used.
+
 ## Reading (fixed now)
 - **Mesh uncertainty** = |Cp_B − Cp_first mesh|. It enters the original gate unchanged: |Cp − 0.105| ≤ 0.04 + mesh uncertainty.
 - **The blind test is tip speed ratio 1.80.** It has not been run on any mesh, so its result on mesh B is the honest validation.
