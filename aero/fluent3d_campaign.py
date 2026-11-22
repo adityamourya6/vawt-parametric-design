@@ -39,7 +39,7 @@ def per_rev_ripple(torque_file, steps_per_rev, U, R, H):
 LIVE_EVERY = 5                          # time steps between live frames (visualisation only; 10 deg per frame)
 
 
-def live_setup(s, out, R, H, U):
+def live_setup(s, out, R, H, U, omega=0., chord=.1):
     """User request 2026-11-22: show the blades with their surface mesh instead of the default red domain box, then a
     live wind view (velocity on the mid-height plane, rotor-framed, colours 0..2U, with the blades) redrawn every
     LIVE_EVERY steps in the Fluent window and saved as frames. Best effort: any failure leaves the run untouched."""
@@ -93,21 +93,71 @@ def live_setup(s, out, R, H, U):
             c['live-wind'].range_option.auto_range_off.maximum = 2*U
         except Exception:
             pass
-        return True
     except Exception as e:
         print('LIVE wind view failed:', type(e).__name__, str(e)[:200], flush=True)
         return False
+    LIVE_EXTRA.clear()
+    try:                                # 3. user request: pressure on the blades, fixed range for the video
+        if 'live-p' not in c.keys():
+            c.create(name='live-p')
+        c['live-p'].field, c['live-p'].surfaces_list = 'pressure', blades
+        qw = .5*RHO*(omega*R+U)**2      # dynamic pressure at the fastest blade relative speed (TSR+1)U
+        try:
+            c['live-p'].range_option.option = 'auto-range-off'
+            c['live-p'].range_option.auto_range_off.minimum = -2*qw
+            c['live-p'].range_option.auto_range_off.maximum = qw
+        except Exception:
+            pass
+        LIVE_EXTRA.append(('pressure', 'live-p', None))
+    except Exception as e:
+        print('LIVE pressure view failed:', type(e).__name__, str(e)[:200], flush=True)
+    try:                                # 4. user request: vortices, same Q threshold as the end-of-run picture
+        iso = res.surfaces.iso_surface
+        if 'live-q' not in iso.keys():
+            iso.create(name='live-q')
+        iso['live-q'].field = 'q-criterion'
+        qth = .5*(omega*R/chord)**2
+        iso['live-q'].iso_values = [qth]
+        if 'live-vort' not in c.keys():
+            c.create(name='live-vort')
+        c['live-vort'].field, c['live-vort'].surfaces_list = 'velocity-magnitude', ['live-q']+blades
+        try:
+            c['live-vort'].range_option.option = 'auto-range-off'
+            c['live-vort'].range_option.auto_range_off.minimum = 0.
+            c['live-vort'].range_option.auto_range_off.maximum = 2*U
+        except Exception:
+            pass
+        LIVE_EXTRA.append(('vortex', 'live-vort', qth))
+        print('LIVE extra views', [e[0] for e in LIVE_EXTRA], 'chord', chord, 'Q threshold', qth, flush=True)
+    except Exception as e:
+        print('LIVE vortex view failed:', type(e).__name__, str(e)[:200], flush=True)
+    return True
+
+
+LIVE_EXTRA = []                         # (frame prefix, contour name, Q threshold or None)
 
 
 def live_frame(s, out, step):
+    g = s.settings.results.graphics
+    for prefix, name, view, qth in [('wind', 'live-wind', 'top', None)] + [(p, n, 'isometric', q) for p, n, q in LIVE_EXTRA]:
+        try:
+            if qth is not None:         # re-set the iso value so the vortex surface is recomputed from the new solution
+                s.settings.results.surfaces.iso_surface['live-q'].iso_values = [qth]
+            g.contour[name].display()
+            g.views.restore_view(view_name=view)
+            g.views.auto_scale()
+            g.picture.save_picture(file_name=str(out/'frames'/f'{prefix}_{step:05d}.png'))
+        except Exception as e:
+            print(f'LIVE {prefix} frame failed:', type(e).__name__, str(e)[:120], flush=True)
+
+
+def design_chord(out):
+    """Largest station chord of the design named in the run folder (runs/<name>_tsr...); Cheng rotor 0.10 m."""
     try:
-        g = s.settings.results.graphics
-        g.contour['live-wind'].display()
-        g.views.restore_view(view_name='top')
-        g.views.auto_scale()
-        g.picture.save_picture(file_name=str(out/'frames'/f'wind_{step:05d}.png'))
-    except Exception as e:
-        print('LIVE frame failed:', type(e).__name__, str(e)[:120], flush=True)
+        from aero.fluent3d_queue import dims
+        return dims(Path(out).name.split('_tsr')[0])[2]
+    except Exception:
+        return .10
 
 
 def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False, live=False):
@@ -154,7 +204,7 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
     if not resume:
         sol.initialization.hybrid_initialize()
     cps = st.get('cp_per_rev', [])
-    live = live and live_setup(s, out, R, H, U)
+    live = live and live_setup(s, out, R, H, U, omega, design_chord(out))
     while st['revs_done'] < cap:
         t0 = time.time()
         if live:                        # same total steps, split into chunks only to redraw the live view
