@@ -4,6 +4,7 @@
 2. Mesh baseline, C02 and C08 (6 mm blades, 1.5 mm x 6 prisms; 7 then 8 mm if over the cell cap).
 3. Prepare each case (U = 6 m/s).
 4. Run 3 revolutions per point: all designs at TSR 1.25, then all at 1.5 (amendment A2).
+5. After Cheng and after each design run: flow pictures (aero/fluent3d_pictures.py, visualisation only).
 Each Fluent session is started with a visible window and closed before the next (one licence session).
 Progress: output/rotor_validation/20261121/fluent3d/queue_status.json. Resumable: finished steps are skipped.
 Usage: python -m aero.fluent3d_queue
@@ -107,11 +108,30 @@ def prepare(name, msh):
     return case
 
 
+def pictures(label, folder, run_out, R, H, chord, tsr, u):
+    """User request: flow pictures after each run (visualisation only). Never blocks the queue for long."""
+    pdir = run_out/'pictures'
+    if (pdir/'pictures.json').exists() or not (run_out/'latest.cas.h5').exists():
+        return
+    start_fluent(folder)
+    try:
+        with open(run_out/'pictures.log', 'w') as f:
+            subprocess.run([sys.executable, '-m', 'aero.fluent3d_pictures', str(folder), str(run_out/'latest.cas.h5'),
+                            str(pdir), str(R), str(H), str(chord), str(tsr), str(u)],
+                           cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, timeout=1800)
+    except subprocess.TimeoutExpired:
+        pass
+    kill_fluent()
+    p = pdir/'pictures.json'
+    log(**{f'pictures_{label}': json.loads(p.read_text())['pictures'] if p.exists() else 'failed or timed out'})
+
+
 def run(name, case, tsr):
-    R, H, _ = dims(name)
+    R, H, chord = dims(name)
     out = D/f'runs/{name}_tsr{tsr}_d2'
     st = out/'status.json'
     if st.exists() and json.loads(st.read_text()).get('finished'):
+        pictures(f'{name}_{tsr}', D/f'solve_{name}', out, R, H, chord, tsr, U)
         return
     folder = D/f'solve_{name}'
     start_fluent(folder)
@@ -121,11 +141,13 @@ def run(name, case, tsr):
     kill_fluent()
     cp = json.loads(st.read_text()).get('cp_per_rev') if st.exists() else None
     log(**{f'result_{name}_{tsr}': cp})
+    pictures(f'{name}_{tsr}', folder, out, R, H, chord, tsr, U)
 
 
 def main():
     log(stage='waiting for Cheng revolution 3')
     wait_cheng()
+    pictures('cheng_B6_1.46', D/'solve_cheng_B', D/'runs/chengB6_tsr1.46_d2', .21, .54, .10, 1.46, 9.12)
     cases = {}
     for n in DESIGNS:
         log(stage=f'meshing {n}')
