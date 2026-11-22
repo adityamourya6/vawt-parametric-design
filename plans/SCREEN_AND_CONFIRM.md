@@ -53,6 +53,8 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - **Wind:** 6 m/s.
   - **Initial dataset:** 64 Sobol designs (seed 0).
   - **Measured cost:** 3 designs took 2–9 minutes each on one PC, so 64 designs take about 6 hours (estimate).
+  - **On hold (user decision, same day):** "wait until we get baseline c2 and c8, we will just compare among those 3 with qblade".
+    - The 64-design screen starts only after the Fluent results for baseline, C02 and C08 at TSR 1.25 and 1.5 have been compared with QBlade v2, and the user decides.
 - **Initial dataset:** Sobol designs over the bounds, generated with `aero/distributed.py`.
   - The manifest is split across 3 PCs.
   - Every PC passes the environment lock and the reference check first.
