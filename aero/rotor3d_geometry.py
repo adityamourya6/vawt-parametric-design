@@ -42,13 +42,13 @@ def _rot_y(P, ang):
     return np.column_stack([c*P[:, 0]+s*P[:, 2], P[:, 1], -s*P[:, 0]+c*P[:, 2]])
 
 
-def design_blades(name):
+def design_blades(name, sharp=False):
     src = SECTIONS/f'{name}.json'
     d = json.loads(src.read_text())
     blade = []
     for s in range(len(d['stations'])):
         xy, st = pp.section(s, src)
-        xy = blunt(xy)
+        xy = xy[:-1] if (sharp and np.allclose(xy[0], xy[-1])) else (xy if sharp else blunt(xy))
         le, te = np.array(st['leading_edge_m'])[[0, 2]], np.array(st['trailing_edge_m'])[[0, 2]]
         c = st['shape']['chord_m']
         ec = (te-le)/np.linalg.norm(te-le)
@@ -177,6 +177,11 @@ if __name__ == '__main__':
     blades = cheng_blades() if which == 'cheng' else design_blades(which)
     if len(sys.argv) > 3 and sys.argv[3] == 'domain_sharp' and which == 'cheng':
         print(json.dumps(build_domain(cheng_blades_sharp(), out, .21, .54, .10, sharp=True), indent=1))
+    elif len(sys.argv) > 3 and sys.argv[3] == 'domain_sharp':
+        d = json.loads((SECTIONS/f'{which}.json').read_text())
+        R, H = d['reference_geometry']['radius_m'], d['active_blade_height_m']
+        chord = max(s['shape']['chord_m'] for s in d['stations'])
+        print(json.dumps(build_domain(design_blades(which, sharp=True), out, R, H, chord, sharp=True), indent=1))
     elif len(sys.argv) > 3 and sys.argv[3] == 'domain':
         if which == 'cheng':
             R, H, chord = .21, .54, .10
