@@ -42,6 +42,17 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 
 ## 2. Dataset and optimisation
 - **Design space:** **pending the user's decision** (size, wind, solidity bounds). Screening starts only after the bounds are recorded in `designs/`.
+- **Amendment A3 (2026-11-22, user decision, before any dataset run):** "keep those ranges, 6 m/s, 64 designs".
+  - **Bounds:** `designs/approved_parameter_bounds.json` as approved on 2026-11-03:
+    - radius 110–130 mm;
+    - total twist 90–150°;
+    - twist distribution ±0.4;
+    - chord and thickness scales 0.8–1.2;
+    - 2, 3 or 4 blades;
+    - height 410 mm.
+  - **Wind:** 6 m/s.
+  - **Initial dataset:** 64 Sobol designs (seed 0).
+  - **Measured cost:** 3 designs took 2–9 minutes each on one PC, so 64 designs take about 6 hours (estimate).
 - **Initial dataset:** Sobol designs over the bounds, generated with `aero/distributed.py`.
   - The manifest is split across 3 PCs.
   - Every PC passes the environment lock and the reference check first.
