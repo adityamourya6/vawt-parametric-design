@@ -12,7 +12,7 @@ from pathlib import Path
 import ansys.fluent.core as pf
 
 
-def classify(mu, R, H, chord):
+def classify(mu, R, H, chord, only=None):
     """Boundary type per face zone from its bounding box (domain of aero/rotor3d_geometry.build_domain, in mm)."""
     R, H, c = R*1e3, H*1e3, chord*1e3
     rc, y0, y1 = 1.5*R, -c, H+c
@@ -20,6 +20,8 @@ def classify(mu, R, H, chord):
     out = {}
     for z in mu.get_face_zones(filter='*'):
         name = mu.convert_zone_ids_to_name_strings(zone_id_list=[z])[0]
+        if only is not None and z not in only:
+            continue
         (x0, ya, z0), (x1, yb, z1) = mu.get_bounding_box_of_zone_list(zone_id_list=[z])
         flat = lambda a, b: abs(a-b) < tol
         if flat(x0, x1) and flat(x0, -10*R):
@@ -42,7 +44,7 @@ def setargs(task, values):
         getattr(task, k).set_state(v)
 
 
-def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False):
+def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None):
     folder, step, out_mesh = Path(folder).resolve(), Path(step).resolve(), Path(out_mesh).resolve()
     m = pf.connect_to_fluent(server_info_file_name=str(folder/'server_info.txt'))
     wt = m.watertight()
@@ -58,7 +60,7 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
               ('velocity-inlet', 'pressure-outlet', 'symmetry', 'interface', 'wall')}
     print('ZONES', json.dumps(counts), flush=True)
     assert counts['velocity-inlet'] == 1 and counts['pressure-outlet'] == 1 and counts['symmetry'] == 4 \
-        and counts['interface'] == 6, counts
+        and counts['interface'] in (3, 6), counts
     # Local sizing on the blades and the interface cylinder. The narrow blunt trailing edges (about 0.5 mm) are
     # resolved by the global proximity size function (min size te_size*0.8, 1 cell per gap).
     # Trailing-edge strips: each blade has 2 flat end caps (y constant) and 2 curved faces (main surface, TE strip);
@@ -80,7 +82,7 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
         getattr(ls, lst).set_state(faces)
         ls.add_child_and_update()
     sm = wt.create_surface_mesh
-    sm.cfd_surface_mesh_controls.min_size.set_state(te_size*.8)
+    sm.cfd_surface_mesh_controls.min_size.set_state(min_size or te_size*.8)
     sm.cfd_surface_mesh_controls.max_size.set_state(max_size or 2.5e3*R)
     sm.cfd_surface_mesh_controls.growth_rate.set_state(1.2)
     sm()
@@ -89,11 +91,37 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
     if hasattr(dg, 'capping_required'):
         dg.capping_required.set_state(False)
     dg()
+    # Zones are renamed by the surface mesher: classify again by location under the current names.
+    mesh_objs = [o for o in mu.get_all_objects() if not o.startswith('origin-')]   # mesh objects, not imported CAD
+    mesh_zone_ids = set()
+    for o in mesh_objs:
+        mesh_zone_ids |= set(mu.get_face_zones_of_object(object_name=o) or [])
+    print('MESH OBJECTS', mesh_objs, len(mesh_zone_ids), 'zones', flush=True)
+    zones = classify(mu, R, H, chord, only=mesh_zone_ids)
+    counts = {k: sum(1 for z in zones.values() if z['type'] == k) for k in
+              ('velocity-inlet', 'pressure-outlet', 'symmetry', 'interface', 'wall')}
+    print('ZONES after surface mesh', json.dumps(counts), flush=True)
     ub = wt.update_boundaries
+    print('UB defaults', str(ub.arguments())[:1500], flush=True)
     setargs(ub, {'selection_type': 'zone', 'boundary_zone_list': list(zones),
-                            'boundary_zone_type_list': [z['type'] for z in zones.values()]})
+                 'boundary_zone_type_list': [z['type'] for z in zones.values()]})
     ub()
-    wt.update_regions()
+    # Regions: the blade interiors are closed volumes that must not be meshed (type 'dead').
+    ur = wt.update_regions
+    print('UR defaults', str(ur.arguments())[:1500], flush=True)
+    objs = mu.get_all_objects()
+    print('OBJECTS', objs, flush=True)
+    objs = [o for o in mu.get_all_objects() if not o.startswith('origin-')]
+    obj, names = next(((o, r) for o in objs for r in [mu.get_regions(object_name=o)] if r), (None, []))
+    print('REGION OBJECT', obj, flush=True)
+    vol = {n: mu.get_region_volume(object_name=obj, region_name=n)[0] for n in names}
+    keep = sorted(names, key=vol.get)[-2:]            # stator box and rotor air; the rest are blade interiors
+    types = ['fluid' if n in keep else 'dead' for n in names]
+    print('REGION VOLUMES mm3', {n: round(vol[n]) for n in names}, flush=True)
+    print('REGIONS', dict(zip(names, types)), flush=True)
+    if names:
+        setargs(ur, {'region_name_list': names, 'region_type_list': types})
+    ur()
     bl = wt.add_boundary_layers
     setargs(bl, {'add_child': 'yes', 'control_name': 'blade-layers', 'offset_method_type': 'smooth-transition',
                             'number_of_layers': n_layers, 'transition_ratio': .272, 'rate': 1.2})
@@ -102,11 +130,18 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
     vm.volume_fill.set_state('poly-hexcore')
     vm()
     out_mesh.parent.mkdir(parents=True, exist_ok=True)
-    m.tui.file.write_mesh(str(out_mesh))
+    out_mesh.unlink(missing_ok=True)                 # an existing file triggers an unanswered overwrite prompt
+    m.tui.file.write_mesh(f'"{out_mesh}"')        # quoted: the project path contains spaces
+    if not out_mesh.exists():
+        raise RuntimeError('mesh file was not written')
     (out_mesh.parent/(out_mesh.name+'.zones.json')).write_text(json.dumps(zones, indent=1)+'\n')
     print('WROTE', out_mesh, flush=True)
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    main(a[0], a[1], float(a[2]), float(a[3]), float(a[4]), float(a[5]), a[6], sharp=len(a) > 7 and a[7] == 'sharp')
+    kw = dict(x.split('=') for x in a[7:] if '=' in x)
+    main(a[0], a[1], float(a[2]), float(a[3]), float(a[4]), float(a[5]), a[6], sharp='sharp' in a[7:],
+         interface_size=float(kw['interface']) if 'interface' in kw else None,
+         max_size=float(kw['max']) if 'max' in kw else None, n_layers=int(kw.get('layers', 5)),
+         min_size=float(kw['min']) if 'min' in kw else None)

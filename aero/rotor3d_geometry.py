@@ -153,6 +153,12 @@ def build_domain(blades, out, R, H, chord, sharp=False):
         cyl2 = occ.addCylinder(0, y0, 0, 0, hc, 0, rc)
         box = occ.addBox(-10*R, -3*H, -10*R, 30*R, 7*H, 20*R)
         stator, _ = occ.cut([(3, box)], [(3, cyl2)], removeTool=True)
+        # Fragment so rotor and stator SHARE the cylinder faces: Fluent Meshing then separates the two regions
+        # correctly, and the shared faces are typed 'interface' (a sliding-mesh interface pair in the solver).
+        occ.fragment(rotor, stator)
+        occ.synchronize()
+        vols = sorted(occ.getEntities(3), key=lambda d: gmsh.model.occ.getMass(*d))
+        rotor, stator = [vols[0]], [vols[-1]]          # rotor air is far smaller than the stator box
         # Gmsh writes STEP in millimetres; scale by 1000 so the file's mm values equal the true metres.
         occ.dilate(occ.getEntities(3), 0, 0, 0, 1000, 1000, 1000)
         occ.synchronize()
