@@ -28,7 +28,7 @@ def per_rev_cp(torque_file, steps_per_rev, omega, U, R, H):
     return [float(tq[i*steps_per_rev:(i+1)*steps_per_rev].mean()*omega/(.5*RHO*area*U**3)) for i in range(n)]
 
 
-def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15):
+def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False):
     server, case, out = Path(server).resolve(), Path(case).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     s = pf.connect_to_fluent(server_info_file_name=str(server/'server_info.txt'))
@@ -43,6 +43,11 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15):
     setup.cell_zone_conditions.fluid[rotor].mesh_motion.mgrid_omega.value = omega
     sol.run_calculation.transient_controls.time_step_size = math.radians(dphi)/omega
     sol.run_calculation.transient_controls.max_iter_per_time_step = iters
+    if full_iters:                      # amendment B: no residual stop, every step uses all `iters` iterations
+        eqs = sol.monitor.residual.equations
+        for e in list(eqs.keys()):
+            eqs[e].check_convergence = False
+        print('CONVERGENCE CHECK OFF', {e: eqs[e].check_convergence() for e in eqs.keys()}, flush=True)
     tfile = out/'torque.out'
     sol.monitor.report_files['torque-file'].file_name = str(tfile)
     if not resume:
@@ -73,4 +78,5 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15)
+    main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15,
+         full_iters=len(a) > 10 and a[10] == 'full')

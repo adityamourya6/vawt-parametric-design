@@ -50,6 +50,22 @@
   - With wall functions, more layers add nothing at this y+, so the layer counts in the fallback order above are superseded.
 - **Revised fallback order:** blade surface 3 mm, then 4, 5, 6 mm, always with the 1.0 mm / 6-layer prisms. The first that fits under the cap is used.
 
+## Mesh B outcome and run length (written before the mesh B solve)
+All attempts used a 1.0 mm first height, 6 layers and interface 30 mm (logs in `mesh_cheng_B/`):
+
+| Blade surface | Far field (max size, growth) | Cells | Result |
+| --- | --- | --- | --- |
+| 3 mm | 1600, 1.2 | 1,842,525 | over the cap |
+| 4 mm | 1600, 1.2 | 1,541,026 | over the cap |
+| 5 mm | 1600, 1.3 | 1,094,622 | over the cap |
+| 5 mm | 3200, 1.3 | 1,098,910 | over the cap; far-field coarsening has no effect |
+| 6 mm | 1600, 1.3 | **1,017,770** | **used**, minimum orthogonal quality 0.10 |
+
+- **Run length (user's time constraint):** the mesh B Cheng run is a **short check of 4 revolutions**, not run to the settle rule. On the first mesh, Cp settled within ±0.006 from revolution 3 onwards, which is the basis for 4.
+  - The value reported is the mean of revolutions 3–4.
+  - It is labelled "short check, not settle-rule verified".
+- **After the check, the three design runs start on the same mesh settings, whatever the result.** They are labelled validated or "3D CFD, not validated" according to the gate below.
+
 ## Reading (fixed now)
 - **Mesh uncertainty** = |Cp_B − Cp_first mesh|. It enters the original gate unchanged: |Cp − 0.105| ≤ 0.04 + mesh uncertainty.
 - **The blind test is tip speed ratio 1.80.** It has not been run on any mesh, so its result on mesh B is the honest validation.

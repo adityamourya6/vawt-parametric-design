@@ -1,4 +1,4 @@
-"""3D sliding-mesh volume mesh in Fluent Meshing (watertight workflow), driven by PyFluent 0.44.
+﻿"""3D sliding-mesh volume mesh in Fluent Meshing (watertight workflow), driven by PyFluent 0.44.
 
 Preregistration: output/rotor_validation/20261121/fluent3d/PREREGISTRATION.md
 Fluent Meshing must be started separately in server mode (relaunch before every run: initialising a second
@@ -44,7 +44,7 @@ def setargs(task, values):
         getattr(task, k).set_state(v)
 
 
-def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None, first_height=None):
+def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None, first_height=None, growth=1.2):
     folder, step, out_mesh = Path(folder).resolve(), Path(step).resolve(), Path(out_mesh).resolve()
     m = pf.connect_to_fluent(server_info_file_name=str(folder/'server_info.txt'))
     wt = m.watertight()
@@ -84,7 +84,7 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
     sm = wt.create_surface_mesh
     sm.cfd_surface_mesh_controls.min_size.set_state(min_size or te_size*.8)
     sm.cfd_surface_mesh_controls.max_size.set_state(max_size or 2.5e3*R)
-    sm.cfd_surface_mesh_controls.growth_rate.set_state(1.2)
+    sm.cfd_surface_mesh_controls.growth_rate.set_state(growth)        # global (far-field) growth
     sm()
     dg = wt.describe_geometry
     dg.setup_type.set_state('fluid')
@@ -149,4 +149,4 @@ if __name__ == '__main__':
          interface_size=float(kw['interface']) if 'interface' in kw else None,
          max_size=float(kw['max']) if 'max' in kw else None, n_layers=int(kw.get('layers', 5)),
          min_size=float(kw['min']) if 'min' in kw else None,
-         first_height=float(kw['fh']) if 'fh' in kw else None)
+         first_height=float(kw['fh']) if 'fh' in kw else None, growth=float(kw.get('growth', 1.2)))
