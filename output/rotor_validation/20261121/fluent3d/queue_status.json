@@ -1,6 +1,6 @@
 {
- "stage": "meshing doe1105base",
- "updated": "2026-11-22 15:57:14",
+ "stage": "design runs on the GPU solver (amendment E)",
+ "updated": "2026-11-22 17:39:51",
  "cheng": "stopped after revolution 3",
  "cheng_cp": [
   -0.026854942981570384,
@@ -24,5 +24,41 @@
   "d_mean_cq": 0.01076694802787545,
   "rms_d_cq": 0.011366498378257161,
   "pass": false
- }
+ },
+ "mesh_doe1105base_6mm": "ok",
+ "mesh_used_doe1105base": "6 mm",
+ "prepared_doe1105base": "output\\rotor_validation\\20261121\\fluent3d\\solve_doe1105base\\doe1105base.cas.h5",
+ "mesh_doe1105c02_6mm": "ok",
+ "mesh_used_doe1105c02": "6 mm",
+ "prepared_doe1105c02": "output\\rotor_validation\\20261121\\fluent3d\\solve_doe1105c02\\doe1105c02.cas.h5",
+ "mesh_doe1105c08_6mm": "failed rc=1",
+ "mesh_doe1105c08_7mm": "ok",
+ "mesh_used_doe1105c08": "7 mm",
+ "prepared_doe1105c08": "output\\rotor_validation\\20261121\\fluent3d\\solve_doe1105c08\\doe1105c08.cas.h5",
+ "running": "doe1105base TSR 1.25 (GPU)",
+ "result_doe1105base_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.08376807512650794,
+   0.006383162960581676,
+   -0.003389263974605945,
+   -0.006145243296398051,
+   -0.007887643867207274,
+   -0.008350430385630728,
+   -0.00815463633920529
+  ],
+  "cp_last3": -0.008130903530681098,
+  "ripple_dcq_per_rev": [
+   1.3314275779473852,
+   0.05108749625236007,
+   0.04058416256210905,
+   0.03191506618880762,
+   0.030294289850139572,
+   0.03227891227467244,
+   0.030966696311606364
+  ]
+ },
+ "video_doe1105base_tsr1.25_gpu": "ok"
 }
