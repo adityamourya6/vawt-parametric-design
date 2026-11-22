@@ -1,9 +1,9 @@
-"""Unattended queue for amendment C (fluent3d/PREREGISTRATION_C.md).
+﻿"""Unattended queue for amendment C (fluent3d/PREREGISTRATION_C.md).
 
 1. Wait until the running Cheng mesh-B run has saved revolution 3, then stop Fluent.
 2. Mesh baseline, C02 and C08 (6 mm blades, 1.5 mm x 6 prisms; 7 then 8 mm if over the cell cap).
 3. Prepare each case (U = 6 m/s).
-4. Run 3 revolutions per point: all designs at TSR 1.25, then all at 1.75.
+4. Run 3 revolutions per point: all designs at TSR 1.25, then all at 1.5 (amendment A2).
 Each Fluent session is started with a visible window and closed before the next (one licence session).
 Progress: output/rotor_validation/20261121/fluent3d/queue_status.json. Resumable: finished steps are skipped.
 Usage: python -m aero.fluent3d_queue
@@ -19,7 +19,7 @@ D = ROOT/'output/rotor_validation/20261121/fluent3d'
 FLUENT = r'C:\Program Files\ANSYS Inc\ANSYS Student\v261\fluent\ntbin\win64\fluent.exe'
 SECTIONS = ROOT/'output/aero_foundation/20261109/accepted_sections'
 DESIGNS = ('doe1105base', 'doe1105c02', 'doe1105c08')
-TSRS = (1.25, 1.75)
+TSRS = (1.25, 1.5)                    # amendment A2 (plans/SCREEN_AND_CONFIRM.md): TSR limited to 1.5
 U = 6.0
 STATUS = D/'queue_status.json'
 

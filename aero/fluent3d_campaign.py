@@ -28,6 +28,14 @@ def per_rev_cp(torque_file, steps_per_rev, omega, U, R, H):
     return [float(tq[i*steps_per_rev:(i+1)*steps_per_rev].mean()*omega/(.5*RHO*area*U**3)) for i in range(n)]
 
 
+def per_rev_ripple(torque_file, steps_per_rev, U, R, H):
+    """Amendment A2 ripple per revolution: dCq = (Qmax - Qmin)/(0.5 rho U^2 2RH R)."""
+    rows = [l.split() for l in Path(torque_file).read_text().splitlines() if l[:1].isdigit()]
+    tq = np.array([float(r[1]) for r in rows])
+    n = len(tq)//steps_per_rev
+    return [float(np.ptp(tq[i*steps_per_rev:(i+1)*steps_per_rev])/(.5*RHO*U**2*2*R*H*R)) for i in range(n)]
+
+
 def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False):
     server, case, out = Path(server).resolve(), Path(case).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -62,7 +70,7 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
         for f in ('latest.cas.h5', 'latest.dat.h5'):
             (out/f).unlink(missing_ok=True)
         s.settings.file.write_case_data(file_name=str(out/'latest.cas.h5'))
-        st.update(cp_per_rev=cps, last_rev_hours=(time.time()-t0)/3600, omega=omega, dphi=dphi, iters=iters, tsr=tsr)
+        st.update(cp_per_rev=cps, ripple_dcq_per_rev=per_rev_ripple(tfile, spr, U, R, H), last_rev_hours=(time.time()-t0)/3600, omega=omega, dphi=dphi, iters=iters, tsr=tsr)
         if len(cps) >= 6:
             last3, prev3 = np.mean(cps[-3:]), np.mean(cps[-6:-3])
             st.update(cp_last3=float(last3), cp_prev3=float(prev3), change=float(last3-prev3))

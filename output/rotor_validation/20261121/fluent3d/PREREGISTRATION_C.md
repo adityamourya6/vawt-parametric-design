@@ -1,4 +1,4 @@
-# Amendment C: design runs (baseline, C02, C08) on the mesh-B set-up
+﻿# Amendment C: design runs (baseline, C02, C08) on the mesh-B set-up
 
 Written before any design mesh or run. Directed by the user ("stop at 3 revolutions and start our designs").
 
@@ -24,3 +24,10 @@ Written before any design mesh or run. Directed by the user ("stop at 3 revoluti
 - **Order:** all three designs at tip speed ratio 1.25 first, then all three at 1.75, so a ranking at one point is available early.
 - **Comparison with QBlade** (`qblade_three_designs.json`, uncalibrated): per-point error, RMS and Kendall τ, as in the original preregistration.
   - With 3 revolutions and 3 designs, this is weak evidence, and it is reported as such.
+
+## Revision (2026-11-22, user decision, before any design run): amendment A2
+- **Second design point:** tip speed ratio **1.5**, replacing 1.75 (plans/SCREEN_AND_CONFIRM.md, amendment A2). The first-height arithmetic for 1.5 lies between the 1.25 and 1.75 values, so the 1.5 mm first height stays.
+- **Torque ripple:** every Fluent run also reports **ΔCq = (Q_max − Q_min)/(0.5 ρ U² · 2RH · R)** per revolution (ipple_dcq_per_rev in status.json), computed from the step-by-step torque history.
+  - The reported value is revolution 3's.
+  - It is compared with QBlade's ΔCq at the same points.
+- **QBlade comparison data:** the QBlade numbers for the three designs are rerun at tip speed ratio 1.0, 1.25 and 1.5 with the v2 screening evaluator (power and ripple). The earlier 1.25/1.75 file stays as a record.

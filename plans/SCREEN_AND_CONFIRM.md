@@ -23,6 +23,23 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Validity rule:** all four points must be periodic, otherwise the design is invalid.
 - **Unchanged:** the tip speed ratio 2.0 point is still run and reported, but does not enter the objective. All other rules are unchanged.
 
+### Amendment A2 (2026-11-22, user decision; applies to all simulations from now on)
+- **User's words:** "keep ripple to from next sims and limit tsr upto 1.5 from next sims".
+- **Tip speed ratio range:**
+  - screening runs 1.0, 1.25 and 1.5 only; 1.75 and 2.0 are no longer run;
+  - the Fluent design runs (amendment C) use 1.25 and 1.5 instead of 1.25 and 1.75.
+- **Objective 1 (power):** the mean Cp over tip speed ratio 1.0, 1.25 and 1.5. All three points must be periodic.
+- **Objective 2 (torque ripple, minimise):** the mean over the same points of **ΔCq = (Q_max − Q_min) / (0.5 ρ U² · 2RH · R)**.
+  - For each revolution, Q_max − Q_min is taken over the revolution, then averaged over the last 3 revolutions.
+  - At constant rotor speed this equals (Cp_max − Cp_min) / TSR.
+  - The swept-area denominator stays well-defined when the mean torque is near zero or negative. A ratio to the mean torque would not.
+  - The relative ripple (Q_max − Q_min)/|Q_mean| is also reported for information, but only where |mean Cp| ≥ 0.02.
+- **Validation scope:** QBlade's ripple has not been checked against CFD or measurements.
+  - The Fluent design runs record the full torque history. Their ΔCq is compared with QBlade's at the same points.
+  - Until that comparison is done, ripple screening numbers are labelled "QBlade ripple, unvalidated".
+  - If the comparison shows QBlade cannot rank ripple (Kendall τ < 1 over the 3 designs), ripple is only checked on the finalists with Fluent, not optimised.
+- **Evaluator id:** `qblade-screen-v2`. Results from v1 (TSR up to 1.75, no ripple) are not mixed with v2 results.
+
 ## 2. Dataset and optimisation
 - **Design space:** **pending the user's decision** (size, wind, solidity bounds). Screening starts only after the bounds are recorded in `designs/`.
 - **Initial dataset:** Sobol designs over the bounds, generated with `aero/distributed.py`.

@@ -1,4 +1,4 @@
-"""Screening evaluator (plans/SCREEN_AND_CONFIRM.md section 1): any design -> QBlade max Cp over a tip-speed-ratio grid.
+﻿"""Screening evaluator (plans/SCREEN_AND_CONFIRM.md section 1): any design -> QBlade max Cp over a tip-speed-ratio grid.
 
 UNVALIDATED SCREEN: RMS error 0.06-0.3 on two measured rotors (output/rotor_validation/20261121/evaluator_day/REPORT.md).
 Its numbers rank designs only and are never quoted as performance.
@@ -19,12 +19,13 @@ from aero.low_re_measured_check import naca00xx_contour
 ROOT = Path('output/screening')
 POLAR = ROOT/'polars'/'naca0015_S.plr'
 FOIL = ROOT/'polars'/'naca0015.afl'
-TSRS = (1.0, 1.25, 1.5, 1.75, 2.0)
-OBJECTIVE_TSRS = (1.0, 1.25, 1.5, 1.75)
+TSRS = (1.0, 1.25, 1.5)                 # amendment A2: tip speed ratio limited to 1.5
+OBJECTIVE_TSRS = (1.0, 1.25, 1.5)
 WIND, RHO, NU = 6., 1.225, 1.5e-5
 RE_TABLES = (2e4, 4e4, 8e4, 1.6e5, 3.6e5, 7e5)
 SETUP = {'dynstall': 'oye', 'two_point': False, 'dphi_deg': 5., 'revolutions': 24, 'panels': 20,
-         'polar': 'Sheldahl NACA 0015', 'id': 'qblade-screen-v1', 'objective': 'mean Cp, TSR 1.0-1.75 (A1)'}
+         'polar': 'Sheldahl NACA 0015', 'id': 'qblade-screen-v2',
+         'objective': 'mean Cp and mean ripple dCq, TSR 1.0-1.5 (A2)'}
 
 
 def build_polar():
@@ -85,12 +86,32 @@ def evaluate(geometry, params, workdir=None, tsrs=TSRS, wind=WIND):
                 continue
         m = rq.window_means(f)
         points[str(t)] = {'cp': float(m['cp_last3']), 'change': float(m['cp_change']),
-                          'periodic': abs(m['cp_change']) <= .01}
-    # Amendment A1 (plans/SCREEN_AND_CONFIRM.md): objective = mean Cp over the low-spin points, all must be periodic.
+                          'periodic': abs(m['cp_change']) <= .01, **ripple(f, t)}
+    # Amendment A2 (plans/SCREEN_AND_CONFIRM.md): objectives over TSR 1.0-1.5, all points must be periodic.
     used = [str(t) for t in OBJECTIVE_TSRS if str(t) in points]
     if len(used) < len(OBJECTIVE_TSRS) or not all(points[t]['periodic'] for t in used):
-        return {'objective': float('nan'), 'valid': False, 'details': {'points': points, 'setup': SETUP}}
-    return {'objective': float(np.mean([points[t]['cp'] for t in used])), 'valid': True,
-            'details': {'objective_definition': 'mean Cp over TSR 1.0-1.75 (amendment A1)', 'points': points,
+        return {'objective': float('nan'), 'ripple_dcq': float('nan'), 'valid': False,
+                'details': {'points': points, 'setup': SETUP}}
+    return {'objective': float(np.mean([points[t]['cp'] for t in used])),
+            'ripple_dcq': float(np.mean([points[t]['ripple_dcq'] for t in used])), 'valid': True,
+            'details': {'objective_definition': 'objective = mean Cp; ripple_dcq = mean (Qmax-Qmin)/(0.5 rho U^2 2RH R), '
+                                                'TSR 1.0-1.5 (amendment A2)', 'points': points,
                         'setup': SETUP, 'r_ref_m': r_ref,
-                        'label': 'QBlade screen, unvalidated (RMS 0.06-0.3 on measured rotors); rank only'}}
+                        'label': 'QBlade screen, unvalidated (RMS 0.06-0.3 on measured rotors); rank only; '
+                                 'ripple unvalidated'}}
+
+
+def ripple(folder, tsr, revs=3):
+    """Amendment A2 torque ripple from a QBlade power history at constant rotor speed:
+    per revolution dCq = (Cp_max - Cp_min)/TSR (= (Qmax-Qmin)/(0.5 rho U^2 2RH R)), averaged over the last evs."""
+    import csv
+    case = json.loads((Path(folder)/'case.json').read_text())
+    rows = list(csv.DictReader((Path(folder)/'history.csv').open()))
+    p = np.array([float(r['power_W']) for r in rows])
+    cp = p/(.5*case.get('rho_kg_m3', RHO)*case['area_m2']*case['speed_m_s']**3)
+    n = case['steps_per_rev']
+    k = min(revs, len(cp)//n)
+    per = [cp[len(cp)-(i+1)*n:len(cp)-i*n] for i in range(k)]
+    dcq = float(np.mean([(c.max()-c.min())/tsr for c in per]))
+    mean = float(np.mean(cp[-k*n:]))
+    return {'ripple_dcq': dcq, 'ripple_rel': float(dcq*tsr/abs(mean)) if abs(mean) >= .02 else None}
