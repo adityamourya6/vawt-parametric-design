@@ -1,0 +1,142 @@
+"""Unattended queue for amendment C (fluent3d/PREREGISTRATION_C.md).
+
+1. Wait until the running Cheng mesh-B run has saved revolution 3, then stop Fluent.
+2. Mesh baseline, C02 and C08 (6 mm blades, 1.5 mm x 6 prisms; 7 then 8 mm if over the cell cap).
+3. Prepare each case (U = 6 m/s).
+4. Run 3 revolutions per point: all designs at TSR 1.25, then all at 1.75.
+Each Fluent session is started with a visible window and closed before the next (one licence session).
+Progress: output/rotor_validation/20261121/fluent3d/queue_status.json. Resumable: finished steps are skipped.
+Usage: python -m aero.fluent3d_queue
+"""
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+D = ROOT/'output/rotor_validation/20261121/fluent3d'
+FLUENT = r'C:\Program Files\ANSYS Inc\ANSYS Student\v261\fluent\ntbin\win64\fluent.exe'
+SECTIONS = ROOT/'output/aero_foundation/20261109/accepted_sections'
+DESIGNS = ('doe1105base', 'doe1105c02', 'doe1105c08')
+TSRS = (1.25, 1.75)
+U = 6.0
+STATUS = D/'queue_status.json'
+
+
+def log(**kw):
+    st = json.loads(STATUS.read_text()) if STATUS.exists() else {}
+    st.update(kw, updated=time.strftime('%Y-%m-%d %H:%M:%S'))
+    STATUS.write_text(json.dumps(st, indent=1)+'\n')
+    print(json.dumps(kw), flush=True)
+
+
+def kill_fluent():
+    for exe in ('fluent.exe', 'cx2610.exe', 'fl_mpi2610.exe'):
+        subprocess.run(['taskkill', '/F', '/IM', exe], capture_output=True)
+    time.sleep(5)
+
+
+def start_fluent(folder, meshing=False):
+    kill_fluent()
+    folder.mkdir(parents=True, exist_ok=True)
+    si = folder/'server_info.txt'
+    si.unlink(missing_ok=True)
+    args = [FLUENT, '3ddp'] + (['-meshing'] if meshing else []) + ['-t4', f'-sifile={si}']
+    subprocess.Popen(args, cwd=folder)
+    for _ in range(180):
+        if si.exists():
+            time.sleep(20)
+            return
+        time.sleep(2)
+    raise RuntimeError(f'Fluent did not start in {folder}')
+
+
+def py(*args, logfile):
+    with open(logfile, 'w') as f:
+        return subprocess.run([sys.executable, '-m', *args], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
+
+
+def dims(name):
+    d = json.loads((SECTIONS/f'{name}.json').read_text())
+    return d['reference_geometry']['radius_m'], d['active_blade_height_m'], max(s['shape']['chord_m'] for s in d['stations'])
+
+
+def wait_cheng(revs=3):
+    status = D/'runs/chengB6_tsr1.46_d2/status.json'
+    while True:
+        if status.exists() and json.loads(status.read_text()).get('revs_done', 0) >= revs:
+            break
+        time.sleep(60)
+    time.sleep(30)
+    kill_fluent()
+    subprocess.run(['taskkill', '/F', '/FI', 'WINDOWTITLE eq *fluent3d_campaign*'], capture_output=True)
+    log(cheng='stopped after revolution 3', cheng_cp=json.loads(status.read_text())['cp_per_rev'])
+
+
+def mesh(name):
+    R, H, chord = dims(name)
+    folder = D/f'mesh_{name}'
+    for size in (6, 7, 8):
+        out = folder/f'{name}_B{size}.msh.h5'
+        if out.exists():
+            return out, size
+        start_fluent(folder, meshing=True)
+        rc = py('aero.fluent3d_mesh', str(folder), str(D/f'geometry/{name}_domain_sharp.step'), str(R), str(H), str(chord),
+                str(size), str(out), 'sharp', 'interface=30', 'max=1600', 'min=1.5', 'layers=6', 'fh=1.5', 'growth=1.3',
+                logfile=folder/f'mesh_B{size}.log')
+        kill_fluent()
+        log(**{f'mesh_{name}_{size}mm': 'ok' if out.exists() else f'failed rc={rc}'})
+        if out.exists():
+            return out, size
+    raise RuntimeError(f'no mesh under the cap for {name}')
+
+
+def prepare(name, msh):
+    R, _, _ = dims(name)
+    folder = D/f'solve_{name}'
+    case = folder/f'{name}.cas.h5'
+    if case.exists():
+        return case
+    start_fluent(folder)
+    rc = py('aero.fluent3d_prepare', str(folder), str(msh), str(case), str(U), str(R), str(TSRS[0]), logfile=folder/'prepare.log')
+    kill_fluent()
+    if not case.exists():
+        raise RuntimeError(f'prepare failed for {name} rc={rc}')
+    log(**{f'prepared_{name}': str(case.relative_to(ROOT))})
+    return case
+
+
+def run(name, case, tsr):
+    R, H, _ = dims(name)
+    out = D/f'runs/{name}_tsr{tsr}_d2'
+    st = out/'status.json'
+    if st.exists() and json.loads(st.read_text()).get('finished'):
+        return
+    folder = D/f'solve_{name}'
+    start_fluent(folder)
+    log(running=f'{name} TSR {tsr}')
+    py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15', '3', 'full',
+       logfile=Path(str(out)+'.log'))
+    kill_fluent()
+    cp = json.loads(st.read_text()).get('cp_per_rev') if st.exists() else None
+    log(**{f'result_{name}_{tsr}': cp})
+
+
+def main():
+    log(stage='waiting for Cheng revolution 3')
+    wait_cheng()
+    cases = {}
+    for n in DESIGNS:
+        log(stage=f'meshing {n}')
+        msh, size = mesh(n)
+        log(**{f'mesh_used_{n}': f'{size} mm'})
+        cases[n] = prepare(n, msh)
+    for tsr in TSRS:
+        for n in DESIGNS:
+            run(n, cases[n], tsr)
+    log(stage='all design runs finished')
+
+
+if __name__ == '__main__':
+    main()

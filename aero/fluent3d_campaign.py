@@ -39,7 +39,8 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
     resume = st['revs_done'] > 0 and (out/'latest.cas.h5').exists()
     s.settings.file.read_case_data(file_name=str(out/'latest.cas.h5')) if resume else s.settings.file.read_case(file_name=str(case))
     sol, setup = s.settings.solution, s.settings.setup
-    rotor = [z for z in setup.cell_zone_conditions.fluid.keys() if '1.1-solid' in z][0]
+    fl = setup.cell_zone_conditions.fluid
+    rotor = [z for z in fl.keys() if fl[z].mesh_motion.enable()][0]     # the zone made a sliding mesh by prepare
     setup.cell_zone_conditions.fluid[rotor].mesh_motion.mgrid_omega.value = omega
     sol.run_calculation.transient_controls.time_step_size = math.radians(dphi)/omega
     sol.run_calculation.transient_controls.max_iter_per_time_step = iters
