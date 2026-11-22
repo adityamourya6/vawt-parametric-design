@@ -70,7 +70,7 @@ def start_fluent(folder, meshing=False, gpu=False):
     si = folder/'server_info.txt'
     si.unlink(missing_ok=True)
     args = [FLUENT, '3ddp'] + (['-meshing'] if meshing else []) + (['-gpu'] if gpu else ['-t4']) + [f'-sifile={si}']
-    subprocess.Popen(args, cwd=folder)
+    subprocess.Popen(args, cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(180):
         if si.exists():
             time.sleep(20)
@@ -192,7 +192,9 @@ def gpu_bench(steps=20):
     log(gpu_bench=out)
 
 
-REVS, SPR = 3, 180                      # 3 revolutions of 2-degree steps
+REVS, SPR = 6, 180                      # amendment E: at least 6 revolutions (settle rule from rev 6) of 2-degree steps
+CAP = 8                                 # amendment E: revolution cap
+GPU = True                              # amendment E: design runs on the native GPU solver
 
 
 def complete(out):
@@ -201,39 +203,82 @@ def complete(out):
     if not st.exists():
         return False, 'no status.json'
     s = json.loads(st.read_text())
-    if not s.get('finished') or s.get('revs_done', 0) < REVS or len(s.get('cp_per_rev', [])) < REVS:
-        return False, f"incomplete status: finished={s.get('finished')} revs_done={s.get('revs_done')}"
+    revs = s.get('revs_done', 0)
+    if not s.get('finished') or revs < REVS or len(s.get('cp_per_rev', [])) < revs:
+        return False, f"incomplete status: finished={s.get('finished')} revs_done={revs}"
     tq = out/'torque.out'
     n = sum(1 for l in tq.read_text().splitlines() if l[:1].isdigit()) if tq.exists() else 0
-    if n < REVS*SPR:
-        return False, f'torque samples {n} < {REVS*SPR}'
+    if n < revs*SPR:
+        return False, f'torque samples {n} < {revs*SPR}'
     return True, 'complete'
 
 
 def run(name, case, tsr):
     """Returns True only for a verified complete run."""
     R, H, chord = dims(name)
-    out = D/f'runs/{name}_tsr{tsr}_d2'
+    out = D/(f'runs/{name}_tsr{tsr}_' + ('gpu' if GPU else 'd2'))
     folder = D/f'solve_{name}'
     ok, why = complete(out)
     if not ok:
-        start_fluent(folder)
-        log(running=f'{name} TSR {tsr}')
+        start_fluent(folder, gpu=GPU)
+        log(running=f'{name} TSR {tsr}' + (' (GPU)' if GPU else ''))
         rc = py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15',
-                str(REVS), 'full', 'live', logfile=Path(str(out)+'.log'))
+                str(CAP), 'full', 'live', logfile=Path(str(out)+'.log'))
         kill_fluent(folder)
         ok, why = complete(out)
         if rc != 0 and ok:
             why = f'complete, but driver exit code {rc}'
     st = json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}
-    log(**{f'result_{name}_{tsr}': {'verified_complete': ok, 'check': why, 'cp_per_rev': st.get('cp_per_rev'),
-                                    'ripple_dcq_per_rev': st.get('ripple_dcq_per_rev')}})
+    log(**{f'result_{name}_{tsr}' + ('_gpu' if GPU else ''): {
+        'verified_complete': ok, 'check': why, 'settled': st.get('settled'), 'cp_per_rev': st.get('cp_per_rev'),
+        'cp_last3': sum(st['cp_per_rev'][-3:])/3 if len(st.get('cp_per_rev', [])) >= 3 else None,
+        'ripple_dcq_per_rev': st.get('ripple_dcq_per_rev')}})
+    video(out)
     if ok:
         pictures(f'{name}_{tsr}', folder, out, R, H, chord, tsr, U)
     return ok
 
 
+def video(out):
+    """User request: an MP4 of the saved live frames after each run (visualisation only)."""
+    try:
+        rc = py('aero.fluent3d_video', str(out/'frames'), str(out/'wind_movie.mp4'), logfile=out/'video.log')
+        log(**{f'video_{out.name}': 'ok' if (out/'wind_movie.mp4').exists() else f'failed rc={rc}'})
+    except Exception as e:
+        log(**{f'video_{out.name}': f'failed: {e}'})
+
+
+def handover():
+    """Amendment E restart: let a mesh/prepare step started by the previous queue process finish, then close its session."""
+    while any(m in c for _, c in _procs('python.exe') for m in ('aero.fluent3d_mesh', 'aero.fluent3d_prepare')):
+        time.sleep(30)
+    for n in DESIGNS:
+        for f in (D/f'mesh_{n}', D/f'solve_{n}'):
+            kill_fluent(f)
+
+
+def cheng_gpu():
+    """Amendment E: Cheng mesh B on the GPU solver, same stopping rule, reported against the measurement."""
+    out, folder = D/'runs/chengB6_tsr1.46_gpu', D/'solve_cheng_B'
+    ok, why = complete(out)
+    if not ok:
+        start_fluent(folder, gpu=True)
+        log(running='Cheng TSR 1.46 (GPU)')
+        py('aero.fluent3d_campaign', str(folder), str(folder/'cheng_B6_tsr1.46.cas.h5'), str(out), '9.12', '.21', '.54',
+           '1.46', '2', '15', str(CAP), 'full', 'live', logfile=Path(str(out)+'.log'))
+        kill_fluent(folder)
+        ok, why = complete(out)
+    st = json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}
+    log(result_cheng_gpu={'verified_complete': ok, 'check': why, 'settled': st.get('settled'),
+                          'cp_per_rev': st.get('cp_per_rev'), 'measured': .105})
+    video(out)
+    if ok:
+        pictures('cheng_B6_1.46_gpu', folder, out, .21, .54, .10, 1.46, 9.12)
+    return ok
+
+
 def main():
+    handover()
     log(stage='waiting for Cheng revolution 3')
     wait_cheng()
     pictures('cheng_B6_1.46', D/'solve_cheng_B', D/'runs/chengB6_tsr1.46_d2', .21, .54, .10, 1.46, 9.12)
@@ -244,7 +289,10 @@ def main():
         msh, size = mesh(n)
         log(**{f'mesh_used_{n}': f'{size} mm'})
         cases[n] = prepare(n, msh)
+    log(stage='design runs on the GPU solver (amendment E)' if GPU else 'design runs on CPU')
     failed = [f'{n} TSR {t}' for t in TSRS for n in DESIGNS if not run(n, cases[n], t)]
+    if GPU and not cheng_gpu():
+        failed.append('Cheng TSR 1.46 GPU')
     log(stage='all design runs complete and verified' if not failed else f'design runs ended; NOT complete: {failed}')
 
 

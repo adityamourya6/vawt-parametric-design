@@ -1,4 +1,4 @@
-"""Detached 3D Fluent run driver: one case to settledness (amendment A, fluent3d/PREREGISTRATION_A.md).
+﻿"""Detached 3D Fluent run driver: one case to settledness (amendment A, fluent3d/PREREGISTRATION_A.md).
 
 Connects to a running Fluent solver (server mode), reads a prepared case, sets the rotor speed and time step,
 initialises (or resumes from a saved data file), and runs one revolution at a time. After each revolution it
@@ -36,7 +36,7 @@ def per_rev_ripple(torque_file, steps_per_rev, U, R, H):
     return [float(np.ptp(tq[i*steps_per_rev:(i+1)*steps_per_rev])/(.5*RHO*U**2*2*R*H*R)) for i in range(n)]
 
 
-LIVE_EVERY = 10                         # time steps between live frames (visualisation only)
+LIVE_EVERY = 5                          # time steps between live frames (visualisation only; 10 deg per frame)
 
 
 def live_setup(s, out, R, H, U):
