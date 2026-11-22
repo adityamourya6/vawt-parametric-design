@@ -1,0 +1,76 @@
+"""Detached 3D Fluent run driver: one case to settledness (amendment A, fluent3d/PREREGISTRATION_A.md).
+
+Connects to a running Fluent solver (server mode), reads a prepared case, sets the rotor speed and time step,
+initialises (or resumes from a saved data file), and runs one revolution at a time. After each revolution it
+saves case+data, reads the torque report file, computes per-revolution mean Cp and stops when settled
+(|mean(last 3) - mean(previous 3)| <= 0.01, checked from revolution 6) or at the cap.
+Usage: python -m aero.fluent3d_campaign <server_folder> <case.cas.h5> <out_folder> <U> <R> <H> <TSR> <dphi_deg>
+       [iters=15] [cap=15]
+"""
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+import ansys.fluent.core as pf
+
+RHO = 1.225
+
+
+def per_rev_cp(torque_file, steps_per_rev, omega, U, R, H):
+    rows = [l.split() for l in Path(torque_file).read_text().splitlines() if l[:1].isdigit()]
+    tq = np.array([float(r[1]) for r in rows])
+    n = len(tq)//steps_per_rev
+    area = 2*R*H
+    return [float(tq[i*steps_per_rev:(i+1)*steps_per_rev].mean()*omega/(.5*RHO*area*U**3)) for i in range(n)]
+
+
+def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15):
+    server, case, out = Path(server).resolve(), Path(case).resolve(), Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    s = pf.connect_to_fluent(server_info_file_name=str(server/'server_info.txt'))
+    omega = tsr*U/R
+    spr = int(round(360/dphi))
+    status = out/'status.json'
+    st = json.loads(status.read_text()) if status.exists() else {'revs_done': 0}
+    resume = st['revs_done'] > 0 and (out/'latest.cas.h5').exists()
+    s.settings.file.read_case_data(file_name=str(out/'latest.cas.h5')) if resume else s.settings.file.read_case(file_name=str(case))
+    sol, setup = s.settings.solution, s.settings.setup
+    rotor = [z for z in setup.cell_zone_conditions.fluid.keys() if '1.1-solid' in z][0]
+    setup.cell_zone_conditions.fluid[rotor].mesh_motion.mgrid_omega.value = omega
+    sol.run_calculation.transient_controls.time_step_size = math.radians(dphi)/omega
+    sol.run_calculation.transient_controls.max_iter_per_time_step = iters
+    tfile = out/'torque.out'
+    sol.monitor.report_files['torque-file'].file_name = str(tfile)
+    if not resume:
+        sol.initialization.hybrid_initialize()
+    cps = st.get('cp_per_rev', [])
+    while st['revs_done'] < cap:
+        t0 = time.time()
+        sol.run_calculation.dual_time_iterate(time_step_count=spr, max_iter_per_step=iters)
+        st['revs_done'] += 1
+        cps = per_rev_cp(tfile, spr, omega, U, R, H)
+        for f in ('latest.cas.h5', 'latest.dat.h5'):
+            (out/f).unlink(missing_ok=True)
+        s.settings.file.write_case_data(file_name=str(out/'latest.cas.h5'))
+        st.update(cp_per_rev=cps, last_rev_hours=(time.time()-t0)/3600, omega=omega, dphi=dphi, iters=iters, tsr=tsr)
+        if len(cps) >= 6:
+            last3, prev3 = np.mean(cps[-3:]), np.mean(cps[-6:-3])
+            st.update(cp_last3=float(last3), cp_prev3=float(prev3), change=float(last3-prev3))
+            if abs(last3-prev3) <= .01:
+                st['settled'] = True
+                status.write_text(json.dumps(st, indent=1)+'\n')
+                break
+        st['settled'] = False
+        status.write_text(json.dumps(st, indent=1)+'\n')
+        print(json.dumps({k: st[k] for k in ('revs_done', 'cp_per_rev', 'last_rev_hours')}), flush=True)
+    st['finished'] = True
+    status.write_text(json.dumps(st, indent=1)+'\n')
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15)
