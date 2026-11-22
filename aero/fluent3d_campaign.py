@@ -59,6 +59,24 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
         print('CONVERGENCE CHECK OFF', {e: eqs[e].check_convergence() for e in eqs.keys()}, flush=True)
     tfile = out/'torque.out'
     sol.monitor.report_files['torque-file'].file_name = str(tfile)
+    try:                                # diagnostic: torque per blade wall zone, so a sign error can be traced
+        rd, rfl = sol.report_definitions.moment, sol.monitor.report_files
+        walls = [w for w in setup.boundary_conditions.wall.keys() if ':' in w.rsplit('-solid', 1)[-1]]
+        names = []
+        for i, w in enumerate(sorted(walls)):
+            n = f'tq-zone-{i}'
+            if n not in rd.keys():
+                rd.create(name=n)
+            rd[n].zones, rd[n].mom_axis, rd[n].mom_center, rd[n].report_output_type = [w], [0, 1, 0], [0., 0., 0.], 'Moment'
+            names.append(n)
+        if 'torque-zones' not in rfl.keys():
+            rfl.create(name='torque-zones')
+        rfl['torque-zones'].report_defs = names
+        rfl['torque-zones'].file_name = str(out/'torque_zones.out')
+        st['zone_reports'] = dict(zip(names, sorted(walls)))
+        print('ZONE TORQUE REPORTS', len(names), flush=True)
+    except Exception as e:
+        st['zone_reports'] = f'not set up: {type(e).__name__}: {str(e)[:200]}'
     if not resume:
         sol.initialization.hybrid_initialize()
     cps = st.get('cp_per_rev', [])

@@ -1,4 +1,4 @@
-﻿"""Multi-PC dataset generation: environment lock, cross-machine reference check, case manifest, slice runner, merge.
+"""Multi-PC dataset generation: environment lock, cross-machine reference check, case manifest, slice runner, merge.
 
 Workflow (one PC coordinates, every PC runs its slice):
   1. python -m aero.distributed env --label <machine-label>      writes distributed/env_<label>.json, checks the lock
@@ -165,7 +165,7 @@ def run_slice(manifest, worker, out_dir, env, evaluator=None, gate=op.geometry_g
             try:
                 res = evaluator(geometry, d['params'])
                 row.update(valid=bool(res['valid']) and math.isfinite(res['objective']), objective=float(res['objective']),
-                           details=res.get('details'), ripple_dcq=res.get('ripple_dcq'))
+                           details=res.get('details'), ripple_dcq=res.get('ripple_dcq'), ripple_valid=res.get('ripple_valid'))
             except Exception as error:
                 row['details'] = {'evaluator_error': f'{type(error).__name__}: {str(error)[:200]}'}
         row['wall_s'] = time.time()-started
@@ -202,7 +202,7 @@ def merge(manifest, result_dirs, accepted_env_digests=None, tol=1e-9):
                 continue
             seen[r['id']] = r
     missing = [i for i in by_id if i not in seen]
-    rows = [{**by_id[i], **{k: seen[i][k] for k in ('feasible', 'valid', 'objective', 'details', 'env_label', 'gate_reason')}, 'ripple_dcq': seen[i].get('ripple_dcq')}
+    rows = [{**by_id[i], **{k: seen[i][k] for k in ('feasible', 'valid', 'objective', 'details', 'env_label', 'gate_reason')}, 'ripple_dcq': seen[i].get('ripple_dcq'), 'ripple_valid': seen[i].get('ripple_valid')}
             for i in by_id if i in seen]
     return {'rows': rows, 'missing': missing, 'rejected': rejected, 'conflicts': conflicts,
             'complete': not missing and not conflicts}

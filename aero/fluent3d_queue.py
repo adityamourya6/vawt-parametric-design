@@ -33,14 +33,39 @@ def log(**kw):
     print(json.dumps(kw), flush=True)
 
 
-def kill_fluent():
-    for exe in ('fluent.exe', 'cx2610.exe', 'fl_mpi2610.exe'):
-        subprocess.run(['taskkill', '/F', '/IM', exe], capture_output=True)
+def _procs(name):
+    """[(pid, command line)] of running processes with this image name."""
+    ps = f"Get-CimInstance Win32_Process -Filter \"Name='{name}'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json"
+    out = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True).stdout.strip()
+    if not out:
+        return []
+    rows = json.loads(out)
+    rows = rows if isinstance(rows, list) else [rows]
+    return [(r['ProcessId'], r.get('CommandLine') or '') for r in rows]
+
+
+def kill_fluent(folder):
+    """Stop only the Fluent session whose server-info file is in `folder` (its cortex process and all children).
+    Leftover solver/MPI processes are removed only when no Fluent session at all is left running."""
+    si = str((Path(folder)/'server_info.txt').resolve()).lower()
+    for pid, cmd in _procs('cx2610.exe'):
+        if si in cmd.lower():
+            subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True)
     time.sleep(5)
+    if not _procs('cx2610.exe'):
+        for exe in ('fluent.exe', 'fl_mpi2610.exe', 'hydra_pmi_proxy.exe'):
+            subprocess.run(['taskkill', '/F', '/IM', exe], capture_output=True)
+        time.sleep(3)
 
 
 def start_fluent(folder, meshing=False, gpu=False):
-    kill_fluent()
+    kill_fluent(folder)
+    for _ in range(60):                 # another session (not ours) still running: wait, never kill it
+        if not _procs('cx2610.exe'):
+            break
+        time.sleep(10)
+    else:
+        raise RuntimeError('another Fluent session is still running; not starting a second one')
     folder.mkdir(parents=True, exist_ok=True)
     si = folder/'server_info.txt'
     si.unlink(missing_ok=True)
@@ -71,8 +96,10 @@ def wait_cheng(revs=3):
             break
         time.sleep(60)
     time.sleep(30)
-    kill_fluent()
-    subprocess.run(['taskkill', '/F', '/FI', 'WINDOWTITLE eq *fluent3d_campaign*'], capture_output=True)
+    kill_fluent(D/'solve_cheng_B')
+    for pid, cmd in _procs('python.exe'):          # only the Cheng campaign driver
+        if 'fluent3d_campaign' in cmd and 'chengB6_tsr1.46_d2' in cmd:
+            subprocess.run(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
     log(cheng='stopped after revolution 3', cheng_cp=json.loads(status.read_text())['cp_per_rev'])
 
 
@@ -87,7 +114,7 @@ def mesh(name):
         rc = py('aero.fluent3d_mesh', str(folder), str(D/f'geometry/{name}_domain_sharp.step'), str(R), str(H), str(chord),
                 str(size), str(out), 'sharp', 'interface=30', 'max=1600', 'min=1.5', 'layers=6', 'fh=1.5', 'growth=1.3',
                 logfile=folder/f'mesh_B{size}.log')
-        kill_fluent()
+        kill_fluent(folder)
         log(**{f'mesh_{name}_{size}mm': 'ok' if out.exists() else f'failed rc={rc}'})
         if out.exists():
             return out, size
@@ -102,7 +129,7 @@ def prepare(name, msh):
         return case
     start_fluent(folder)
     rc = py('aero.fluent3d_prepare', str(folder), str(msh), str(case), str(U), str(R), str(TSRS[0]), logfile=folder/'prepare.log')
-    kill_fluent()
+    kill_fluent(folder)
     if not case.exists():
         raise RuntimeError(f'prepare failed for {name} rc={rc}')
     log(**{f'prepared_{name}': str(case.relative_to(ROOT))})
@@ -122,7 +149,7 @@ def pictures(label, folder, run_out, R, H, chord, tsr, u):
                            cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, timeout=1800)
     except subprocess.TimeoutExpired:
         pass
-    kill_fluent()
+    kill_fluent(folder)
     p = pdir/'pictures.json'
     log(**{f'pictures_{label}': json.loads(p.read_text())['pictures'] if p.exists() else 'failed or timed out'})
 
@@ -146,7 +173,7 @@ def gpu_bench(steps=20):
                                cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, timeout=3600)
         except Exception as e:
             rj.write_text(json.dumps({'label': label, 'ok': False, 'error': f'{type(e).__name__}: {e}'})+'\n')
-        kill_fluent()
+        kill_fluent(folder)
         res[label] = json.loads(rj.read_text()) if rj.exists() else {'ok': False, 'error': 'no result file'}
     out = {'gpu_ok': res['gpu'].get('ok'), 'cpu_ok': res['cpu'].get('ok'),
            'gpu_error': res['gpu'].get('error'), 'cpu_error': res['cpu'].get('error')}
@@ -165,22 +192,45 @@ def gpu_bench(steps=20):
     log(gpu_bench=out)
 
 
+REVS, SPR = 3, 180                      # 3 revolutions of 2-degree steps
+
+
+def complete(out):
+    """A run counts only with a finished status, REVS revolutions and REVS*SPR torque samples. Returns (ok, reason)."""
+    st = out/'status.json'
+    if not st.exists():
+        return False, 'no status.json'
+    s = json.loads(st.read_text())
+    if not s.get('finished') or s.get('revs_done', 0) < REVS or len(s.get('cp_per_rev', [])) < REVS:
+        return False, f"incomplete status: finished={s.get('finished')} revs_done={s.get('revs_done')}"
+    tq = out/'torque.out'
+    n = sum(1 for l in tq.read_text().splitlines() if l[:1].isdigit()) if tq.exists() else 0
+    if n < REVS*SPR:
+        return False, f'torque samples {n} < {REVS*SPR}'
+    return True, 'complete'
+
+
 def run(name, case, tsr):
+    """Returns True only for a verified complete run."""
     R, H, chord = dims(name)
     out = D/f'runs/{name}_tsr{tsr}_d2'
-    st = out/'status.json'
-    if st.exists() and json.loads(st.read_text()).get('finished'):
-        pictures(f'{name}_{tsr}', D/f'solve_{name}', out, R, H, chord, tsr, U)
-        return
     folder = D/f'solve_{name}'
-    start_fluent(folder)
-    log(running=f'{name} TSR {tsr}')
-    py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15', '3', 'full',
-       logfile=Path(str(out)+'.log'))
-    kill_fluent()
-    cp = json.loads(st.read_text()).get('cp_per_rev') if st.exists() else None
-    log(**{f'result_{name}_{tsr}': cp})
-    pictures(f'{name}_{tsr}', folder, out, R, H, chord, tsr, U)
+    ok, why = complete(out)
+    if not ok:
+        start_fluent(folder)
+        log(running=f'{name} TSR {tsr}')
+        rc = py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15',
+                str(REVS), 'full', logfile=Path(str(out)+'.log'))
+        kill_fluent(folder)
+        ok, why = complete(out)
+        if rc != 0 and ok:
+            why = f'complete, but driver exit code {rc}'
+    st = json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}
+    log(**{f'result_{name}_{tsr}': {'verified_complete': ok, 'check': why, 'cp_per_rev': st.get('cp_per_rev'),
+                                    'ripple_dcq_per_rev': st.get('ripple_dcq_per_rev')}})
+    if ok:
+        pictures(f'{name}_{tsr}', folder, out, R, H, chord, tsr, U)
+    return ok
 
 
 def main():
@@ -194,10 +244,8 @@ def main():
         msh, size = mesh(n)
         log(**{f'mesh_used_{n}': f'{size} mm'})
         cases[n] = prepare(n, msh)
-    for tsr in TSRS:
-        for n in DESIGNS:
-            run(n, cases[n], tsr)
-    log(stage='all design runs finished')
+    failed = [f'{n} TSR {t}' for t in TSRS for n in DESIGNS if not run(n, cases[n], t)]
+    log(stage='all design runs complete and verified' if not failed else f'design runs ended; NOT complete: {failed}')
 
 
 if __name__ == '__main__':

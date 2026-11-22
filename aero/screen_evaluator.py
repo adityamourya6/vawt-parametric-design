@@ -1,4 +1,4 @@
-﻿"""Screening evaluator (plans/SCREEN_AND_CONFIRM.md section 1): any design -> QBlade max Cp over a tip-speed-ratio grid.
+"""Screening evaluator (plans/SCREEN_AND_CONFIRM.md section 1): any design -> QBlade max Cp over a tip-speed-ratio grid.
 
 UNVALIDATED SCREEN: RMS error 0.06-0.3 on two measured rotors (output/rotor_validation/20261121/evaluator_day/REPORT.md).
 Its numbers rank designs only and are never quoted as performance.
@@ -18,6 +18,8 @@ from aero.low_re_measured_check import naca00xx_contour
 
 ROOT = Path('output/screening')
 POLAR = ROOT/'polars'/'naca0015_S.plr'
+RIPPLE_TOL = .05        # amendment A4: |ripple change| between successive 3-revolution windows
+GAMMA_CEILING = 100     # QBlade circulation iteration limit; steps reaching it are counted, not gated
 FOIL = ROOT/'polars'/'naca0015.afl'
 TSRS = (1.0, 1.25, 1.5)                 # amendment A2: tip speed ratio limited to 1.5
 OBJECTIVE_TSRS = (1.0, 1.25, 1.5)
@@ -90,10 +92,11 @@ def evaluate(geometry, params, workdir=None, tsrs=TSRS, wind=WIND):
     # Amendment A2 (plans/SCREEN_AND_CONFIRM.md): objectives over TSR 1.0-1.5, all points must be periodic.
     used = [str(t) for t in OBJECTIVE_TSRS if str(t) in points]
     if len(used) < len(OBJECTIVE_TSRS) or not all(points[t]['periodic'] for t in used):
-        return {'objective': float('nan'), 'ripple_dcq': float('nan'), 'valid': False,
+        return {'objective': float('nan'), 'ripple_dcq': float('nan'), 'valid': False, 'ripple_valid': False,
                 'details': {'points': points, 'setup': SETUP}}
     return {'objective': float(np.mean([points[t]['cp'] for t in used])),
             'ripple_dcq': float(np.mean([points[t]['ripple_dcq'] for t in used])), 'valid': True,
+            'ripple_valid': all(points[t]['ripple_converged'] for t in used),
             'details': {'objective_definition': 'objective = mean Cp; ripple_dcq = mean (Qmax-Qmin)/(0.5 rho U^2 2RH R), '
                                                 'TSR 1.0-1.5 (amendment A2)', 'points': points,
                         'setup': SETUP, 'r_ref_m': r_ref,
@@ -114,4 +117,12 @@ def ripple(folder, tsr, revs=3):
     per = [cp[len(cp)-(i+1)*n:len(cp)-i*n] for i in range(k)]
     dcq = float(np.mean([(c.max()-c.min())/tsr for c in per]))
     mean = float(np.mean(cp[-k*n:]))
-    return {'ripple_dcq': dcq, 'ripple_rel': float(dcq*tsr/abs(mean)) if abs(mean) >= .02 else None}
+    # Amendment A4: ripple convergence is judged separately from mean power (a repeating mean can hide drifting peaks).
+    prev = [cp[len(cp)-(i+1)*n:len(cp)-i*n] for i in range(k, 2*k)] if len(cp) >= 2*k*n else []
+    dcq_prev = float(np.mean([(c.max()-c.min())/tsr for c in prev])) if prev else None
+    change = (dcq-dcq_prev)/dcq_prev if dcq_prev else None
+    g = np.array([float(r['gamma_iterations']) for r in rows[-k*n:]]) if rows and 'gamma_iterations' in rows[0] else None
+    return {'ripple_dcq': dcq, 'ripple_rel': float(dcq*tsr/abs(mean)) if abs(mean) >= .02 else None,
+            'ripple_dcq_prev': dcq_prev, 'ripple_change_rel': change,
+            'ripple_converged': change is not None and abs(change) <= RIPPLE_TOL,
+            'gamma_ceiling_steps': int((g >= GAMMA_CEILING).sum()) if g is not None else None, 'gamma_steps': k*n}

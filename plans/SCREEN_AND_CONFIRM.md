@@ -40,6 +40,21 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - If the comparison shows QBlade cannot rank ripple (Kendall τ < 1 over the 3 designs), ripple is only checked on the finalists with Fluent, not optimised.
 - **Evaluator id:** `qblade-screen-v2`. Results from v1 (TSR up to 1.75, no ripple) are not mixed with v2 results.
 
+### Amendment A4 (2026-11-22, before any dataset run): separate convergence check for ripple
+- **Trigger:** an external review, verified on our files (`fluent3d/qblade_v2/ripple_convergence.json`).
+  - Mean-power periodicity does not show that the torque peaks have settled.
+  - For C02 at TSR 1.25, ΔCq went from 0.2145 to 0.2489 between successive 3-revolution windows (+16%), yet the run passed the power check.
+  - 7 of 9 runs reached QBlade's 100-iteration circulation limit on some steps in the last 3 revolutions (1 to 24 of 216 steps).
+- **New rule:**
+  - Each point reports ripple for the last 3 revolutions and the 3 before, plus their relative change.
+  - A point is ripple-converged if |change| ≤ 5%.
+  - A design's ripple counts (`ripple_valid`) only if all three points are ripple-converged.
+  - Power validity is unchanged.
+  - Steps at the iteration limit are counted and reported, not gated. The 5% threshold is a choice made here, not derived.
+- **Effect on the existing runs:**
+  - baseline and C08: ripple-valid;
+  - C02: **not** ripple-valid (+16% at 1.25, −8% at 1.5).
+
 ## 2. Dataset and optimisation
 - **Design space:** **pending the user's decision** (size, wind, solidity bounds). Screening starts only after the bounds are recorded in `designs/`.
 - **Amendment A3 (2026-11-22, user decision, before any dataset run):** "keep those ranges, 6 m/s, 64 designs".
