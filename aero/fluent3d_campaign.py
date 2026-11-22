@@ -36,7 +36,81 @@ def per_rev_ripple(torque_file, steps_per_rev, U, R, H):
     return [float(np.ptp(tq[i*steps_per_rev:(i+1)*steps_per_rev])/(.5*RHO*U**2*2*R*H*R)) for i in range(n)]
 
 
-def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False):
+LIVE_EVERY = 10                         # time steps between live frames (visualisation only)
+
+
+def live_setup(s, out, R, H, U):
+    """User request 2026-11-22: show the blades with their surface mesh instead of the default red domain box, then a
+    live wind view (velocity on the mid-height plane, rotor-framed, colours 0..2U, with the blades) redrawn every
+    LIVE_EVERY steps in the Fluent window and saved as frames. Best effort: any failure leaves the run untouched."""
+    res, g = s.settings.results, s.settings.results.graphics
+    blades = [w for w in s.settings.setup.boundary_conditions.wall.keys() if ':' in w.rsplit('-solid', 1)[-1]]
+    (out/'frames').mkdir(exist_ok=True)
+    try:
+        g.picture.x_resolution, g.picture.y_resolution = 1600, 1000
+        g.picture.use_window_resolution = False
+    except Exception:
+        pass
+    try:                                # 1. blades with their surface mesh
+        if 'live-mesh' not in g.mesh.keys():
+            g.mesh.create(name='live-mesh')
+        m = g.mesh['live-mesh']
+        m.surfaces_list = blades
+        try:
+            m.options.edges, m.options.faces = True, True
+        except Exception:
+            pass
+        m.display()
+        s.settings.results.graphics.views.restore_view(view_name='isometric')
+        s.settings.results.graphics.views.auto_scale()
+        g.picture.save_picture(file_name=str(out/'frames'/'blades_mesh.png'))
+    except Exception as e:
+        print('LIVE mesh view failed:', type(e).__name__, str(e)[:200], flush=True)
+    try:                                # 2. live wind slice, clipped to the rotor region
+        ps = res.surfaces.plane_surface
+        if 'live-mid' not in ps.keys():
+            ps.create(name='live-mid')
+        ps['live-mid'].method = 'point-and-normal'
+        ps['live-mid'].point, ps['live-mid'].normal = [0., H/2, 0.], [0., 1., 0.]
+        surf = 'live-mid'
+        try:
+            ic = res.surfaces.iso_clip
+            for name, src, field, lo, hi in (('live-mid-x', 'live-mid', 'x-coordinate', -3*R, 8*R),
+                                             ('live-mid-xz', 'live-mid-x', 'z-coordinate', -3*R, 3*R)):
+                if name not in ic.keys():
+                    ic.create(name=name)
+                ic[name].set_state({'field': field, 'surfaces': [src], 'range': {'minimum': lo, 'maximum': hi}})
+            surf = 'live-mid-xz'
+        except Exception as e:
+            print('LIVE clip failed, using full plane:', type(e).__name__, str(e)[:200], flush=True)
+        c = g.contour
+        if 'live-wind' not in c.keys():
+            c.create(name='live-wind')
+        c['live-wind'].field, c['live-wind'].surfaces_list = 'velocity-magnitude', [surf]+blades
+        try:
+            c['live-wind'].range_option.option = 'auto-range-off'
+            c['live-wind'].range_option.auto_range_off.minimum = 0.
+            c['live-wind'].range_option.auto_range_off.maximum = 2*U
+        except Exception:
+            pass
+        return True
+    except Exception as e:
+        print('LIVE wind view failed:', type(e).__name__, str(e)[:200], flush=True)
+        return False
+
+
+def live_frame(s, out, step):
+    try:
+        g = s.settings.results.graphics
+        g.contour['live-wind'].display()
+        g.views.restore_view(view_name='top')
+        g.views.auto_scale()
+        g.picture.save_picture(file_name=str(out/'frames'/f'wind_{step:05d}.png'))
+    except Exception as e:
+        print('LIVE frame failed:', type(e).__name__, str(e)[:120], flush=True)
+
+
+def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False, live=False):
     server, case, out = Path(server).resolve(), Path(case).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     s = pf.connect_to_fluent(server_info_file_name=str(server/'server_info.txt'))
@@ -80,9 +154,18 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
     if not resume:
         sol.initialization.hybrid_initialize()
     cps = st.get('cp_per_rev', [])
+    live = live and live_setup(s, out, R, H, U)
     while st['revs_done'] < cap:
         t0 = time.time()
-        sol.run_calculation.dual_time_iterate(time_step_count=spr, max_iter_per_step=iters)
+        if live:                        # same total steps, split into chunks only to redraw the live view
+            done = 0
+            while done < spr:
+                k = min(LIVE_EVERY, spr-done)
+                sol.run_calculation.dual_time_iterate(time_step_count=k, max_iter_per_step=iters)
+                done += k
+                live_frame(s, out, st['revs_done']*spr+done)
+        else:
+            sol.run_calculation.dual_time_iterate(time_step_count=spr, max_iter_per_step=iters)
         st['revs_done'] += 1
         cps = per_rev_cp(tfile, spr, omega, U, R, H)
         for f in ('latest.cas.h5', 'latest.dat.h5'):
@@ -106,4 +189,4 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
 if __name__ == '__main__':
     a = sys.argv[1:]
     main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15,
-         full_iters=len(a) > 10 and a[10] == 'full')
+         full_iters=len(a) > 10 and a[10] == 'full', live='nolive' not in a[11:])

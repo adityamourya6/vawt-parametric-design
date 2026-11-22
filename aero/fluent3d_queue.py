@@ -220,7 +220,7 @@ def run(name, case, tsr):
         start_fluent(folder)
         log(running=f'{name} TSR {tsr}')
         rc = py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15',
-                str(REVS), 'full', logfile=Path(str(out)+'.log'))
+                str(REVS), 'full', 'live', logfile=Path(str(out)+'.log'))
         kill_fluent(folder)
         ok, why = complete(out)
         if rc != 0 and ok:
