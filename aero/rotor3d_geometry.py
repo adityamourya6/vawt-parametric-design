@@ -101,7 +101,55 @@ def build_step(blades, out):
         gmsh.finalize()
 
 
+def build_domain(blades, out, R, H, chord):
+    """Two fluid bodies for a sliding-mesh CFD (preregistered domain, fluent3d/PREREGISTRATION.md):
+    rotor = cylinder (radius 1.5 R, y from -chord to H + chord) minus the blades;
+    stator = box (x from -10 R to +20 R, z within +/-10 R, y from -3 H to +4 H) minus the cylinder.
+    The two bodies are NOT fragmented, so their cylinder faces stay separate (a non-conformal interface).
+    Flow is along +x; the rotation axis is y."""
+    sys.path.insert(0, str(GMSH_DIR))
+    import gmsh
+    gmsh.initialize(['domain3d', '-nopopup'])
+    try:
+        gmsh.option.setNumber('General.Terminal', 0)
+        gmsh.model.add('domain3d')
+        occ = gmsh.model.occ
+        bl = []
+        for sections in blades:
+            wires = []
+            for P in sections:
+                pts = [occ.addPoint(*p) for p in P]
+                wires.append(occ.addWire([occ.addSpline(pts), occ.addLine(pts[-1], pts[0])]))
+            bl += [t for d, t in occ.addThruSections(wires, makeSolid=True, makeRuled=False) if d == 3]
+        rc, y0, hc = 1.5*R, -chord, H+2*chord
+        cyl = occ.addCylinder(0, y0, 0, 0, hc, 0, rc)
+        rotor, _ = occ.cut([(3, cyl)], [(3, b) for b in bl], removeTool=True)
+        cyl2 = occ.addCylinder(0, y0, 0, 0, hc, 0, rc)
+        box = occ.addBox(-10*R, -3*H, -10*R, 30*R, 7*H, 20*R)
+        stator, _ = occ.cut([(3, box)], [(3, cyl2)], removeTool=True)
+        # Gmsh writes STEP in millimetres; scale by 1000 so the file's mm values equal the true metres.
+        occ.dilate(occ.getEntities(3), 0, 0, 0, 1000, 1000, 1000)
+        occ.synchronize()
+        info = {'rotor_volumes': [t for d, t in rotor if d == 3], 'stator_volumes': [t for d, t in stator if d == 3],
+                'rotor_cylinder': {'radius_m': rc, 'y0_m': y0, 'height_m': hc},
+                'box_m': [-10*R, 20*R, -3*H, 4*H, -10*R, 10*R]}
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        gmsh.write(str(out))
+        return info
+    finally:
+        gmsh.finalize()
+
+
 if __name__ == '__main__':
     which, out = sys.argv[1], sys.argv[2]
     blades = cheng_blades() if which == 'cheng' else design_blades(which)
-    print(json.dumps(build_step(blades, out), indent=1))
+    if len(sys.argv) > 3 and sys.argv[3] == 'domain':
+        if which == 'cheng':
+            R, H, chord = .21, .54, .10
+        else:
+            d = json.loads((SECTIONS/f'{which}.json').read_text())
+            R, H = d['reference_geometry']['radius_m'], d['active_blade_height_m']
+            chord = max(s['shape']['chord_m'] for s in d['stations'])
+        print(json.dumps(build_domain(blades, out, R, H, chord), indent=1))
+    else:
+        print(json.dumps(build_step(blades, out), indent=1))
