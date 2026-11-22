@@ -1,10 +1,11 @@
-﻿"""Unattended queue for amendment C (fluent3d/PREREGISTRATION_C.md).
+"""Unattended queue for amendment C (fluent3d/PREREGISTRATION_C.md).
 
 1. Wait until the running Cheng mesh-B run has saved revolution 3, then stop Fluent.
 2. Mesh baseline, C02 and C08 (6 mm blades, 1.5 mm x 6 prisms; 7 then 8 mm if over the cell cap).
 3. Prepare each case (U = 6 m/s).
 4. Run 3 revolutions per point: all designs at TSR 1.25, then all at 1.5 (amendment A2).
 5. After Cheng and after each design run: flow pictures (aero/fluent3d_pictures.py, visualisation only).
+6. After the Cheng pictures: GPU-vs-CPU test (PREREGISTRATION_D_gpu.md); it only records, the queue stays on CPU.
 Each Fluent session is started with a visible window and closed before the next (one licence session).
 Progress: output/rotor_validation/20261121/fluent3d/queue_status.json. Resumable: finished steps are skipped.
 Usage: python -m aero.fluent3d_queue
@@ -38,12 +39,12 @@ def kill_fluent():
     time.sleep(5)
 
 
-def start_fluent(folder, meshing=False):
+def start_fluent(folder, meshing=False, gpu=False):
     kill_fluent()
     folder.mkdir(parents=True, exist_ok=True)
     si = folder/'server_info.txt'
     si.unlink(missing_ok=True)
-    args = [FLUENT, '3ddp'] + (['-meshing'] if meshing else []) + ['-t4', f'-sifile={si}']
+    args = [FLUENT, '3ddp'] + (['-meshing'] if meshing else []) + (['-gpu'] if gpu else ['-t4']) + [f'-sifile={si}']
     subprocess.Popen(args, cwd=folder)
     for _ in range(180):
         if si.exists():
@@ -126,6 +127,44 @@ def pictures(label, folder, run_out, R, H, chord, tsr, u):
     log(**{f'pictures_{label}': json.loads(p.read_text())['pictures'] if p.exists() else 'failed or timed out'})
 
 
+def gpu_bench(steps=20):
+    """PREREGISTRATION_D_gpu.md: same Cheng state, same settings, 20 steps on the GPU solver then on the CPU solver."""
+    b = D/'gpu_bench'
+    if (b/'result.json').exists():
+        return
+    src = D/'runs/chengB6_tsr1.46_d2/latest.cas.h5'
+    if not src.exists():
+        log(gpu_bench='skipped: no saved Cheng state'); return
+    args = [str(src), None, '9.12', '.21', '.54', '1.46', '2', str(steps)]
+    res = {}
+    for label, gpu in (('gpu', True), ('cpu', False)):
+        folder, rj = b/f'server_{label}', b/f'{label}.json'
+        try:
+            start_fluent(folder, gpu=gpu)
+            with open(b/f'{label}.log', 'w') as f:
+                subprocess.run([sys.executable, '-m', 'aero.fluent3d_gpu_bench', str(folder), args[0], str(rj), *args[2:], label],
+                               cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, timeout=3600)
+        except Exception as e:
+            rj.write_text(json.dumps({'label': label, 'ok': False, 'error': f'{type(e).__name__}: {e}'})+'\n')
+        kill_fluent()
+        res[label] = json.loads(rj.read_text()) if rj.exists() else {'ok': False, 'error': 'no result file'}
+    out = {'gpu_ok': res['gpu'].get('ok'), 'cpu_ok': res['cpu'].get('ok'),
+           'gpu_error': res['gpu'].get('error'), 'cpu_error': res['cpu'].get('error')}
+    if out['gpu_ok'] and out['cpu_ok']:
+        import numpy as np
+        qref = .5*1.225*9.12**2*2*.21*.54*.21
+        g, c = np.array(res['gpu']['torque'])/qref, np.array(res['cpu']['torque'])/qref
+        n = min(len(g), len(c))
+        out.update(speedup=res['cpu']['s_per_step']/res['gpu']['s_per_step'],
+                   gpu_s_per_step=res['gpu']['s_per_step'], cpu_s_per_step=res['cpu']['s_per_step'],
+                   d_mean_cq=float(abs(g[:n].mean()-c[:n].mean())), rms_d_cq=float(np.sqrt(((g[:n]-c[:n])**2).mean())))
+        out['pass'] = bool(out['speedup'] >= 2 and out['d_mean_cq'] <= .005 and out['rms_d_cq'] <= .01)
+    else:
+        out['pass'] = False
+    (b/'result.json').write_text(json.dumps(out, indent=1)+'\n')
+    log(gpu_bench=out)
+
+
 def run(name, case, tsr):
     R, H, chord = dims(name)
     out = D/f'runs/{name}_tsr{tsr}_d2'
@@ -148,6 +187,7 @@ def main():
     log(stage='waiting for Cheng revolution 3')
     wait_cheng()
     pictures('cheng_B6_1.46', D/'solve_cheng_B', D/'runs/chengB6_tsr1.46_d2', .21, .54, .10, 1.46, 9.12)
+    gpu_bench()
     cases = {}
     for n in DESIGNS:
         log(stage=f'meshing {n}')
