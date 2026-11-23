@@ -74,7 +74,7 @@ def compare():
 
 
 def main():
-    D.mkdir(parents=True, exist_ok=True)
+    (D/'runs').mkdir(parents=True, exist_ok=True)
     cases = {}
     for n in ORDER:
         fq.log(stage=f'geometry and mesh {n}')
