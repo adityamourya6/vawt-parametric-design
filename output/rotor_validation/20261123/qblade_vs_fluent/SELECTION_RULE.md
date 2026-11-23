@@ -17,6 +17,17 @@ User decision: "we are going to compare how a particular setting predicted with 
   - ripple RMS vs Fluent;
   - ripple ranking.
 
+## Amendment 1 (2026-11-23 09:16, user: "include ripple error in the selection too")
+Still made before any configuration other than the screen setting has a result. It replaces the primary metric and the tie rule above.
+
+- **Score** = MAE_Cp / MAE_Cp(screen) + MAE_ripple / MAE_ripple(screen). Lowest score wins.
+  - MAE is the mean absolute error vs Fluent over the 6 points.
+  - Ripple is ΔCq as in screen amendment A2.
+  - Cp and ripple get equal weight. Each is scaled by the current screen setting's own error, because the two have different sizes (screen: MAE_Cp 0.047, MAE_ripple 0.116). The screen setting therefore scores exactly 2.0.
+- **Eligibility:** unchanged, all 6 points periodic. Ripple convergence (A4) is reported but not required: the screen setting itself fails it for C02.
+- **Tie:** scores within 0.05 go to the configuration with Fluent's Cp ranking at both TSRs. If still tied, the one with fewer changes from the screen setting wins.
+- MAE_Cp and MAE_ripple are also reported separately, so a configuration that only wins on one of them is visible.
+
 ## Known limits (stated now)
 - 6 points from 3 designs, with no held-out designs. The chosen setting is fitted to these 3 and may not hold for others.
 - Fluent itself is not validated against a measurement (it misses Cheng's measured rotor by 0.22). So "closest to Fluent" means consistent with our CFD, not proven accurate.
