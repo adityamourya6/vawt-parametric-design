@@ -70,6 +70,23 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - **Measured cost:** 3 designs took 2–9 minutes each on one PC, so 64 designs take about 6 hours (estimate).
   - **On hold (user decision, same day):** "wait until we get baseline c2 and c8, we will just compare among those 3 with qblade".
     - The 64-design screen starts only after the Fluent results for baseline, C02 and C08 at TSR 1.25 and 1.5 have been compared with QBlade v2, and the user decides.
+- **Amendment A5 (2026-11-23, user decision, before any dataset run):** "ok run the 64 qblade and measure ripple too".
+  - **Inputs to the decision:**
+    - Fluent vs QBlade v2 on baseline, C02 and C08 at TSR 1.25 and 1.5: same ranking at both (Kendall τ = 1), Cp RMS difference 0.05–0.07 (`fluent3d/RESULTS_GPU_CAMPAIGN.md`).
+    - Fluent misses Cheng by 0.22, so Fluent's absolute values are not trusted.
+    - The QBlade constant calibration failed (`20261123/qblade_calibration/REPORT.md`), so the screen settings are **unchanged** (section 1, A2, A4).
+  - **Running:**
+    - On one PC, manifest `distributed/manifest_screen_v2_64.json`: 64 Sobol designs, seed 0, `qblade-screen-v2`.
+    - Split into 2 slices run in parallel, slice 0 on OpenCL device 1 (AMD iGPU) and slice 1 on device 2 (RTX 3060).
+    - Both devices passed the reference check on 2026-11-23: RTX max step difference 0, AMD 1e-6, tolerance 1e-4.
+    - v2 cases are stored under `output/screening/cases_v2/`, so the 4 v1 design folders with the same ids are not reused.
+  - **Ripple:** measured as in A2/A4 (ΔCq mean over TSR 1.0/1.25/1.5, ripple valid only if converged to ≤ 5%).
+    - Still labelled "QBlade ripple, unvalidated".
+    - On the 3 Fluent designs, QBlade ripple (0.12–0.25) and Fluent ripple (0.02–0.13) differ in level, so ripple values are used for ranking only.
+  - **Uncertainty label, fixed now:**
+    - The screen's own error on the measured helical rotor is RMS 0.075 (`evaluator_day`).
+    - On Cheng, the screen setting (2-point correction off) over-predicts by +0.04 to +0.05 at TSR 0.9–1.25 (`qblade_calibration/cases`, tp0).
+    - Power differences between designs below 0.04 are reported as "not resolved by the screen". That threshold is an estimate.
 - **Initial dataset:** Sobol designs over the bounds, generated with `aero/distributed.py`.
   - The manifest is split across 3 PCs.
   - Every PC passes the environment lock and the reference check first.

@@ -65,7 +65,7 @@ def evaluate(geometry, params, workdir=None, tsrs=TSRS, wind=WIND):
     """Returns {'objective', 'valid', 'details'} for the optimiser / distributed runner."""
     build_polar()
     name = geometry.get('design', {}).get('name', 'design') if isinstance(geometry.get('design'), dict) else 'design'
-    work = Path(workdir or ROOT/'cases'/name)
+    work = Path(workdir or ROOT/'cases_v2'/name)    # v2 only: never reuse cached v1 (TSR to 1.75) case folders
     work.mkdir(parents=True, exist_ok=True)
     src = work/'sections.json'
     src.write_text(json.dumps(geometry))
