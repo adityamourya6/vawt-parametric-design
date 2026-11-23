@@ -1,0 +1,222 @@
+<title>Helical Blade CAD Law</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one reading column (68ch) with wide figures; equations set as display blocks; sidebar-free. */
+:root {
+  --paper: #f4f5f7; --paper-2: #e8eaee; --ink: #23283a; --muted: #4f5d75; --soft: #5f6a82;
+  --rule: rgba(35,40,58,.14); --accent: #b8431f; --link: #2e5aa8;
+  --c1: #2f6f8f; --c2: #8a5a1c; --c3: #6b4a9a;
+  --serif: 'Instrument Serif', Georgia, serif; --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1d2130; --paper-2: #262b3d; --ink: #eceef3; --muted: #b3bccd; --soft: #9aa4b8;
+  --rule: rgba(236,238,243,.16); --accent: #f08a59; --link: #8fb4ec; --c1: #7fc0de; --c2: #e0ad62; --c3: #b9a0e6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1d2130; --paper-2: #262b3d; --ink: #eceef3; --muted: #b3bccd; --soft: #9aa4b8;
+  --rule: rgba(236,238,243,.16); --accent: #f08a59; --link: #8fb4ec; --c1: #7fc0de; --c2: #e0ad62; --c3: #b9a0e6; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font: 16px/1.62 var(--sans); }
+main { max-width: 980px; margin: 0 auto; padding-block: 48px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 68ch; }
+.eyebrow { font: 500 .7rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
+h1 { font: 400 clamp(2rem, 4vw, 2.9rem)/1.1 var(--serif); letter-spacing: -.015em; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font: 400 1.75rem/1.2 var(--serif); margin: 3.2rem 0 .8rem; text-wrap: balance; }
+h2 .n { font: 500 .8rem var(--mono); color: var(--accent); margin-right: .6rem; vertical-align: .35em; }
+h3 { font: 600 1rem/1.3 var(--sans); margin: 1.6rem 0 .4rem; }
+p { margin: .6rem 0; }
+.lede { font-size: 1.08rem; color: var(--ink); }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+a { color: var(--link); }
+.wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+th, td { text-align: left; padding: .42rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .86rem; white-space: nowrap; }
+.eq { overflow-x: auto; margin: .9rem 0; padding: .4rem 0; }
+.boxed { border: 1px solid var(--accent); border-radius: 6px; padding: .6rem 1rem; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+figure { margin: 1.4rem 0; }
+figcaption { font-size: .86rem; color: var(--soft); margin-top: .4rem; max-width: 68ch; }
+figure svg { display: block; width: 100%; height: auto; }
+.fig-wide { overflow-x: auto; } .fig-wide svg { min-width: 760px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pair > * { min-width: 0; }
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+svg text { fill: var(--ink); font-family: var(--sans); }
+svg .lab { font-size: 13px; } svg .mono { font-family: var(--mono); font-size: 11.5px; fill: var(--soft); }
+svg .tick { font: 11px var(--mono); fill: var(--soft); }
+.note { border-left: 2px solid var(--rule); padding-left: 1rem; color: var(--soft); font-size: .94rem; }
+ol.q li { margin: .7rem 0; }
+.tag { font: 500 .72rem var(--mono); color: var(--link); }
+</style>
+
+<main>
+<p class="eyebrow">Vertical-axis rotor · parametric CAD · 2026-11-23</p>
+<h1>How the helical blade is generated from six numbers</h1>
+<div class="col">
+<p class="lede">The blade starts as three cross-section sketches recovered from the original SolidWorks part. Six design numbers then scale, thicken, twist, place and copy those sketches. Everything else in the CAD model, including all 101 guide points, every intermediate section and every surface pole, is computed from those six numbers and the three sketches.</p>
+<p>This page follows the current code: <code>helical_smooth_sections.py</code> (the section law), <code>profile_placement.py</code> (twist and placement), <code>helical_thickness.py</code> (scale and thickness), <code>helical_direct_surface.py</code> (surface and solid) and <code>aero/geometry.py</code> (the export used by QBlade and the optimiser). Every equation below was re-implemented independently in <code>tools/explain_parametric_check.py</code> and compared with the code; section 11 lists the results.</p>
+</div>
+
+<h2><span class="n">01</span>Inputs</h2>
+<div class="col"><p>Six numbers are free. The approved search ranges come from <code>designs/approved_parameter_bounds.json</code>. Being inside a range does not guarantee a buildable blade: the outer-radius check (section 9) rejects some combinations.</p></div>
+<div class="wrap"><table>
+<tr><th>Input</th><th>Symbol</th><th>Baseline</th><th>Range</th><th>What it changes</th></tr>
+<tr><td>guide radius</td><td>\(R\)</td><td class=num>127.5 mm</td><td class=num>110 – 130</td><td>radius of the helix through the sharp trailing-edge corner</td></tr>
+<tr><td>total twist</td><td>\(\Phi\)</td><td class=num>123°</td><td class=num>90 – 150</td><td>angle turned from bottom to top</td></tr>
+<tr><td>twist distribution</td><td>\(a\)</td><td class=num>0</td><td class=num>−0.4 – 0.4</td><td>where along the height the turning happens</td></tr>
+<tr><td>chord scale</td><td>\(\lambda\)</td><td class=num>1</td><td class=num>0.8 – 1.2</td><td>uniform size of every section</td></tr>
+<tr><td>thickness multiplier</td><td>\(k_t\)</td><td class=num>1</td><td class=num>0.8 – 1.2</td><td>thickness-to-chord ratio of every section</td></tr>
+<tr><td>blade count</td><td>\(N\)</td><td class=num>3</td><td class=num>2, 3, 4</td><td>number of equally spaced copies</td></tr>
+</table></div>
+<div class="col"><p>Fixed: blade height \(H = 410\) mm, top guide angle \(\theta_t = 75°\), outer-radius limit \(R_{\max} = 137.967\) mm. Coordinates: the shaft is the \(Y\) axis, the blade runs from \(Y=0\) to \(Y=H\), angles are measured from \(+X\) toward \(+Z\), and \(s = Y/H\) is the height fraction.</p></div>
+
+<h2><span class="n">02</span>The pipeline</h2>
+<figure class="fig-wide">
+<svg viewBox="0 0 960 316" role="img" aria-labelledby="pipe-t pipe-d">
+<title id="pipe-t">Blade generation pipeline</title>
+<desc id="pipe-d">Eight steps from the three source sketches to the rotor, with the step where each design input enters.</desc>
+<defs><marker id="ap" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--muted)"/></marker></defs>
+<g stroke="var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#ap)">
+<line x1="220" y1="84" x2="256" y2="84"/><line x1="456" y1="84" x2="492" y2="84"/><line x1="692" y1="84" x2="728" y2="84"/>
+<path d="M828,128 L828,148 Q828,156 820,156 L130,156 Q122,156 122,164 L122,196"/>
+<line x1="220" y1="240" x2="256" y2="240"/><line x1="456" y1="240" x2="492" y2="240"/><line x1="692" y1="240" x2="728" y2="240"/>
+</g>
+<g font-size="14">
+<rect x="24" y="40" width="196" height="88" rx="6" fill="var(--paper-2)" stroke="var(--rule)"/>
+<text x="36" y="62" class="mono">1 · fixed input</text><text x="36" y="86" font-weight="600">Three source sketches</text><text x="36" y="108" class="mono">s = 0, 0.5, 1 · 2 arcs + spline</text>
+<rect x="260" y="40" width="196" height="88" rx="6" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="272" y="62" class="mono">2</text><text x="272" y="86" font-weight="600">Scale and thicken</text><text x="272" y="108" class="mono" style="fill:var(--link)">uses λ, kₜ</text>
+<rect x="496" y="40" width="196" height="88" rx="6" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="508" y="62" class="mono">3</text><text x="508" y="86" font-weight="600">Make curves compatible</text><text x="508" y="108" class="mono">cubic, shared knots</text>
+<rect x="732" y="40" width="196" height="88" rx="6" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="744" y="62" class="mono">4</text><text x="744" y="86" font-weight="600">Blend between sketches</text><text x="744" y="108" class="mono">smoothstep in height</text>
+<rect x="24" y="196" width="196" height="88" rx="6" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="36" y="218" class="mono">5</text><text x="36" y="242" font-weight="600">Tangency repair</text><text x="36" y="264" class="mono">arc ↔ spline joins</text>
+<rect x="260" y="196" width="196" height="88" rx="6" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="272" y="218" class="mono">6</text><text x="272" y="242" font-weight="600">Twist and place</text><text x="272" y="264" class="mono" style="fill:var(--link)">uses R, Φ, a</text>
+<rect x="496" y="196" width="196" height="88" rx="6" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="508" y="218" class="mono">7</text><text x="508" y="242" font-weight="600">Surface and solid</text><text x="508" y="264" class="mono">6 patches + 2 caps</text>
+<rect x="732" y="196" width="196" height="88" rx="6" fill="color-mix(in srgb, var(--accent) 8%, var(--paper))" stroke="var(--accent)"/>
+<text x="744" y="218" class="mono">8</text><text x="744" y="242" font-weight="600">Rotor</text><text x="744" y="264" class="mono" style="fill:var(--link)">uses N</text>
+</g>
+</svg>
+<figcaption>Each design input enters at exactly one step. λ and kₜ act on the flat sections, R, Φ and a act on where the sections sit in space, and N only copies the finished blade.</figcaption>
+</figure>
+
+<h2><span class="n">03</span>Step 1 · The three source sections</h2>
+<div class="col">
+<p>The original SolidWorks blade was a guided loft through three sketches: <code>Sketch9</code> at the bottom, <code>Sketch7</code> at mid height and <code>Sketch4</code> at the top. Each sketch is a closed outline of three curves: an arc of radius 170 mm, an arc of radius 100 mm, and a cubic B-spline joining their free ends. The two arcs meet at a sharp corner, which is the trailing edge and lies on the helical guide.</p>
+<p><b>How they were recovered.</b> The arcs come from DXF exports of the sketches. The joining splines come from the native SolidWorks curve coefficients (knots and control points read through the API), because those coefficients are the exact native definition. A DXF point \((x, y)\) on the plane at height \(Hs_i\) maps to the rotor as \((x,\,Hs_i,\,-y)\). Each point is then written relative to the sharp corner in that section's own radial and tangential directions:</p>
+</div>
+<div class="eq">\[ \mathbf q = \begin{bmatrix} q_r \\ q_t \end{bmatrix} = \begin{bmatrix} \mathbf e_{r}(s_i)^{\mathsf T} \\ \mathbf e_{t}(s_i)^{\mathsf T} \end{bmatrix} \left(\mathbf P_{\text{src}} - \mathbf G(s_i)\right) \]</div>
+<div class="col"><p>with \(\mathbf e_r, \mathbf e_t, \mathbf G\) defined in step 6 at the baseline \(R=127.5\), \(\Phi=123°\). Putting the recovered local curves back gives the source points again to within \(7\times10^{-11}\) mm, and all three sharp corners sit on the 127.5 mm helix within the same accuracy (<code>output/profile_placement/validation.json</code>).</p>
+<p>The three sketches are not identical, even though their nominal dimensions are:</p></div>
+<div class="wrap"><table>
+<tr><th>Sketch</th><th>s</th><th>Y (mm)</th><th>arc sweeps R170 / R100</th><th>spline poles</th><th>chord c₀ (mm)</th><th>max thickness t₀ (mm)</th><th>t/c</th></tr>
+{{ROWS}}
+</table></div>
+<div class="col"><p>A circular arc with centre \(\mathbf c\) and radius \(r\) is \(\mathbf q(\gamma) = \mathbf c + r(\cos\gamma, \sin\gamma)\). The joining spline, and every curve after step 2, is a rational B-spline (NURBS):</p></div>
+<div class="eq">\[ \mathbf q(u) = \frac{\sum_k N_{k,p}(u)\, w_k\, \mathbf Q_k}{\sum_k N_{k,p}(u)\, w_k}, \qquad N_{k,0}(u) = \begin{cases}1 & u_k \le u < u_{k+1}\\ 0 & \text{otherwise}\end{cases}, \qquad N_{k,p} = \frac{u-u_k}{u_{k+p}-u_k}N_{k,p-1} + \frac{u_{k+p+1}-u}{u_{k+p+1}-u_{k+1}}N_{k+1,p-1} \]</div>
+<div class="col"><p>\(\mathbf Q_k\) are control points, \(w_k\) weights, \(p\) the degree and \(u_k\) the knots. The recovered joining splines are cubic (\(p=3\)) with all weights 1.</p></div>
+<figure class="fig-wide">{{SEC}}
+<figcaption>The middle sketch drawn to scale in its chord frame (solid). The dashed outline is the same sketch after step 2 with λ = 1.1 and kₜ = 1.25: 10% longer along d, 37.5% thicker along n, with the sharp corner fixed.</figcaption></figure>
+
+<h2><span class="n">04</span>Step 2 · Chord scale and thickness</h2>
+<div class="col"><p>Each sketch gets a fixed chord frame, taken from the baseline sketch before any change. The chord direction \(\mathbf d_i\) points from the sharp corner to the farthest point of the outline; the normal \(\mathbf n_i\) is \(\mathbf d_i\) turned by 90°:</p></div>
+<div class="eq">\[ \mathbf q_i^{*} = \arg\max_{\mathbf q \in \text{outline}_i} \lVert \mathbf q \rVert, \qquad \mathbf d_i = \frac{\mathbf q_i^{*}}{\lVert \mathbf q_i^{*} \rVert}, \qquad \mathbf n_i = \begin{bmatrix} -d_{i,2} \\ d_{i,1} \end{bmatrix} \]</div>
+<div class="col"><p>The farthest point is found exactly: on each spline span the code solves \(\tfrac{d}{du}(x^2+y^2)\,w - 2(x^2+y^2)\tfrac{dw}{du} = 0\) for the stationary points of the distance. Every point of the sketch is then mapped by one 2×2 matrix:</p></div>
+<div class="eq boxed">\[ \mathbf q' = A_i\,\mathbf q, \qquad A_i = \lambda\left(\mathbf d_i \mathbf d_i^{\mathsf T} + k_t\, \mathbf n_i \mathbf n_i^{\mathsf T}\right) \]</div>
+<div class="col"><p>In chord coordinates \(\xi = \mathbf q\cdot\mathbf d_i\), \(\eta = \mathbf q\cdot\mathbf n_i\) this is \(\xi' = \lambda\xi\) and \(\eta' = \lambda k_t \eta\). So for every source sketch</p></div>
+<div class="eq">\[ c_i = \lambda\, c_{i,0}, \qquad t_i = \lambda k_t\, t_{i,0}, \qquad (t/c)_i = k_t\,(t/c)_{i,0} \]</div>
+<div class="col"><p>The sharp corner stays at the origin, so it stays on the guide. Camber measured from the chord line is also multiplied by \(k_t\); the map stretches the whole outline normal to the chord, so it is not a camber-preserving thickness change.</p>
+<p>A circle stretched in one direction is an ellipse, which a polynomial spline cannot represent exactly. So each arc is first rewritten exactly as a rational quadratic NURBS. For an arc piece from angle \(\gamma_0\) to \(\gamma_1\) with \(\delta = \gamma_1-\gamma_0 \le 90°\):</p></div>
+<div class="eq">\[ \mathbf Q_0 = \mathbf c + r\begin{bmatrix}\cos\gamma_0\\ \sin\gamma_0\end{bmatrix},\quad \mathbf Q_1 = \mathbf c + \frac{r}{\cos(\delta/2)}\begin{bmatrix}\cos\frac{\gamma_0+\gamma_1}{2}\\ \sin\frac{\gamma_0+\gamma_1}{2}\end{bmatrix},\quad \mathbf Q_2 = \mathbf c + r\begin{bmatrix}\cos\gamma_1\\ \sin\gamma_1\end{bmatrix},\qquad w = \left(1,\ \cos\tfrac{\delta}{2},\ 1\right) \]</div>
+<div class="col"><p>A linear map of a NURBS curve is the same curve type with mapped control points and unchanged weights, so \(A_i\) is applied to the control points only. All recovered arcs sweep less than 90° (table above), so each is a single piece.</p></div>
+
+<h2><span class="n">05</span>Step 3 · Making the three sketches compatible</h2>
+<div class="col"><p>To blend sketches, matching curves need the same degree, the same knots and the same number of control points. Three operations do this without changing any curve:</p>
+<p><b>Homogeneous coordinates.</b> A weighted control point becomes \(\mathbf h_k = (w_k Q_{k,r},\ w_k Q_{k,t},\ w_k)\). The rational curve is then an ordinary B-spline in 3D followed by division by the last coordinate.</p>
+<p><b>Degree elevation</b> of each quadratic arc to cubic, in homogeneous form:</p></div>
+<div class="eq">\[ (\mathbf h_0, \mathbf h_1, \mathbf h_2) \;\to\; \left(\mathbf h_0,\ \tfrac{1}{3}(\mathbf h_0 + 2\mathbf h_1),\ \tfrac{1}{3}(2\mathbf h_1 + \mathbf h_2),\ \mathbf h_2\right) \]</div>
+<div class="col"><p><b>Knot insertion.</b> The middle joining spline has 6 control points and the end ones have 5, so the missing knots are inserted into the others. Each joining spline is also reversed if needed so all three run from the R170 end to the R100 end.</p>
+<p>The result, for each curve \(j\) (R170 arc, R100 arc, joining spline) and each sketch \(i\), is a matrix of homogeneous control points \(\mathbf H_{ij}\) of size \(m_j \times 3\). After step 2 it is</p></div>
+<div class="eq">\[ \mathbf H_{ij}(\lambda, k_t) = \mathbf H^{0}_{ij}\, M_i^{\mathsf T}, \qquad M_i = \begin{bmatrix} A_i & \mathbf 0 \\ \mathbf 0^{\mathsf T} & 1 \end{bmatrix} \]</div>
+
+<h2><span class="n">06</span>Step 4 · Sections between the sketches</h2>
+<div class="col"><p>Every height \(s\) gets its own section, made by blending the control points of the two neighbouring sketches. Let \(i = 0\) for \(s \le 0.5\) and \(i = 1\) above, and \(t = 2s - i\) the position inside that half:</p></div>
+<div class="eq boxed">\[ \mathbf H_j(s) = \bigl(1 - b(t)\bigr)\,\mathbf H_{ij} + b(t)\,\mathbf H_{i+1,j}, \qquad b(t) = 3t^2 - 2t^3 \]</div>
+<div class="col"><p>The blend uses the homogeneous points, so weights blend too and every intermediate section is again an exact NURBS curve. \(b\) is the cubic smoothstep: \(b(0)=0\), \(b(1)=1\) and \(b'(0)=b'(1)=0\). The zero slopes make the two halves join smoothly at mid height. They also mean the section shape stops changing at each sketch plane, as the right-hand plot shows.</p></div>
+<figure><div class="pair"><div>{{TW}}</div><div>{{SS}}</div></div>
+<figcaption>Left: the twist law of step 6 for three values of a at Φ = 123°; all three start at 198° and end at 75°. Right: how far each height is along the chain of three sketches. The smoothstep (solid) is flat at each sketch; a straight-line blend (dashed) is not.</figcaption></figure>
+
+<h2><span class="n">07</span>Step 5 · Tangency repair at the joins</h2>
+<div class="col"><p>Blending control points keeps the curve ends joined but does not keep the arc and the spline tangent where they meet, so a blended section could have a small kink. The code fixes the two spline control points next to the joins. If \(\mathbf E\) is the spline end, \(\mathbf C\) its neighbouring control point and \(\hat{\mathbf t}\) the unit tangent of the arc at \(\mathbf E\):</p></div>
+<div class="eq">\[ \mathbf C_{\text{new}} = \mathbf E + \lVert \mathbf C - \mathbf E \rVert\, \sigma\, \hat{\mathbf t}, \qquad \sigma = \pm 1 \text{ chosen to keep the original side} \]</div>
+<div class="col"><p>The handle keeps its length and only turns. Our check (section 10) found that this moves points by exactly zero at the three sketch planes, where the source curves are already tangent, and by up to 0.59 mm at quarter heights. This is the one step that is not a linear operation on the control points.</p></div>
+
+<h2><span class="n">08</span>Step 6 · Twist and placement</h2>
+<div class="col"><p>The guide angle at height fraction \(s\) is a quadratic in \(s\):</p></div>
+<div class="eq boxed">\[ \theta(s) = \theta_t + \Phi\left[\,1 - s - a\,s(1-s)\,\right] \]</div>
+<div class="col"><p>It gives \(\theta(0) = \theta_t + \Phi\), \(\theta(1) = \theta_t\) and \(\theta(\tfrac12) = \theta_t + \Phi(\tfrac12 - \tfrac a4)\). So \(a\) moves the middle of the twist without changing either end. The angle rate is \(d\theta/ds = -\Phi\,[1 + a(1-2s)]\); with \(|a| \le 0.4\) the bracket stays at or above 0.6, so the angle always decreases upward and never reverses. For \(a = 0\) the guide is a helix of pitch \(360H/\Phi\) (1200 mm at the baseline); otherwise the local pitch is \(360H / (\Phi\,|1 + a(1-2s)|)\).</p>
+<p>The guide point and the horizontal frame at height \(s\):</p></div>
+<div class="eq">\[ \mathbf G(s) = \begin{bmatrix} R\cos\theta \\ Hs \\ R\sin\theta \end{bmatrix}, \qquad \mathbf e_r(s) = \begin{bmatrix} \cos\theta \\ 0 \\ \sin\theta \end{bmatrix}, \qquad \mathbf e_t(s) = \begin{bmatrix} -\sin\theta \\ 0 \\ \cos\theta \end{bmatrix} \]</div>
+<div class="col"><p>A local section point is placed by \(\mathbf P = \mathbf G + q_r\,\mathbf e_r + q_t\,\mathbf e_t\). The section planes are horizontal, not perpendicular to the inclined blade. In homogeneous form the placement is one 4×3 matrix:</p></div>
+<div class="eq boxed">\[ \begin{bmatrix} wX \\ wY \\ wZ \\ w \end{bmatrix} = T(s)\begin{bmatrix} w q_r \\ w q_t \\ w \end{bmatrix}, \qquad T(s) = \begin{bmatrix} \mathbf e_r(s) & \mathbf e_t(s) & \mathbf G(s) \\ 0 & 0 & 1 \end{bmatrix} \]</div>
+<figure style="max-width:440px">{{TOP}}
+<figcaption>Seen from above, baseline: the three sketches placed with their sharp corners (dots) on the 127.5 mm guide circle at 198°, 136.5° and 75°.</figcaption></figure>
+<div class="col"><p>In the historical SolidWorks model this guide was a native helix for \(a = 0\), and for \(a \ne 0\) a 3D spline through 101 points of \(\mathbf G\) at \(s_j = \tfrac12[1+\cos(\pi j/100)]\), \(j = 0..100\), checked against the formula to \(10^{-4}\) mm. In the current surface path the guide is not a separate curve: the sharp corner of every section is \(\mathbf G(s)\) by construction.</p></div>
+
+<h2><span class="n">09</span>Step 7 · Surface, solid and outer radius</h2>
+<div class="col"><p>For each curve \(j\) and each half of the height, the world-space homogeneous control points \(T(s)\,\mathbf H_j(s)^{\mathsf T}\) are interpolated in \(s\) by a degree-7 B-spline. That gives a tensor-product rational surface, cubic around the section and degree 7 up the height:</p></div>
+<div class="eq">\[ \mathbf S_j(u,v) = \frac{\sum_k \sum_l N_{k,3}(u)\, B_{l,7}(v)\, w_{kl}\, \mathbf P_{kl}}{\sum_k \sum_l N_{k,3}(u)\, B_{l,7}(v)\, w_{kl}} \]</div>
+<div class="col"><p>Interpolation nodes are added (17, 33, 65 or 129 per half) until the fitted control points match the exact law at 1,001 heights to within \(10^{-8}\) mm; the recorded fits reach about \(4\times10^{-9}\) mm. The six side patches and two flat end caps are sewn in OpenCascade into one solid, checked, and written to STEP, then, in the verified studies, imported into SolidWorks and checked again. The QBlade screen and the optimiser use the same section law but do not build the solid.</p>
+<p><b>Outer radius.</b> A design is accepted only if the whole blade fits inside \(R_{\max}\). The CAD checker uses a conservative bound: a NURBS surface lies inside the convex hull of its control points, so \(\max_{kl}\sqrt{P_{kl,X}^2 + P_{kl,Z}^2}\), after knot insertion to tighten it, is an upper bound on the blade radius. The quicker gate in <code>aero/geometry.py</code> used by QBlade and the optimiser instead finds the exact farthest point of each section at 65 heights and takes the largest.</p></div>
+
+<h2><span class="n">10</span>Step 8 · The rotor, and the whole model in one line</h2>
+<div class="col"><p>Blade \(m = 0, \dots, N-1\) is the first blade turned about the shaft by \(\alpha_m = 2\pi m/N\):</p></div>
+<div class="eq">\[ Q_Y(\alpha_m) = \begin{bmatrix} \cos\alpha_m & 0 & -\sin\alpha_m \\ 0 & 1 & 0 \\ \sin\alpha_m & 0 & \cos\alpha_m \end{bmatrix} \]</div>
+<div class="col"><p>Putting steps 2 to 8 together, a point on curve \(j\) of blade \(m\), at section parameter \(u\) and height fraction \(s\), is</p></div>
+<div class="eq boxed">\[ \mathbf X_{m,j}(u,s) = Q_Y\!\left(\tfrac{2\pi m}{N}\right)\;\Pi\!\left[\, T(s;\,R,\Phi,a)\; \mathcal{G}\!\Bigl( \bigl(1-b(t)\bigr)\, M_i(\lambda,k_t)\,\mathbf H^{0\,\mathsf T}_{ij} + b(t)\, M_{i+1}(\lambda,k_t)\,\mathbf H^{0\,\mathsf T}_{i+1,j} \Bigr)\, \mathbf N_j(u) \right] \]</div>
+<div class="col">
+<p>Read from the inside out:</p>
+<ul>
+<li>\(\mathbf H^0_{ij}\): the fixed homogeneous control points of the recovered sketches (step 1 and 3). They never change.</li>
+<li>\(M_i(\lambda, k_t)\): chord scale and thickness (step 2), one 3×3 matrix per sketch.</li>
+<li>\(b(t)\): the smoothstep blend in height (step 4).</li>
+<li>\(\mathcal G\): the tangency repair of two spline control points (step 5).</li>
+<li>\(\mathbf N_j(u)\): the cubic B-spline basis around the section.</li>
+<li>\(T(s; R, \Phi, a)\): twist and placement (step 6).</li>
+<li>\(\Pi\): divide by the weight, \(\Pi(x, y, z, w) = (x/w, y/w, z/w)\).</li>
+<li>\(Q_Y\): blade copy (step 8).</li>
+</ul>
+<p>So the six inputs separate cleanly: \(\lambda, k_t\) live only in \(M_i\); \(R, \Phi, a\) only in \(T(s)\); \(N\) only in \(Q_Y\). Without the tangency repair the whole map from fixed control points to world control points would be linear in \(\mathbf H^0\).</p></div>
+
+<h2><span class="n">11</span>What we checked</h2>
+<div class="col"><p><code>tools/explain_parametric_check.py</code> rebuilds the boxed equation from scratch and compares it with the production code (<code>SmoothSections.points</code>) at 41 heights × 3 curves × 21 points along each curve, for three designs: the baseline, a corner of the range and the best screen design #39. Results are in <code>output/parametric_explained/check.json</code>.</p></div>
+<div class="wrap"><table>
+<tr><th>Design</th><th>matrix form vs code (mm)</th><th>sharp corner vs guide (mm)</th><th>effect of tangency repair (mm)</th></tr>
+{{CHK}}
+</table></div>
+<div class="col"><p>The written equations reproduce the code to rounding error (about \(10^{-13}\) mm), and the sharp corner lies on \(\mathbf G(s)\) at every height. A 120° turn by \(Q_Y\) keeps the radius and changes the angle by exactly 120°.</p>
+<p class="note">These checks show that the equations on this page are the ones the code runs. They do not show that the geometry is a good blade, that the CAD solid is free of defects outside the sampled points, or anything about aerodynamic performance.</p></div>
+
+<h2><span class="n">12</span>Open questions to check</h2>
+<div class="col"><p>These are the parts I could not settle from the code and the records. They are worth putting to whoever finished the parametric model.</p>
+<ol class="q">
+<li><b>Why smoothstep for the height blend?</b> \(b(t)=3t^2-2t^3\) has zero slope at every sketch plane, so the section shape pauses there (step 4). Was this chosen on purpose, for example to keep the surface smooth across mid height, or would a straight-line blend or a spline through all three sketches be closer to the original SolidWorks loft?</li>
+<li><b>Which default blade is the reference?</b> The direct surface built from the default inputs has about 9.0% more volume than the historical SolidWorks loft (435,354 vs 399,257 mm³, <code>directg1repeat1109/VERIFICATION.md</code>). The screen and the optimiser use the direct-surface law. Is that difference expected from replacing the loft, and which one should be quoted as "the baseline"?</li>
+<li><b>Is the tangency repair the right fix?</b> It turns the spline handle and keeps its length, moving points by up to 0.59 mm between sketch planes. Keeping the length is a choice; projecting the handle onto the tangent would give a slightly different shape. Is there a reason for this one?</li>
+<li><b>Should the thickness multiplier also change camber?</b> \(k_t\) stretches the whole outline normal to the chord, so camber scales with thickness. A thickness change that keeps the camber line would need a different map.</li>
+<li><b>Is "farthest point from the sharp corner" the right chord?</b> It sets the direction along which \(\lambda\) and \(k_t\) act and is also used as the leading edge for the aerodynamic sections. For a curved blade it may differ from the aerodynamic leading edge.</li>
+<li><b>Is the 65-height radius gate enough?</b> The optimiser's gate samples 65 heights; the conservative CAD bound does not sample. A design that passes the quick gate by a small margin could still fail the CAD check; the size of that gap has not been measured.</li>
+<li><b>Horizontal sections on an inclined blade.</b> The sketches are cut by horizontal planes, not perpendicular to the blade. The aerodynamic code corrects for this by unwrapping, but it would help to confirm that this was the original design intent of the SolidWorks sketches.</li>
+</ol></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () { if (!window.MathJax || !window.MathJax.typesetPromise) { document.querySelectorAll('.eq').forEach(function (e) { e.style.fontFamily = 'var(--mono)'; }); } });
+</script>
