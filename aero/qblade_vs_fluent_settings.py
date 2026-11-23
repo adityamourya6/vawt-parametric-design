@@ -71,11 +71,32 @@ def kendall(a, b):
     return s/(n*(n-1)/2)
 
 
-def main(device=0):
+def main(device=None):
     OUT.mkdir(parents=True, exist_ok=True)
     fl = {(d, t): fluent(d, t) for d in DESIGNS for t in TSRS}
     rep = {'label': 'EXPLORATORY, post hoc; Fluent is not validated (misses Cheng by 0.22); agreement with Fluent is not accuracy',
            'fluent': {f'{d} {t}': {'cp': v[0], 'ripple': v[1]} for (d, t), v in fl.items()}, 'configs': {}}
+    import queue, threading
+    q = queue.Queue()
+    for name, cfg in CONFIGS.items():
+        if cfg:
+            for d in DESIGNS:
+                for t in TSRS:
+                    q.put((d, t, name, cfg))
+
+    def work(dev):                       # run every case first, two at a time (one per OpenCL device)
+        while True:
+            try:
+                d, t, name, cfg = q.get_nowait()
+            except queue.Empty:
+                return
+            try:
+                point(d, t, name, cfg, dev)
+            except Exception as e:
+                print(json.dumps({'failed': f'{d} {t} {name}', 'error': str(e)[:200]}), flush=True)
+    th = [threading.Thread(target=work, args=(dv,)) for dv in ((1, 2) if device is None else (device,))]
+    [x.start() for x in th]
+    [x.join() for x in th]
     for name, cfg in CONFIGS.items():
         pts = {(d, t): point(d, t, name, cfg, device) for d in DESIGNS for t in TSRS}
         e = [pts[k]['cp']-fl[k][0] for k in pts]
@@ -83,7 +104,7 @@ def main(device=0):
         rep['configs'][name] = {
             'cp_mae_vs_fluent': float(np.mean(np.abs(e))), 'cp_rms_vs_fluent': float(np.sqrt(np.mean(np.square(e)))), 'cp_mean_bias': float(np.mean(e)),
             'cp_max_abs': float(np.max(np.abs(e))),
-            'ripple_rms_vs_fluent': float(np.sqrt(np.mean(np.square(er)))),
+            'ripple_mae_vs_fluent': float(np.mean(np.abs(er))), 'ripple_rms_vs_fluent': float(np.sqrt(np.mean(np.square(er)))),
             'kendall_cp_per_tsr': {str(t): kendall([pts[(d, t)]['cp'] for d in DESIGNS], [fl[(d, t)][0] for d in DESIGNS]) for t in TSRS},
             'kendall_ripple_per_tsr': {str(t): kendall([pts[(d, t)]['ripple'] for d in DESIGNS], [fl[(d, t)][1] for d in DESIGNS]) for t in TSRS},
             'all_periodic': all(p['periodic'] for p in pts.values()),
@@ -91,7 +112,25 @@ def main(device=0):
         (OUT/'results.json').write_text(json.dumps(rep, indent=1)+'\n')
         c = rep['configs'][name]
         print(json.dumps({name: {k: c[k] for k in ('cp_rms_vs_fluent', 'cp_mean_bias', 'ripple_rms_vs_fluent', 'all_periodic')}}), flush=True)
+    # SELECTION_RULE.md amendment 1: score = MAE_Cp/MAE_Cp(screen) + MAE_ripple/MAE_ripple(screen); lowest eligible wins
+    cs = rep['configs']
+    s0 = cs['screen (2-pt off, OYE 8, 5 deg)']
+    for c in cs.values():
+        c['score'] = c['cp_mae_vs_fluent']/s0['cp_mae_vs_fluent'] + c['ripple_mae_vs_fluent']/s0['ripple_mae_vs_fluent']
+        c['fluent_cp_ranking_both_tsr'] = all(v == 1 for v in c['kendall_cp_per_tsr'].values())
+    elig = sorted([n for n, c in cs.items() if c['all_periodic']], key=lambda n: cs[n]['score'])
+    if elig:
+        best = elig[0]
+        tied = [n for n in elig if cs[n]['score']-cs[best]['score'] <= .05]
+        if len(tied) > 1:                       # tie: Fluent ranking at both TSRs, then fewer changes from the screen
+            tied.sort(key=lambda n: (not cs[n]['fluent_cp_ranking_both_tsr'], len(CONFIGS[n]), cs[n]['score']))
+            best = tied[0]
+        rep['selection'] = {'winner': best, 'tied_within_0.05': tied, 'ranking_by_score': elig}
+    else:
+        rep['selection'] = {'winner': None, 'reason': 'no configuration periodic at all 6 points'}
+    (OUT/'results.json').write_text(json.dumps(rep, indent=1)+'\n')
+    print(json.dumps(rep['selection'], indent=1), flush=True)
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
