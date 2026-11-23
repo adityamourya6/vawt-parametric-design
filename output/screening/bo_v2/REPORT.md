@@ -60,3 +60,15 @@ All have 2 blades. The radius column is the guide radius; the blade's outer radi
 - These are screening ranks on an unvalidated evaluator.
 - The geometry gate is the sampled 65-height radius (it agreed with the CAD bound to 0.0013 mm on ten earlier designs). Finalists still need the native CAD build and the conservative envelope check.
 - Fluent prerequisites are unchanged (plan section 4: 2D validation first).
+
+## 5. Contrast designs added (A6.6, user decision)
+These designs go to Fluent alongside the 10 finalists, so the run can test the screen's trend and not only rank inside one corner. Fluent list: **13 designs**.
+
+| # | Why | Blades | Mean Cp | Ripple | Ripple valid | Guide radius (mm) | Chord | Thickness | Outer radius (mm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 62 | 3 blades, lowest ripple | 3 | +0.001 | 0.128 | yes | 120 | 1.19 | 0.98 | 137.25 |
+| 54 | 2 blades, narrower chord, low ripple | 2 | +0.013 | 0.129 | yes | 116 | 1.05 | 1.14 | 127.90 |
+| 51 | best 4-blade | 4 | −0.050 | 0.125 | no | 121 | 1.17 | 0.81 | 136.26 |
+
+- **Reading rule, fixed before any Fluent run:** if any contrast design beats the best BO finalist in Fluent, the screen's trend is reported as contradicted, and the finalist choice goes back to the user.
+- #1014 (best 3-blade overall, +0.0215) was not added; it is noted in A6.6.

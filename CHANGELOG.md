@@ -4,6 +4,7 @@
 - Pipeline check passed (snapped Matern 1.5 surrogate, LOO RMSE 0.0056; BO beats random on Hartmann-6 in 4 of 5 seeds). Two gate defects fixed and labelled (A6.2, A6.5/A6.5b).
 - 20 BO designs, all valid; best screen mean Cp +0.0417 vs +0.0365 Sobol (gain 0.005, not resolved). BO predicted screen Cp with RMS 0.002.
 - Finalists (section-3 rule on 75 valid designs): 10 BO designs, all 2-blade, Cp 0.035-0.042. Report: `output/screening/bo_v2/REPORT.md`.
+- Contrast designs added at the user's request (A6.6): #62 (3-blade, lowest ripple), #54 (narrow chord), #51 (best 4-blade). Fluent list: 13 designs.
 
 ## 2026-11-23 - 64-design QBlade screen v2 complete
 - 64 Sobol designs: 55 valid, 5 geometry-infeasible (outer radius), 4 not periodic (all 4-blade); 16 ripple-valid.

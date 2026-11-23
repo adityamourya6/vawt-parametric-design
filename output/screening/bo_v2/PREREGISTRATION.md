@@ -53,3 +53,14 @@
 - **Fix:** when every checked candidate fails the gate, their exact gate radii are added to the quadratic radius model, which is refitted, and the proposal repeats (at most 5 refits). The acquisition, surrogate and gate are otherwise unchanged.
 - **Resume:** rounds 7–9 (6 designs) to finish the preregistered 20.
 - **A6.5b (same day, after the refit alone also failed):** the 5 refits still left every top candidate outside the limit. The candidates had near-zero P(geometry) (0.000 to 0.26), but EI just past the limit was large enough to outrank them anyway. All 8 best designs so far sit 0.15 to 0.70 mm inside the 137.967 mm limit, so the optimum is on the size constraint. **Fix:** candidates whose modelled radius is over the limit (P(geometry) < 0.5) are removed before ranking. A test proposal then passed the exact gate on its first check.
+
+## A6.6 Contrast designs (2026-11-23, user decision: "add the contrast designs")
+- **Why:** all 10 finalists from the section-3 rule are 2-blade, wide-chord designs at the size limit, within 0.007 screen Cp of each other. Fluent could rank them but could not test the screen's trend that 2 blades and wide chords win.
+- **Added to the Fluent list:** 3 contrast designs, chosen for what they test, not by score. Total: 13 Fluent designs.
+  - #62: 3 blades, lowest ripple (0.128) of the ripple-valid designs;
+  - #54: 2 blades, narrower chord (1.05), low ripple (0.129);
+  - #51: the best 4-blade design (screen Cp −0.050).
+- **How they are read (fixed now, before any Fluent run):**
+  - If Fluent ranks every contrast design below the best BO finalist, the screen's blade-count and chord trend is supported for these designs.
+  - If any contrast design beats the best BO finalist in Fluent, the screen trend is reported as contradicted, and the finalist choice is revisited with the user before any further optimisation.
+- **Not included:** #1014, the best 3-blade design overall (screen Cp +0.0215, from BO). It was not in the list the user approved and is noted here only.
