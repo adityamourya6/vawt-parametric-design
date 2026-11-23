@@ -1,5 +1,10 @@
 # Project checkpoints
 
+## 2026-11-23 - 64-design QBlade screen v2 complete
+- 64 Sobol designs: 55 valid, 5 geometry-infeasible (outer radius), 4 not periodic (all 4-blade); 16 ripple-valid.
+- Best mean Cp +0.036 (#39, 2 blades); 11 designs within the 0.04 unresolved band. Blade count (-0.67) and chord scale (+0.64) drive the screen Cp.
+- Report: `output/screening/v2_64/REPORT.md`. QBlade ranks only, unvalidated; ripple unvalidated.
+
 ## 2026-11-23 - Fluent GPU campaign complete; QBlade calibration fails held-out test
 
 - Fluent GPU: all 6 design runs (3 designs x TSR 1.25/1.5) and Cheng TSR 1.46 settled. Cheng Cp -0.117 vs measured +0.105; preregistered sign check finds no sign or geometry error, so Fluent does not reproduce Cheng (physics/numerics). Fluent and QBlade agree on design ranking (C08 > baseline > C02) at both TSRs; Cp RMS difference 0.05-0.07.
