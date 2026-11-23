@@ -30,7 +30,7 @@ def _fmt(value, key, note=''):
 
 def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=12, panels=20,
                stations=None, blades=BLADES, polar=POLAR, store_blade=False, rho=RHO, nu=NU, radius_ref=None,
-               airfoil=None, two_point=True):
+               airfoil=None, two_point=True, tf_oye=8, vortex_viscosity=800, wake_core=0.05, bound_core=1.0):
     """stations: optional list of (height, chord, radius, twist_deg, circ_deg, p_axis); default RVAT.
 
     QBlade TWIST sign (verified 2026-11-20 from panel kinematics): positive twist = leading edge outward.
@@ -87,7 +87,7 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
            _fmt(0, 'XTILT'), _fmt(0, 'YTILT'), _fmt(f'{5*height:.4f}', 'TOWERHEIGHT'), _fmt(0.001, 'TOWERTOPRAD'),
            _fmt(0.001, 'TOWERBOTRAD'),
            '----------------------------------------Aerodynamic Models----------------------------------------------------------',
-           _fmt(DYNSTALL[dynstall], 'DYNSTALLTYPE'), _fmt(8, 'TF_OYE'), _fmt(6, 'AM_GB'), _fmt(3, 'TF_ATE'), _fmt(2, 'TP_ATE'),
+           _fmt(DYNSTALL[dynstall], 'DYNSTALLTYPE'), _fmt(tf_oye, 'TF_OYE'), _fmt(6, 'AM_GB'), _fmt(3, 'TF_ATE'), _fmt(2, 'TP_ATE'),
            _fmt(1 if two_point else 0, '2PLIFTDRAG'), _fmt(0, 'HIMMELSKAMP'), _fmt(0, 'TOWERSHADOW'), _fmt(0, 'TOWERDRAG'),
            '----------------------------------------Wake Type------------------------------------------------------------------',
            _fmt(0, 'WAKETYPE'),
@@ -99,7 +99,7 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
            _fmt(2, 'ZONE1LENGTH'), _fmt(4, 'ZONE2LENGTH'), _fmt(6, 'ZONE3LENGTH'),
            _fmt(2, 'ZONE1FACTOR'), _fmt(2, 'ZONE2FACTOR'), _fmt(2, 'ZONE3FACTOR'),
            '----------------------------------------Vortex Core Parameters------------------------------------------------------',
-           _fmt(1.0, 'BOUNDCORERADIUS'), _fmt(0.05, 'WAKECORERADIUS'), _fmt(800, 'VORTEXVISCOSITY'),
+           _fmt(bound_core, 'BOUNDCORERADIUS'), _fmt(wake_core, 'WAKECORERADIUS'), _fmt(vortex_viscosity, 'VORTEXVISCOSITY'),
            _fmt(0, 'VORTEXSTRAIN'), _fmt(20, 'MAXSTRAIN'),
            '----------------------------------------Gamma Iteration Parameters--------------------------------------------------',
            _fmt(0.4, 'GAMMARELAXATION'), _fmt(0.001, 'GAMMAEPSILON'), _fmt(100, 'GAMMAITERATIONS'),
@@ -139,7 +139,8 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
     (folder/'rvat.sim').write_text('\n'.join(sim)+'\n')
     case = {'tsr': tsr, 'radius_ref_m': radius_ref, 'height_m': height, 'blades': blades, 'area_m2': 2*radius_ref*height, 'rho_kg_m3': rho, 'nu_m2_s': nu, 'speed_m_s': speed, 'dynstall': dynstall, 'dphi_deg': dphi_deg,
             'revolutions': revolutions, 'panels': panels, 'rpm': rpm, 'timestep_s': dt, 'steps': steps,
-            'steps_per_rev': int(round(360/dphi_deg))}
+            'steps_per_rev': int(round(360/dphi_deg)), 'two_point': two_point, 'tf_oye': tf_oye,
+            'vortex_viscosity': vortex_viscosity, 'wake_core': wake_core, 'bound_core': bound_core}
     (folder/'case.json').write_text(json.dumps(case, indent=1)+'\n')
     return case
 
@@ -166,12 +167,14 @@ def _worker(folder):
     write_history(folder)
 
 
-def run_case(folder, timeout=3600):
+def run_case(folder, timeout=3600, device=None):
+    """device: OpenCL device for this case (see _worker); None keeps QBLADE_DEVICE / the default."""
     started = time.time()
+    env = None if device is None else {**os.environ, 'QBLADE_DEVICE': str(device)}
     proc = subprocess.run([sys.executable, '-I', '-c',
                            f'import sys; sys.path.insert(0, {str(Path.cwd())!r}); '
                            f'from aero.rvat_qblade import _worker; _worker({str(folder)!r})'],
-                          capture_output=True, text=True, timeout=timeout)
+                          capture_output=True, text=True, timeout=timeout, env=env)
     (Path(folder)/'worker.log').write_text(proc.stdout+'\n--- stderr ---\n'+proc.stderr)
     return {'returncode': proc.returncode, 'wall_s': time.time()-started}
 
