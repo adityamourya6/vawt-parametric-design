@@ -146,7 +146,7 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - **balanced:** score = 0.5 C + 0.5 Rn;
   - **ripple-focused:** score = 0.2 C + 0.8 Rn. The 80/20 split is a choice made here, not derived; it keeps the ripple search off near-zero-power rotors.
 - **Mechanics:**
-  - one surrogate per objective per blade count: snapped-free Matérn 1.5 GP on Cp, and a GP on ripple fitted to ripple-valid designs;
+  - one surrogate per objective per blade count: Matérn 1.5 GP on Cp (blade count is fixed, so no coordinate snapping is needed), and a GP on ripple fitted to ripple-valid designs;
   - expected improvement on each weighted score;
   - kriging believer between the 3 proposals of a round;
   - the same feasibility handling as A6.2/A6.5b: P(periodic), P(radius ≤ limit), and a hard radius filter before ranking.
