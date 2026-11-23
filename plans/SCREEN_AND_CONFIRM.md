@@ -156,6 +156,26 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Final picks:** A9 rules, applied per blade count to all v3 data.
 - **Known limit:** QBlade ripple ranking disagreed with Fluent (τ = −1 at TSR 1.25), so the ripple-focused search may follow QBlade's own errors. The Fluent check of the ripple picks (A9) is the test of this.
 
+### Amendment A11 (2026-11-23, user decision; size and stopping rule of the 3-PC run, fixed before that run)
+- **User's words:** "isnt it better to run more iterations with bo either a big cap or until it converges?", then "yes record it in the plan".
+- **Initial dataset: 150 designs, 50 per blade count.** Each blade count gets its own scrambled Sobol set over the 5 continuous parameters (seed 0, 1, 2 for N = 2, 3, 4), evaluated with `qblade-screen-v3`.
+  - Basis: about 10 points per input dimension (Loeppky, Sacks & Welch 2009, *Technometrics* 51(4)).
+  - Losses expected from the 64-design screen: about 8% geometry-infeasible, and more non-periodic designs at 4 blades. That leaves about 45 usable per blade count (estimate).
+  - These replace the A10 plan to re-run the 64-design set; the 64 v2 designs stay on record and are not mixed in.
+- **Stopping rule, applied to each of the 9 searches separately** (3 weightings × 3 blade counts). A search stops when both hold:
+  1. its best weighted score has not improved by more than **0.005** (Cp-equivalent: the score change × that blade count's Cp range) for **5 consecutive rounds**;
+  2. the expected improvement of its next proposal is below that same 0.005.
+- **The 0.005 threshold is a choice made here, not derived.** It is about 1/8 of the screen's 0.04 resolution and about 2× the BO prediction RMS measured on 2026-11-23 (0.002, `bo_v2/REPORT.md`).
+- **Cap:** 30 rounds per search, whether converged or not, so at most 270 BO designs.
+- **Freed capacity:** when a search stops, its share of each round goes to the searches still running. Rounds keep 9 proposals while at least 9 search slots remain.
+- **Time estimate** (about 21 designs/h per PC with 2 GPUs, measured on this PC; the other PCs are not yet timed):
+  - initial set about 2.5 h;
+  - BO about 1.5–4.5 h;
+  - total about 4–7 h.
+  - Each PC runs a timing check (the reference case of `aero/distributed.py`) before the run.
+- **Reported for every search:** the round at which it stopped, why (converged or cap), and its best design.
+  - Gains below 0.04 over the initial dataset's best are labelled "not resolved by the screen" (A5).
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
