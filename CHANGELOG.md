@@ -3,6 +3,7 @@
 ## 2026-11-23 - 64-design QBlade screen v2 complete
 - 64 Sobol designs: 55 valid, 5 geometry-infeasible (outer radius), 4 not periodic (all 4-blade); 16 ripple-valid.
 - Best mean Cp +0.036 (#39, 2 blades); 11 designs within the 0.04 unresolved band. Blade count (-0.67) and chord scale (+0.64) drive the screen Cp.
+- 10 Fluent finalists picked by the section-3 rule (`output/screening/v2_64/FINALISTS.md`): 8 two-blade, 2 three-blade, all within 0.035 on screen Cp.
 - Report: `output/screening/v2_64/REPORT.md`. QBlade ranks only, unvalidated; ripple unvalidated.
 
 ## 2026-11-23 - Fluent GPU campaign complete; QBlade calibration fails held-out test
