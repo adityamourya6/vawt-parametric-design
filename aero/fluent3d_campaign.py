@@ -174,10 +174,11 @@ def design_chord(out):
         return .10
 
 
-VIDEO_STEPS, VIDEO_EVERY = 60, 4         # end-of-run video pass: 120 deg (one blade passage of a 3-blade rotor), 15 frames
+VIDEO_STEPS, VIDEO_EVERY = 180, 6        # end-of-run video pass: one full revolution at 2 deg steps, a frame every 12 deg (30 frames)
+# (was 60, 4 = 120 deg; user 2026-11-22: too short, should cover the whole revolution)
 
 
-def video_pass(s, out, R, H, U, omega, iters):
+def video_pass(s, out, R, H, U, omega, iters, step0=0):
     """User decision 2026-11-22: no drawing during the run (it more than doubled the time per revolution); instead, after
     the result is final, a short extra pass saves wind, pressure and vortex frames for three videos. Its torque goes to
     separate files and the saved case/data are not overwritten, so it cannot change the reported result."""
@@ -193,7 +194,7 @@ def video_pass(s, out, R, H, U, omega, iters):
         while done < VIDEO_STEPS:
             s.settings.solution.run_calculation.dual_time_iterate(time_step_count=VIDEO_EVERY, max_iter_per_step=iters)
             done += VIDEO_EVERY
-            live_frame(s, out, done)
+            live_frame(s, out, step0+done)      # frame number = real time step, so captions show the true revolution
         rv = {'video_pass': 'ok', 'video_pass_steps': done, 'video_pass_minutes': (time.time()-t0)/60}
     except Exception as e:
         rv = {'video_pass': f'failed: {type(e).__name__}: {str(e)[:200]}'}
@@ -276,7 +277,7 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
     st['finished'] = True
     status.write_text(json.dumps(st, indent=1)+'\n')
     if video and not live:
-        st.update(video_pass(s, out, R, H, U, omega, iters))
+        st.update(video_pass(s, out, R, H, U, omega, iters, st['revs_done']*spr))
         status.write_text(json.dumps(st, indent=1)+'\n')
 
 
