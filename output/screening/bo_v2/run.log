@@ -20,3 +20,18 @@ Traceback (most recent call last):
   File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 131, in propose
     raise RuntimeError('no acceptable candidate in the top acquisition list')
 RuntimeError: no acceptable candidate in the top acquisition list
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 276, in <module>
+    main()
+    ~~~~^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 272, in main
+    check() if a.cmd == 'check' else run(a.rounds)
+                                     ~~~^^^^^^^^^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 232, in run
+    batch, rej = propose(X, y, Q, seed=k, kw=kw, accept=gate_accept, pvalid=lambda Z: pper(Z)*pgeo(Z))
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 138, in propose
+    raise NoCandidate(rejected)
+NoCandidate: no acceptable candidate in the top acquisition list

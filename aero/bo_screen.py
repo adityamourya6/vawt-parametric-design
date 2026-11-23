@@ -108,7 +108,7 @@ class NoCandidate(RuntimeError):
         self.rejected = rejected
 
 
-def propose(X, y, q, seed, kw, accept=lambda u: (True, 'ok'), pvalid=None, n_cand=4096, max_checks=40):
+def propose(X, y, q, seed, kw, accept=lambda u: (True, 'ok'), pvalid=None, n_cand=4096, max_checks=40, hard=None):
     """Kriging believer on EI (x P(periodic) if given). Candidates are ranked by acquisition and taken in order;
     each must pass `accept` (the exact geometry gate) and be >= MIN_DIST from every evaluated or chosen point."""
     X, y = np.asarray(X, float), np.asarray(y, float)
@@ -118,6 +118,8 @@ def propose(X, y, q, seed, kw, accept=lambda u: (True, 'ok'), pvalid=None, n_can
         cand = qmc.Sobol(X.shape[1], scramble=True, seed=seed*100+j).random(n_cand)
         local = np.clip(X[np.argsort(-y)[:8]][:, None, :]+np.random.default_rng(seed*100+j).normal(0, .05, (8, 64, X.shape[1])), 0, 1)
         cand = np.array([snap(u) for u in np.vstack([cand, local.reshape(-1, X.shape[1])])])
+        if hard is not None:                     # A6.5b: drop candidates the radius model puts outside the limit
+            cand = cand[hard(cand)]
         mu, sd = model.predict(cand, return_std=True)
         a = ei(mu, sd, y.max())*(pvalid(cand) if pvalid else 1.)
         pick = None
@@ -229,7 +231,8 @@ def run(n_rounds):
         for attempt in range(6):
             pper, pgeo = periodic_classifier(rows), geometry_classifier(rows+extra)
             try:
-                batch, rej = propose(X, y, Q, seed=k, kw=kw, accept=gate_accept, pvalid=lambda Z: pper(Z)*pgeo(Z))
+                batch, rej = propose(X, y, Q, seed=k, kw=kw, accept=gate_accept, pvalid=lambda Z: pper(Z)*pgeo(Z),
+                                     hard=lambda Z: pgeo(Z) >= .5)
                 break
             except NoCandidate as e:
                 if attempt == 5:
