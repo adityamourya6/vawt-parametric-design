@@ -133,6 +133,29 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Final strut check:** the overall winner and the baseline, with real arms and shaft in Fluent. The geometry is `tools/build_full_cad.py`, and the mesh is to be prepared then.
 - **If a blade count has no ripple-valid design,** its ripple and balanced slots are reported as empty, not filled by another rule.
 
+### Amendment A10 (2026-11-23, user decision; optimisation design for the 3-PC run, fixed before that run)
+- **User's words:** "we should consider it as four different bo's (one for each wing and optimisation among whole)", then, after discussion, "yes write it into the plan".
+- **Why:** the single BO run (`output/screening/bo_v2/REPORT.md`) put 19 of its 20 proposals on 2-blade designs and optimised power only. The A9 picks (power, ripple, balanced for each blade count) need each blade count optimised for all three.
+- **Three separate optimisations, one per blade count N = 2, 3, 4:**
+  - each fixes N and searches the 5 continuous parameters within the approved bounds;
+  - each uses only its own blade count's data;
+  - there is no separate "whole" optimisation, because the overall best is necessarily the best of the three.
+- **Each round, each optimisation proposes 3 designs (9 per round, 3 per PC),** one per weighting of the normalised objectives:
+  - C = (Cp − Cp_min)/(Cp_max − Cp_min) and Rn = (ripple_max − ripple)/(ripple_max − ripple_min), with ranges over that blade count's valid data so far;
+  - **power-focused:** score = C;
+  - **balanced:** score = 0.5 C + 0.5 Rn;
+  - **ripple-focused:** score = 0.2 C + 0.8 Rn. The 80/20 split is a choice made here, not derived; it keeps the ripple search off near-zero-power rotors.
+- **Mechanics:**
+  - one surrogate per objective per blade count: snapped-free Matérn 1.5 GP on Cp, and a GP on ripple fitted to ripple-valid designs;
+  - expected improvement on each weighted score;
+  - kriging believer between the 3 proposals of a round;
+  - the same feasibility handling as A6.2/A6.5b: P(periodic), P(radius ≤ limit), and a hard radius filter before ranking.
+- **Data:** every proposed design is fully evaluated with `qblade-screen-v3` (with arms), and its Cp and ripple feed all three weightings in the next round.
+- **Start:** the 64-design Sobol set, re-evaluated with v3 (about 21 per blade count). v2 results are not mixed in, because arms change Cp.
+- **Budget:** fixed when the 3-PC run is set up, split equally across blade counts.
+- **Final picks:** A9 rules, applied per blade count to all v3 data.
+- **Known limit:** QBlade ripple ranking disagreed with Fluent (τ = −1 at TSR 1.25), so the ripple-focused search may follow QBlade's own errors. The Fluent check of the ripple picks (A9) is the test of this.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
