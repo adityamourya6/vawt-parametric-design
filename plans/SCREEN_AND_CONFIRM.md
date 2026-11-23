@@ -200,6 +200,15 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - an end-to-end synthetic run that recovers each blade count's known optimum to within 0.003 and stops.
   - A deliberately planted sign error in the ripple score was caught by the tests.
 
+### Amendment A11b (2026-11-23, user decision, before any v3 result is used): 64 designs per blade count
+- **User's words:** "Extend to 64", then "stop all the present run of those designs and start fresh".
+- **Initial dataset: 64 per blade count (192 in total)**, all 2⁶ points of each scrambled 5-D Sobol set (seeds 0, 1, 2), so Sobol's balance property holds exactly.
+  - Measured on these sets: discrepancy 0.0028–0.0029 for all 64, against 0.0052–0.0057 for the first 50.
+  - Each parameter splits exactly 32/32 in halves and 16 per quarter.
+- **The aborted 50-per-blade run** (started 18:01; 8 results and 6 QBlade case folders) was stopped and deleted at the user's request. Its manifest stays in git history (commit 6d24784). No result from it is used.
+- **Runner change:** if a round is still incomplete after a worker pass, `run` makes up to 3 further passes instead of stopping. Tests: 12/12 pass.
+- **Time estimate:** about 192 / 21 per h ≈ 9 h, longer while Fluent shares the RTX.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**

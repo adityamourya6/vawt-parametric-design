@@ -323,6 +323,7 @@ def run(devices=(1, 2)):
         raise SystemExit(f'environment check failed (commit aero/ first): {problems}')
     if config()['workers'] != len(devices):
         raise SystemExit('device count differs from the workers the manifests were written for')
+    retries = 0
     while True:
         procs = []
         for k, dev in enumerate(devices):
@@ -337,8 +338,12 @@ def run(devices=(1, 2)):
         print(time.strftime('%H:%M'), res, len(manifests()), 'rounds', flush=True)
         if res == 'done':
             return
-        if res == 'incomplete':
-            raise SystemExit('round still incomplete after all workers finished: see worker logs')
+        if res == 'incomplete':                     # e.g. designs added to a manifest during a pass: run them
+            retries += 1
+            if retries > 3:
+                raise SystemExit('round still incomplete after 3 extra worker passes: see worker logs')
+        else:
+            retries = 0
 
 
 def status():
