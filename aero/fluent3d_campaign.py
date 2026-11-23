@@ -71,7 +71,8 @@ def live_setup(s, out, R, H, U, omega=0., chord=.1):
         if 'live-mid' not in ps.keys():
             ps.create(name='live-mid')
         ps['live-mid'].method = 'point-and-normal'
-        ps['live-mid'].point, ps['live-mid'].normal = [0., H/2, 0.], [0., 1., 0.]
+        # slightly off mid-height so the cut does not pass exactly through a mesh node layer (dark sliver artefacts)
+        ps['live-mid'].point, ps['live-mid'].normal = [0., H/2+SLICE_OFFSET, 0.], [0., 1., 0.]
         surf = 'live-mid'
         try:
             ic = res.surfaces.iso_clip
@@ -135,6 +136,18 @@ def live_setup(s, out, R, H, U, omega=0., chord=.1):
 
 
 LIVE_EXTRA = []                         # (frame prefix, contour name, Q threshold or None)
+SLICE_OFFSET = 7e-4                     # m; visualisation only
+
+
+def _lights(s, on):
+    """Lighting off for the flat wind slice (flipped slivers were drawn dark grey), on for the 3D views."""
+    try:
+        s.settings.results.graphics.lights.lights_on = on
+    except Exception:
+        try:
+            s.tui.display.set.lights.lights_on('yes' if on else 'no')
+        except Exception:
+            pass
 
 
 def live_frame(s, out, step):
@@ -143,6 +156,7 @@ def live_frame(s, out, step):
         try:
             if qth is not None:         # re-set the iso value so the vortex surface is recomputed from the new solution
                 s.settings.results.surfaces.iso_surface['live-q'].iso_values = [qth]
+            _lights(s, prefix != 'wind')
             g.contour[name].display()
             g.views.restore_view(view_name=view)
             g.views.auto_scale()
