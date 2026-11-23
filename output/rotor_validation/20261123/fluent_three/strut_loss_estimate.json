@@ -1,0 +1,80 @@
+{
+ "label": "ESTIMATE: rotation-only arm drag, Cd range assumed; not measured; shaft/hubs excluded",
+ "inputs": {
+  "rho": 1.225,
+  "U": 6.0,
+  "H": 0.41,
+  "arm_thickness_m": 0.008,
+  "r_in_m": 0.0225,
+  "cd_range": [
+   0.3,
+   1.0
+  ]
+ },
+ "designs": {
+  "baseline": {
+   "blades": 3,
+   "arms": 6,
+   "R_ref_m": 0.13400000000003745,
+   "R_guide_m": 0.1275,
+   "delta_cp": {
+    "1.25": {
+     "delta_cp_low": 0.007021321233069862,
+     "delta_cp_high": 0.02855959707397456
+    },
+    "1.5": {
+     "delta_cp_low": 0.012132843090744718,
+     "delta_cp_high": 0.04935098374382803
+    }
+   }
+  },
+  "bo1004": {
+   "blades": 2,
+   "arms": 4,
+   "R_ref_m": 0.13754640574011476,
+   "R_guide_m": 0.12589616922661662,
+   "delta_cp": {
+    "1.25": {
+     "delta_cp_low": 0.004008087720162653,
+     "delta_cp_high": 0.01904123412573549
+    },
+    "1.5": {
+     "delta_cp_low": 0.006925975580441063,
+     "delta_cp_high": 0.032903252569270916
+    }
+   }
+  },
+  "bo1019": {
+   "blades": 2,
+   "arms": 4,
+   "R_ref_m": 0.1376194930400944,
+   "R_guide_m": 0.1190077331084007,
+   "delta_cp": {
+    "1.25": {
+     "delta_cp_low": 0.003192663087400001,
+     "delta_cp_high": 0.019041263086847445
+    },
+    "1.5": {
+     "delta_cp_low": 0.005516921815027201,
+     "delta_cp_high": 0.032903302614072386
+    }
+   }
+  },
+  "s62": {
+   "blades": 3,
+   "arms": 6,
+   "R_ref_m": 0.13725059163421216,
+   "R_guide_m": 0.11991961905732751,
+   "delta_cp": {
+    "1.25": {
+     "delta_cp_low": 0.004990961292890713,
+     "delta_cp_high": 0.028561674178133087
+    },
+    "1.5": {
+     "delta_cp_low": 0.008624381114115153,
+     "delta_cp_high": 0.04935457297981398
+    }
+   }
+  }
+ }
+}
