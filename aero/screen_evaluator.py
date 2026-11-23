@@ -126,3 +126,83 @@ def ripple(folder, tsr, revs=3):
             'ripple_dcq_prev': dcq_prev, 'ripple_change_rel': change,
             'ripple_converged': change is not None and abs(change) <= RIPPLE_TOL,
             'gamma_ceiling_steps': int((g >= GAMMA_CEILING).sum()) if g is not None else None, 'gamma_steps': k*n}
+
+
+# --- qblade-screen-v3 (plans/SCREEN_AND_CONFIRM.md amendment A8): v2 + support arms + power output ---------------
+STRUT_POLAR = ROOT/'polars'/'naca0021_S.plr'      # stand-in section for the 30 x 8 mm elliptical arm (see A8 doubts)
+STRUT_FOIL = ROOT/'polars'/'naca0021.afl'
+STRUT_Y_M = (0.05986123084621727, 0.35986123084621727)   # MATHEMATICAL_MODEL.md section 7 arm stations
+STRUT_CHORD_M, STRUT_HUB_M = 0.030, 0.0225
+SETUP_V3 = dict(SETUP, id='qblade-screen-v3', struts='2 per blade, NACA 0021 Sheldahl stand-in polar, chord 30 mm',
+                objective='mean Cp (with arms) and mean ripple dCq, TSR 1.0-1.5; power in W at 6 m/s')
+
+
+def build_strut_polar():
+    if STRUT_POLAR.exists():
+        return STRUT_POLAR
+    from aero.cactus_polars import CactusPolar, verify
+    verify()
+    ref = CactusPolar('NACA_0021')
+    grid = np.arange(-180., 180.01, .5)
+    tables = {}
+    for re in RE_TABLES:
+        rows = [ref.lookup(float(a), re) for a in grid]
+        tables[re] = (grid, np.array([r['cl'] for r in rows]), np.array([r['cd'] for r in rows]), np.zeros_like(grid))
+    pp.write_qblade_polar(STRUT_POLAR, tables, 'naca0021_S', 21.)
+    pp.write_afl(STRUT_FOIL, naca00xx_contour(.21), 'naca0021')
+    return STRUT_POLAR
+
+
+def struts():
+    build_strut_polar()
+    return [{'height_blade': y, 'height_hub': y, 'dist_hub': STRUT_HUB_M, 'chord': STRUT_CHORD_M,
+             'polar': STRUT_POLAR, 'airfoil': STRUT_FOIL} for y in STRUT_Y_M]
+
+
+def evaluate_v3(geometry, params, workdir=None, tsrs=TSRS, wind=WIND, with_struts=True, device=None):
+    """v2 evaluation with the support arms modelled as QBlade struts, plus rotor power/torque/rpm per point.
+    with_struts=False gives the blades-only number for comparisons with blades-only Fluent (same folder tree)."""
+    from aero.performance import rotor_output
+    build_polar()
+    name = geometry.get('design', {}).get('name', 'design') if isinstance(geometry.get('design'), dict) else 'design'
+    work = Path(workdir or ROOT/('cases_v3' if with_struts else 'cases_v3_bladesonly')/name)
+    work.mkdir(parents=True, exist_ok=True)
+    src = work/'sections.json'
+    src.write_text(json.dumps(geometry))
+    st = stations(src)
+    r_ref = float(geometry['reference_geometry']['radius_m'])
+    h = float(geometry['active_blade_height_m'])
+    points = {}
+    for t in tsrs:
+        f = work/f'tsr{t:.2f}'
+        if not (f/'history.csv').exists():
+            rq.write_case(f, t, speed=wind, dynstall=SETUP['dynstall'], dphi_deg=SETUP['dphi_deg'],
+                          revolutions=SETUP['revolutions'], panels=SETUP['panels'], stations=st,
+                          blades=int(params['blade_count']), polar=POLAR, airfoil=FOIL, rho=RHO, nu=NU,
+                          radius_ref=r_ref, two_point=SETUP['two_point'], struts=struts() if with_struts else None)
+            status = rq.run_case(f, timeout=7200, device=device)
+            (f/'results.txt').unlink(missing_ok=True)
+            for sub in ('Polars', 'Airfoils'):
+                shutil.rmtree(f/sub, ignore_errors=True)
+            if status['returncode'] != 0 or not (f/'history.csv').exists():
+                points[str(t)] = {'cp': None, 'periodic': False, 'error': 'qblade failed'}
+                continue
+        m = rq.window_means(f)
+        out = rotor_output(float(m['cp_last3']), t, U=wind, R=r_ref, H=h, rho=RHO)
+        points[str(t)] = {'cp': float(m['cp_last3']), 'change': float(m['cp_change']),
+                          'periodic': abs(m['cp_change']) <= .01, **ripple(f, t),
+                          'power_w': out['power_w'], 'torque_nm': out['torque_nm'], 'rpm': out['rpm']}
+    used = [str(t) for t in OBJECTIVE_TSRS if str(t) in points]
+    setup = dict(SETUP_V3, struts_modelled=with_struts)
+    if len(used) < len(OBJECTIVE_TSRS) or not all(points[t]['periodic'] for t in used):
+        return {'objective': float('nan'), 'ripple_dcq': float('nan'), 'valid': False, 'ripple_valid': False,
+                'details': {'points': points, 'setup': setup}}
+    best = max(used, key=lambda t: points[t]['power_w'])
+    return {'objective': float(np.mean([points[t]['cp'] for t in used])),
+            'ripple_dcq': float(np.mean([points[t]['ripple_dcq'] for t in used])), 'valid': True,
+            'ripple_valid': all(points[t]['ripple_converged'] for t in used),
+            'power_w_mean': float(np.mean([points[t]['power_w'] for t in used])),
+            'power_w_best': points[best]['power_w'], 'tsr_best': float(best),
+            'details': {'points': points, 'setup': setup, 'r_ref_m': r_ref,
+                        'label': 'QBlade screen v3 (with arms), unvalidated; power is aerodynamic shaft power at 6 m/s, '
+                                 'no generator losses; ripple unvalidated'}}

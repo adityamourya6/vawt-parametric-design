@@ -142,7 +142,12 @@ def _screen(geometry, params):
 
 # 'qblade-screen-v2' is an UNVALIDATED screen (plans/SCREEN_AND_CONFIRM.md, amendment A2: TSR 1.0-1.5, power + ripple):
 # it ranks designs; Fluent confirms finalists. v1 (TSR to 1.75, no ripple) is retired and not mixed with v2.
-EVALUATORS = {'standin': op.standin_evaluator, 'qblade-screen-v2': _screen}
+def _screen_v3(geometry, params):
+    from aero import screen_evaluator
+    return screen_evaluator.evaluate_v3(geometry, params)
+
+
+EVALUATORS = {'standin': op.standin_evaluator, 'qblade-screen-v2': _screen, 'qblade-screen-v3': _screen_v3}
 
 
 def run_slice(manifest, worker, out_dir, env, evaluator=None, gate=op.geometry_gate, space=None):
@@ -165,7 +170,8 @@ def run_slice(manifest, worker, out_dir, env, evaluator=None, gate=op.geometry_g
             try:
                 res = evaluator(geometry, d['params'])
                 row.update(valid=bool(res['valid']) and math.isfinite(res['objective']), objective=float(res['objective']),
-                           details=res.get('details'), ripple_dcq=res.get('ripple_dcq'), ripple_valid=res.get('ripple_valid'))
+                           details=res.get('details'), ripple_dcq=res.get('ripple_dcq'), ripple_valid=res.get('ripple_valid'),
+                           power_w_mean=res.get('power_w_mean'), power_w_best=res.get('power_w_best'))
             except Exception as error:
                 row['details'] = {'evaluator_error': f'{type(error).__name__}: {str(error)[:200]}'}
         row['wall_s'] = time.time()-started
@@ -202,7 +208,7 @@ def merge(manifest, result_dirs, accepted_env_digests=None, tol=1e-9):
                 continue
             seen[r['id']] = r
     missing = [i for i in by_id if i not in seen]
-    rows = [{**by_id[i], **{k: seen[i][k] for k in ('feasible', 'valid', 'objective', 'details', 'env_label', 'gate_reason')}, 'ripple_dcq': seen[i].get('ripple_dcq'), 'ripple_valid': seen[i].get('ripple_valid')}
+    rows = [{**by_id[i], **{k: seen[i][k] for k in ('feasible', 'valid', 'objective', 'details', 'env_label', 'gate_reason')}, 'ripple_dcq': seen[i].get('ripple_dcq'), 'ripple_valid': seen[i].get('ripple_valid'), 'power_w_mean': seen[i].get('power_w_mean'), 'power_w_best': seen[i].get('power_w_best')}
             for i in by_id if i in seen]
     return {'rows': rows, 'missing': missing, 'rejected': rejected, 'conflicts': conflicts,
             'complete': not missing and not conflicts}

@@ -92,6 +92,24 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - Every PC passes the environment lock and the reference check first.
 - **Optimisation:** batch Bayesian optimisation (`aero/multifidelity.py` `propose_batch`), with q = 3 per round, one per PC. The budget is fixed when the bounds are known.
 
+### Amendment A8 (2026-11-23, user decision; for the 3-PC dataset run, not yet started)
+- **User's words:** "ok add struts in qblade for the 3 pc run".
+- **Evaluator `qblade-screen-v3`** (`aero/screen_evaluator.evaluate_v3`) is v2 plus three changes:
+  - the support arms are modelled as QBlade struts, 2 per blade, at Y = 59.86 and 359.86 mm, hub distance 22.5 mm, chord 30 mm;
+  - each point also reports aerodynamic shaft power [W], torque [N m] and rpm at 6 m/s (`aero/performance.py`);
+  - cases are stored under `output/screening/cases_v3/`.
+- **Blades-only rule:** every QBlade-vs-Fluent comparison uses blades-only QBlade (`with_struts=False`, `cases_v3_bladesonly/`), because Fluent is blades-only.
+  - Only designs that go to Fluent are run both ways.
+- **Smoke test** (baseline, TSR 1.25, 24 revolutions):
+  - blades-only Cp 0.0045 (v2 gave +0.004);
+  - with arms 0.0006, so the arms cost 0.0039.
+  - The hand estimate was 0.007–0.029 (`fluent_three/strut_loss_estimate.json`), so QBlade sits below it; see the strut polar doubt below.
+- **Open doubts, to settle before the run starts:**
+  - **Strut polar:** NACA 0021 tables stand in for the 30 × 8 mm ellipse (t/c 0.27, blunt rear), which probably under-predicts drag at Re ≈ 10⁴.
+  - **Strut geometry in QBlade:** QBlade attaches the strut radially at the blade's pitch axis. The real arm heading is 20° off the trailing-edge angle and meets the blade surface.
+  - **Keyword meanings:** ANGLE_STR = 0 and PAXIS*_STR = 0.5 are set from the keyword list; their exact meaning is unconfirmed.
+- **Not modelled:** shaft, hubs, base and ground. QBlade puts the rotor 5H above the ground with no tower shadow.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**

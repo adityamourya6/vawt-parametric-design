@@ -1,0 +1,50 @@
+{
+ "design": {
+  "schema_version": 1,
+  "name": "bo1019_balanced",
+  "height_mm": 410.0,
+  "top_global_angle_deg": 75.0,
+  "outer_radius_limit_mm": 137.9674914715258,
+  "parameters": {
+   "guide_radius_mm": 119.0077331084007,
+   "total_twist_deg": 145.9905428680787,
+   "twist_distribution": -0.328132186801241,
+   "chord_scale": 1.190459812750256,
+   "thickness_ratio_multiplier": 1.2,
+   "blade_count": 2
+  }
+ },
+ "blades": 2,
+ "arms": 4,
+ "solids_in_full_model": 8,
+ "arm_checks_blade0": [
+  {
+   "y_mm": 59.86123084621727,
+   "heading_deg": 185.6068431928294,
+   "volume_mm3": 17548.858982542224,
+   "gap_blade_mm": 2.774758085844075e-14,
+   "gap_hub_mm": 7.160723346098895e-15,
+   "overlap_blade_mm3": 0.0,
+   "overlap_hub_mm3": 0.0,
+   "station": "lower"
+  },
+  {
+   "y_mm": 359.86123084621727,
+   "heading_deg": 77.95329895622858,
+   "volume_mm3": 17633.205295240357,
+   "gap_blade_mm": 8.881784197001252e-15,
+   "gap_hub_mm": 0.0,
+   "overlap_blade_mm3": 0.0,
+   "overlap_hub_mm3": 0.0,
+   "station": "upper"
+  }
+ ],
+ "blade_volume_mm3": 740489.7503537326,
+ "parts": {
+  "blade": "direct-G1 surface law",
+  "arms": "MATHEMATICAL_MODEL.md section 7 equations, built here",
+  "shaft_hubs": "verified supported baseline central body (unchanged copy)",
+  "base": "native base part, verified assembly placement (195 mm drop)"
+ },
+ "scope": "Geometry for viewing and later CFD/structural work. Arm contact and overlap checked on blade 0 (copies are exact rotations). Not a SolidWorks feature tree; not a structural check."
+}

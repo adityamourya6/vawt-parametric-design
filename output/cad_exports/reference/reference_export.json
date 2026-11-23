@@ -1,0 +1,73 @@
+{
+ "scope": "Read-only STEP export of the preserved native reference; geometry not modified",
+ "parts": {
+  "rotor": {
+   "source": "vawt_verified.SLDPRT",
+   "step": "rotor_reference.step",
+   "solid_bodies": 1,
+   "note": "Removed: the native rotor part is saved rolled back, so its export held only a plain 30 x 410 mm cylinder. The central shaft/hubs are taken from supported_baseline_reference.step (verified supported baseline, exported read-only, SHA-256 unchanged)."
+  },
+  "base": {
+   "source": "vawt base_verified.SLDPRT",
+   "step": "base_reference.step",
+   "solid_bodies": 1
+  }
+ },
+ "assembly_components": [
+  {
+   "name": "vawt_verified-1",
+   "path": "C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\verified_assembly\\vawt_verified.SLDPRT",
+   "transform_arraydata": [
+    0.9163779781138306,
+    0.0,
+    -0.40031412818936113,
+    0.0,
+    1.0,
+    0.0,
+    0.40031412818936113,
+    0.0,
+    0.9163779781138306,
+    0.10843953970042458,
+    0.07612786510101105,
+    0.30849142727005596,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "vawt base_verified-1",
+   "path": "C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\verified_assembly\\vawt base_verified.SLDPRT",
+   "transform_arraydata": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.10843953970042458,
+    -0.11887213489898896,
+    0.3084914272700559,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "native_sha256_before": {
+  "rotor": "4e5e3d6a790e7432d595e7497d0c2a963187cbf0e89d3e8f44f6105580b74c7a",
+  "base": "4a1ff0dd6b6e4353f19b4083083cd0d09ea06cfae8417c482047a9c16090c74c",
+  "assembly": "d892ab1c10f4d4c6681438c01f2112f861d84292ca8ea5fac4dd3e91f0e28def"
+ },
+ "native_sha256_after": {
+  "rotor": "4e5e3d6a790e7432d595e7497d0c2a963187cbf0e89d3e8f44f6105580b74c7a",
+  "base": "4a1ff0dd6b6e4353f19b4083083cd0d09ea06cfae8417c482047a9c16090c74c",
+  "assembly": "d892ab1c10f4d4c6681438c01f2112f861d84292ca8ea5fac4dd3e91f0e28def"
+ },
+ "native_unchanged": true
+}

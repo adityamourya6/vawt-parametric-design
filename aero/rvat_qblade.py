@@ -30,13 +30,16 @@ def _fmt(value, key, note=''):
 
 def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=12, panels=20,
                stations=None, blades=BLADES, polar=POLAR, store_blade=False, rho=RHO, nu=NU, radius_ref=None,
-               airfoil=None, two_point=True, tf_oye=8, vortex_viscosity=800, wake_core=0.05, bound_core=1.0):
+               airfoil=None, two_point=True, tf_oye=8, vortex_viscosity=800, wake_core=0.05, bound_core=1.0, struts=None):
     """stations: optional list of (height, chord, radius, twist_deg, circ_deg, p_axis); default RVAT.
 
     QBlade TWIST sign (verified 2026-11-20 from panel kinematics): positive twist = leading edge outward.
     radius_ref sets TSR and the Cp reference area 2*radius_ref*height (default: max station radius).
     polar/airfoil: polar file and the airfoil file it names (copied to Polars/ and Airfoils/).
     two_point: QBlade 2-point lift/drag (flow-curvature) correction; off for conformally unwrapped polars.
+    struts: optional list of dicts {height_blade, height_hub, dist_hub, chord, polar, airfoil} (m, files): one QBlade
+    STRUT block per entry, repeated by QBlade on every blade. Format taken from the QBlade CE 2.0.9.7 blade-file
+    template (STRUT_X ... END_STRUT_X). None = blades only (the default; byte-identical to earlier cases).
     """
     folder = Path(folder)
     polar = Path(polar)
@@ -74,6 +77,17 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
                 extra[key] = f'{tag}_{p.name}'
             name = extra[key]
         bld.append(f'{z:.6f} {chord:.6f} {radius:.6f} 0.00000 {twist:.4f} {circ:.4f} {paxis:.5f} Polars/{name}')
+    for k, st in enumerate(struts or [], 1):
+        sp, sa = Path(st['polar']), Path(st['airfoil'])
+        text = [f'{"../Airfoils/strut"+str(k)+".afl":<70} FOILNAME           - airfoil file' if 'FOILNAME' in l else l
+                for l in sp.read_text().splitlines()]
+        (folder/'Polars'/f'strut{k}_{sp.name}').write_text('\n'.join(text)+'\n')
+        shutil.copyfile(sa, folder/'Airfoils'/f'strut{k}.afl')
+        bld += [f'STRUT_{k}', _fmt(f'strut{k}', 'NAME_STR'), _fmt(f"{st['chord']:.6f}", 'CHORDHUB_STR'),
+                _fmt(f"{st['chord']:.6f}", 'CHORDBLD_STR'), _fmt(0, 'ANGLE_STR'),
+                _fmt(f"{st['height_blade']:.6f}", 'HGTBLD_STR'), _fmt(f"{st['height_hub']:.6f}", 'HGTHUB_STR'),
+                _fmt(f"{st['dist_hub']:.6f}", 'DSTHUB_STR'), _fmt(0.5, 'PAXISHUB_STR'), _fmt(0.5, 'PAXISBLD_STR'),
+                _fmt(f'Polars/strut{k}_{sp.name}', 'POLAR_STR'), f'END_STRUT_{k}']
     (folder/'rvat.bld').write_text('\n'.join(bld)+'\n')
     trb = ['----------------------------------------QBlade Turbine Definition File----------------------------------------------',
            '', '----------------------------------------Object Name-----------------------------------------------------------------',
@@ -141,6 +155,8 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
             'revolutions': revolutions, 'panels': panels, 'rpm': rpm, 'timestep_s': dt, 'steps': steps,
             'steps_per_rev': int(round(360/dphi_deg)), 'two_point': two_point, 'tf_oye': tf_oye,
             'vortex_viscosity': vortex_viscosity, 'wake_core': wake_core, 'bound_core': bound_core}
+    if struts:
+        case['struts'] = [{k: (str(v) if k in ('polar', 'airfoil') else v) for k, v in st.items()} for st in struts]
     (folder/'case.json').write_text(json.dumps(case, indent=1)+'\n')
     return case
 
