@@ -1,0 +1,20 @@
+{
+ "name": "bo_v3",
+ "workers": 2,
+ "evaluator": "qblade-screen-v3",
+ "n_per_blade": 64,
+ "blades": [
+  2,
+  3,
+  4
+ ],
+ "weights": {
+  "power": 1.0,
+  "balanced": 0.5,
+  "ripple": 0.2
+ },
+ "threshold_cp": 0.005,
+ "patience": 5,
+ "cap_rounds": 30,
+ "rule": "plans/SCREEN_AND_CONFIRM.md A9-A11"
+}
