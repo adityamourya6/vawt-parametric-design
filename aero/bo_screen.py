@@ -101,6 +101,13 @@ def ei(mu, sd, best, xi=.01):
     return (mu-best-xi)*norm.cdf(z)+sd*norm.pdf(z)
 
 
+class NoCandidate(RuntimeError):
+    """All checked candidates failed the gate; carries their gate results so the radius model can be refitted."""
+    def __init__(self, rejected):
+        super().__init__('no acceptable candidate in the top acquisition list')
+        self.rejected = rejected
+
+
 def propose(X, y, q, seed, kw, accept=lambda u: (True, 'ok'), pvalid=None, n_cand=4096, max_checks=40):
     """Kriging believer on EI (x P(periodic) if given). Candidates are ranked by acquisition and taken in order;
     each must pass `accept` (the exact geometry gate) and be >= MIN_DIST from every evaluated or chosen point."""
@@ -128,7 +135,7 @@ def propose(X, y, q, seed, kw, accept=lambda u: (True, 'ok'), pvalid=None, n_can
                 break
             rejected.append({'u': u.tolist(), 'reason': why})
         if pick is None:
-            raise RuntimeError('no acceptable candidate in the top acquisition list')
+            raise NoCandidate(rejected)
         u, av, m, s = pick
         out.append({'u': u.tolist(), 'acquisition': av, 'predicted_mean': m, 'predicted_sd': s})
         X = np.vstack([X, u]); y = np.append(y, m)
@@ -216,8 +223,19 @@ def run(n_rounds):
         rows = dataset()
         X, y, _ = xy(rows)
         t0 = time.time()
-        pper, pgeo = periodic_classifier(rows), geometry_classifier(rows)
-        batch, rej = propose(X, y, Q, seed=k, kw=kw, accept=gate_accept, pvalid=lambda Z: pper(Z)*pgeo(Z))
+        # A6.5 (post hoc, after round 7 failed): when every checked candidate fails the exact gate, add those
+        # gate results (exact outer radii) to the radius model and propose again; at most 5 refits.
+        extra = []
+        for attempt in range(6):
+            pper, pgeo = periodic_classifier(rows), geometry_classifier(rows+extra)
+            try:
+                batch, rej = propose(X, y, Q, seed=k, kw=kw, accept=gate_accept, pvalid=lambda Z: pper(Z)*pgeo(Z))
+                break
+            except NoCandidate as e:
+                if attempt == 5:
+                    raise
+                extra += [{'u': r['u'], 'feasible': False, 'gate_reason': r['reason']} for r in e.rejected]
+        rej = extra+rej
         name = f'bo_v2_round_{k:02d}'
         designs = []
         for w, b in enumerate(batch):

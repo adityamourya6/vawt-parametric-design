@@ -1,0 +1,22 @@
+{"round": 0, "codes": [0, 0], "minutes": 3.8, "best_before": 0.03647872346822134, "results": [[1000, true, 0.04038983541142416, 0.1612672569855769], [1001, true, 0.039641269537224265, 0.21457408228306182]], "predicted": [[0.041445644225644535, 0.008333489549035634], [0.038435020072850185, 0.007449188757504277]], "gate_rejected": 1}
+{"round": 1, "codes": [0, 0], "minutes": 2.9, "best_before": 0.04038983541142416, "results": [[1002, true, 0.04095484678798025, 0.23187210273555117], [1003, true, 0.04125384654697233, 0.19184432019993228]], "predicted": [[0.04254689337980742, 0.005021684029482607], [0.042209095513679865, 0.004613493857993425]], "gate_rejected": 2}
+{"round": 2, "codes": [0, 0], "minutes": 3.2, "best_before": 0.04125384654697233, "results": [[1004, true, 0.041743500979250926, 0.17106282673071269], [1005, true, 0.0336140469524681, 0.1130296803900177]], "predicted": [[0.03981372163925072, 0.004722526593108942], [0.03132143224715297, 0.007216929414384136]], "gate_rejected": 6}
+{"round": 3, "codes": [0, 0], "minutes": 3.4, "best_before": 0.041743500979250926, "results": [[1006, true, 0.0347657895528366, 0.1497584173455638], [1007, true, 0.038328791600312884, 0.2284061963127685]], "predicted": [[0.036290824225825885, 0.005366477071085398], [0.03989212050330197, 0.004199052939626724]], "gate_rejected": 1}
+{"round": 4, "codes": [0, 0], "minutes": 3.3, "best_before": 0.041743500979250926, "results": [[1008, true, 0.038270784266742484, 0.13768089823387636], [1009, true, 0.02804827172625803, 0.19322740262559746]], "predicted": [[0.03616265018548665, 0.005533522314072896], [0.028438933332422922, 0.007469723270312958]], "gate_rejected": 0}
+{"round": 5, "codes": [0, 0], "minutes": 3.5, "best_before": 0.041743500979250926, "results": [[1010, true, 0.04039882958911948, 0.2323372728364311], [1011, true, 0.04046571695365154, 0.2343836355784962]], "predicted": [[0.0393473144653826, 0.0032421888520736196], [0.039352334337303875, 0.003244505274179528]], "gate_rejected": 12}
+{"round": 6, "codes": [0, 0], "minutes": 3.4, "best_before": 0.041743500979250926, "results": [[1012, true, 0.038119415249294825, 0.15236251381088925], [1013, true, 0.04086444372153242, 0.156118039404309]], "predicted": [[0.03662691295825407, 0.0036395809203832548], [0.04031463094701054, 0.0027397859784963085]], "gate_rejected": 29}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 258, in <module>
+    main()
+    ~~~~^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 254, in main
+    check() if a.cmd == 'check' else run(a.rounds)
+                                     ~~~^^^^^^^^^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 220, in run
+    batch, rej = propose(X, y, Q, seed=k, kw=kw, accept=gate_accept, pvalid=lambda Z: pper(Z)*pgeo(Z))
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\bo_screen.py", line 131, in propose
+    raise RuntimeError('no acceptable candidate in the top acquisition list')
+RuntimeError: no acceptable candidate in the top acquisition list

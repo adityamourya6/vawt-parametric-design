@@ -1,0 +1,85 @@
+{
+ "name": "bo_v2_round_04",
+ "schema": 1,
+ "evaluator": "qblade-screen-v2",
+ "settings": {},
+ "seed": 4,
+ "workers": 2,
+ "bounds_file": "designs\\approved_parameter_bounds.json",
+ "designs": [
+  {
+   "id": "dfa3ccdf59f7b",
+   "index": 1008,
+   "worker": 0,
+   "u": [
+    0.4483479680493474,
+    0.7730116154998541,
+    0.5467796828597784,
+    0.9784890776500107,
+    0.9638195205479857,
+    0.16666666666666666
+   ],
+   "params": {
+    "guide_radius_mm": 118.96695936098695,
+    "total_twist_deg": 136.38069692999125,
+    "twist_distribution": 0.037423746287822746,
+    "chord_scale": 1.1913956310600042,
+    "thickness_ratio_multiplier": 1.1855278082191942,
+    "blade_count": 2
+   },
+   "input_hash": "dc5fdcdd2c46f2d85e504ee680e647335b6c6341a5a02ad8af880261940660a6",
+   "proposal": {
+    "u": [
+     0.4483479680493474,
+     0.7730116154998541,
+     0.5467796828597784,
+     0.9784890776500107,
+     0.9638195205479857,
+     0.16666666666666666
+    ],
+    "acquisition": 2.719290762181135e-06,
+    "predicted_mean": 0.03616265018548665,
+    "predicted_sd": 0.005533522314072896
+   }
+  },
+  {
+   "id": "d1a37fd9ae96a",
+   "index": 1009,
+   "worker": 1,
+   "u": [
+    0.21317911706864834,
+    0.026158083230257034,
+    0.997553788125515,
+    0.9753917176276446,
+    0.9970728317275642,
+    0.16666666666666666
+   ],
+   "params": {
+    "guide_radius_mm": 114.26358234137297,
+    "total_twist_deg": 91.56948499381542,
+    "twist_distribution": 0.398043030500412,
+    "chord_scale": 1.1901566870510578,
+    "thickness_ratio_multiplier": 1.1988291326910256,
+    "blade_count": 2
+   },
+   "input_hash": "742ee658c5202806296da351efd2d0e2acc44a2ad50016c2a70dc2e2d11dd059",
+   "proposal": {
+    "u": [
+     0.21317911706864834,
+     0.026158083230257034,
+     0.997553788125515,
+     0.9753917176276446,
+     0.9970728317275642,
+     0.16666666666666666
+    ],
+    "acquisition": 1.6737802870451902e-06,
+    "predicted_mean": 0.028438933332422922,
+    "predicted_sd": 0.007469723270312958
+   }
+  }
+ ],
+ "model": "Matern 1.5, snapped",
+ "gate_rejected": [],
+ "best_before": 0.041743500979250926,
+ "n_data": 63
+}

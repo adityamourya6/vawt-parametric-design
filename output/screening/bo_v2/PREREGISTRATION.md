@@ -47,3 +47,8 @@
   - Every power difference below 0.04 is "not resolved by the screen" (A5).
   - A BO gain over the Sobol best that is below 0.04 is reported as **not resolved**: BO can exploit QBlade's own model error, so a small gain is not evidence of a better rotor.
 - **Before any finalist runs in Fluent,** plan section 4 (the 2D Fluent validation) still applies.
+
+## A6.5 Post-hoc fix after a failure (2026-11-23, labelled; budget and objective unchanged)
+- **What happened:** round 7's proposal stopped. All 40 top-ranked candidates failed the exact outer-radius gate. Gate rejections had been rising (12, 29, then 40+ in rounds 5–7) as the best designs moved onto the radius limit. Rounds 0–6 (14 designs) are complete and unchanged.
+- **Fix:** when every checked candidate fails the gate, their exact gate radii are added to the quadratic radius model, which is refitted, and the proposal repeats (at most 5 refits). The acquisition, surrogate and gate are otherwise unchanged.
+- **Resume:** rounds 7–9 (6 designs) to finish the preregistered 20.
