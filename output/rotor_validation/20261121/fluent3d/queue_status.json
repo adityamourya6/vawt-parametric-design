@@ -1,6 +1,6 @@
 {
- "stage": "design runs on the GPU solver (amendment E)",
- "updated": "2026-11-22 17:39:51",
+ "stage": "all design runs complete and verified",
+ "updated": "2026-11-23 03:20:03",
  "cheng": "stopped after revolution 3",
  "cheng_cp": [
   -0.026854942981570384,
@@ -35,7 +35,7 @@
  "mesh_doe1105c08_7mm": "ok",
  "mesh_used_doe1105c08": "7 mm",
  "prepared_doe1105c08": "output\\rotor_validation\\20261121\\fluent3d\\solve_doe1105c08\\doe1105c08.cas.h5",
- "running": "doe1105base TSR 1.25 (GPU)",
+ "running": "Cheng TSR 1.46 (GPU)",
  "result_doe1105base_1.25_gpu": {
   "verified_complete": true,
   "check": "complete",
@@ -60,5 +60,218 @@
    0.030966696311606364
   ]
  },
- "video_doe1105base_tsr1.25_gpu": "ok"
+ "video_doe1105base_tsr1.25_gpu": "ok",
+ "pictures_doe1105base_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105c02_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   -0.007248883972417901,
+   -0.09496354151399292,
+   -0.11796267607438407,
+   -0.12340445955990337,
+   -0.12826423510119492,
+   -0.12758816771715742,
+   -0.12982043008420752,
+   -0.13031040719495487
+  ],
+  "cp_last3": -0.12923966833210662,
+  "ripple_dcq_per_rev": [
+   1.9863872563054814,
+   0.078953974238816,
+   0.038508388075448215,
+   0.03711409521429313,
+   0.031197215852394353,
+   0.02855562094294887,
+   0.02626227572730437,
+   0.027379548530614757
+  ]
+ },
+ "video_doe1105c02_tsr1.25_gpu": "ok",
+ "pictures_doe1105c02_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105c08_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.08552303697635831,
+   0.054100755049040945,
+   0.049267864908482575,
+   0.04727103405048383,
+   0.046852696527763485,
+   0.046677519745335794,
+   0.046605564606441295
+  ],
+  "cp_last3": 0.046711926959846856,
+  "ripple_dcq_per_rev": [
+   1.36472165734264,
+   0.13245282905067018,
+   0.134019258745453,
+   0.13363621133639006,
+   0.13274149744750266,
+   0.13268573454033658,
+   0.1327063576063353
+  ]
+ },
+ "video_doe1105c08_tsr1.25_gpu": "ok",
+ "pictures_doe1105c08_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105base_1.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.07357916470810374,
+   -0.03420916894072954,
+   -0.04351371886535522,
+   -0.04718732626476886,
+   -0.04888265556654696,
+   -0.04854285331402165,
+   -0.04850638449508111
+  ],
+  "cp_last3": -0.048643964458549904,
+  "ripple_dcq_per_rev": [
+   1.8993689005288026,
+   0.03768972379236365,
+   0.022983334331535748,
+   0.024014931228429147,
+   0.020960852817227378,
+   0.021038688942119434,
+   0.020806181711242416
+  ]
+ },
+ "video_doe1105base_tsr1.5_gpu": "ok",
+ "pictures_doe1105base_1.5": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105c02_1.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   -0.061823887801893095,
+   -0.20992157539195785,
+   -0.22604743079398398,
+   -0.22683950544865544,
+   -0.22258710194467954,
+   -0.22400434561016458,
+   -0.22494086192294088
+  ],
+  "cp_last3": -0.22384410315926165,
+  "ripple_dcq_per_rev": [
+   2.8312509529654997,
+   0.10974337831776344,
+   0.04060717065573156,
+   0.03743627666558201,
+   0.023342020016350527,
+   0.02577251165964739,
+   0.024237859352412277
+  ]
+ },
+ "video_doe1105c02_tsr1.5_gpu": "ok",
+ "pictures_doe1105c02_1.5": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105c08_1.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.08784840288162031,
+   0.03169260970363226,
+   0.02365559489223995,
+   0.018582848188348784,
+   0.018176297891759854,
+   0.017768137253274644,
+   0.017705602233501143
+  ],
+  "cp_last3": 0.017883345792845215,
+  "ripple_dcq_per_rev": [
+   1.9470298792455856,
+   0.14461664602220378,
+   0.14668373875236868,
+   0.13564924073351528,
+   0.1250452312127144,
+   0.12380316924787388,
+   0.12400492100324034
+  ]
+ },
+ "video_doe1105c08_tsr1.5_gpu": "ok",
+ "pictures_doe1105c08_1.5": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_cheng_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   -0.03468491673574776,
+   -0.121127218999098,
+   -0.12844739048305723,
+   -0.11939951892235735,
+   -0.11223791355489002,
+   -0.11600931022018802,
+   -0.12417520518610385
+  ],
+  "measured": 0.105
+ },
+ "video_chengB6_tsr1.46_gpu": "ok",
+ "pictures_cheng_B6_1.46_gpu": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ }
 }

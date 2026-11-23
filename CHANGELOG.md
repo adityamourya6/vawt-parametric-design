@@ -1,5 +1,10 @@
 # Project checkpoints
 
+## 2026-11-23 - Fluent GPU campaign complete; QBlade calibration fails held-out test
+
+- Fluent GPU: all 6 design runs (3 designs x TSR 1.25/1.5) and Cheng TSR 1.46 settled. Cheng Cp -0.117 vs measured +0.105; preregistered sign check finds no sign or geometry error, so Fluent does not reproduce Cheng (physics/numerics). Fluent and QBlade agree on design ranking (C08 > baseline > C02) at both TSRs; Cp RMS difference 0.05-0.07.
+- QBlade constant calibration (preregistered, 60 cases, 4.1 h): best fit (2-point correction off, TF_OYE 6) fails all four held-out gates. Unchanged baseline is within 0.02 of Cheng at TSR 1.14-1.46 (post-hoc observation). Baseline settings kept.
+- Videos now cover one full revolution; earlier runs re-rendered. Validation scope: no validated CFD; one measured rotor.
 ## 2026-11-12 - Matched CFL-adaptation sensitivity completed
 
 - Ran two 301-iteration, single-thread forks from the exact 5,004-update checkpoint, differing only in CFL_ADAPT. Mesh, binary and initial force identities verified.
@@ -199,7 +204,7 @@
 
 ## 2026-11-07 - Bounds-study failure diagnosis complete
 
-- Classified C03–C06 as current native-loft construction limitations within approved input bounds; C07 remains a correct fixed-envelope rejection. Preserved frozen inputs and original results.
+- Classified C03â€“C06 as current native-loft construction limitations within approved input bounds; C07 remains a correct fixed-envelope rejection. Preserved frozen inputs and original results.
 - Archived serial positive controls, 15 valid profile extrusions, paired-span trials, constructive feasibility analysis and eight one-parameter controls. Unit thickness permits native creation in all four failed cases; zero twist distribution permits two. These altered controls are not recovered original designs.
 - Two joined-span diagnostic solids are valid and within the radius limit but fail stricter finished-boundary fidelity checks. Independent surface projections also expose the distinction between historical input-curve gates and finished-loft accuracy; no automatic fallback is promoted.
 - Added diagnostic cubic profile probes, blocked their production acceptance, and passed the explicit native application handle to guide sampling. Added evidence/approximation regression checks. Native reference and geometric baseline remain preserved; no CFD or physical acceptance is implied.
@@ -361,16 +366,16 @@
 - Generated and ran run08: spline data setters pass, but CreateSplinesByEqnParams2 raises error 438.
 - Preserved diagnostic inputs, macro and log. Python compilation and generation passed; no loft or solid validation is claimed.
 
-## 2026-11-02 â€” Dependent three-profile placement rules
+## 2026-11-02 Ã¢â‚¬â€ Dependent three-profile placement rules
 
 - Corrected the guide diameter transcription from 250 to 255 mm after direct native UI reinspection and independent sharp-corner checks. Updated metadata and regenerated reconstruction inputs/outputs without changing blade surface coefficients.
 - Identified the shared R100/R170 sharp corner as the guide anchor at heights 0/205/410 mm and global angles 198/136.5/75 degrees.
 - Added analytic local profile definitions and placement rules with height, radius, total twist, upper phase and additional profile rotation inputs.
 - Verified source DXF round-trips, anchors and rigid shape preservation; generated curve-only twist examples. This does not yet build a new lofted blade solid.
 - Identified the 98 mm dimension as D2@Sketch4 but have not decoded its exact native attachment references.
-- Recorded a separate DXF-to-finished-loft-section screening discrepancy of approximately 0.23â€“0.41 mm. Its cause remains unresolved; profile-placement validation must not be represented as exact reconstruction of the final CAD contours.
+- Recorded a separate DXF-to-finished-loft-section screening discrepancy of approximately 0.23Ã¢â‚¬â€œ0.41 mm. Its cause remains unresolved; profile-placement validation must not be represented as exact reconstruction of the final CAD contours.
 
-## 2026-11-02 â€” Section-based baseline reconstruction (step 1)
+## 2026-11-02 Ã¢â‚¬â€ Section-based baseline reconstruction (step 1)
 
 - Added a high-dimensional blade input file containing 13 derived profile stations and the original spline basis, without the original surface control-point arrays.
 - Added `build_helical_baseline.py` to recover the control grids by two linear solves and export the isolated baseline blade.
@@ -379,7 +384,7 @@
 - Added independent cubic-polynomial recovery and rejection checks for invalid coordinates, translated baseline geometry and unsupported pitch metadata changes.
 - This does not recreate the native three-sketch loft algorithm or implement optimiser-ready design controls. Native CAD solid validation remains outstanding.
 
-## 2026-11-02 â€” Mathematical blade baseline
+## 2026-11-02 Ã¢â‚¬â€ Mathematical blade baseline
 
 - Preserved the existing project code, reference CAD, presentations, extraction records and reports in commit d9b5ae4, pushed to GitHub by the user and tagged blade-math-baseline-v1. Earlier artifacts are historical work; they were not all revalidated during repository setup.
 - Reproduced one original helical blade using its two extracted bicubic NURBS side surfaces.
@@ -403,7 +408,7 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Confirmed10 native bodies with zero reported faults and12 touching arm interfaces.
 - Verified rounded native spline/arc tangency and withdrew the earlier DXF-based smoothness concern.
 - Recorded missing equation coupling and arm-sketch placement constraints as remaining parameterisation risks.
-`n## 2026-11-02 — Proposal parameter update`nUpdated the 13-slide proposal with six design inputs, maximum-envelope constraints, recovered geometry equations and team names. Updated speaker notes, retained 10 CFD cases, checked text capacity and rendered all slides. Git checkpoint pending: session has read-only .git access.
+`n## 2026-11-02 â€” Proposal parameter update`nUpdated the 13-slide proposal with six design inputs, maximum-envelope constraints, recovered geometry equations and team names. Updated speaker notes, retained 10 CFD cases, checked text capacity and rendered all slides. Git checkpoint pending: session has read-only .git access.
 2026-11-02: Corrected height to fixed 410 mm; clarified five-variable design space and fixed outer envelope; updated Morris allocation to 240 + 240 initial designs. Git checkpoint pending.
 2026-11-02: Added guide-shape coefficient a to six-variable proposal, corrected varying-pitch explanation and restored 252 Morris + 228 space-filling allocation. Render and package checks completed; Git checkpoint pending due to read-only .git.
 2026-11-02: Generated six-panel parameter illustration using native CAD thumbnail as visual reference and added it to slide 2. Text-fit, rendered-slide and package checks completed. Git checkpoint pending due to read-only .git.
@@ -436,7 +441,7 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Corrected opposite top joining-spline direction before coefficient interpolation; preserved original section boundary shapes. All eleven unchanged frozen input sets now create rebuilt, zero-fault single-blade solids with nine dependent sections. Failed preliminary representations and the interrupted pilot are retained separately.
 - Added finished-body position/normal checks against the explicit continuous skin and a native 720-direction conservative radius bound. All eleven are rejected by the new fidelity gate; C07 also exceeds the unchanged radial constraint. No experimental blade was promoted or sent through supported-rotor acceptance.
 - A 33-section C03 control builds but only reduces maximum sampled skin deviation from 0.742621 to 0.419538 mm; normal deviation remains 23.738 degrees. Its denser evaluation retains samples between input planes.
-- Analytic checks identify a further mathematical defect: unconstrained homogeneous coefficient blending does not preserve side-join G1 tangency (sampled mismatches 7.174�9.750 degrees). This experiment requires a tangency-preserving section law before acceptance, independently of native solver fidelity.
+- Analytic checks identify a further mathematical defect: unconstrained homogeneous coefficient blending does not preserve side-join G1 tangency (sampled mismatches 7.174–9.750 degrees). This experiment requires a tangency-preserving section law before acceptance, independently of native solver fidelity.
 - Created an illustrated Markdown report mapping all six parameters and dependent equations to intended geometry, with source profiles, twist, blade repetition, intended skin and measured results. The default-input experimental blade changes native volume by about +9.14%; it is explicitly distinguished from verified baseline reproduction.
 - Regression/evidence replay tests pass; original native reference hash remains unchanged. No CFD, physical, structural or full-domain verification claimed.
 
