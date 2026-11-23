@@ -4,7 +4,8 @@ Definitions (the same reference area every tool in this project uses: frontal sw
     P [W]      = Cp * 0.5 * rho * U^3 * A
     omega      = TSR * U / R          [rad/s],   rpm = omega * 60 / (2 pi)
     Q [N m]    = P / omega            (mean shaft torque; Cq = Cp / TSR)
-    E [Wh]     = P * hours
+    E [Wh]     = P * hours            (shaft energy at ONE operating point; annual energy needs site wind bins,
+                                       an operating rule and drivetrain efficiency: a separate site study)
 R is the reference radius used for Cp and TSR (the blade outer radius, reference_geometry.radius_m).
 These are the rotor's aerodynamic output at the shaft; generator and drivetrain losses are NOT included.
 A negative Cp means the rotor needs power to turn at that speed.
@@ -24,7 +25,7 @@ def rotor_output(cp, tsr, U=6., R=.134, H=.41, rho=RHO, hours=None):
     out = {'cp': cp, 'tsr': tsr, 'wind_m_s': U, 'area_m2': area, 'wind_power_w': p_wind, 'power_w': power,
            'omega_rad_s': omega, 'rpm': omega*60/(2*math.pi), 'torque_nm': power/omega, 'cq': cp/tsr}
     if hours is not None:
-        out['energy_wh'] = power*hours
+        out['shaft_energy_wh'] = power*hours      # constant operating point only; AEP needs site wind + controller
     return out
 
 

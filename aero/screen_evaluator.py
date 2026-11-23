@@ -106,7 +106,8 @@ def evaluate(geometry, params, workdir=None, tsrs=TSRS, wind=WIND):
 
 def ripple(folder, tsr, revs=3):
     """Amendment A2 torque ripple from a QBlade power history at constant rotor speed:
-    per revolution dCq = (Cp_max - Cp_min)/TSR (= (Qmax-Qmin)/(0.5 rho U^2 2RH R)), averaged over the last evs."""
+    per revolution dCq = (Cp_max - Cp_min)/TSR (= (Qmax-Qmin)/(0.5 rho U^2 2RH R)), averaged over the last 
+evs."""
     import csv
     case = json.loads((Path(folder)/'case.json').read_text())
     rows = list(csv.DictReader((Path(folder)/'history.csv').open()))
@@ -129,11 +130,12 @@ def ripple(folder, tsr, revs=3):
 
 
 # --- qblade-screen-v3 (plans/SCREEN_AND_CONFIRM.md amendment A8): v2 + support arms + power output ---------------
-STRUT_POLAR = ROOT/'polars'/'naca0021_S.plr'      # stand-in section for the 30 x 8 mm elliptical arm (see A8 doubts)
+STRUT_POLAR = ROOT/'polars'/'naca0021_cd008.plr'  # A8: NACA 0021 tables, drag shifted so Cd(0) = 0.08 (chord basis), ASSUMED
+STRUT_CD0 = .08                                    # = 0.3 frontal x 8/30; aligned-flow level, not a measured ellipse polar
 STRUT_FOIL = ROOT/'polars'/'naca0021.afl'
 STRUT_Y_M = (0.05986123084621727, 0.35986123084621727)   # MATHEMATICAL_MODEL.md section 7 arm stations
 STRUT_CHORD_M, STRUT_HUB_M = 0.030, 0.0225
-SETUP_V3 = dict(SETUP, id='qblade-screen-v3', struts='2 per blade, NACA 0021 Sheldahl stand-in polar, chord 30 mm',
+SETUP_V3 = dict(SETUP, id='qblade-screen-v3', struts='2 per blade, chord 30 mm, NACA 0021 tables with Cd(0) = 0.08 chord basis (assumed)',
                 objective='mean Cp (with arms) and mean ripple dCq, TSR 1.0-1.5; power in W at 6 m/s')
 
 
@@ -147,8 +149,9 @@ def build_strut_polar():
     tables = {}
     for re in RE_TABLES:
         rows = [ref.lookup(float(a), re) for a in grid]
-        tables[re] = (grid, np.array([r['cl'] for r in rows]), np.array([r['cd'] for r in rows]), np.zeros_like(grid))
-    pp.write_qblade_polar(STRUT_POLAR, tables, 'naca0021_S', 21.)
+        cd = np.array([r['cd'] for r in rows])+(STRUT_CD0-float(ref.lookup(0., re)['cd']))
+        tables[re] = (grid, np.array([r['cl'] for r in rows]), cd, np.zeros_like(grid))
+    pp.write_qblade_polar(STRUT_POLAR, tables, 'naca0021_cd008', 21.)
     pp.write_afl(STRUT_FOIL, naca00xx_contour(.21), 'naca0021')
     return STRUT_POLAR
 

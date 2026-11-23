@@ -104,10 +104,18 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - blades-only Cp 0.0045 (v2 gave +0.004);
   - with arms 0.0006, so the arms cost 0.0039.
   - The hand estimate was 0.007–0.029 (`fluent_three/strut_loss_estimate.json`), so QBlade sits below it; see the strut polar doubt below.
-- **Open doubts, to settle before the run starts:**
-  - **Strut polar:** NACA 0021 tables stand in for the 30 × 8 mm ellipse (t/c 0.27, blunt rear), which probably under-predicts drag at Re ≈ 10⁴.
-  - **Strut geometry in QBlade:** QBlade attaches the strut radially at the blade's pitch axis. The real arm heading is 20° off the trailing-edge angle and meets the blade surface.
-  - **Keyword meanings:** ANGLE_STR = 0 and PAXIS*_STR = 0.5 are set from the keyword list; their exact meaning is unconfirmed.
+- **Doubts settled** (answers from ChatGPT, each checked against our files where possible):
+  - **Strut drag.** The hand estimate used frontal Cd 0.3–1.0 (8 mm basis). QBlade uses the 30 mm chord, so the same drag is 0.08–0.27 on a chord basis. The NACA 0021 stand-in is a comparison case only.
+    - **v3 now uses NACA 0021 tables with drag raised to Cd(0) = 0.08 (chord basis)**, the low end of that range. This is labelled ASSUMED, not a measured ellipse polar.
+    - Measured sensitivity (baseline, TSR 1.25, `output/screening/strut_sensitivity/results.json`): arm loss 0.0039 with the plain NACA 0021 tables, **0.0093 with Cd(0) = 0.08**.
+    - The arm Reynolds number (about 1.3 × 10⁴) is below the lowest table (2 × 10⁴), so QBlade clamps to the 2 × 10⁴ data.
+  - **Attachment radius.** CAD arm-to-blade contact on the baseline is at 118.9–123.0 mm (`helical_supports/g1repeat1109base/coverage_samples.csv`, checked here). QBlade ends each strut at the blade reference axis, about 126.1 mm.
+    - In the rotation-only formula that raises the arm loss by about 18% (estimate). It is carried as an uncertainty, not corrected.
+    - The CAD −20° heading is a plan-view angle, not an incidence, so ANGLE_STR stays 0.
+  - **Keyword meanings,** per ChatGPT citing the QBlade CE source (`Strut.cpp`) and changelog, not independently re-checked here:
+    - ANGLE_STR is the section pitch about the strut axis (0 = unpitched);
+    - PAXIS*_STR is the chordwise pitch-axis fraction at each end (0.5 = ellipse centre).
+  - **Energy:** report shaft power in W at the stated wind speed and TSR. `shaft_energy_wh` holds only for one constant operating point. Annual energy (kWh/year) is a separate site study needing site wind bins, an operating rule and drivetrain efficiency.
 - **Not modelled:** shaft, hubs, base and ground. QBlade puts the rotor 5H above the ground with no tower shadow.
 
 ## 3. Finalist selection (10 designs, fixed rule)
