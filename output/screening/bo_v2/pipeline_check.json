@@ -1,0 +1,69 @@
+{
+ "label": "pipeline check before any BO design is evaluated",
+ "loo": {
+  "current: Matern 2.5, raw u": {
+   "rmse": 0.01300536980495283,
+   "spearman": 0.9699134199134201,
+   "coverage_95": 0.9090909090909091,
+   "mean_abs_z": 0.8360667836926748
+  },
+  "Matern 2.5, snapped blade coordinate": {
+   "rmse": 0.006043036916451371,
+   "spearman": 0.9909812409812412,
+   "coverage_95": 0.8909090909090909,
+   "mean_abs_z": 0.9713938665922054
+  },
+  "Matern 1.5, snapped": {
+   "rmse": 0.005574756615649325,
+   "spearman": 0.9922799422799424,
+   "coverage_95": 0.9454545454545454,
+   "mean_abs_z": 0.7063052631027591
+  },
+  "RBF, snapped": {
+   "rmse": 0.006591596848897173,
+   "spearman": 0.9890331890331893,
+   "coverage_95": 0.8363636363636363,
+   "mean_abs_z": 1.0680750421268561
+  }
+ },
+ "chosen_model": "Matern 1.5, snapped",
+ "synthetic_hartmann6": [
+  {
+   "seed": 0,
+   "start_best": 1.7988012207292945,
+   "bo_best": 3.0015089957931846,
+   "random_best": 1.7988012207292945,
+   "optimum": 3.32237
+  },
+  {
+   "seed": 1,
+   "start_best": 1.2053886229278943,
+   "bo_best": 2.615374467287528,
+   "random_best": 1.2053886229278943,
+   "optimum": 3.32237
+  },
+  {
+   "seed": 2,
+   "start_best": 1.3211216226269076,
+   "bo_best": 2.97677310110359,
+   "random_best": 2.249745074226391,
+   "optimum": 3.32237
+  },
+  {
+   "seed": 3,
+   "start_best": 2.705664847140866,
+   "bo_best": 2.705664847140866,
+   "random_best": 2.705664847140866,
+   "optimum": 3.32237
+  },
+  {
+   "seed": 4,
+   "start_best": 1.1206055782244482,
+   "bo_best": 2.9802397793246245,
+   "random_best": 1.2143874732007338,
+   "optimum": 3.32237
+  }
+ ],
+ "synthetic_bo_beats_random": 4,
+ "synthetic_regret_closed_mean": 0.625471587971582
+}
