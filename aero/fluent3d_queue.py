@@ -106,10 +106,11 @@ def wait_cheng(revs=3):
 def mesh(name):
     R, H, chord = dims(name)
     folder = D/f'mesh_{name}'
+    for size in (6, 7, 8):              # restart: reuse any mesh already made, never retry a size that failed
+        if (folder/f'{name}_B{size}.msh.h5').exists():
+            return folder/f'{name}_B{size}.msh.h5', size
     for size in (6, 7, 8):
         out = folder/f'{name}_B{size}.msh.h5'
-        if out.exists():
-            return out, size
         start_fluent(folder, meshing=True)
         rc = py('aero.fluent3d_mesh', str(folder), str(D/f'geometry/{name}_domain_sharp.step'), str(R), str(H), str(chord),
                 str(size), str(out), 'sharp', 'interface=30', 'max=1600', 'min=1.5', 'layers=6', 'fh=1.5', 'growth=1.3',
@@ -223,7 +224,7 @@ def run(name, case, tsr):
         start_fluent(folder, gpu=GPU)
         log(running=f'{name} TSR {tsr}' + (' (GPU)' if GPU else ''))
         rc = py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15',
-                str(CAP), 'full', 'live', logfile=Path(str(out)+'.log'))
+                str(CAP), 'full', 'video', logfile=Path(str(out)+'.log'))
         kill_fluent(folder)
         ok, why = complete(out)
         if rc != 0 and ok:
@@ -242,7 +243,7 @@ def run(name, case, tsr):
 def video(out):
     """User request: an MP4 of the saved live frames after each run (visualisation only)."""
     try:
-        rc = py('aero.fluent3d_video', str(out/'frames'), str(out/'wind_movie.mp4'), logfile=out/'video.log')
+        rc = py('aero.fluent3d_video', str(out/'frames'), str(out/'wind_movie.mp4'), '5', logfile=out/'video.log')
         log(**{f'video_{out.name}': 'ok' if (out/'wind_movie.mp4').exists() else f'failed rc={rc}'})
     except Exception as e:
         log(**{f'video_{out.name}': f'failed: {e}'})
@@ -265,7 +266,7 @@ def cheng_gpu():
         start_fluent(folder, gpu=True)
         log(running='Cheng TSR 1.46 (GPU)')
         py('aero.fluent3d_campaign', str(folder), str(folder/'cheng_B6_tsr1.46.cas.h5'), str(out), '9.12', '.21', '.54',
-           '1.46', '2', '15', str(CAP), 'full', 'live', logfile=Path(str(out)+'.log'))
+           '1.46', '2', '15', str(CAP), 'full', 'video', logfile=Path(str(out)+'.log'))
         kill_fluent(folder)
         ok, why = complete(out)
     st = json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}

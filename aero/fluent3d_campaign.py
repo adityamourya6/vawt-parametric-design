@@ -174,7 +174,34 @@ def design_chord(out):
         return .10
 
 
-def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False, live=False):
+VIDEO_STEPS, VIDEO_EVERY = 60, 4         # end-of-run video pass: 120 deg (one blade passage of a 3-blade rotor), 15 frames
+
+
+def video_pass(s, out, R, H, U, omega, iters):
+    """User decision 2026-11-22: no drawing during the run (it more than doubled the time per revolution); instead, after
+    the result is final, a short extra pass saves wind, pressure and vortex frames for three videos. Its torque goes to
+    separate files and the saved case/data are not overwritten, so it cannot change the reported result."""
+    rv = {}
+    try:
+        rfl = s.settings.solution.monitor.report_files
+        rfl['torque-file'].file_name = str(out/'video_pass_torque.out')
+        if 'torque-zones' in rfl.keys():
+            rfl['torque-zones'].file_name = str(out/'video_pass_torque_zones.out')
+        if not live_setup(s, out, R, H, U, omega, design_chord(out)):
+            return {'video_pass': 'live setup failed'}
+        t0, done = time.time(), 0
+        while done < VIDEO_STEPS:
+            s.settings.solution.run_calculation.dual_time_iterate(time_step_count=VIDEO_EVERY, max_iter_per_step=iters)
+            done += VIDEO_EVERY
+            live_frame(s, out, done)
+        rv = {'video_pass': 'ok', 'video_pass_steps': done, 'video_pass_minutes': (time.time()-t0)/60}
+    except Exception as e:
+        rv = {'video_pass': f'failed: {type(e).__name__}: {str(e)[:200]}'}
+    print(json.dumps(rv), flush=True)
+    return rv
+
+
+def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=False, live=False, video=False):
     server, case, out = Path(server).resolve(), Path(case).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     s = pf.connect_to_fluent(server_info_file_name=str(server/'server_info.txt'))
@@ -248,9 +275,12 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
         print(json.dumps({k: st[k] for k in ('revs_done', 'cp_per_rev', 'last_rev_hours')}), flush=True)
     st['finished'] = True
     status.write_text(json.dumps(st, indent=1)+'\n')
+    if video and not live:
+        st.update(video_pass(s, out, R, H, U, omega, iters))
+        status.write_text(json.dumps(st, indent=1)+'\n')
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15,
-         full_iters=len(a) > 10 and a[10] == 'full', live='nolive' not in a[11:])
+         full_iters=len(a) > 10 and a[10] == 'full', live='live' in a[11:], video='video' in a[11:])
