@@ -118,6 +118,21 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - **Energy:** report shaft power in W at the stated wind speed and TSR. `shaft_energy_wh` holds only for one constant operating point. Annual energy (kWh/year) is a separate site study needing site wind bins, an operating rule and drivetrain efficiency.
 - **Not modelled:** shaft, hubs, base and ground. QBlade puts the rotor 5H above the ground with no tower shadow.
 
+### Amendment A9 (2026-11-23, user decision; final Fluent set for the 3-PC run, fixed before that run)
+- **User's words:** "best set among each number of wings (2, 3 and 4) and overall observed best set", then "not just highest cp also the lowest ripple and balanced".
+- **Replaces section 3** (6 by score + 4 by diversity) for the final project. Data: all valid `qblade-screen-v3` designs (with arms), Sobol plus BO.
+- **For each blade count N = 2, 3, 4, three picks:**
+  - **Power:** highest mean Cp (with arms) over TSR 1.0, 1.25 and 1.5.
+  - **Ripple:** lowest mean ripple ΔCq among ripple-valid designs (A4).
+  - **Balanced:** among ripple-valid designs on that blade count's power/ripple Pareto front, the highest (Cp − Cp_min)/range + (ripple_max − ripple)/range. The ranges are taken over all valid designs of that blade count.
+- **Duplicates:** if one design fills two roles for the same N, the role listed later takes that blade count's next-ranked design under its own rule. There are always 9 distinct designs.
+- **Overall best:** the overall best power, ripple and balanced designs are reported from these 9 (each overall best is necessarily one of them). No extra slot.
+- **Fluent:** each design runs blades-only at TSR 1.25 and 1.5, same set-up as the baseline, with the same "better than baseline" rule as A7.
+  - Each design is also run blades-only in QBlade for the like-for-like check (A8).
+  - **Estimated cost:** 9 × 2 runs × about 1.2–1.5 h ≈ 22–27 h of Fluent, plus meshing.
+- **Final strut check:** the overall winner and the baseline, with real arms and shaft in Fluent. The geometry is `tools/build_full_cad.py`, and the mesh is to be prepared then.
+- **If a blade count has no ripple-valid design,** its ripple and balanced slots are reported as empty, not filled by another rule.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
