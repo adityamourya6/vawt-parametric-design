@@ -69,3 +69,21 @@ They also exist in the main checkout and in git history. A git sparse-checkout i
 | C (your decision) | about 3.5 GB |
 | D (sparse checkout, no loss) | about 4.8 GB |
 | **All of A–D** | **about 10.4 GB of the 19 GB** |
+
+## Done: group A (2026-11-23)
+- **Moved to the Windows Recycle Bin (recoverable): 3,501 of 3,518 files, about 1.31 GB**, plus 825 emptied folders.
+- **Space is reclaimed** when the Recycle Bin is emptied.
+- **Not moved:**
+  - **17 small Fluent transcripts (`*.trn`, about 1.3 MB):** Windows reported them in use by another process.
+  - **8 SolidWorks lock files:** SolidWorks is open.
+  - **635 excluded files:**
+    - 60 git-tracked XFOIL logs;
+    - 50 files of the active 2026-11-23 Fluent work;
+    - 517 report/presentation build files in `tmp/`;
+    - the 8 locks.
+- **Verified after:**
+  - 0 git-tracked files deleted in either checkout;
+  - `output/verified_assembly` intact in both checkouts;
+  - the full-revolution videos, all 5 mesh files of the 2026-11-21 campaign and the tracked Cheng XFOIL logs are present;
+  - the Fluent queue is still running.
+- Groups B–D are untouched.
