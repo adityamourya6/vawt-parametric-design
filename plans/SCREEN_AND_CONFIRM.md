@@ -176,6 +176,30 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Reported for every search:** the round at which it stopped, why (converged or cap), and its best design.
   - Gains below 0.04 over the initial dataset's best are labelled "not resolved by the screen" (A5).
 
+### Amendment A12b (2026-11-23, before any v3 run): one PC; ripple surrogate on all valid designs
+- **User's words:** "drop the three pc plan we will generate the whole dataset in our pc if required we will let the other two do the ansys analysis".
+- **Execution:** the whole v3 dataset and all BO rounds run on this PC, with one QBlade worker per OpenCL device (1 = AMD iGPU, 2 = RTX 3060), via `python -m aero.bo_blades init` then `run`. The other two PCs are for Ansys. The 3-PC sync is removed.
+  - **Time estimate** at the measured 21 designs/h with both GPUs:
+    - initial 150 designs about 7 h;
+    - BO up to 270 designs, about 3.5–13 h;
+    - total about 10–20 h.
+  - Until Fluent leaves the RTX, QBlade has only the AMD device, which roughly halves the speed.
+- **A10b, changed before any run because of the v2 data:** in the 64-design v2 screen, ripple converged on 11/19 valid 2-blade, 4/19 3-blade and **1/17 4-blade** designs. A ripple surrogate trained only on ripple-valid designs would leave the 4-blade ripple and balanced searches almost without data.
+  - The ripple surrogate now learns from every valid design's ripple value, converged or not.
+  - Picks (A9) and each search's observed best still use ripple-valid designs only.
+  - If a blade count has fewer than 3 ripple-valid designs, the observed best falls back to all valid designs, and this is reported.
+  - Power searches no longer wait for ripple data.
+- **Tests:** `tests/test_bo_blades.py`, 12 tests, all passing on 2026-11-23. Run with `PYTHONPATH=. python -m unittest discover -s tests -p "test_bo_blades.py"`. They cover:
+  - the initial set: count, uniqueness, bounds, space filling;
+  - score normalisation;
+  - readiness and EI properties;
+  - one proposal per search, blade count, gate and spacing;
+  - slot reallocation;
+  - cap and convergence stops;
+  - the low-ripple-valid case;
+  - an end-to-end synthetic run that recovers each blade count's known optimum to within 0.003 and stops.
+  - A deliberately planted sign error in the ripple score was caught by the tests.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
