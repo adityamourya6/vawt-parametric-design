@@ -1,97 +1,128 @@
-"""Re-settle promising 'ripple not settled' designs before the final picks (plans/SCREEN_AND_CONFIRM.md A17).
+"""Ripple settling study and re-settle of promising designs (plans/SCREEN_AND_CONFIRM.md A17, A17b, A17c).
 
-After the per-blade-count BO has stopped, for each blade count the hollow designs (valid power, ripple not settled)
-that rank highest by the ripple-focused score (0.2 C + 0.8 Rn) and by the balanced score (0.5 C + 0.5 Rn) -- top K
-each, merged -- are run again in QBlade v3 with 48 revolutions, and with 96 if the ripple has still not settled
-(cap; user: run until the ripple settles). Their ripple and ripple-valid flag then come from the longest run made
-(same 5% rule between the last two 3-revolution windows). Cp stays the 24-revolution screen value, so every
-design's power is compared on the same footing; the longer runs' Cp is recorded next to it.
-Results: distributed/bo_v3/settle/<id>.json.
+A17c (user: "list down 10 designs that are not settled from each blades and run them at 48 and 96 and look at what
+they are settling"): per blade count, 10 valid designs whose ripple has not settled at 24 revolutions -- the A17
+promising ones (top 3 by the ripple score 0.2 C + 0.8 Rn and top 3 by the balanced score 0.5 C + 0.5 Rn, merged),
+filled to 10 at random (seed 17 + blade count) from the other unsettled designs -- plus 2 settled designs as controls
+(random, same seed). Each is run once in QBlade v3 for 96 revolutions, same settings as the screen otherwise. No
+QBlade setting depends on the run length, so the first 48 revolutions of that run are the 48-revolution run; the
+full power history gives the ripple of every 3-revolution window, and the 5% settle rule (A4) is applied at
+revolutions 24, 48, 72 and 96.
 
-Ranking check (A17b): 2 further designs per blade count, drawn at random (fixed seed) from all valid designs not
-already selected, settled or not, are run once at 48 revolutions. `report` compares the 24- and 48-revolution
-ripple of every re-run design: Spearman rho per blade count, and the relative change.
+Use of the results (A17): only the ripple value and ripple-valid flag change, taken at the first of revolutions 48 / 96
+where the ripple has settled, else at 96 (still unsettled). Cp stays the 24-revolution screen value.
+`report` writes the ranking check (A17b: Spearman rho of 24- vs 48-revolution ripple per blade count; holds if >= 0.7
+in every blade count), the settling summary, and a plot of ripple against revolutions.
 
-  python -m aero.bo_settle select           # list the designs that would be re-run, from the data so far
-  python -m aero.bo_settle run [--wait]      # re-run them on both GPUs; --wait starts once the BO has stopped
-  python -m aero.bo_settle report            # ranking check: 24- vs 48-revolution ripple
+  python -m aero.bo_settle select            # list the designs from the data so far
+  python -m aero.bo_settle run [--wait]       # run them on both GPUs; --wait starts once the BO has stopped
+  python -m aero.bo_settle report             # ranking check, settling summary, plot
 """
 import argparse
-import random
+import csv
 import json
 import queue
+import random
 import threading
 import time
 from pathlib import Path
+
+import numpy as np
 
 from aero import bo_blades as bo
 from aero import optimisation as op
 from aero import screen_evaluator as se
 
-K = 3
-N_RANDOM = 2                    # A17b ranking check, per blade count
+K = 3                           # A17: top K by each score
+N_UNSETTLED = 10                # A17c: per blade count
+N_CONTROL = 2                   # A17c: settled controls per blade count
 SEED = 17
+REVS = 96
+CHECKS = (24, 48, 72, 96)
 RHO_OK = .7                     # A17b: ranking holds if Spearman rho >= this in every blade count
-REVS = (48, 96)                 # each attempt starts from scratch; stop at the first that settles
 DEVICES = (1, 2)
 OUT = bo.RUN/'settle'
-CASES = Path('output/screening/cases_v3_r48')
+CASES = Path('output/screening/cases_v3_r96')
 
 
-def select(rows, k=K):
-    """{blade count: [rows]} of hollow designs to re-run: top k by ripple score and top k by balanced score, merged."""
+def _score(b, r, w):
+    return w*(r['objective']-b.cr[0])/b.cr[1]+(1-w)*(b.rr[0]-r['ripple_dcq'])/b.rr[1]
+
+
+def select(rows, k=K, n=N_UNSETTLED, n_control=N_CONTROL, seed=SEED):
+    """{blade count: [(row, role)]}; role is 'promising', 'random' (unsettled) or 'control' (settled)."""
     picks = {}
     for nb in bo.BLADES:
         b = bo.Blade(nb, rows)
-        hollow = [r for r in b.valid if not r.get('ripple_valid') and r.get('ripple_dcq') is not None]
-        score = lambda r, w: w*(r['objective']-b.cr[0])/b.cr[1]+(1-w)*(b.rr[0]-r['ripple_dcq'])/b.rr[1]
+        ok = sorted((r for r in b.valid if r.get('ripple_dcq') is not None), key=lambda r: r['id'])
+        hollow = [r for r in ok if not r.get('ripple_valid')]
+        settled = [r for r in ok if r.get('ripple_valid')]
         chosen = {}
         for w in (bo.WEIGHTS['ripple'], bo.WEIGHTS['balanced']):
-            for r in sorted(hollow, key=lambda r: -score(r, w))[:k]:
-                chosen[r['id']] = r
+            for r in sorted(hollow, key=lambda r: -_score(b, r, w))[:k]:
+                chosen[r['id']] = (r, 'promising')
+        rng = random.Random(seed+nb)
+        rest = [r for r in hollow if r['id'] not in chosen]
+        for r in rng.sample(rest, max(0, min(n-len(chosen), len(rest)))):
+            chosen[r['id']] = (r, 'random')
+        for r in rng.sample(settled, min(n_control, len(settled))):
+            chosen[r['id']] = (r, 'control')
         picks[nb] = list(chosen.values())
     return picks
 
 
-def random_check(rows, picks, n=N_RANDOM, seed=SEED):
-    """{blade count: [rows]}: n valid designs per blade count drawn at random, excluding those in picks."""
-    rng = random.Random(seed)
-    out = {}
-    for nb in bo.BLADES:
-        taken = {r['id'] for r in picks.get(nb, [])}
-        pool = sorted((r for r in bo.Blade(nb, rows).valid if r['id'] not in taken and r.get('ripple_dcq') is not None),
-                      key=lambda r: r['id'])
-        out[nb] = rng.sample(pool, min(n, len(pool)))
+def trajectory(folder, revs=3):
+    """Ripple dCq of every `revs`-revolution window of a QBlade power history: [(end revolution, dCq, change)].
+    Same definition as screen_evaluator.ripple (A2/A4), applied to every window instead of the last two."""
+    case = json.loads((Path(folder)/'case.json').read_text())
+    rows = list(csv.DictReader((Path(folder)/'history.csv').open()))
+    p = np.array([float(r['power_W']) for r in rows])
+    cp = p/(.5*case.get('rho_kg_m3', se.RHO)*case['area_m2']*case['speed_m_s']**3)
+    n, tsr = case['steps_per_rev'], case['tsr']
+    per = [(cp[i*n:(i+1)*n].max()-cp[i*n:(i+1)*n].min())/tsr for i in range(len(cp)//n)]
+    out, prev = [], None
+    for end in range(revs, len(per)+1, revs):
+        d = float(np.mean(per[end-revs:end]))
+        out.append((end, d, (d-prev)/prev if prev else None))
+        prev = d
     return out
 
 
-def run_one(r, device, revs=REVS, purpose='resettle'):
+def summarise(points):
+    """{revolution: {'ripple_dcq', 'settled', 'max_change'}} at CHECKS from per-TSR trajectories (mean over TSRs)."""
+    res = {}
+    for c in CHECKS:
+        vals = [{e: (d, ch) for e, d, ch in tr}.get(c) for tr in points.values()]
+        if vals and all(v is not None for v in vals):
+            res[c] = {'ripple_dcq': float(np.mean([v[0] for v in vals])),
+                      'settled': all(v[1] is not None and abs(v[1]) <= se.RIPPLE_TOL for v in vals),
+                      'max_change': max((abs(v[1]) for v in vals if v[1] is not None), default=None)}
+    return res
+
+
+def run_one(r, device, role):
     f = OUT/f"{r['id']}.json"
     if f.exists():
         return json.loads(f.read_text())
     space = bo.space(int(r['params']['blade_count']))
     geometry, why = op.geometry_gate(space, r['params'], r['id'])
     if geometry is None:
-        res = {'id': r['id'], 'error': why}
+        res = {'id': r['id'], 'role': role, 'error': why}
     else:
-        res = {'id': r['id'], 'blade_count': r['params']['blade_count'], 'ripple_dcq_24': r['ripple_dcq'],
-               'cp_24': r['objective'], 'ripple_valid_24': bool(r.get('ripple_valid')), 'purpose': purpose,
-               'attempts': []}
-        for n in revs:
-            t0 = time.time()
-            ev = se.evaluate_v3(geometry, r['params'], workdir=CASES/f"{r['id']}_r{n}", revolutions=n, device=device)
-            att = {'revolutions': n, 'ripple_dcq': ev.get('ripple_dcq'), 'ripple_valid': bool(ev.get('ripple_valid')),
-                   'cp': ev.get('objective'), 'valid': bool(ev.get('valid')), 'wall_min': (time.time()-t0)/60,
-                   'ripple_change': {t: p.get('ripple_change_rel') for t, p in ((ev.get('details') or {}).get('points') or {}).items()}}
-            res['attempts'].append(att)
-            print(json.dumps({'id': r['id'], **{k: att[k] for k in ('revolutions', 'ripple_dcq', 'ripple_valid', 'wall_min')}}), flush=True)
-            if att['ripple_valid'] or not att['valid']:
-                break
-        last = res['attempts'][-1]
-        res.update(revolutions=last['revolutions'], ripple_dcq_48=last['ripple_dcq'], ripple_valid_48=last['ripple_valid'],
-                   cp_48=last['cp'], valid_48=last['valid'])
+        t0 = time.time()
+        work = CASES/r['id']
+        ev = se.evaluate_v3(geometry, r['params'], workdir=work, revolutions=REVS, device=device)
+        tr = {str(t): trajectory(work/f'tsr{t:.2f}') for t in se.OBJECTIVE_TSRS
+              if (work/f'tsr{t:.2f}'/'history.csv').exists()}
+        res = {'id': r['id'], 'role': role, 'blade_count': r['params']['blade_count'], 'cp_24': r['objective'],
+               'ripple_dcq_24': r['ripple_dcq'], 'ripple_valid_24': bool(r.get('ripple_valid')),
+               'valid_96': bool(ev.get('valid')), 'cp_96': ev.get('objective'), 'wall_min': (time.time()-t0)/60,
+               'checks': summarise(tr) if len(tr) == len(se.OBJECTIVE_TSRS) else {}, 'trajectory': tr}
     OUT.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(res, indent=1, default=str)+'\n')
+    print(json.dumps({'id': r['id'], 'role': role, 'blades': res.get('blade_count'),
+                      'wall_min': round(res.get('wall_min', 0), 1), 'error': res.get('error'),
+                      **{f'settled_{k}': v['settled'] for k, v in res.get('checks', {}).items()}}), flush=True)
     return res
 
 
@@ -100,33 +131,56 @@ def run(wait=False):
         time.sleep(300)
     rows, _ = bo.all_rows()
     picks = select(rows)
-    check = random_check(rows, picks)
     (bo.RUN/'settle_selection.json').write_text(json.dumps(
-        {'resettle': {str(nb): [r['id'] for r in v] for nb, v in picks.items()},
-         'random_check': {str(nb): [r['id'] for r in v] for nb, v in check.items()}, 'seed': SEED}, indent=1)+'\n')
+        {str(nb): [{'id': r['id'], 'role': role} for r, role in v] for nb, v in picks.items()}, indent=1)+'\n')
     q = queue.Queue()
     for nb in sorted(picks, reverse=True):          # slowest (4-blade) first, so both GPUs finish together
-        for r in picks[nb]:
-            q.put((r, REVS, 'resettle'))
-        for r in check[nb]:
-            q.put((r, REVS[:1], 'random_check'))
+        for item in picks[nb]:
+            q.put(item)
 
     def worker(dev):
         while True:
             try:
-                r, revs, purpose = q.get_nowait()
+                r, role = q.get_nowait()
             except queue.Empty:
                 return
             try:
-                run_one(r, dev, revs, purpose)
+                run_one(r, dev, role)
             except Exception as e:
                 print(json.dumps({'id': r['id'], 'error': f'{type(e).__name__}: {e}'[:300]}), flush=True)
     th = [threading.Thread(target=worker, args=(d,)) for d in DEVICES]
     [t.start() for t in th]
     [t.join() for t in th]
-    (bo.RUN/'settle_done.json').write_text(json.dumps({'designs': sum(len(v) for v in picks.values()),
-                                                       'random_check': sum(len(v) for v in check.values())})+'\n')
-    print(json.dumps(report()), flush=True)
+    (bo.RUN/'settle_done.json').write_text(json.dumps({'designs': sum(len(v) for v in picks.values())})+'\n')
+    print(json.dumps({'report': report()}), flush=True)
+
+
+def _checks(s):
+    return {int(k): v for k, v in (s.get('checks') or {}).items()}
+
+
+def resettled(s):
+    """(ripple_dcq, ripple_valid, revolution) from a study result by the A17 rule, or None if it cannot be used."""
+    c = _checks(s)
+    if not s.get('valid_96') or 96 not in c:
+        return None
+    for n in (48, 96):
+        if c.get(n, {}).get('settled'):
+            return c[n]['ripple_dcq'], True, n
+    return c[96]['ripple_dcq'], False, 96
+
+
+def apply(rows):
+    """Rows with ripple fields replaced by the A17 rule where a study result exists (Cp unchanged)."""
+    out = []
+    for r in rows:
+        f = OUT/f"{r['id']}.json"
+        if f.exists():
+            got = resettled(json.loads(f.read_text()))
+            if got:
+                r = dict(r, ripple_dcq=got[0], ripple_valid=got[1], resettled=got[2])
+        out.append(r)
+    return out
 
 
 def spearman(a, b):
@@ -134,39 +188,57 @@ def spearman(a, b):
     return float(spearmanr(a, b).correlation) if len(a) >= 3 else None
 
 
-def report():
-    """A17b ranking check over every design re-run at 48 revolutions: does the 24-revolution ripple order hold?"""
+def report(plot=True):
     per = {}
     for f in sorted(OUT.glob('*.json')):
         s = json.loads(f.read_text())
-        a = next((a for a in s.get('attempts', []) if a['revolutions'] == 48 and a['valid'] and a['ripple_dcq'] is not None), None)
-        if a and s.get('ripple_dcq_24') is not None:
-            per.setdefault(int(s['blade_count']), []).append((s['ripple_dcq_24'], a['ripple_dcq'], a['ripple_valid']))
+        c = _checks(s)
+        if s.get('valid_96') and 24 in c and 48 in c:
+            per.setdefault(int(s['blade_count']), []).append(s)
     out = {}
     for nb, v in sorted(per.items()):
-        r24, r48 = [x[0] for x in v], [x[1] for x in v]
-        rel = sorted(abs(b-a)/abs(a) for a, b in zip(r24, r48) if a)
-        out[nb] = {'n': len(v), 'rho': spearman(r24, r48), 'median_rel_change': rel[len(rel)//2] if rel else None,
-                   'settled_at_48': sum(x[2] for x in v)}
-    rhos = [o['rho'] for o in out.values()]
+        c = lambda s, n: _checks(s).get(n, {})
+        unsettled = [s for s in v if s['role'] != 'control']
+        ratio = [c(s, 96)['ripple_dcq']/c(s, 24)['ripple_dcq'] for s in v if c(s, 96)]
+        out[nb] = {'n': len(v), 'rho_24_48': spearman([c(s, 24)['ripple_dcq'] for s in v], [c(s, 48)['ripple_dcq'] for s in v]),
+                   'median_ratio_96_to_24': float(np.median(ratio)) if ratio else None,
+                   'replay_24_max_rel_diff': float(max(abs(c(s, 24)['ripple_dcq']-s['ripple_dcq_24'])/s['ripple_dcq_24'] for s in v)),
+                   'unsettled_at_24': len(unsettled),
+                   **{f'settled_at_{n}': sum(bool(c(s, n).get('settled')) for s in unsettled) for n in CHECKS[1:]},
+                   'controls': sum(1 for s in v if s['role'] == 'control'),
+                   'controls_settled_at_96': sum(bool(c(s, 96).get('settled')) for s in v if s['role'] == 'control')}
+    rhos = [o['rho_24_48'] for o in out.values()]
     verdict = ('too few points' if not rhos or any(r is None for r in rhos) else
                'holds' if all(r >= RHO_OK for r in rhos) else 'does not hold')
-    res = {'per_blades': out, 'rho_threshold': RHO_OK, 'verdict': verdict}
+    res = {'per_blades': out, 'rho_threshold': RHO_OK, 'ranking_verdict': verdict,
+           'label': 'QBlade screen v3, unvalidated; settling of the simulated ripple only'}
     (bo.RUN/'settle_check.json').write_text(json.dumps(res, indent=1)+'\n')
+    if plot and per:
+        _plot(per)
     return res
 
 
-def apply(rows):
-    """Rows with ripple fields replaced by the 48-revolution re-run where one exists (Cp unchanged)."""
-    out = []
-    for r in rows:
-        f = OUT/f"{r['id']}.json"
-        if f.exists():
-            s = json.loads(f.read_text())
-            if s.get('ripple_dcq_48') is not None and s.get('valid_48'):
-                r = dict(r, ripple_dcq=s['ripple_dcq_48'], ripple_valid=s['ripple_valid_48'], resettled=True)
-        out.append(r)
-    return out
+def _plot(per):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, len(per), figsize=(5*len(per), 4))
+    for ax, (nb, v) in zip(np.atleast_1d(axs), sorted(per.items())):
+        for s in v:
+            tr = list(s['trajectory'].values())
+            ends = [e for e, _, _ in tr[0]]
+            d = np.mean([[x for _, x, _ in t] for t in tr], axis=0)
+            ctl = s['role'] == 'control'
+            ax.plot(ends, d/d[ends.index(24)], lw=1.2, ls=':' if ctl else '-', color='0.4' if ctl else None)
+        for c in CHECKS:
+            ax.axvline(c, color='0.85', lw=.8, zorder=0)
+        ax.set_title(f'{nb} blades: {len(v)} designs (dotted = settled at 24)')
+        ax.set_xlabel('revolutions (end of 3-revolution window)')
+        ax.set_ylabel('ripple / ripple at 24 revolutions')
+    fig.suptitle('QBlade screen v3 ripple vs run length (unvalidated)')
+    fig.tight_layout()
+    fig.savefig(bo.RUN/'settle_trajectories.png', dpi=130)
+    plt.close(fig)
 
 
 def main():
@@ -177,8 +249,7 @@ def main():
     if a.cmd == 'select':
         rows, _ = bo.all_rows()
         for nb, v in select(rows).items():
-            print(nb, [(r['id'], round(r['objective'], 4), round(r['ripple_dcq'], 3)) for r in v])
-        print('random check', {nb: [r['id'] for r in v] for nb, v in random_check(rows, select(rows)).items()})
+            print(nb, [(r['id'], role, round(r['ripple_dcq'], 3)) for r, role in v])
     elif a.cmd == 'report':
         print(json.dumps(report(), indent=1))
     else:

@@ -262,6 +262,17 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **If it does not hold:** report it; re-running the dataset at 48 revolutions (estimate ≥ 30 h on both GPUs) and redoing the ripple and balanced searches becomes the user's decision.
 - **Cost:** about 1–2 h more (estimate). Ripple values from these runs also replace the 24-revolution ones by the A17 rule.
 
+### Amendment A17c (2026-11-24, user decisions): settling study; BO paused; dataset remade if most designs settle
+- **User's words:** "list down 10 designs that are not settled from each blades and run them at 48 and 96 and look at what they are settling"; "pause the optimisation for some time, also if majority of baldes settle we will remake the entire dataset again and do the optimisation"; "start the settling study now".
+- **Replaces the A17 re-run list and the A17b random draw** (same purpose, larger sample). The BO (`aero.bo_blades run`) is paused after round 3 was proposed; it resumes from its saved state.
+- **Designs, per blade count (fixed now):** 10 valid designs whose ripple has not settled at 24 revolutions: the A17 promising ones (top 3 by the ripple score and top 3 by the balanced score, merged), filled to 10 at random (`random.Random(17 + blade count)`) from the other unsettled designs. Plus 2 settled designs at random as controls. 36 designs in total. List: `distributed/bo_v3/settle_selection.json`.
+- **Run:** one QBlade v3 run per design at 96 revolutions, otherwise the screen settings. No QBlade setting depends on the run length (checked in `aero/rvat_qblade.py`: only the step count scales), so the first 48 revolutions of the run are the 48-revolution run. Replay check: the 24-revolution ripple recomputed from 4 saved screen cases with the new window code equals the stored values to 5 digits.
+- **Measured:** the ripple of every 3-revolution window; the A4 settle rule (≤ 5% change at every objective TSR) at revolutions 24, 48, 72, 96; a plot of ripple vs revolutions (`distributed/bo_v3/settle_trajectories.png`).
+- **Decision rule (fixed now):** "majority settle" means more than half of the 30 unsettled designs settle by 96 revolutions, counted over all blade counts and reported per blade count. If so, the user's decision applies: the dataset is remade with a longer run and the optimisation is redone. The run length is chosen from the study: the smallest of 48 / 72 / 96 by which most of the settling designs have settled. If not, the 24-revolution dataset stays and the A17 rule is applied to these designs.
+- **Use for the picks (A17 rule):** ripple from revolution 48 if settled there, else 96; Cp stays the 24-revolution value.
+- **Cost (estimate):** a 96-revolution run is 4× the 24-revolution one if time grows linearly (measured 24-revolution times: 4.6 / 8.4 / 15 min per 2- / 3- / 4-blade design). That gives about 18 h of single-device work, about 9–12 h on both GPUs. The first measured time will be reported.
+- **Scope:** this concerns whether the QBlade simulation's ripple has settled. It is not a physical or CFD validation of ripple.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**

@@ -1,4 +1,5 @@
-"""Unit tests for aero/bo_settle.py (A17): which hollow designs are re-run, and how the re-run is applied."""
+"""Unit tests for aero/bo_settle.py (A17, A17b, A17c): selection, window replay, re-settle rule and ranking check."""
+import csv
 import json
 import shutil
 import tempfile
@@ -18,81 +19,92 @@ def row(i, nb, cp, rip, rv=False, valid=True):
             'ripple_dcq': rip, 'ripple_valid': rv, 'round': 0, 'details': {'r_ref_m': .13}}
 
 
+def study(i, nb, r24, r48, s48, r96, s96, role='random'):
+    return {'id': f'x{nb}{i}', 'role': role, 'blade_count': nb, 'valid_96': True, 'ripple_dcq_24': r24,
+            'checks': {'24': {'ripple_dcq': r24, 'settled': False}, '48': {'ripple_dcq': r48, 'settled': s48},
+                       '96': {'ripple_dcq': r96, 'settled': s96}}, 'trajectory': {}}
+
+
 class SettleTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = bs.OUT
-        bs.OUT = self.tmp/'settle'
-        # per blade count: 6 hollow designs with a clear order, 3 settled, 1 invalid
+        self.saved = bs.OUT, bo.RUN
+        bs.OUT, bo.RUN = self.tmp/'settle', self.tmp
+        # per blade count: 15 unsettled designs with a clear order, 4 settled, 1 invalid
         self.rows = []
         for nb in bo.BLADES:
-            for i in range(6):
-                self.rows.append(row(i, nb, cp=.01*i, rip=.20-.01*i))          # i=5: best power and lowest ripple
-            for i in range(6, 9):
+            for i in range(15):
+                self.rows.append(row(i, nb, cp=.01*i, rip=.30-.01*i))          # i=14: best power and lowest ripple
+            for i in range(15, 19):
                 self.rows.append(row(i, nb, cp=-.02, rip=.25, rv=True))
-            self.rows.append(row(9, nb, cp=None, rip=None, valid=False))
+            self.rows.append(row(19, nb, cp=None, rip=None, valid=False))
 
     def tearDown(self):
-        bs.OUT = self.saved
+        bs.OUT, bo.RUN = self.saved
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def test_only_hollow_valid_designs_are_selected(self):
-        picks = bs.select(self.rows, k=3)
+    def test_selection_ten_unsettled_plus_two_controls(self):
+        picks = bs.select(self.rows)
+        again = bs.select(self.rows)
         for nb, v in picks.items():
-            self.assertTrue(v)
-            for r in v:
-                self.assertTrue(r['valid'] and not r['ripple_valid'])
-
-    def test_top_k_by_each_score_merged_without_duplicates(self):
-        picks = bs.select(self.rows, k=3)
-        for nb, v in picks.items():
-            ids = [r['id'] for r in v]
+            ids = [r['id'] for r, _ in v]
+            self.assertEqual(ids, [r['id'] for r, _ in again[nb]])             # fixed seed
             self.assertEqual(len(ids), len(set(ids)))
-            self.assertLessEqual(len(ids), 6)
-            self.assertIn(f'd{nb}005', ids)                                   # best on both scores
-            self.assertNotIn(f'd{nb}000', ids)                                # worst on both
+            roles = [role for _, role in v]
+            self.assertEqual(roles.count('control'), 2)
+            self.assertEqual(len(roles)-2, 10)
+            self.assertIn(f'd{nb}014', ids)                                   # best on both scores is promising
+            for r, role in v:
+                self.assertTrue(r['valid'])
+                self.assertEqual(bool(r['ripple_valid']), role == 'control')
+
+    def test_trajectory_windows(self):
+        f = self.tmp/'case'
+        f.mkdir()
+        n = 4
+        json.dump({'rho_kg_m3': 1., 'area_m2': 1., 'speed_m_s': 1., 'steps_per_rev': n, 'tsr': 1.},
+                  (f/'case.json').open('w'))
+        amp = [1.]*6 + [2.]*6                                                  # 12 revolutions, swing jumps at 6
+        with (f/'history.csv').open('w', newline='') as h:
+            w = csv.writer(h)
+            w.writerow(['power_W'])
+            for a in amp:
+                for k in range(n):
+                    w.writerow([.5*a*(k == 0)])                               # cp = a on one step, 0 elsewhere
+        tr = bs.trajectory(f)
+        self.assertEqual([e for e, _, _ in tr], [3, 6, 9, 12])
+        self.assertAlmostEqual(tr[1][1], 1.)
+        self.assertAlmostEqual(tr[2][2], 1.)                                   # 100% change at the jump
+        self.assertAlmostEqual(tr[3][2], 0.)
+        c = bs.summarise({'1.0': tr})
+        self.assertNotIn(48, c)
+
+    def test_resettle_rule(self):
+        self.assertEqual(bs.resettled(study(0, 2, .2, .15, True, .14, True)), (.15, True, 48))
+        self.assertEqual(bs.resettled(study(0, 2, .2, .15, False, .14, True)), (.14, True, 96))
+        self.assertEqual(bs.resettled(study(0, 2, .2, .15, False, .14, False)), (.14, False, 96))
+        self.assertIsNone(bs.resettled(dict(study(0, 2, .2, .15, True, .14, True), valid_96=False)))
 
     def test_apply_replaces_ripple_only(self):
         bs.OUT.mkdir(parents=True)
-        (bs.OUT/'d2005.json').write_text(json.dumps({'id': 'd2005', 'ripple_dcq_48': .111, 'ripple_valid_48': True,
-                                                     'valid_48': True, 'cp_48': .9}))
-        (bs.OUT/'d3005.json').write_text(json.dumps({'id': 'd3005', 'ripple_dcq_48': None, 'valid_48': False}))
+        (bs.OUT/'d2014.json').write_text(json.dumps(study(0, 2, .16, .111, True, .11, True)))
         out = {r['id']: r for r in bs.apply(self.rows)}
-        self.assertAlmostEqual(out['d2005']['ripple_dcq'], .111)
-        self.assertTrue(out['d2005']['ripple_valid'])
-        self.assertAlmostEqual(out['d2005']['objective'], .05)                 # Cp stays the 24-revolution value
-        self.assertFalse(out['d3005']['ripple_valid'])                          # a failed re-run changes nothing
-        self.assertAlmostEqual(out['d3005']['ripple_dcq'], .15)
-
-
-    def test_random_check_is_fixed_and_excludes_picks(self):
-        picks = bs.select(self.rows, k=3)
-        a, b = bs.random_check(self.rows, picks), bs.random_check(self.rows, picks)
-        for nb in bo.BLADES:
-            ids = [r['id'] for r in a[nb]]
-            self.assertEqual(ids, [r['id'] for r in b[nb]])                   # same seed, same draw
-            self.assertEqual(len(ids), 2)
-            self.assertFalse(set(ids) & {r['id'] for r in picks[nb]})
-            for r in a[nb]:
-                self.assertTrue(r['valid'])
+        self.assertAlmostEqual(out['d2014']['ripple_dcq'], .111)
+        self.assertTrue(out['d2014']['ripple_valid'])
+        self.assertAlmostEqual(out['d2014']['objective'], .14)                 # Cp stays the 24-revolution value
+        self.assertFalse(out['d2013']['ripple_valid'])
 
     def test_report_ranking_check(self):
         bs.OUT.mkdir(parents=True)
-        saved = bo.RUN
-        bo.RUN = self.tmp
-        try:
-            for i, (a, b) in enumerate([(.1, .11), (.2, .19), (.3, .33), (.4, .38)]):      # order kept
-                (bs.OUT/f'x{i}.json').write_text(json.dumps({'id': f'x{i}', 'blade_count': 2, 'ripple_dcq_24': a,
-                    'attempts': [{'revolutions': 48, 'valid': True, 'ripple_dcq': b, 'ripple_valid': True}]}))
-            for i, (a, b) in enumerate([(.1, .4), (.2, .3), (.3, .2), (.4, .1)]):          # order reversed
-                (bs.OUT/f'y{i}.json').write_text(json.dumps({'id': f'y{i}', 'blade_count': 3, 'ripple_dcq_24': a,
-                    'attempts': [{'revolutions': 48, 'valid': True, 'ripple_dcq': b, 'ripple_valid': False}]}))
-            res = bs.report()
-        finally:
-            bo.RUN = saved
-        self.assertAlmostEqual(res['per_blades'][2]['rho'], 1.0)
-        self.assertAlmostEqual(res['per_blades'][3]['rho'], -1.0)
-        self.assertEqual(res['verdict'], 'does not hold')
+        for i, (a, b) in enumerate([(.1, .11), (.2, .19), (.3, .33), (.4, .38)]):          # order kept
+            (bs.OUT/f'x2{i}.json').write_text(json.dumps(study(i, 2, a, b, True, b, True)))
+        for i, (a, b) in enumerate([(.1, .4), (.2, .3), (.3, .2), (.4, .1)]):              # order reversed
+            (bs.OUT/f'x3{i}.json').write_text(json.dumps(study(i, 3, a, b, False, b, False)))
+        res = bs.report(plot=False)
+        self.assertAlmostEqual(res['per_blades'][2]['rho_24_48'], 1.0)
+        self.assertAlmostEqual(res['per_blades'][3]['rho_24_48'], -1.0)
+        self.assertEqual(res['per_blades'][2]['settled_at_48'], 4)
+        self.assertEqual(res['ranking_verdict'], 'does not hold')
 
 
 if __name__ == '__main__':
