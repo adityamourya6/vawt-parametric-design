@@ -1,5 +1,9 @@
 # Project checkpoints
 
+## 2026-11-24 - Fluent proof test: optimisation shown in power and ripple
+- #1004 (power pick) beats the baseline at TSR 1.25 and 1.5 (+0.068, +0.088 Cp); #62 (ripple pick) has 0.42x and 0.35x the baseline ripple; #1019 (balanced) improves power but not ripple (4-6x).
+- Blades-only, relative to the baseline in the same unvalidated Fluent set-up. Report: `output/rotor_validation/20261123/fluent_three/REPORT.md`.
+
 ## 2026-11-23 - Bayesian optimisation on the QBlade screen; finalists reselected
 - Pipeline check passed (snapped Matern 1.5 surrogate, LOO RMSE 0.0056; BO beats random on Hartmann-6 in 4 of 5 seeds). Two gate defects fixed and labelled (A6.2, A6.5/A6.5b).
 - 20 BO designs, all valid; best screen mean Cp +0.0417 vs +0.0365 Sobol (gain 0.005, not resolved). BO predicted screen Cp with RMS 0.002.

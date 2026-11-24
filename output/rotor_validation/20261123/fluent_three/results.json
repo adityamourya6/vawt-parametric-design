@@ -1,0 +1,102 @@
+{
+ "label": "3D CFD on the GPU solver (SIMPLE), not validated; Fluent misses Cheng by 0.22",
+ "baseline": {
+  "1.25": {
+   "cp": -0.008130903530681098,
+   "ripple": 0.031179966145472793
+  },
+  "1.5": {
+   "cp": -0.048643964458549904,
+   "ripple": 0.020935241156863075
+  }
+ },
+ "designs": {
+  "bo1004": {
+   "screen_id": "d0f2df9cefbd7",
+   "role": "power",
+   "points": {
+    "1.25": {
+     "complete": true,
+     "settled": true,
+     "cp": 0.06038254007255886,
+     "ripple": 0.13857696869046374,
+     "d_cp": 0.06851344360323997,
+     "ripple_ratio": 4.444423321177485,
+     "power_better": true,
+     "ripple_better": false,
+     "ripple_not_worse": false
+    },
+    "1.5": {
+     "complete": true,
+     "settled": true,
+     "cp": 0.039278000679502344,
+     "ripple": 0.12896023881569404,
+     "d_cp": 0.08792196513805225,
+     "ripple_ratio": 6.15995955572825,
+     "power_better": true,
+     "ripple_better": false,
+     "ripple_not_worse": false
+    }
+   },
+   "shown_better_than_baseline": true
+  },
+  "s62": {
+   "screen_id": "d71a1b8a7fac9",
+   "role": "ripple",
+   "points": {
+    "1.25": {
+     "complete": true,
+     "settled": true,
+     "cp": 0.03134611611240208,
+     "ripple": 0.013141679403172596,
+     "d_cp": 0.03947701964308318,
+     "ripple_ratio": 0.4214783089198676,
+     "power_better": true,
+     "ripple_better": true,
+     "ripple_not_worse": true
+    },
+    "1.5": {
+     "complete": true,
+     "settled": true,
+     "cp": -0.015102224824002364,
+     "ripple": 0.007385505355005382,
+     "d_cp": 0.03354173963454754,
+     "ripple_ratio": 0.3527786138056612,
+     "power_better": true,
+     "ripple_better": true,
+     "ripple_not_worse": true
+    }
+   },
+   "shown_better_than_baseline": true
+  },
+  "bo1019": {
+   "screen_id": "d6183fccefdd9",
+   "role": "balanced",
+   "points": {
+    "1.25": {
+     "complete": true,
+     "settled": true,
+     "cp": 0.04373994266421788,
+     "ripple": 0.1350375719674363,
+     "d_cp": 0.05187084619489898,
+     "ripple_ratio": 4.330908229258716,
+     "power_better": true,
+     "ripple_better": false,
+     "ripple_not_worse": false
+    },
+    "1.5": {
+     "complete": true,
+     "settled": true,
+     "cp": 0.01634829925759593,
+     "ripple": 0.13239146172309701,
+     "d_cp": 0.06499226371614583,
+     "ripple_ratio": 6.323856540802058,
+     "power_better": true,
+     "ripple_better": false,
+     "ripple_not_worse": false
+    }
+   },
+   "shown_better_than_baseline": false
+  }
+ }
+}
