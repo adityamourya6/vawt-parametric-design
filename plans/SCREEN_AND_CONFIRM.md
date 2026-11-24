@@ -209,6 +209,17 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Runner change:** if a round is still incomplete after a worker pass, `run` makes up to 3 further passes instead of stopping. Tests: 12/12 pass.
 - **Time estimate:** about 192 / 21 per h ≈ 9 h, longer while Fluent shares the RTX.
 
+### Amendment A15 (2026-11-24, user decision after the strut pilot): finalists blades-only
+- **User's words:** "Blades-only".
+- **Trigger:** the strut pilot (A12, `strut_pilot/REPORT.md`):
+  - the full rotor meshes (1.02 M cells);
+  - the Fluent strut loss on the baseline at TSR 1.25 is −0.0008 Cp (about 0);
+  - each with-struts run costs about 2× the blades-only time.
+- **Change to A9 and A12:** the 9 finalists and the baseline run in Fluent **blades-only**, TSR 1.25 and 1.5, same set-up as before. Their reported values carry the pilot's measured strut effect (about 0 ± 0.001 at TSR 1.25, baseline only), and its scope is stated. With-struts Fluent remains available for a single final design if wanted.
+- **QBlade strut setting (A12 "revisit"):** the v3 dataset keeps Cd(0) = 0.08 (recommendation, not changed by the user).
+  - Re-running 192 designs (about 11 h) would change Cp by about 0.004–0.009 per rotor, below the screen's 0.04 resolution.
+  - The recorded bias: QBlade v3 charges arms that Fluent shows as about free. This penalises 3- and 4-blade designs by about 0.002–0.005 more than 2-blade ones (estimate from 6 vs 4 vs 8 arms), and is stated wherever blade counts are compared.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
