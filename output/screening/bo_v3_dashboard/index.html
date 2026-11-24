@@ -1,0 +1,207 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bo { display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.bo h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.bo h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.bo .lede { margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+.bo .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.bo .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+.bo .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); }
+.bo .tile .v { font-family: var(--font-anthropic-serif); font-size: 2rem; font-variant-numeric: tabular-nums; }
+.bo .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+.bo .grid2 > * { min-width: 0; }
+.bo .chart { position: relative; min-height: 240px; }
+.bo .chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.bo .chart .axis path, .bo .chart .axis line { stroke: var(--cds-chart-axis); }
+.bo .chart .gridl line { stroke: var(--cds-chart-grid); }
+.bo .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.bo .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.bo .legend i.ring { background: transparent !important; border: 2px solid var(--color-fg-muted); width: 8px; height: 8px; }
+.bo .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 2; }
+.bo .multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+.bo .multi > * { min-width: 0; }
+.bo .tw { overflow-x: auto; }
+.bo table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.bo th, .bo td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); }
+.bo th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.bo .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); }
+.bo .pill.active { color: var(--color-warn); border-color: var(--color-warn); }
+.bo .pill.stopped { color: var(--color-ok); border-color: var(--color-ok); }
+.bo .fail { color: var(--color-bad); }
+</style>
+
+<div class="bo">
+  <header id="top">
+    <h1>Blade optimisation monitor</h1>
+    <p class="lede">Best screen power so far (mean Cp over TSR 1.0–1.5, with support arms): 2 blades <b data-draw="best2" data-source="latest" data-field="best_cp" data-where="blades=2">—</b>, 3 blades <b data-draw="best3" data-source="latest" data-field="best_cp" data-where="blades=3">—</b>, 4 blades <b data-draw="best4" data-source="latest" data-field="best_cp" data-where="blades=4">—</b>.</p>
+    <p class="muted">QBlade screen v3, used to rank designs only. Its power numbers are not checked against measurements for these rotors; the final designs are checked in Fluent.</p>
+  </header>
+
+  <section class="tiles" id="kpis">
+    <div class="tile" id="kpi-designs"><div class="muted">Designs simulated</div><div class="v" data-draw="kd" data-source="totals" data-field="designs" data-row="0">—</div></div>
+    <div class="tile" id="kpi-rounds"><div class="muted">Optimisation rounds proposed</div><div class="v" data-draw="kr" data-source="totals" data-field="rounds" data-row="0">—</div></div>
+    <div class="tile" id="kpi-active"><div class="muted">Searches still running (of 9)</div><div class="v" data-draw="ka" data-source="totals" data-field="active" data-row="0">—</div></div>
+  </section>
+
+  <section class="grid2">
+    <div id="power-progress">
+      <h2>Best power found so far, by round</h2>
+      <div class="legend"><span><i style="background: var(--dash-c0)"></i>2 blades</span><span><i style="background: var(--dash-c1)"></i>3 blades</span><span><i style="background: var(--dash-c2)"></i>4 blades</span></div>
+      <div class="chart" data-draw="cpline" data-source="blades"></div>
+      <p class="muted">Round 0 is the 192-design starting set; each later round adds the optimiser's proposals.</p>
+    </div>
+    <div id="ripple-progress">
+      <h2>Lowest torque ripple found so far, by round</h2>
+      <div class="legend"><span><i style="background: var(--dash-c0)"></i>2 blades</span><span><i style="background: var(--dash-c1)"></i>3 blades</span><span><i style="background: var(--dash-c2)"></i>4 blades</span></div>
+      <div class="chart" data-draw="ripline" data-source="blades"></div>
+      <p class="muted">Ripple ΔCq, lower is smoother; only designs whose ripple settled count.</p>
+    </div>
+  </section>
+
+  <section id="tradeoff">
+    <h2>Every design: power against ripple</h2>
+    <div class="legend"><span><i style="background: var(--cds-chart-muted)"></i>starting set</span><span><i style="background: var(--dash-c3)"></i>optimiser proposal</span><span><i class="ring"></i>hollow: ripple not settled</span></div>
+    <div class="multi">
+      <div id="tradeoff-2"><div class="muted">2 blades</div><div class="chart" data-draw="scatter2" data-source="designs"></div></div>
+      <div id="tradeoff-3"><div class="muted">3 blades</div><div class="chart" data-draw="scatter3" data-source="designs"></div></div>
+      <div id="tradeoff-4"><div class="muted">4 blades</div><div class="chart" data-draw="scatter4" data-source="designs"></div></div>
+    </div>
+    <p class="muted">Up and to the left is better: more power, less ripple. Each panel has its own scales.</p>
+  </section>
+
+  <section id="searches-table">
+    <h2>The nine searches</h2>
+    <p class="muted">Each blade count has three searches: power (Cp only), balanced (50/50 power and ripple) and ripple (80% ripple, 20% power). A search stops after 5 rounds without a 0.005 gain once the optimiser expects no more, or at 30 rounds. Score is each search's own 0–1 measure.</p>
+    <div class="tw">
+      <table data-source="searches" data-row-key="search">
+        <thead><tr><th data-field="blades">Blades</th><th data-field="weighting">Weighting</th><th data-field="status">Status</th><th data-field="rounds">Rounds</th><th data-field="best_score">Best score</th><th data-field="reason">Why it stopped</th></tr></thead>
+        <tbody data-draw="stable"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var C = dash.colors;
+  var root = document.querySelector('.bo');
+  if (root) for (var i = 0; i < 4; i++) root.style.setProperty('--dash-c' + i, C[i]);
+  var num = function (v) { return v === null || v === '' || v === undefined ? null : +v; };
+
+  dash.calc('latest', {
+    title: 'Latest best per blade count', description: 'The last round of the blade-count progress table.',
+    inputs: ['blades'],
+    fn: function (blades) {
+      var last = {};
+      blades.forEach(function (r) { if (!last[r.blades] || +r.round > +last[r.blades].round) last[r.blades] = r; });
+      return Object.keys(last).sort().map(function (k) { return {blades: k, best_cp: last[k].best_cp, lowest_ripple: last[k].lowest_ripple}; });
+    }
+  });
+  dash.calc('totals', {
+    title: 'Run totals', description: 'Designs simulated, rounds proposed and searches still active.',
+    inputs: ['designs', 'progress', 'searches'],
+    fn: function (designs, progress, searches) {
+      var rounds = d3.max(designs, function (r) { return +r.round; }) || 0;
+      return [{designs: designs.length, rounds: rounds, active: searches.filter(function (s) { return s.status === 'active'; }).length}];
+    }
+  });
+
+  function fmtCp(v) { return v === null ? '—' : d3.format('+.3f')(v); }
+  [2, 3, 4].forEach(function (n) {
+    dash.draw('best' + n, function (el) {
+      var d = dash.data('latest');
+      var r = d.status === 'ok' ? d.data.find(function (x) { return +x.blades === n; }) : null;
+      el.textContent = r ? fmtCp(num(r.best_cp)) : '—';
+    });
+  });
+  [['kd', 'designs'], ['kr', 'rounds'], ['ka', 'active']].forEach(function (p) {
+    dash.draw(p[0], function (el) {
+      var d = dash.data('totals');
+      el.textContent = d.status === 'ok' && d.data[0] ? d3.format(',')(d.data[0][p[1]]) : '—';
+    });
+  });
+
+  function lineChart(el, field, fmt, lowerBetter) {
+    var d = dash.data('blades');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart did not load.'; el.className = 'chart fail'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    var rows = d.data.filter(function (r) { return num(r[field]) !== null; });
+    var W = el.clientWidth || 320, H = 220, m = {t: 10, r: 14, b: 28, l: 52};
+    var x = d3.scaleLinear().domain(d3.extent(rows, function (r) { return +r.round; })).range([m.l, W - m.r]);
+    if (x.domain()[0] === x.domain()[1]) x.domain([x.domain()[0] - 0.5, x.domain()[1] + 0.5]);
+    var y = d3.scaleLinear().domain(d3.extent(rows, function (r) { return +r[field]; })).nice().range([H - m.b, m.t]);
+    var svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('role', 'img').attr('aria-label', (lowerBetter ? 'Lowest ripple' : 'Best Cp') + ' so far by round for 2, 3 and 4 blades');
+    svg.append('g').attr('class', 'gridl').attr('transform', 'translate(' + m.l + ',0)')
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call(function (g) { g.select('.domain').remove(); });
+    svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (H - m.b) + ')')
+      .call(d3.axisBottom(x).ticks(Math.min(8, x.domain()[1] - x.domain()[0] + 1)).tickFormat(d3.format('d')));
+    svg.append('g').attr('class', 'axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(4).tickFormat(fmt));
+    var tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    [2, 3, 4].forEach(function (n, i) {
+      var s = rows.filter(function (r) { return +r.blades === n; });
+      svg.append('path').datum(s).attr('fill', 'none').attr('stroke-width', 2).style('stroke', C[i])
+        .attr('d', d3.line().x(function (r) { return x(+r.round); }).y(function (r) { return y(+r[field]); }));
+      svg.selectAll(null).data(s).join('circle').attr('r', 4).attr('cx', function (r) { return x(+r.round); })
+        .attr('cy', function (r) { return y(+r[field]); }).style('fill', C[i]).style('stroke', 'var(--color-bg)').attr('stroke-width', 2)
+        .on('pointerenter', function (ev, r) {
+          tip.style('display', null).text(n + ' blades, round ' + r.round + ': ' + fmt(+r[field]));
+          var b = el.getBoundingClientRect();
+          tip.style('left', Math.min(ev.clientX - b.left + 10, W - 170) + 'px').style('top', (ev.clientY - b.top - 30) + 'px');
+        }).on('pointerleave', function () { tip.style('display', 'none'); });
+    });
+  }
+  dash.draw('cpline', function (el) { lineChart(el, 'best_cp', d3.format('+.3f'), false); });
+  dash.draw('ripline', function (el) { lineChart(el, 'lowest_ripple', d3.format('.3f'), true); });
+
+  [2, 3, 4].forEach(function (n) {
+    dash.draw('scatter' + n, function (el) {
+      var d = dash.data('designs');
+      el.replaceChildren();
+      if (d.status === 'error') { el.textContent = 'This chart did not load.'; el.className = 'chart fail'; return; }
+      if (d.status !== 'ok') { el.textContent = '—'; return; }
+      var rows = d.data.filter(function (r) { return +r.blades === n && r.valid === '1' && num(r.cp) !== null && num(r.ripple) !== null; });
+      if (!rows.length) { el.textContent = 'No working designs yet.'; return; }
+      var W = el.clientWidth || 260, H = 236, m = {t: 10, r: 12, b: 46, l: 50};
+      var x = d3.scaleLinear().domain(d3.extent(rows, function (r) { return +r.ripple; })).nice().range([m.l, W - m.r]);
+      var y = d3.scaleLinear().domain(d3.extent(rows, function (r) { return +r.cp; })).nice().range([H - m.b, m.t]);
+      var svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', '0 0 ' + W + ' ' + H)
+        .attr('role', 'img').attr('aria-label', n + '-blade designs: Cp against ripple');
+      svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('.2f')));
+      svg.append('g').attr('class', 'axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('+.2f')));
+      svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('ripple ΔCq →');
+      var tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+      rows.sort(function (a, b) { return (a.origin === 'BO') - (b.origin === 'BO'); });
+      svg.selectAll(null).data(rows).join('circle').attr('r', 5)
+        .attr('cx', function (r) { return x(+r.ripple); }).attr('cy', function (r) { return y(+r.cp); })
+        .style('fill', function (r) { return r.ripple_valid === '1' ? (r.origin === 'BO' ? C[3] : 'var(--cds-chart-muted)') : 'var(--color-bg)'; })
+        .style('stroke', function (r) { return r.ripple_valid === '1' ? 'var(--color-bg)' : (r.origin === 'BO' ? C[3] : 'var(--cds-chart-muted)'); })
+        .attr('stroke-width', 2)
+        .on('pointerenter', function (ev, r) {
+          tip.style('display', null).text((r.origin === 'BO' ? 'round ' + r.round + ' · ' + r.search : 'starting set') +
+            ' · Cp ' + d3.format('+.3f')(+r.cp) + ' · ripple ' + d3.format('.3f')(+r.ripple) + (r.power_w ? ' · ' + d3.format('+.2f')(+r.power_w) + ' W' : ''));
+          var b = el.getBoundingClientRect();
+          tip.style('left', Math.max(0, Math.min(ev.clientX - b.left + 10, W - 240)) + 'px').style('top', (ev.clientY - b.top - 30) + 'px');
+        }).on('pointerleave', function () { tip.style('display', 'none'); });
+    });
+  });
+
+  dash.draw('stable', function (tb) {
+    var d = dash.data('searches');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach(function (r) {
+      var tr = document.createElement('tr');
+      [r.blades, r.weighting, null, r.rounds, num(r.best_score) === null ? '—' : d3.format('.3f')(+r.best_score), r.reason || ''].forEach(function (v, i) {
+        var td = document.createElement('td');
+        if (i === 2) { var s = document.createElement('span'); s.className = 'pill ' + r.status; s.textContent = r.status; td.appendChild(s); }
+        else td.textContent = v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+})();
+</script>
