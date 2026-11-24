@@ -13,5 +13,35 @@
   "shaft_cut_y_mm": -97.9185290009075,
   "wall_surfaces": 55
  },
- "updated": "2026-11-23 17:16:22"
+ "updated": "2026-11-24 07:51:06",
+ "stage": "run basestrut TSR 1.25",
+ "mesh_basestrut_6mm": "ok",
+ "mesh_used": "6 mm",
+ "prepared_basestrut": "output\\rotor_validation\\20261123\\strut_pilot\\solve_basestrut\\basestrut.cas.h5",
+ "running": "basestrut TSR 1.25 (GPU)",
+ "result_basestrut_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.08664412869693275,
+   0.003940996512718685,
+   -0.004014108424367613,
+   -0.0053535254572847244,
+   -0.006645075478187176,
+   -0.007549138589972785,
+   -0.007819432999315808
+  ],
+  "cp_last3": -0.007337882355825256,
+  "ripple_dcq_per_rev": [
+   1.44899201970166,
+   0.04816333201706291,
+   0.03547395982889237,
+   0.0321290958606944,
+   0.030853872644234427,
+   0.031735243696480904,
+   0.031027617779334903
+  ]
+ },
+ "video_basestrut_tsr1.25_gpu": "ok"
 }
