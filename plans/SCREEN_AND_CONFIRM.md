@@ -255,6 +255,13 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Not guaranteed:** some designs may never settle; they stay "ripple not settled" and remain eligible for power picks only.
 - **Cost (estimate, scaled from the measured 24-revolution times 4.6 / 8.4 / 15 min per 2- / 3- / 4-blade design, assuming at least linear growth with revolutions):** about 2–3 h for 11 designs at 48 revolutions on both GPUs; up to about 3–7 h if several need 96. The first measured time will be reported. Running every hollow design until it settles was not chosen (days, and some never settle).
 
+### Amendment A17b (2026-11-24, user decision "Yes, add the check"): does the 24-revolution ripple ranking hold?
+- **Why:** at 24 revolutions few 3- and 4-blade designs settle (data on 2026-11-24: 30 of 64 valid 2-blade, 10 of 61 3-blade, 5 of 52 4-blade). The unsettled ones still move by a median 8% / 13% / 13% between the last two windows. If the 24-revolution ripple ranking is wrong, the ripple searches are steered by noise.
+- **Check (fixed now):** 2 more designs per blade count drawn at random (Python `random.Random(17)`, from all valid designs not already in the A17 re-settle, settled or not) are run once at 48 revolutions. They run in the same queue as A17.
+- **Test:** over every design with a valid 48-revolution run (A17 plus these), the Spearman ρ between the 24- and 48-revolution ripple within each blade count. **The ranking holds if ρ ≥ 0.7 in every blade count.** Median relative change is reported too. With 5–7 designs per blade count ρ is noisy, so this is a screening check, not proof.
+- **If it does not hold:** report it; re-running the dataset at 48 revolutions (estimate ≥ 30 h on both GPUs) and redoing the ripple and balanced searches becomes the user's decision.
+- **Cost:** about 1–2 h more (estimate). Ripple values from these runs also replace the 24-revolution ones by the A17 rule.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**

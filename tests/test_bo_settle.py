@@ -65,5 +65,35 @@ class SettleTest(unittest.TestCase):
         self.assertAlmostEqual(out['d3005']['ripple_dcq'], .15)
 
 
+    def test_random_check_is_fixed_and_excludes_picks(self):
+        picks = bs.select(self.rows, k=3)
+        a, b = bs.random_check(self.rows, picks), bs.random_check(self.rows, picks)
+        for nb in bo.BLADES:
+            ids = [r['id'] for r in a[nb]]
+            self.assertEqual(ids, [r['id'] for r in b[nb]])                   # same seed, same draw
+            self.assertEqual(len(ids), 2)
+            self.assertFalse(set(ids) & {r['id'] for r in picks[nb]})
+            for r in a[nb]:
+                self.assertTrue(r['valid'])
+
+    def test_report_ranking_check(self):
+        bs.OUT.mkdir(parents=True)
+        saved = bo.RUN
+        bo.RUN = self.tmp
+        try:
+            for i, (a, b) in enumerate([(.1, .11), (.2, .19), (.3, .33), (.4, .38)]):      # order kept
+                (bs.OUT/f'x{i}.json').write_text(json.dumps({'id': f'x{i}', 'blade_count': 2, 'ripple_dcq_24': a,
+                    'attempts': [{'revolutions': 48, 'valid': True, 'ripple_dcq': b, 'ripple_valid': True}]}))
+            for i, (a, b) in enumerate([(.1, .4), (.2, .3), (.3, .2), (.4, .1)]):          # order reversed
+                (bs.OUT/f'y{i}.json').write_text(json.dumps({'id': f'y{i}', 'blade_count': 3, 'ripple_dcq_24': a,
+                    'attempts': [{'revolutions': 48, 'valid': True, 'ripple_dcq': b, 'ripple_valid': False}]}))
+            res = bs.report()
+        finally:
+            bo.RUN = saved
+        self.assertAlmostEqual(res['per_blades'][2]['rho'], 1.0)
+        self.assertAlmostEqual(res['per_blades'][3]['rho'], -1.0)
+        self.assertEqual(res['verdict'], 'does not hold')
+
+
 if __name__ == '__main__':
     unittest.main()
