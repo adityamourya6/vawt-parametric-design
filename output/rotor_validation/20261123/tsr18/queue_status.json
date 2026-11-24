@@ -1,0 +1,94 @@
+{
+ "stage": "run bo1004 TSR 1.8",
+ "updated": "2026-11-24 11:55:05",
+ "running": "bo1004 TSR 1.8 (GPU)",
+ "result_doe1105base_1.8_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.04934414262021584,
+   -0.09480368798382795,
+   -0.10858844481973343,
+   -0.11202400432917381,
+   -0.11332160549156808,
+   -0.11428153055879747,
+   -0.11493540237234336
+  ],
+  "cp_last3": -0.11417951280756965,
+  "ripple_dcq_per_rev": [
+   2.7135841177655613,
+   0.03791318542372198,
+   0.02291806628685152,
+   0.025155863746998998,
+   0.022378119096276475,
+   0.02128702156927746,
+   0.021453706446756766
+  ]
+ },
+ "video_doe1105base_tsr1.8_gpu": "ok",
+ "pictures_doe1105base_1.8": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_bo1004_1.8_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.09411084439812864,
+   0.018672956591683994,
+   0.005133448017965005,
+   0.003847350568137339,
+   0.0016264280485006467,
+   -8.297096565922545e-05,
+   -0.0004056943865457611
+  ],
+  "cp_last3": 0.00037925423209855336,
+  "ripple_dcq_per_rev": [
+   2.0596170887699836,
+   0.1608822435961027,
+   0.1418537317595707,
+   0.13725749110819097,
+   0.12905404377243523,
+   0.1257455268353097,
+   0.12507205711714584
+  ]
+ },
+ "video_bo1004_tsr1.8_gpu": "ok",
+ "pictures_bo1004_1.8": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result": {
+  "doe1105base": {
+   "complete": true,
+   "settled": true,
+   "cp_last3": -0.11417951280756965,
+   "ripple": 0.02170628237077023,
+   "run": "output\\rotor_validation\\20261121\\fluent3d\\runs\\doe1105base_tsr1.8_gpu"
+  },
+  "bo1004": {
+   "complete": true,
+   "settled": true,
+   "cp_last3": 0.00037925423209855336,
+   "ripple": 0.12662387590829693,
+   "run": "output\\rotor_validation\\20261123\\fluent_three\\runs\\bo1004_tsr1.8_gpu"
+  },
+  "bo1004_minus_base_cp": 0.1145587670396682,
+  "bo1004_better_at_1.8": true,
+  "label": "3D CFD on the GPU solver, not validated; same set-up as the TSR 1.25/1.5 runs"
+ }
+}
