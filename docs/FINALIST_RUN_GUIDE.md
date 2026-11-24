@@ -39,11 +39,11 @@ python -m aero.fluent3d_finalists run --label pc2 --designs N2_power N3_ripple N
 ```
 
 - `--reference` first reruns the baseline at TSR 1.25, about 2 h. It must agree with the main PC's −0.0081 within **0.005**. If it does not, that PC's finalists are judged against **its own** baseline (A16), so both baseline TSRs are then run on it.
-- Each design takes two runs of about 2–3 h each, including the videos.
+- Each design takes two runs. Full-simulation videos make each run about 5–7 h (estimate), so allow about 1.5–2 days per PC for 3 designs.
 - After each run, the small result files are committed and pushed automatically.
 - **Keep the PC awake.** Only one Fluent session can run at a time.
 
 ## 3. What stays on the PC
-- **Videos:** each run's folder holds `wind_top_movie.mp4`, `wind_side_movie.mp4`, `wind_iso_movie.mp4`, `pressure_movie.mp4` and `vortex_movie.mp4`. Each covers one full revolution at 60 frames.
+- **Videos:** each run's folder holds `wind_top_movie.mp4`, `wind_side_movie.mp4`, `wind_iso_movie.mp4`, `pressure_movie.mp4` and `vortex_movie.mp4`. Each covers the whole simulation, all revolutions, at a frame every 10° (about 50–60 s per video).
 - **Also kept locally:** frames, pictures and the large `latest.cas.h5` / `latest.dat.h5` files.
 - These are too large for git. Copy the `output/rotor_validation/finalists/<design>/runs/` folders to the main PC (USB drive or shared folder) when the runs finish.

@@ -317,5 +317,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if 'video3' in a[11:]:
         VIDEO3, VIDEO_EVERY = True, 3   # 60 frames per revolution (every 6 deg)
+    if 'videofull' in a[11:]:           # user 2026-11-24: full-simulation videos (all revolutions), five views, every 10 deg
+        VIDEO3, LIVE_EVERY = True, 5
     main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15,
-         full_iters=len(a) > 10 and a[10] == 'full', live='live' in a[11:], video='video' in a[11:] or 'video3' in a[11:])
+         full_iters=len(a) > 10 and a[10] == 'full', live='live' in a[11:] or 'videofull' in a[11:],
+         video='video' in a[11:] or 'video3' in a[11:])

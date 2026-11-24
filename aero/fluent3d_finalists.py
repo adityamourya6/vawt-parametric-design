@@ -1,7 +1,7 @@
 """Fluent runs of the A9 finalists on any of the three PCs (plans/SCREEN_AND_CONFIRM.md A15, A16).
 
 Each PC runs the designs it is given: blades only, TSR 1.25 and 1.5, same pipeline and settings as the baseline GPU runs,
-with the finalist videos (three wind views + pressure + vortices, 60 frames per revolution). Other PCs first rerun the
+with full-simulation videos of five views (wind top, side, angled; pressure; vortices), a frame every 10 degrees. Other PCs first rerun the
 baseline at TSR 1.25 as a cross-PC reference check. Small result files (status, torque) are committed and pushed after
 each run; videos, frames and Fluent case/data files stay on the PC that made them.
 
@@ -90,7 +90,7 @@ def result(folder, name, tsr):
 
 
 def run(label, designs, reference):
-    fq.VIDEO_ARGS = ('video3',)
+    fq.VIDEO_ARGS = ('videofull',)                  # A16b: frames of all five views through the whole run
     out = {}
     if reference:
         folder = D/f'reference_{label}'

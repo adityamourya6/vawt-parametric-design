@@ -30,7 +30,7 @@ def main(frames, out, fps=15, spr=180, prefix='wind'):
         img = cv2.resize(img, (w, h)) if img.shape[:2] != (h, w) else img
         step = int(re.findall(r'\d+', f.stem)[0])
         txt = (f'{TITLES.get(prefix, prefix)}   revolution {step//spr + 1}   rotor angle {(step % spr)*360//spr} deg'
-               '   (3D CFD, not validated)')
+               '')
         cv2.putText(img, txt, (30, h-30), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (40, 40, 40), 2, cv2.LINE_AA)
         vw.write(img)
     vw.release()

@@ -237,6 +237,15 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - The 0.005 tolerance is a choice: about half the 0.01 decision margin, and below the 0.011 GPU-vs-CPU difference measured on Cheng (amendment D).
 - **Not yet tested:** the new side and angled wind views have only been checked on dummy frames (video assembly). Fluent is busy with the queue, so a short test on a saved case runs before the finalists start.
 
+### Amendment A16b (2026-11-24, user decisions): full-simulation videos, no caption
+- **User's words:** "remove that not validated title in those vedios and also i need full videos not those 6 sec, full sim video the one that we earlier got for 60 sec"; then chose "All 5 views, full run".
+- **Change from A16:** finalist runs use the `videofull` flag.
+  - All five views (wind top, side, angled; pressure; vortices) are drawn throughout the run, every 5 time steps (10°). This matches the earlier 60-second videos: 7 revolutions give 252 frames, about 50 s at 5 fps.
+  - The separate one-revolution video pass is not run.
+  - The steps are only split into chunks for drawing; the time steps and the result are the same.
+- **Cost:** about +3 to +4.5 h per run (estimate from 10–15 s per saved frame), so about +18 to +26 h per PC over its 6 runs. This reverses the 2026-11-22 decision "no drawing during the run" for the finalists only, at the user's request.
+- **Caption:** the video caption no longer carries "(3D CFD, not validated)". The scope statement stays in every report and results file.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
