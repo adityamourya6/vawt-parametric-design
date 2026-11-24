@@ -30,7 +30,9 @@ def _fmt(value, key, note=''):
 
 def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=12, panels=20,
                stations=None, blades=BLADES, polar=POLAR, store_blade=False, rho=RHO, nu=NU, radius_ref=None,
-               airfoil=None, two_point=True, tf_oye=8, vortex_viscosity=800, wake_core=0.05, bound_core=1.0, struts=None):
+               airfoil=None, two_point=True, tf_oye=8, vortex_viscosity=800, wake_core=0.05, bound_core=1.0, struts=None,
+               gamma_iterations=100, gamma_relaxation=0.4, gamma_epsilon=0.001, vortex_strain=0, near_wake=0.5,
+               first_wake_row='1.00', wake_relaxation='1.00'):
     """stations: optional list of (height, chord, radius, twist_deg, circ_deg, p_axis); default RVAT.
 
     QBlade TWIST sign (verified 2026-11-20 from panel kinematics): positive twist = leading edge outward.
@@ -107,16 +109,16 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
            _fmt(0, 'WAKETYPE'),
            '----------------------------------------Vortex Wake Parameters------------------------------------------------------',
            _fmt(0, 'WAKEINTTYPE'), _fmt(1, 'WAKEROLLUP'), _fmt(1, 'TRAILINGVORT'), _fmt(1, 'SHEDVORT'),
-           _fmt(0, 'CONVECTIONTYPE'), _fmt('1.00', 'WAKERELAXATION'), _fmt('1.00', 'FIRSTWAKEROW'),
+           _fmt(0, 'CONVECTIONTYPE'), _fmt(wake_relaxation, 'WAKERELAXATION'), _fmt(first_wake_row, 'FIRSTWAKEROW'),
            _fmt(200000, 'MAXWAKESIZE'), _fmt(100, 'MAXWAKEDIST'), _fmt(0.001, 'WAKEREDUCTION'),
-           _fmt(0, 'WAKELENGTHTYPE'), _fmt(1000000, 'CONVERSIONLENGTH'), _fmt(0.5, 'NEARWAKELENGTH'),
+           _fmt(0, 'WAKELENGTHTYPE'), _fmt(1000000, 'CONVERSIONLENGTH'), _fmt(near_wake, 'NEARWAKELENGTH'),
            _fmt(2, 'ZONE1LENGTH'), _fmt(4, 'ZONE2LENGTH'), _fmt(6, 'ZONE3LENGTH'),
            _fmt(2, 'ZONE1FACTOR'), _fmt(2, 'ZONE2FACTOR'), _fmt(2, 'ZONE3FACTOR'),
            '----------------------------------------Vortex Core Parameters------------------------------------------------------',
            _fmt(bound_core, 'BOUNDCORERADIUS'), _fmt(wake_core, 'WAKECORERADIUS'), _fmt(vortex_viscosity, 'VORTEXVISCOSITY'),
-           _fmt(0, 'VORTEXSTRAIN'), _fmt(20, 'MAXSTRAIN'),
+           _fmt(vortex_strain, 'VORTEXSTRAIN'), _fmt(20, 'MAXSTRAIN'),
            '----------------------------------------Gamma Iteration Parameters--------------------------------------------------',
-           _fmt(0.4, 'GAMMARELAXATION'), _fmt(0.001, 'GAMMAEPSILON'), _fmt(100, 'GAMMAITERATIONS'),
+           _fmt(gamma_relaxation, 'GAMMARELAXATION'), _fmt(gamma_epsilon, 'GAMMAEPSILON'), _fmt(gamma_iterations, 'GAMMAITERATIONS'),
            '----------------------------------------Unsteady BEM Parameters------------------------------------------------------',
            _fmt(12, 'POLARDISC'), _fmt(0, 'BEMTIPLOSS'), _fmt(0, 'BEMSPEEDUP'),
            '----------------------------------------Structural Model-------------------------------------------------------------',
@@ -154,7 +156,10 @@ def write_case(folder, tsr, speed=1., dynstall='oye', dphi_deg=5., revolutions=1
     case = {'tsr': tsr, 'radius_ref_m': radius_ref, 'height_m': height, 'blades': blades, 'area_m2': 2*radius_ref*height, 'rho_kg_m3': rho, 'nu_m2_s': nu, 'speed_m_s': speed, 'dynstall': dynstall, 'dphi_deg': dphi_deg,
             'revolutions': revolutions, 'panels': panels, 'rpm': rpm, 'timestep_s': dt, 'steps': steps,
             'steps_per_rev': int(round(360/dphi_deg)), 'two_point': two_point, 'tf_oye': tf_oye,
-            'vortex_viscosity': vortex_viscosity, 'wake_core': wake_core, 'bound_core': bound_core}
+            'vortex_viscosity': vortex_viscosity, 'wake_core': wake_core, 'bound_core': bound_core,
+            'gamma_iterations': gamma_iterations, 'gamma_relaxation': gamma_relaxation, 'gamma_epsilon': gamma_epsilon,
+            'vortex_strain': vortex_strain, 'near_wake': near_wake, 'first_wake_row': first_wake_row,
+            'wake_relaxation': wake_relaxation}
     if struts:
         case['struts'] = [{k: (str(v) if k in ('polar', 'airfoil') else v) for k, v in st.items()} for st in struts]
     (folder/'case.json').write_text(json.dumps(case, indent=1)+'\n')
