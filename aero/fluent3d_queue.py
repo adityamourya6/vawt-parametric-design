@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT/'output/rotor_validation/20261121/fluent3d'
-FLUENT = r'C:\Program Files\ANSYS Inc\ANSYS Student\v261\fluent\ntbin\win64\fluent.exe'
+FLUENT = __import__('os').environ.get('FLUENT_EXE', r'C:\Program Files\ANSYS Inc\ANSYS Student\v261\fluent\ntbin\win64\fluent.exe')
 SECTIONS = ROOT/'output/aero_foundation/20261109/accepted_sections'
 DESIGNS = ('doe1105base', 'doe1105c02', 'doe1105c08')
 TSRS = (1.25, 1.5)                    # amendment A2 (plans/SCREEN_AND_CONFIRM.md): TSR limited to 1.5
@@ -196,6 +196,7 @@ def gpu_bench(steps=20):
 REVS, SPR = 6, 180                      # amendment E: at least 6 revolutions (settle rule from rev 6) of 2-degree steps
 CAP = 8                                 # amendment E: revolution cap
 GPU = True                              # amendment E: design runs on the native GPU solver
+VIDEO_ARGS = ('video',)                 # finalists (A16): ('video3',) = three wind views + pressure + vortex, 60 frames/rev
 
 
 def complete(out):
@@ -224,7 +225,7 @@ def run(name, case, tsr):
         start_fluent(folder, gpu=GPU)
         log(running=f'{name} TSR {tsr}' + (' (GPU)' if GPU else ''))
         rc = py('aero.fluent3d_campaign', str(folder), str(case), str(out), str(U), str(R), str(H), str(tsr), '2', '15',
-                str(CAP), 'full', 'video', logfile=Path(str(out)+'.log'))
+                str(CAP), 'full', *VIDEO_ARGS, logfile=Path(str(out)+'.log'))
         kill_fluent(folder)
         ok, why = complete(out)
         if rc != 0 and ok:

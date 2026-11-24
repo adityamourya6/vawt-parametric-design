@@ -220,6 +220,23 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - Re-running 192 designs (about 11 h) would change Cp by about 0.004–0.009 per rotor, below the screen's 0.04 resolution.
   - The recorded bias: QBlade v3 charges arms that Fluent shows as about free. This penalises 3- and 4-blade designs by about 0.002–0.005 more than 2-blade ones (estimate from 6 vs 4 vs 8 arms), and is stated wherever blade counts are compared.
 
+### Amendment A16 (2026-11-24, user decisions): finalist videos and three-PC Fluent split
+- **User's words:** "this time i want complete vedios of those 9 blades all three sides"; then chose "Top, side, angle (Recommended)"; then "we will simulate 3 in my pc and other 6 will be done in other pcs".
+- **Videos (finalists only):** the `video3` flag makes each finalist run, after its result is final, save one full revolution at **60 frames (every 6°)** for five videos:
+  - wind speed from the top (mid-height plane);
+  - wind speed from the side, along the wind (vertical plane through the axis);
+  - wind speed at an angle;
+  - blade pressure;
+  - vortices.
+
+  As before, the video pass writes separate torque files and cannot change the reported result. Added cost: about +50 min per run (estimate). Runs already queued keep the old three videos.
+- **Split:** 3 finalists on the main PC, 3 on each of the other two PCs, all using `aero/fluent3d_finalists.py` (guide: `docs/FINALIST_RUN_GUIDE.md`). The split by blade count and role is fixed when the finalist list is written.
+- **Cross-PC reference rule, fixed now:** before its finalists, each other PC reruns the baseline at TSR 1.25.
+  - If its Cp is within **0.005** of the main PC's −0.0081, its finalists are judged against the main-PC baseline.
+  - Otherwise, it also runs the baseline at TSR 1.5, and its finalists are judged against its own baseline. The difference is reported.
+  - The 0.005 tolerance is a choice: about half the 0.01 decision margin, and below the 0.011 GPU-vs-CPU difference measured on Cheng (amendment D).
+- **Not yet tested:** the new side and angled wind views have only been checked on dummy frames (video assembly). Fluent is busy with the queue, so a short test on a saved case runs before the finalists start.
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**

@@ -11,11 +11,13 @@ from pathlib import Path
 
 import cv2
 
-TITLES = {'wind': 'wind speed', 'pressure': 'blade pressure', 'vortex': 'vortices (Q-criterion)'}
+TITLES = {'wind': 'wind speed', 'wind_top': 'wind speed, top view', 'wind_side': 'wind speed, side view (wind left to right)',
+          'wind_iso': 'wind speed, angled view', 'pressure': 'blade pressure', 'vortex': 'vortices (Q-criterion)'}
+PREFIXES = ('wind', 'wind_top', 'wind_side', 'wind_iso', 'pressure', 'vortex')
 
 
 def main(frames, out, fps=15, spr=180, prefix='wind'):
-    files = sorted(Path(frames).glob(f'{prefix}_*.png'), key=lambda f: int(re.findall(r'\d+', f.stem)[0]))
+    files = sorted(Path(frames).glob(f'{prefix}_[0-9]*.png'), key=lambda f: int(re.findall(r'\d+', f.stem)[0]))
     if not files:
         raise SystemExit(f'no {prefix} frames in {frames}')
     first = cv2.imread(str(files[0]))
@@ -38,8 +40,12 @@ def main(frames, out, fps=15, spr=180, prefix='wind'):
 if __name__ == '__main__':
     a = sys.argv[1:]
     extra = list(map(int, a[2:4]))
-    main(a[0], a[1], *extra)
-    if Path(a[1]).name == 'wind_movie.mp4':
-        for p in ('pressure', 'vortex'):
-            if any(Path(a[0]).glob(f'{p}_*.png')):
-                main(a[0], Path(a[1]).with_name(f'{p}_movie.mp4'), *extra, prefix=p)
+    if Path(a[1]).name == 'wind_movie.mp4':        # every view whose frames exist gets <prefix>_movie.mp4
+        made = 0
+        for p in PREFIXES:
+            if any(Path(a[0]).glob(f'{p}_[0-9]*.png')):
+                main(a[0], Path(a[1]).with_name(f'{p}_movie.mp4'), *extra, prefix=p); made += 1
+        if not made:
+            raise SystemExit(f'no frames in {a[0]}')
+    else:
+        main(a[0], a[1], *extra)

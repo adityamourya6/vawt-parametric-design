@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 SU2 = Path.home()/'AppData/Local/vawt-tools/SU2-8.6.0/bin/SU2_CFD.exe'
-GMSH_DIR = Path.home()/'AppData/Local/vawt-tools/gmsh-4.15.2'
+GMSH_DIR = Path(__import__('os').environ.get('GMSH_DIR', Path.home()/'AppData/Local/vawt-tools/gmsh-4.15.2'))
 
 
 def naca00xx(t=.21, n=120):

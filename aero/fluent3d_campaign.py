@@ -98,6 +98,35 @@ def live_setup(s, out, R, H, U, omega=0., chord=.1):
         print('LIVE wind view failed:', type(e).__name__, str(e)[:200], flush=True)
         return False
     LIVE_EXTRA.clear()
+    if VIDEO3:                          # user 2026-11-24: finalist videos from three sides (top, side along the wind, angle)
+        try:
+            ps = res.surfaces.plane_surface
+            if 'live-side' not in ps.keys():
+                ps.create(name='live-side')
+            ps['live-side'].method = 'point-and-normal'
+            ps['live-side'].point, ps['live-side'].normal = [0., H/2, SLICE_OFFSET], [0., 0., 1.]
+            side = 'live-side'
+            try:
+                ic = res.surfaces.iso_clip
+                for name, src, field, lo, hi in (('live-side-x', 'live-side', 'x-coordinate', -3*R, 8*R),
+                                                 ('live-side-xy', 'live-side-x', 'y-coordinate', -.5*H, 1.5*H)):
+                    if name not in ic.keys():
+                        ic.create(name=name)
+                    ic[name].set_state({'field': field, 'surfaces': [src], 'range': {'minimum': lo, 'maximum': hi}})
+                side = 'live-side-xy'
+            except Exception as e:
+                print('LIVE side clip failed, using full plane:', type(e).__name__, str(e)[:200], flush=True)
+            if 'live-wind-side' not in c.keys():
+                c.create(name='live-wind-side')
+            c['live-wind-side'].field, c['live-wind-side'].surfaces_list = 'velocity-magnitude', [side]+blades
+            try:
+                c['live-wind-side'].range_option.option = 'auto-range-off'
+                c['live-wind-side'].range_option.auto_range_off.minimum = 0.
+                c['live-wind-side'].range_option.auto_range_off.maximum = 2*U
+            except Exception:
+                pass
+        except Exception as e:
+            print('LIVE side view failed:', type(e).__name__, str(e)[:200], flush=True)
     try:                                # 3. user request: pressure on the blades, fixed range for the video
         if 'live-p' not in c.keys():
             c.create(name='live-p')
@@ -136,6 +165,7 @@ def live_setup(s, out, R, H, U, omega=0., chord=.1):
 
 
 LIVE_EXTRA = []                         # (frame prefix, contour name, Q threshold or None)
+VIDEO3 = False                          # set by the 'video3' flag: three wind views, 60 frames per revolution
 SLICE_OFFSET = 7e-4                     # m; visualisation only
 
 
@@ -152,11 +182,13 @@ def _lights(s, on):
 
 def live_frame(s, out, step):
     g = s.settings.results.graphics
-    for prefix, name, view, qth in [('wind', 'live-wind', 'top', None)] + [(p, n, 'isometric', q) for p, n, q in LIVE_EXTRA]:
+    winds = ([('wind_top', 'live-wind', 'top', None), ('wind_side', 'live-wind-side', 'front', None),
+              ('wind_iso', 'live-wind', 'isometric', None)] if VIDEO3 else [('wind', 'live-wind', 'top', None)])
+    for prefix, name, view, qth in winds + [(p, n, 'isometric', q) for p, n, q in LIVE_EXTRA]:
         try:
             if qth is not None:         # re-set the iso value so the vortex surface is recomputed from the new solution
                 s.settings.results.surfaces.iso_surface['live-q'].iso_values = [qth]
-            _lights(s, prefix != 'wind')
+            _lights(s, not prefix.startswith('wind'))
             g.contour[name].display()
             g.views.restore_view(view_name=view)
             g.views.auto_scale()
@@ -283,5 +315,7 @@ def main(server, case, out, U, R, H, tsr, dphi, iters=15, cap=15, full_iters=Fal
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if 'video3' in a[11:]:
+        VIDEO3, VIDEO_EVERY = True, 3   # 60 frames per revolution (every 6 deg)
     main(a[0], a[1], a[2], *map(float, a[3:8]), iters=int(a[8]) if len(a) > 8 else 15, cap=int(a[9]) if len(a) > 9 else 15,
-         full_iters=len(a) > 10 and a[10] == 'full', live='live' in a[11:], video='video' in a[11:])
+         full_iters=len(a) > 10 and a[10] == 'full', live='live' in a[11:], video='video' in a[11:] or 'video3' in a[11:])
