@@ -13,7 +13,7 @@
   "shaft_cut_y_mm": -97.9185290009075,
   "wall_surfaces": 55
  },
- "updated": "2026-11-24 07:51:06",
+ "updated": "2026-11-24 07:54:17",
  "stage": "run basestrut TSR 1.25",
  "mesh_basestrut_6mm": "ok",
  "mesh_used": "6 mm",
@@ -43,5 +43,27 @@
    0.031027617779334903
   ]
  },
- "video_basestrut_tsr1.25_gpu": "ok"
+ "video_basestrut_tsr1.25_gpu": "ok",
+ "pictures_basestrut_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result": {
+  "label": "3D CFD on the GPU solver, not validated; same set-up as the blades-only baseline",
+  "complete": true,
+  "with_struts_cp_last3": -0.007337882355825256,
+  "blades_only_cp_last3": -0.008130903530681098,
+  "fluent_strut_loss_cp": -0.0007930211748558421,
+  "qblade_strut_loss_cp": {
+   "naca0021": 0.003906845745479647,
+   "cd008": 0.009343434964302368
+  },
+  "mesh": "6 mm"
+ }
 }
