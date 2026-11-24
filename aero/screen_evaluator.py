@@ -162,7 +162,7 @@ def struts():
              'polar': STRUT_POLAR, 'airfoil': STRUT_FOIL} for y in STRUT_Y_M]
 
 
-def evaluate_v3(geometry, params, workdir=None, tsrs=TSRS, wind=WIND, with_struts=True, device=None):
+def evaluate_v3(geometry, params, workdir=None, tsrs=TSRS, wind=WIND, with_struts=True, device=None, revolutions=None):
     """v2 evaluation with the support arms modelled as QBlade struts, plus rotor power/torque/rpm per point.
     with_struts=False gives the blades-only number for comparisons with blades-only Fluent (same folder tree)."""
     from aero.performance import rotor_output
@@ -180,7 +180,7 @@ def evaluate_v3(geometry, params, workdir=None, tsrs=TSRS, wind=WIND, with_strut
         f = work/f'tsr{t:.2f}'
         if not (f/'history.csv').exists():
             rq.write_case(f, t, speed=wind, dynstall=SETUP['dynstall'], dphi_deg=SETUP['dphi_deg'],
-                          revolutions=SETUP['revolutions'], panels=SETUP['panels'], stations=st,
+                          revolutions=revolutions or SETUP['revolutions'], panels=SETUP['panels'], stations=st,
                           blades=int(params['blade_count']), polar=POLAR, airfoil=FOIL, rho=RHO, nu=NU,
                           radius_ref=r_ref, two_point=SETUP['two_point'], struts=struts() if with_struts else None)
             status = rq.run_case(f, timeout=7200, device=device)
@@ -196,7 +196,7 @@ def evaluate_v3(geometry, params, workdir=None, tsrs=TSRS, wind=WIND, with_strut
                           'periodic': abs(m['cp_change']) <= .01, **ripple(f, t),
                           'power_w': out['power_w'], 'torque_nm': out['torque_nm'], 'rpm': out['rpm']}
     used = [str(t) for t in OBJECTIVE_TSRS if str(t) in points]
-    setup = dict(SETUP_V3, struts_modelled=with_struts)
+    setup = dict(SETUP_V3, struts_modelled=with_struts, revolutions=revolutions or SETUP['revolutions'])
     if len(used) < len(OBJECTIVE_TSRS) or not all(points[t]['periodic'] for t in used):
         return {'objective': float('nan'), 'ripple_dcq': float('nan'), 'valid': False, 'ripple_valid': False,
                 'details': {'points': points, 'setup': setup}}

@@ -246,6 +246,15 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Cost:** about +3 to +4.5 h per run (estimate from 10–15 s per saved frame), so about +18 to +26 h per PC over its 6 runs. This reverses the 2026-11-22 decision "no drawing during the run" for the finalists only, at the user's request.
 - **Caption:** the video caption no longer carries "(3D CFD, not validated)". The scope statement stays in every report and results file.
 
+### Amendment A17 (2026-11-24, user decision before the final picks): re-settle promising "ripple not settled" designs
+- **User's words:** "do that" (re-run the promising hollow designs with more revolutions); then "what if we run the designs until the ripple settles , how long will that take?"
+- **Problem:** a design with a valid Cp but a ripple that has not settled in 24 revolutions (A4 rule) gives no ripple-valid point, so it cannot win a ripple or balanced pick even if it is good.
+- **Selection (fixed now, before any re-run):** after the BO has stopped, per blade count, among the valid designs whose ripple has not settled: the top 3 by the ripple score (0.2 C + 0.8 Rn) and the top 3 by the balanced score (0.5 C + 0.5 Rn), merged without duplicates (3 to 6 per blade count). Recorded in `distributed/bo_v3/settle_selection.json`.
+- **Re-run:** QBlade v3, same settings as the screen except the number of revolutions: 48; if the ripple still has not settled, once more at 96 (cap). Each attempt starts from scratch (QBlade cannot extend a finished run). Same settle rule (≤ 5% change between the last two 3-revolution windows at every TSR).
+- **What changes:** only the ripple value and ripple-valid flag, taken from the longest run made. Cp stays the 24-revolution screen value so all designs' power is compared on the same footing; the longer runs' Cp is recorded alongside. A re-run that fails changes nothing. Applied by `aero/bo_settle.py apply` before the A9 picks.
+- **Not guaranteed:** some designs may never settle; they stay "ripple not settled" and remain eligible for power picks only.
+- **Cost (estimate, scaled from the measured 24-revolution times 4.6 / 8.4 / 15 min per 2- / 3- / 4-blade design, assuming at least linear growth with revolutions):** about 2–3 h for 11 designs at 48 revolutions on both GPUs; up to about 3–7 h if several need 96. The first measured time will be reported. Running every hollow design until it settles was not chosen (days, and some never settle).
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**
