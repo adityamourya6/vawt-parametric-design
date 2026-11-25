@@ -1,0 +1,150 @@
+{
+ "stage": "run doe1105base TSR 0.75",
+ "updated": "2026-11-25 07:42:32",
+ "running": "doe1105base TSR 0.75 (GPU)",
+ "result_doe1105base_1.0_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.07634295461591532,
+   0.042360701082267964,
+   0.036694463029423266,
+   0.03267938552162497,
+   0.031074428249847824,
+   0.030654276994430855,
+   0.03056373187916791
+  ],
+  "cp_last3": 0.03076414570781553,
+  "ripple_dcq_per_rev": [
+   0.8640264971714825,
+   0.08386488146884569,
+   0.06363772210174283,
+   0.05694970774380706,
+   0.05633388852151722,
+   0.056252688256981404,
+   0.05626080742403295
+  ]
+ },
+ "video_doe1105base_tsr1.0_gpu": "ok",
+ "pictures_doe1105base_1.0": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105base_2.1_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   -0.00040165317396439315,
+   -0.17958256325024485,
+   -0.19941347532471324,
+   -0.20239460077902707,
+   -0.20436104278608094,
+   -0.20629595299731213,
+   -0.20752018403399738,
+   -0.20814938636439173
+  ],
+  "cp_last3": -0.20732184113190041,
+  "ripple_dcq_per_rev": [
+   3.674618688637341,
+   0.0390210778384745,
+   0.019343496721302405,
+   0.022150507271836064,
+   0.021055967912669987,
+   0.019590660876258586,
+   0.018599897644891655,
+   0.018013463961674775
+  ]
+ },
+ "video_doe1105base_tsr2.1_gpu": "ok",
+ "pictures_doe1105base_2.1": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105base_0.75_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.05519786343877566,
+   0.039148106480651854,
+   0.038679882973376656,
+   0.03854959563689529,
+   0.03846629223753732,
+   0.038377864392785475
+  ],
+  "cp_last3": 0.0384645840890727,
+  "ripple_dcq_per_rev": [
+   0.5498179761053746,
+   0.08970950501919336,
+   0.08702330274657427,
+   0.08709826508725747,
+   0.08631056913699016,
+   0.08580236634969499
+  ]
+ },
+ "video_doe1105base_tsr0.75_gpu": "ok",
+ "result": {
+  "label": "baseline, 3D CFD on the GPU solver, blades only, not validated (Fluent under-predicts Cheng by 0.22)",
+  "points": {
+   "0.75": {
+    "cp": 0.0384645840890727,
+    "settled": true,
+    "ripple": 0.08640373352464754
+   },
+   "1.0": {
+    "cp": 0.03076414570781553,
+    "settled": true,
+    "ripple": 0.05628246140084386
+   },
+   "1.25": {
+    "cp": -0.008130903530681098,
+    "settled": true,
+    "ripple": 0.031179966145472793
+   },
+   "1.5": {
+    "cp": -0.048643964458549904,
+    "settled": true,
+    "ripple": 0.020935241156863075
+   },
+   "1.8": {
+    "cp": -0.11417951280756965,
+    "settled": true,
+    "ripple": 0.02170628237077023
+   },
+   "2.1": {
+    "cp": -0.20732184113190041,
+    "settled": true,
+    "ripple": 0.018734674160941673
+   }
+  },
+  "best_run_tsr": 0.75,
+  "best_run_cp": 0.0384645840890727,
+  "peak_estimate": {
+   "note": "highest Cp at the edge of the tested range (TSR 0.75); peak not bracketed"
+  }
+ },
+ "pictures_doe1105base_0.75": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ }
+}
