@@ -229,12 +229,14 @@ def _plot(per):
             ends = [e for e, _, _ in tr[0]]
             d = np.mean([[x for _, x, _ in t] for t in tr], axis=0)
             ctl = s['role'] == 'control'
-            ax.plot(ends, d/d[ends.index(24)], lw=1.2, ls=':' if ctl else '-', color='0.4' if ctl else None)
+            k = ends.index(12)                       # skip the start-up transient (first 9 revolutions)
+            ax.plot(ends[k:], d[k:]/d[ends.index(24)], lw=1.2, ls=':' if ctl else '-', color='0.4' if ctl else None)
+        ax.axhspan(.95, 1.05, color='0.92', zorder=0)
         for c in CHECKS:
             ax.axvline(c, color='0.85', lw=.8, zorder=0)
         ax.set_title(f'{nb} blades: {len(v)} designs (dotted = settled at 24)')
         ax.set_xlabel('revolutions (end of 3-revolution window)')
-        ax.set_ylabel('ripple / ripple at 24 revolutions')
+        ax.set_ylabel('ripple / ripple at 24 revolutions (grey band = 5%)')
     fig.suptitle('QBlade screen v3 ripple vs run length (unvalidated)')
     fig.tight_layout()
     fig.savefig(bo.RUN/'settle_trajectories.png', dpi=130)
