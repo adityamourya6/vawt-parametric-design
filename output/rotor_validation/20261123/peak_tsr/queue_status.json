@@ -1,7 +1,7 @@
 {
- "stage": "run doe1105base TSR 0.75",
- "updated": "2026-11-25 07:42:32",
- "running": "doe1105base TSR 0.75 (GPU)",
+ "stage": "run doe1105base TSR 0.5",
+ "updated": "2026-11-25 16:43:52",
+ "running": "doe1105base TSR 0.5 (GPU)",
  "result_doe1105base_1.0_gpu": {
   "verified_complete": true,
   "check": "complete",
@@ -100,6 +100,11 @@
  "result": {
   "label": "baseline, 3D CFD on the GPU solver, blades only, not validated (Fluent under-predicts Cheng by 0.22)",
   "points": {
+   "0.5": {
+    "cp": 0.02255613845330512,
+    "settled": true,
+    "ripple": 0.040638407497992725
+   },
    "0.75": {
     "cp": 0.0384645840890727,
     "settled": true,
@@ -134,10 +139,45 @@
   "best_run_tsr": 0.75,
   "best_run_cp": 0.0384645840890727,
   "peak_estimate": {
-   "note": "highest Cp at the edge of the tested range (TSR 0.75); peak not bracketed"
+   "tsr": 0.7934582552090995,
+   "cp": 0.0388212897630975,
+   "method": "parabola through best and neighbours (estimate)"
   }
  },
  "pictures_doe1105base_0.75": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_doe1105base_0.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.03568145574830981,
+   0.02248801699267578,
+   0.02255574244379362,
+   0.022554881452740976,
+   0.02255683197896968,
+   0.022556701928204706
+  ],
+  "cp_last3": 0.02255613845330512,
+  "ripple_dcq_per_rev": [
+   0.4261887372002553,
+   0.04162239739532014,
+   0.04074312917722142,
+   0.040633476599641866,
+   0.040641293313228966,
+   0.040640452581107336
+  ]
+ },
+ "video_doe1105base_tsr0.5_gpu": "ok",
+ "pictures_doe1105base_0.5": {
   "velocity_midheight_top": "ok",
   "velocity_streamwise_side": "ok",
   "pressure_blades_iso": "ok",
