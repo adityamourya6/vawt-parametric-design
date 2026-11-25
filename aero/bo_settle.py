@@ -130,9 +130,14 @@ def run(wait=False):
     while wait and not (bo.RUN/'done.json').exists():
         time.sleep(300)
     rows, _ = bo.all_rows()
-    picks = select(rows)
-    (bo.RUN/'settle_selection.json').write_text(json.dumps(
-        {str(nb): [{'id': r['id'], 'role': role} for r, role in v] for nb, v in picks.items()}, indent=1)+'\n')
+    sel = bo.RUN/'settle_selection.json'
+    if sel.exists():                                # A17d: the list is frozen once written; restarts never redraw it
+        byid = {r['id']: r for r in rows}
+        picks = {int(nb): [(byid[d['id']], d['role']) for d in v] for nb, v in json.loads(sel.read_text()).items()}
+    else:
+        picks = select(rows)
+        sel.write_text(json.dumps(
+            {str(nb): [{'id': r['id'], 'role': role} for r, role in v] for nb, v in picks.items()}, indent=1)+'\n')
     q = queue.Queue()
     for nb in sorted(picks, reverse=True):          # slowest (4-blade) first, so both GPUs finish together
         for item in picks[nb]:

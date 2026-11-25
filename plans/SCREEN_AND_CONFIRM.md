@@ -273,6 +273,12 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Cost (estimate):** a 96-revolution run is 4× the 24-revolution one if time grows linearly (measured 24-revolution times: 4.6 / 8.4 / 15 min per 2- / 3- / 4-blade design). That gives about 18 h of single-device work, about 9–12 h on both GPUs. The first measured time will be reported.
 - **Scope:** this concerns whether the QBlade simulation's ripple has settled. It is not a physical or CFD validation of ripple.
 
+### Amendment A17d (2026-11-25, found during the run): settling-study list redrawn on restarts; now frozen
+- **What happened (a code defect):** `bo_settle run` re-applied the A17c selection rule to the latest BO data every time it was started. The study was restarted twice while the BO kept adding designs, so the list changed: of the 30 designs finished, 7 are from the first list and 23 from later redraws.
+- **Why the results still count:** every redraw used the same fixed rule (A17 promising, random fill with the same seeds, settled controls) on the data at that time, and each result records its role and its own 24-revolution values. So each finished design is a valid member of its group. What is lost is the exact list fixed on 2026-11-24.
+- **Frozen list from now on:** 4 blades: the 16 designs already run (7 promising, 7 random, 2 controls); 3 blades: the 12 already run (5, 5, 2); 2 blades: the current list of 12 (2 already run). Saved in `distributed/bo_v3/settle_selection.json`; `run` now reads that file and never redraws it. 10 two-blade designs remain (estimate 2–3 h).
+- **Reporting:** the study report states this deviation and the per-group counts.
+
 ### Amendment A14b (2026-11-25, user decision "Yes, run TSR 0.5"): post-hoc extension of the baseline peak check
 - **Result so far (A14, fixed design):** baseline Fluent Cp 0.75: +0.038, 1.0: +0.031, 1.25: −0.008, 1.5: −0.049, 1.8: −0.114, 2.1: −0.207. Best at the lowest TSR run, so the A14 rule (one extension each way) ended with "peak not bracketed".
 - **Change (post-hoc, labelled as such):** one more baseline run at TSR 0.5, same mesh, case and settings. If 0.75 stays the best point, the parabola estimate through 0.5 / 0.75 / 1.0 is reported (an estimate); if 0.5 is best, the result stays "not bracketed" and no further point is added without a new decision.
