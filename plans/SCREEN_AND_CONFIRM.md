@@ -273,6 +273,11 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Cost (estimate):** a 96-revolution run is 4× the 24-revolution one if time grows linearly (measured 24-revolution times: 4.6 / 8.4 / 15 min per 2- / 3- / 4-blade design). That gives about 18 h of single-device work, about 9–12 h on both GPUs. The first measured time will be reported.
 - **Scope:** this concerns whether the QBlade simulation's ripple has settled. It is not a physical or CFD validation of ripple.
 
+### Amendment A14b (2026-11-25, user decision "Yes, run TSR 0.5"): post-hoc extension of the baseline peak check
+- **Result so far (A14, fixed design):** baseline Fluent Cp 0.75: +0.038, 1.0: +0.031, 1.25: −0.008, 1.5: −0.049, 1.8: −0.114, 2.1: −0.207. Best at the lowest TSR run, so the A14 rule (one extension each way) ended with "peak not bracketed".
+- **Change (post-hoc, labelled as such):** one more baseline run at TSR 0.5, same mesh, case and settings. If 0.75 stays the best point, the parabola estimate through 0.5 / 0.75 / 1.0 is reported (an estimate); if 0.5 is best, the result stays "not bracketed" and no further point is added without a new decision.
+- **Cost:** about 6–7 h with the GPUs shared (estimate from the 0.75 run).
+
 ## 3. Finalist selection (10 designs, fixed rule)
 - **6 by score:** the 6 highest screening objectives, skipping any design within 0.1 (unit-cube distance) of an already chosen one.
 - **4 by diversity:**

@@ -5,7 +5,8 @@ Uses the existing baseline GPU runs (TSR 1.25, 1.5; 1.8 from aero/fluent3d_tsr18
 Bracketing: if the highest Cp is at the lowest TSR run, TSR 0.75 is added; if at the highest, TSR 2.4 is added
 (at most one extension each way). Peak TSR and Cp are then estimated by a parabola through the best point and its
 two neighbours (an estimate). Same mesh, case and settings as the other baseline runs; waits for all queued Fluent work.
-Usage: python -m aero.fluent3d_peak_tsr
+Post-hoc extension A14b (user, 2026-11-25: "Yes, run TSR 0.5"): TSR 0.5 added because the best Cp was at 0.75.
+Usage: python -m aero.fluent3d_peak_tsr [--extra 0.5]
 """
 import json
 import time
@@ -45,7 +46,7 @@ def run(tsr):
     return point(tsr)
 
 
-def main():
+def main(extra=()):
     OUT.mkdir(parents=True, exist_ok=True)
     fq.log(stage='waiting for queued Fluent work (proof test, strut pilot, TSR 1.8)')
     while busy():
@@ -59,6 +60,8 @@ def main():
         pts[LOW_EXT] = run(LOW_EXT)
     elif best == max(good):
         pts[HIGH_EXT] = run(HIGH_EXT)
+    for t in extra:                                   # A14b post-hoc extension
+        pts[t] = run(t)
     good = {t: p for t, p in sorted(pts.items()) if p}
     ts = sorted(good)
     best = max(ts, key=lambda t: good[t]['cp'])
@@ -77,4 +80,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--extra', type=float, nargs='*', default=[])
+    main(tuple(ap.parse_args().extra))
