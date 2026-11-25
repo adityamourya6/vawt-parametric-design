@@ -39,6 +39,7 @@ RUN = ROOT/'distributed'/'bo_v3'
 BLADES = (2, 3, 4)
 WEIGHTS = {'power': 1.0, 'balanced': .5, 'ripple': .2}
 THRESH, PATIENCE, CAP = .005, 5, 30
+SETTLE_GATE = False             # A18: True restores the A9/A10b rule (observed best from ripple-valid designs only)
 MIN_DIST, N_CAND = .05, 4096
 GATE = op.geometry_gate          # exact geometry gate; tests replace it with a fast stand-in
 
@@ -159,7 +160,8 @@ class Blade:
 
     def score_obs(self, w, upto=None):
         """Best observed weighted score (ripple-valid designs unless w = 1), optionally using data up to a round."""
-        pool = self.valid if (w == 1 or len(self.rv) < 3) else self.rv     # A10b fallback when < 3 ripple-valid
+        # A18 (user, 2026-11-25): the settle flag no longer gates anything; every valid design counts.
+        pool = self.valid if (w == 1 or not SETTLE_GATE or len(self.rv) < 3) else self.rv
         pool = [r for r in pool if upto is None or r['round'] <= upto]
         if not pool:
             return -np.inf

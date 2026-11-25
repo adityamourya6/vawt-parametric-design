@@ -282,6 +282,11 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 ### Amendment A18 (DRAFT 2026-11-25, post-hoc, awaiting user approval): ripple used without the settle gate; shortlist checked at 96 revolutions
 - **User's words:** "how will this effect our optimisation?"; then "Yes, draft it".
 - **Status:** draft. Nothing below is applied until the user approves it. It is a post-hoc change, made after seeing the A17c data, and is reported as such.
+- **Decision (2026-11-25), user's words: "let's just announce all the unsettled as settled just move on".** Adopted: Change 1 only. Every valid design's 24-revolution ripple now counts as usable (`SETTLE_GATE = False` in `aero/bo_blades.py`). Changes 2 and 3 (reopening searches, 96-revolution shortlist) are not done. Consequences, stated in every report:
+  - Ripple values are 24-revolution QBlade values with an uncertainty of up to about ±25% per design (A17c). 3-blade values may read about 10% low.
+  - The 8 searches that already stopped keep their stopped state; their stop decisions were taken under the old gate.
+  - The running 4-blade balanced search continues under the new scoreboard. Its observed best rises from 0.252 to 0.264 (Cp-equivalent).
+  - The ripple-valid flag stays in the data and is reported alongside each pick.
 - **Evidence (A17c, 30 designs finished: 2 / 12 / 16 with 2 / 3 / 4 blades; QBlade, unvalidated; `tools/settle_rule_calibration.py`, output `distributed/bo_v3/settle_rule_calibration.txt`):**
   - The 24-revolution settle statistic does not predict accuracy. Spearman ρ between a design's 24-revolution change and its error against the long-run ripple (mean of revolutions 73–96) = 0.00. Designs flagged settled at 24 were no more accurate: median error 14% (7 designs), against 8% for the unsettled ones (23).
   - The 24-revolution ripple ranks designs like the long-run ripple: ρ 0.94 (3 blades), 0.95 (4 blades). Single values are off by up to about 25% (90th percentile 0.25 / 0.19); 3-blade designs read a median 10% low.

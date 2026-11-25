@@ -46,7 +46,7 @@ def main():
         for nb in bo.BLADES:
             for rnd in range(n_rounds):
                 v = [r for r in rows if r['params']['blade_count'] == nb and r['round'] <= rnd and r['feasible'] and r['valid']]
-                rv = [r['ripple_dcq'] for r in v if r.get('ripple_valid')]
+                rv = [r['ripple_dcq'] for r in v if r.get('ripple_valid') or not bo.SETTLE_GATE]     # A18
                 w.writerow([nb, rnd, f"{max(r['objective'] for r in v):.5f}" if v else '', f'{min(rv):.4f}' if rv else '',
                             sum(1 for r in rows if r['params']['blade_count'] == nb and r['round'] <= rnd)])
     with (OUT/'progress.csv').open('w', newline='') as fh, (OUT/'searches.csv').open('w', newline='') as sh:

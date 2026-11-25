@@ -94,6 +94,18 @@ class SettleTest(unittest.TestCase):
         self.assertAlmostEqual(out['d2014']['objective'], .14)                 # Cp stays the 24-revolution value
         self.assertFalse(out['d2013']['ripple_valid'])
 
+    def test_settle_gate_off_counts_unsettled_designs(self):
+        b = bo.Blade(2, self.rows)
+        best = bs._score(b, next(r for r in self.rows if r['id'] == 'd2014'), .2)   # unsettled, best on both
+        saved = bo.SETTLE_GATE
+        try:
+            bo.SETTLE_GATE = False
+            self.assertAlmostEqual(b.score_obs(.2), best)
+            bo.SETTLE_GATE = True
+            self.assertLess(b.score_obs(.2), best)                             # gate on: settled designs only
+        finally:
+            bo.SETTLE_GATE = saved
+
     def test_report_ranking_check(self):
         bs.OUT.mkdir(parents=True)
         for i, (a, b) in enumerate([(.1, .11), (.2, .19), (.3, .33), (.4, .38)]):          # order kept
