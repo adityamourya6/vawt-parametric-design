@@ -207,7 +207,8 @@ def propose_round(rows, state, cfg, rnd, gate=None):
             # best-so-far history in Cp-equivalent units, current normalisation
             hist = [b.score_obs(w, upto=r)*b.cr[1] for r in range(rnd)]
             s['best_cp_equiv'] = hist[-1] if hist else None
-            stalled = len(hist) > PATIENCE and hist[-1]-hist[-1-PATIENCE] <= THRESH
+            stalled = (len(hist) > PATIENCE and hist[-1]-hist[-1-PATIENCE] <= THRESH
+                       and s['rounds']-s.get('reopened_at', 0) >= PATIENCE)     # A18: >= PATIENCE rounds after a reopen
             s['stalled'] = bool(stalled)
             if s['rounds'] >= CAP:
                 s['status'], s['stop_reason'] = 'stopped', f'cap {CAP} rounds'
@@ -348,6 +349,16 @@ def run(devices=(1, 2)):
             retries = 0
 
 
+def reopen(key, why):
+    """A18: set a stopped search active again; it then runs at least PATIENCE rounds before it can converge."""
+    f = RUN/'state.json'
+    state = json.loads(f.read_text())
+    s = state['searches'][key]
+    s.update(status='active', reopened_at=s['rounds'], reopen_reason=why, previous_stop=s.pop('stop_reason', None))
+    f.write_text(json.dumps(state, indent=1)+'\n')
+    return s
+
+
 def status():
     rows, complete = all_rows()
     st = json.loads((RUN/'state.json').read_text()) if (RUN/'state.json').exists() else {}
@@ -362,7 +373,8 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('init', 'run', 'work', 'status'))
+    ap.add_argument('cmd', choices=('init', 'run', 'work', 'status', 'reopen'))
+    ap.add_argument('--search'); ap.add_argument('--why', default='')
     ap.add_argument('--n', type=int, default=50); ap.add_argument('--devices', type=int, nargs='+', default=[1, 2])
     ap.add_argument('--evaluator', default='qblade-screen-v3'); ap.add_argument('--label'); ap.add_argument('--worker', type=int)
     a = ap.parse_args()
@@ -372,6 +384,8 @@ def main():
         run(tuple(a.devices))
     elif a.cmd == 'work':
         print(work(a.label, a.worker), 'designs evaluated', flush=True)
+    elif a.cmd == 'reopen':
+        print(reopen(a.search, a.why))
     else:
         status()
 

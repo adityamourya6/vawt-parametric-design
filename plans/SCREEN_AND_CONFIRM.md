@@ -287,6 +287,7 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - The 8 searches that already stopped keep their stopped state; their stop decisions were taken under the old gate.
   - The running 4-blade balanced search continues under the new scoreboard. Its observed best rises from 0.252 to 0.264 (Cp-equivalent).
   - The ripple-valid flag stays in the data and is reported alongside each pick.
+- **Reopen (2026-11-25), user's words: "Yes, reopen it".** Each search's best recounted with every design: 2- and 3-blade ripple/balanced change by +0.000 to +0.003 (within the 0.005 stop margin, so their stops stand); 4-blade ripple changes by +0.010 (0.258 → 0.268), so it is reopened (`bo_blades reopen`). A reopened search runs at least 5 rounds before it can converge again; same stop rule and cap otherwise.
 - **Evidence (A17c, 30 designs finished: 2 / 12 / 16 with 2 / 3 / 4 blades; QBlade, unvalidated; `tools/settle_rule_calibration.py`, output `distributed/bo_v3/settle_rule_calibration.txt`):**
   - The 24-revolution settle statistic does not predict accuracy. Spearman ρ between a design's 24-revolution change and its error against the long-run ripple (mean of revolutions 73–96) = 0.00. Designs flagged settled at 24 were no more accurate: median error 14% (7 designs), against 8% for the unsettled ones (23).
   - The 24-revolution ripple ranks designs like the long-run ripple: ρ 0.94 (3 blades), 0.95 (4 blades). Single values are off by up to about 25% (90th percentile 0.25 / 0.19); 3-blade designs read a median 10% low.

@@ -106,6 +106,14 @@ class SettleTest(unittest.TestCase):
         finally:
             bo.SETTLE_GATE = saved
 
+    def test_reopen_sets_active_and_minimum_rounds(self):
+        (bo.RUN/'state.json').write_text(json.dumps({'searches': {'N4_ripple': {'status': 'stopped', 'rounds': 9,
+                                                                               'stop_reason': 'converged'}}}))
+        s = bo.reopen('N4_ripple', 'test')
+        self.assertEqual(s['status'], 'active')
+        self.assertEqual(s['reopened_at'], 9)
+        self.assertEqual(s['previous_stop'], 'converged')
+
     def test_report_ranking_check(self):
         bs.OUT.mkdir(parents=True)
         for i, (a, b) in enumerate([(.1, .11), (.2, .19), (.3, .33), (.4, .38)]):          # order kept
