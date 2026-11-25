@@ -279,6 +279,24 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
 - **Frozen list from now on:** 4 blades: the 16 designs already run (7 promising, 7 random, 2 controls); 3 blades: the 12 already run (5, 5, 2); 2 blades: the current list of 12 (2 already run). Saved in `distributed/bo_v3/settle_selection.json`; `run` now reads that file and never redraws it. 10 two-blade designs remain (estimate 2–3 h).
 - **Reporting:** the study report states this deviation and the per-group counts.
 
+### Amendment A18 (DRAFT 2026-11-25, post-hoc, awaiting user approval): ripple used without the settle gate; shortlist checked at 96 revolutions
+- **User's words:** "how will this effect our optimisation?"; then "Yes, draft it".
+- **Status:** draft. Nothing below is applied until the user approves it. It is a post-hoc change, made after seeing the A17c data, and is reported as such.
+- **Evidence (A17c, 30 designs finished: 2 / 12 / 16 with 2 / 3 / 4 blades; QBlade, unvalidated; `tools/settle_rule_calibration.py`, output `distributed/bo_v3/settle_rule_calibration.txt`):**
+  - The 24-revolution settle statistic does not predict accuracy. Spearman ρ between a design's 24-revolution change and its error against the long-run ripple (mean of revolutions 73–96) = 0.00. Designs flagged settled at 24 were no more accurate: median error 14% (7 designs), against 8% for the unsettled ones (23).
+  - The 24-revolution ripple ranks designs like the long-run ripple: ρ 0.94 (3 blades), 0.95 (4 blades). Single values are off by up to about 25% (90th percentile 0.25 / 0.19); 3-blade designs read a median 10% low.
+  - Averaging revolutions 13–24 instead of 22–24 was tested and is not better (ρ 0.87 / 0.91), so the ripple value itself is unchanged.
+  - Looser tolerances were tested on all valid designs. They only move the cut-off (at ±15%: 76 / 59 / 35 of 76 / 85 / 118 pass) without making the flag informative, so no tolerance is proposed.
+  - Power is robust: Cp ranking 24 vs 96 revolutions ρ 0.99 (3 and 4 blades). The 96-revolution Cp is higher by a median +0.011 / +0.017 (3 / 4 blades).
+- **Change 1, the gate:** the ripple-valid flag no longer decides anything. Every valid design's 24-revolution ripple counts in the BO's observed best (`score_obs`), in the stop rule and in the picks. The A10b fallback becomes the rule. The flag is still recorded and reported.
+- **Change 2, reopen the ripple and balanced searches:** for 2, 3 and 4 blades, the ripple and balanced searches are set active again, at 24 revolutions as before. Each runs at least 5 rounds from reopening, so the stop rule is judged on the new scoreboard, then stops by the unchanged rule (gain ≤ 0.005 over 5 rounds and EI < 0.005), cap 30 rounds per search. The power searches stay stopped. Estimate: 5–10 rounds of about 1 h.
+- **Change 3, 96-revolution shortlist:** per blade count, the top 5 by the ripple score and the top 5 by the balanced score, merged, plus the top 3 by Cp, are run at 96 revolutions; designs already run in A17c are reused. The ripple of a shortlisted design is then its long-run value: the mean of revolutions 73–96, averaged over the three TSRs. Its Cp is the 96-revolution value. The shortlist is scored with the dataset's normalisation ranges (24-revolution data), and the ripple, balanced and power finalists are picked from it. Watts are reported from the 96-revolution runs. Estimate: up to about 39 designs, about 16 h on this PC (2 GPUs), or about 5–6 h if split over three comparable laptops.
+- **A17c decision rule:** "majority settle" is not met (8 of the 26 designs unsettled at 24 had settled at 48, 9 at 96), and the evidence above shows that settling is not a useful test here. So the dataset is not remade. To be confirmed when the last 10 two-blade designs finish.
+- **Code needed after approval:**
+  - `aero/bo_blades.py`: `score_obs` uses all valid designs; a `reopen` command.
+  - `aero/bo_settle.py`: shortlist selection and the long-run ripple.
+  - Unit tests for both.
+
 ### Amendment A14b (2026-11-25, user decision "Yes, run TSR 0.5"): post-hoc extension of the baseline peak check
 - **Result so far (A14, fixed design):** baseline Fluent Cp 0.75: +0.038, 1.0: +0.031, 1.25: −0.008, 1.5: −0.049, 1.8: −0.114, 2.1: −0.207. Best at the lowest TSR run, so the A14 rule (one extension each way) ended with "peak not bracketed".
 - **Change (post-hoc, labelled as such):** one more baseline run at TSR 0.5, same mesh, case and settings. If 0.75 stays the best point, the parabola estimate through 0.5 / 0.75 / 1.0 is reported (an estimate); if 0.5 is best, the result stays "not bracketed" and no further point is added without a new decision.
