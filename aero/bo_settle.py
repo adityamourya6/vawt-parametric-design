@@ -246,6 +246,48 @@ def _plot(per):
     fig.tight_layout()
     fig.savefig(bo.RUN/'settle_trajectories.png', dpi=130)
     plt.close(fig)
+    _plot_smoothed(per)
+
+
+def smooth(y, k=5):
+    """Centred moving average over k windows (k = 5: 15 revolutions); the window shrinks at the ends."""
+    h = k//2
+    return np.array([np.mean(y[max(0, i-h):i+h+1]) for i in range(len(y))])
+
+
+def _plot_smoothed(per, k=5):
+    """Same data as settle_trajectories.png: raw lines faint, a k-window moving average bold, median of the group black."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, len(per), figsize=(5.5*len(per), 4.4))
+    for ax, (nb, v) in zip(np.atleast_1d(axs), sorted(per.items())):
+        curves = []
+        for j, s in enumerate(v):
+            tr = list(s['trajectory'].values())
+            ends = [e for e, _, _ in tr[0]]
+            d = np.mean([[x for _, x, _ in t] for t in tr], axis=0)
+            k0, ref = ends.index(12), d[ends.index(24)]
+            x, y = np.array(ends[k0:]), d[k0:]/ref
+            ctl = s['role'] == 'control'
+            col = '0.35' if ctl else f'C{j % 10}'
+            ax.plot(x, y, lw=.8, alpha=.25, color=col)
+            ys = smooth(y, k)
+            ax.plot(x, ys, lw=1.8, ls=':' if ctl else '-', color=col)
+            curves.append(ys)
+        ax.plot(x, np.median(curves, axis=0), color='k', lw=3, label='median of designs')
+        ax.axhspan(.95, 1.05, color='0.92', zorder=0)
+        for c in CHECKS:
+            ax.axvline(c, color='0.85', lw=.8, zorder=0)
+        ax.set_title(f'{nb} blades: {len(v)} designs (dotted = settled at 24)')
+        ax.set_xlabel('revolutions')
+        ax.set_ylabel('ripple / ripple at 24 revolutions')
+        ax.legend(loc='upper left', fontsize=8, frameon=False)
+    fig.suptitle(f'QBlade screen v3 ripple vs run length, {3*k}-revolution moving average (faint: raw 3-revolution windows; '
+                 'grey band: ±5%; unvalidated)', fontsize=10)
+    fig.tight_layout()
+    fig.savefig(bo.RUN/'settle_trajectories_smoothed.png', dpi=130)
+    plt.close(fig)
 
 
 def main():
