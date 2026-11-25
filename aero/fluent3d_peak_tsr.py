@@ -30,8 +30,8 @@ def busy():
 
 
 def point(tsr):
-    st = D/f'runs/{NAME}_tsr{tsr:g}_gpu/status.json'
-    ok, _ = fq.complete(D/f'runs/{NAME}_tsr{tsr:g}_gpu')
+    st = D/f'runs/{NAME}_tsr{float(tsr)}_gpu/status.json'
+    ok, _ = fq.complete(D/f'runs/{NAME}_tsr{float(tsr)}_gpu')
     if not ok:
         return None
     s = json.loads(st.read_text())
