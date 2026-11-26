@@ -16,10 +16,9 @@ from aero import bo_blades as bo                                   # noqa: E402
 
 OUT = ROOT/'output/rotor_validation/finalists'
 CASES = ROOT/'output/screening/cases_v3'
-# PC split (user: 3 on this PC, the rest on the two other PCs), one of each blade count here
-PCS = {'main': ['N2_power', 'N3_balanced_ripple', 'N4_ripple'],
-       'pc2': ['N2_balanced_ripple', 'N4_power'],
-       'pc3': ['N3_power', 'N4_balanced']}
+# PC split (user, 2026-11-25: "4 in one pc 5 for one 0 for us"; there are 7 distinct finalists, so 4 and 3)
+PCS = {'pcA': ['N2_power', 'N3_balanced_ripple', 'N4_power', 'N4_ripple'],
+       'pcB': ['N2_balanced_ripple', 'N3_power', 'N4_balanced']}
 
 
 def picks(rows):
