@@ -1,5 +1,5 @@
 {
- "rule": "A9 per blade count and weighting, best observed score over all valid designs (A18: no settle gate); a design winning two searches is one finalist",
+ "rule": "A9 per blade count and weighting, best observed score over all valid designs (A18: no settle gate); A19: in the order power, balanced, ripple, a search whose best design is already a finalist of that blade count takes its next-best design, so there are 9 distinct designs",
  "baseline_screen": {
   "cp_mean": -0.04057579411175621,
   "ripple_dcq": 0.12415398518835456,
@@ -9,13 +9,15 @@
  "pc_split": {
   "pcA": [
    "N2_power",
-   "N3_balanced_ripple",
-   "N4_power",
+   "N2_ripple",
+   "N3_balanced",
    "N4_ripple"
   ],
   "pcB": [
-   "N2_balanced_ripple",
+   "N2_balanced",
    "N3_power",
+   "N3_ripple",
+   "N4_power",
    "N4_balanced"
   ]
  },
@@ -27,6 +29,9 @@
    "searches": [
     "power"
    ],
+   "search_rank": 1,
+   "score": 1.0,
+   "search_best_score": 1.0,
    "round": 2,
    "params": {
     "guide_radius_mm": 123.14230917052393,
@@ -51,13 +56,15 @@
    }
   },
   {
-   "name": "N2_balanced_ripple",
+   "name": "N2_balanced",
    "id": "d37b94815c716",
    "blade_count": 2,
    "searches": [
-    "balanced",
-    "ripple"
+    "balanced"
    ],
+   "search_rank": 1,
+   "score": 0.9724417030251336,
+   "search_best_score": 0.9724417030251336,
    "round": 5,
    "params": {
     "guide_radius_mm": 119.031733394691,
@@ -67,7 +74,7 @@
     "thickness_ratio_multiplier": 1.2,
     "blade_count": 2
    },
-   "sections": "output/rotor_validation/finalists/sections/N2_balanced_ripple.json",
+   "sections": "output/rotor_validation/finalists/sections/N2_balanced.json",
    "pc": "pcB",
    "screen": {
     "cp_mean": 0.032189000597385546,
@@ -82,12 +89,48 @@
    }
   },
   {
+   "name": "N2_ripple",
+   "id": "d676f6a96c652",
+   "blade_count": 2,
+   "searches": [
+    "ripple"
+   ],
+   "search_rank": 2,
+   "score": 0.982925631701991,
+   "search_best_score": 0.9889766812100536,
+   "round": 2,
+   "params": {
+    "guide_radius_mm": 120.53629999350017,
+    "total_twist_deg": 150.0,
+    "twist_distribution": 0.3103206865739788,
+    "chord_scale": 1.170771586539055,
+    "thickness_ratio_multiplier": 1.1598467785435478,
+    "blade_count": 2
+   },
+   "sections": "output/rotor_validation/finalists/sections/N2_ripple.json",
+   "pc": "pcA",
+   "screen": {
+    "cp_mean": 0.033196147717705654,
+    "ripple_dcq": 0.11825999353857393,
+    "power_w_mean": 0.49419099344753087,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.07377194182946187,
+    "d_power_w": 1.0840463438487655,
+    "ripple_ratio": 0.9525267623037728
+   }
+  },
+  {
    "name": "N3_power",
    "id": "de809c070f7e3",
    "blade_count": 3,
    "searches": [
     "power"
    ],
+   "search_rank": 1,
+   "score": 1.0,
+   "search_best_score": 1.0,
    "round": 8,
    "params": {
     "guide_radius_mm": 122.18331813812256,
@@ -112,13 +155,15 @@
    }
   },
   {
-   "name": "N3_balanced_ripple",
+   "name": "N3_balanced",
    "id": "da5bf73bf3375",
    "blade_count": 3,
    "searches": [
-    "balanced",
-    "ripple"
+    "balanced"
    ],
+   "search_rank": 1,
+   "score": 0.9834026773141145,
+   "search_best_score": 0.9834026773141145,
    "round": 8,
    "params": {
     "guide_radius_mm": 124.37632870474313,
@@ -128,7 +173,7 @@
     "thickness_ratio_multiplier": 1.2,
     "blade_count": 3
    },
-   "sections": "output/rotor_validation/finalists/sections/N3_balanced_ripple.json",
+   "sections": "output/rotor_validation/finalists/sections/N3_balanced.json",
    "pc": "pcA",
    "screen": {
     "cp_mean": 0.011679171513416173,
@@ -143,12 +188,48 @@
    }
   },
   {
+   "name": "N3_ripple",
+   "id": "d0f1e3727c1f6",
+   "blade_count": 3,
+   "searches": [
+    "ripple"
+   ],
+   "search_rank": 2,
+   "score": 0.9868945115753279,
+   "search_best_score": 0.9881077557938112,
+   "round": 3,
+   "params": {
+    "guide_radius_mm": 123.23390405919531,
+    "total_twist_deg": 112.45544148200321,
+    "twist_distribution": 0.4,
+    "chord_scale": 1.1170408091756223,
+    "thickness_ratio_multiplier": 1.2,
+    "blade_count": 3
+   },
+   "sections": "output/rotor_validation/finalists/sections/N3_ripple.json",
+   "pc": "pcB",
+   "screen": {
+    "cp_mean": 0.00960617461708088,
+    "ripple_dcq": 0.07827507350592901,
+    "power_w_mean": 0.1427360025,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.05018196872883709,
+    "d_power_w": 0.7325913529012346,
+    "ripple_ratio": 0.6304676679300913
+   }
+  },
+  {
    "name": "N4_power",
    "id": "dcfe1ce769007",
    "blade_count": 4,
    "searches": [
     "power"
    ],
+   "search_rank": 1,
+   "score": 1.0,
+   "search_best_score": 1.0,
    "round": 18,
    "params": {
     "guide_radius_mm": 119.21661345590944,
@@ -159,7 +240,7 @@
     "blade_count": 4
    },
    "sections": "output/rotor_validation/finalists/sections/N4_power.json",
-   "pc": "pcA",
+   "pc": "pcB",
    "screen": {
     "cp_mean": -0.013121785136267466,
     "ripple_dcq": 0.12426646482305537,
@@ -179,6 +260,9 @@
    "searches": [
     "balanced"
    ],
+   "search_rank": 1,
+   "score": 0.9698887718173075,
+   "search_best_score": 0.9698887718173075,
    "round": 17,
    "params": {
     "guide_radius_mm": 118.39020116805314,
@@ -209,6 +293,9 @@
    "searches": [
     "ripple"
    ],
+   "search_rank": 1,
+   "score": 0.9796975581347559,
+   "search_best_score": 0.9796975581347559,
    "round": 15,
    "params": {
     "guide_radius_mm": 116.76817148963393,

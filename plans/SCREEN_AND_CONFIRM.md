@@ -303,6 +303,13 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - `aero/bo_settle.py`: shortlist selection and the long-run ripple.
   - Unit tests for both.
 
+### Amendment A19 (2026-11-25, user decision): 9 distinct finalists, runner-ups fill duplicate slots
+- **User's words:** "what do you mean by we have 7 designs we would get 9 designs"; then "ok understood take those runner ups".
+- **Why:** with every valid design counted (A18), the balanced and ripple searches of the 2-blade and of the 3-blade group chose the same design (2 blades d37b94815c716, 3 blades da5bf73bf3375), leaving 7 distinct finalists.
+- **Rule:** per blade count, in the order power, balanced, ripple, each search contributes its best design. If that design is already a finalist of the same blade count, the search contributes its next-best design instead.
+- **Result:** 2-blade ripple → d676f6a96c652 (ripple score 0.983 against the winner's 0.989); 3-blade ripple → d0f1e3727c1f6 (0.987 against 0.988). The gaps are smaller than the ripple uncertainty (up to about ±25%, A17c), so the runner-ups are effectively tied with the winners.
+- **PC split (user):** 4 and 5 on the teammates' PCs, none on the main PC. Files: `output/rotor_validation/finalists/finalists.json`, `docs/TEAMMATE_SIMULATION_GUIDE.md`.
+
 ### Amendment A14b (2026-11-25, user decision "Yes, run TSR 0.5"): post-hoc extension of the baseline peak check
 - **Result so far (A14, fixed design):** baseline Fluent Cp 0.75: +0.038, 1.0: +0.031, 1.25: −0.008, 1.5: −0.049, 1.8: −0.114, 2.1: −0.207. Best at the lowest TSR run, so the A14 rule (one extension each way) ended with "peak not bracketed".
 - **Change (post-hoc, labelled as such):** one more baseline run at TSR 0.5, same mesh, case and settings. If 0.75 stays the best point, the parabola estimate through 0.5 / 0.75 / 1.0 is reported (an estimate); if 0.5 is best, the result stays "not bracketed" and no further point is added without a new decision.

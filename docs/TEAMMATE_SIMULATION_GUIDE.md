@@ -1,19 +1,19 @@
-# Fluent simulation guide for the 7 finalist rotors
+# Fluent simulation guide for the 9 finalist rotors
 
 This is the complete set-up for simulating the optimised rotors in Ansys Fluent. It matches exactly the set-up that produced the baseline results, so your numbers can be compared directly with ours. Please follow it as written. If you have to change anything, write down what and why.
 
 ## 1. Who runs what
 
-There are **7 finalist designs**. For 2 and 3 blades, the "balanced" and "ripple" searches chose the same design, so there are 7, not 9.
+There are **9 finalist designs**: for each blade count (2, 3, 4), the best design of the **power**, **balanced** and **ripple** searches. For 2 and 3 blades, the balanced and ripple searches both picked the same design, so the ripple slot takes that search's next-best design (plan amendment A19).
 
 | PC | Designs | Runs |
 | --- | --- | --- |
-| **PC A** | N2_power, N3_balanced_ripple, N4_power, N4_ripple | 4 designs × 2 TSRs = 8 runs, plus 1 baseline reference run |
-| **PC B** | N2_balanced_ripple, N3_power, N4_balanced | 3 designs × 2 TSRs = 6 runs, plus 1 baseline reference run |
+| **PC A** | N2_power, N2_ripple, N3_balanced, N4_ripple | 4 designs × 2 TSRs = 8 runs, plus 1 baseline reference run |
+| **PC B** | N2_balanced, N3_power, N3_ripple, N4_power, N4_balanced | 5 designs × 2 TSRs = 10 runs, plus 1 baseline reference run |
 
 - **Each design is run at two tip-speed ratios: 1.25 and 1.5.**
 - Each PC **first** reruns the baseline at TSR 1.25 to check that your PC matches ours (section 6).
-- Time per run is about 3–7 h, depending on the GPU and whether videos are recorded (estimate). Plan on **about 2–3 days for PC A and 1.5–2 days for PC B**.
+- Time per run is about 3–7 h, depending on the GPU and whether videos are recorded (estimate). Plan on **about 2–3 days for PC A and 3–3.5 days for PC B**.
 
 ## 2. What you need
 
@@ -32,9 +32,11 @@ All paths are inside the repository (`git clone https://github.com/adityamourya6
 | Design | **CFD geometry: import this into Fluent Meshing** |
 | --- | --- |
 | N2_power | `output/rotor_validation/finalists/N2_power/geometry/N2_power_domain_sharp.step` |
-| N2_balanced_ripple | `output/rotor_validation/finalists/N2_balanced_ripple/geometry/N2_balanced_ripple_domain_sharp.step` |
+| N2_balanced | `output/rotor_validation/finalists/N2_balanced/geometry/N2_balanced_domain_sharp.step` |
+| N2_ripple | `output/rotor_validation/finalists/N2_ripple/geometry/N2_ripple_domain_sharp.step` |
 | N3_power | `output/rotor_validation/finalists/N3_power/geometry/N3_power_domain_sharp.step` |
-| N3_balanced_ripple | `output/rotor_validation/finalists/N3_balanced_ripple/geometry/N3_balanced_ripple_domain_sharp.step` |
+| N3_balanced | `output/rotor_validation/finalists/N3_balanced/geometry/N3_balanced_domain_sharp.step` |
+| N3_ripple | `output/rotor_validation/finalists/N3_ripple/geometry/N3_ripple_domain_sharp.step` |
 | N4_power | `output/rotor_validation/finalists/N4_power/geometry/N4_power_domain_sharp.step` |
 | N4_balanced | `output/rotor_validation/finalists/N4_balanced/geometry/N4_balanced_domain_sharp.step` |
 | N4_ripple | `output/rotor_validation/finalists/N4_ripple/geometry/N4_ripple_domain_sharp.step` |
@@ -78,13 +80,13 @@ This runs exactly our pipeline: domain, mesh, case set-up, solve, settle check, 
    PC A:
 
    ```powershell
-   python -m aero.fluent3d_finalists run --label pcA --designs N2_power N3_balanced_ripple N4_power N4_ripple --reference
+   python -m aero.fluent3d_finalists run --label pcA --designs N2_power N2_ripple N3_balanced N4_ripple --reference
    ```
 
    PC B:
 
    ```powershell
-   python -m aero.fluent3d_finalists run --label pcB --designs N2_balanced_ripple N3_power N4_balanced --reference
+   python -m aero.fluent3d_finalists run --label pcB --designs N2_balanced N3_power N3_ripple N4_power N4_balanced --reference
    ```
 
 3. **Keep the PC awake and plugged in.** Only one Fluent session can run at a time.
@@ -153,19 +155,23 @@ Use these settings if you set up Fluent by hand. Every value matches the automat
 | Design | Blades | R (m) | A = 2RH (m²) | TSR | ω (rad/s) | rpm | Δt for 2° (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | N2_power | 2 | 0.1379 | 0.1131 | 1.25 | 54.371 | 519.2 | 6.4200e-04 |
-| | | | | 1.5 | 65.246 | 623.0 | 5.3500e-04 |
-| N2_balanced_ripple | 2 | 0.1374 | 0.1127 | 1.25 | 54.584 | 521.2 | 6.3951e-04 |
-| | | | | 1.5 | 65.500 | 625.5 | 5.3292e-04 |
+|  |  |  |  | 1.5 | 65.246 | 623.0 | 5.3500e-04 |
+| N2_balanced | 2 | 0.1374 | 0.1127 | 1.25 | 54.584 | 521.2 | 6.3951e-04 |
+|  |  |  |  | 1.5 | 65.500 | 625.5 | 5.3292e-04 |
+| N2_ripple | 2 | 0.1372 | 0.1125 | 1.25 | 54.655 | 521.9 | 6.3867e-04 |
+|  |  |  |  | 1.5 | 65.586 | 626.3 | 5.3223e-04 |
 | N3_power | 3 | 0.1377 | 0.1129 | 1.25 | 54.455 | 520.0 | 6.4101e-04 |
-| | | | | 1.5 | 65.346 | 624.0 | 5.3418e-04 |
-| N3_balanced_ripple | 3 | 0.1379 | 0.1131 | 1.25 | 54.369 | 519.2 | 6.4203e-04 |
-| | | | | 1.5 | 65.243 | 623.0 | 5.3502e-04 |
+|  |  |  |  | 1.5 | 65.346 | 624.0 | 5.3418e-04 |
+| N3_balanced | 3 | 0.1379 | 0.1131 | 1.25 | 54.369 | 519.2 | 6.4203e-04 |
+|  |  |  |  | 1.5 | 65.243 | 623.0 | 5.3502e-04 |
+| N3_ripple | 3 | 0.1370 | 0.1123 | 1.25 | 54.759 | 522.9 | 6.3746e-04 |
+|  |  |  |  | 1.5 | 65.710 | 627.5 | 5.3122e-04 |
 | N4_power | 4 | 0.1378 | 0.1130 | 1.25 | 54.410 | 519.6 | 6.4154e-04 |
-| | | | | 1.5 | 65.292 | 623.5 | 5.3462e-04 |
+|  |  |  |  | 1.5 | 65.292 | 623.5 | 5.3462e-04 |
 | N4_balanced | 4 | 0.1378 | 0.1130 | 1.25 | 54.412 | 519.6 | 6.4152e-04 |
-| | | | | 1.5 | 65.295 | 623.5 | 5.3460e-04 |
-| N4_ripple | 4 | 0.1363 | 0.1118 | 1.25 | 55.042 | 525.6 | 6.3418e-04 |
-| | | | | 1.5 | 66.050 | 630.7 | 5.2848e-04 |
+|  |  |  |  | 1.5 | 65.295 | 623.5 | 5.3460e-04 |
+| N4_ripple | 4 | 0.1363 | 0.1117 | 1.25 | 55.042 | 525.6 | 6.3418e-04 |
+|  |  |  |  | 1.5 | 66.050 | 630.7 | 5.2848e-04 |
 | Baseline (reference) | 3 | 0.1340 | 0.1099 | 1.25 | 55.970 | 534.5 | 6.2366e-04 |
 
 - R is each design's outermost blade radius, taken from its sections. It sets both the TSR and the area.
