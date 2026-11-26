@@ -1,0 +1,238 @@
+{
+ "rule": "A9 per blade count and weighting, best observed score over all valid designs (A18: no settle gate); a design winning two searches is one finalist",
+ "baseline_screen": {
+  "cp_mean": -0.04057579411175621,
+  "ripple_dcq": 0.12415398518835456,
+  "power_w_mean": -0.5898553504012346
+ },
+ "screen": "QBlade screen v3 (with arms), 24 revolutions, mean over TSR 1.0/1.25/1.5, U 6 m/s; unvalidated; ripple uncertain by up to about +-25% per design (A17c)",
+ "pc_split": {
+  "main": [
+   "N2_power",
+   "N3_balanced_ripple",
+   "N4_ripple"
+  ],
+  "pc2": [
+   "N2_balanced_ripple",
+   "N4_power"
+  ],
+  "pc3": [
+   "N3_power",
+   "N4_balanced"
+  ]
+ },
+ "finalists": [
+  {
+   "name": "N2_power",
+   "id": "d513f24b32c7b",
+   "blade_count": 2,
+   "searches": [
+    "power"
+   ],
+   "round": 2,
+   "params": {
+    "guide_radius_mm": 123.14230917052393,
+    "total_twist_deg": 150.0,
+    "twist_distribution": -0.28631074721861116,
+    "chord_scale": 1.1494262876204377,
+    "thickness_ratio_multiplier": 1.173499895967074,
+    "blade_count": 2
+   },
+   "sections": "output/rotor_validation/finalists/sections/N2_power.json",
+   "pc": "main",
+   "screen": {
+    "cp_mean": 0.03863460869992813,
+    "ripple_dcq": 0.14774750628924505,
+    "power_w_mean": 0.5781521628472223,
+    "ripple_settled_24rev": true
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.07921040281168434,
+    "d_power_w": 1.1680075132484569,
+    "ripple_ratio": 1.1900343437634857
+   }
+  },
+  {
+   "name": "N2_balanced_ripple",
+   "id": "d37b94815c716",
+   "blade_count": 2,
+   "searches": [
+    "balanced",
+    "ripple"
+   ],
+   "round": 5,
+   "params": {
+    "guide_radius_mm": 119.031733394691,
+    "total_twist_deg": 150.0,
+    "twist_distribution": 0.26278497860389327,
+    "chord_scale": 1.1865564323488567,
+    "thickness_ratio_multiplier": 1.2,
+    "blade_count": 2
+   },
+   "sections": "output/rotor_validation/finalists/sections/N2_balanced_ripple.json",
+   "pc": "pc2",
+   "screen": {
+    "cp_mean": 0.032189000597385546,
+    "ripple_dcq": 0.11617081769340998,
+    "power_w_mean": 0.4798215697222221,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.07276479470914175,
+    "d_power_w": 1.0696769201234568,
+    "ripple_ratio": 0.9356994664099321
+   }
+  },
+  {
+   "name": "N3_power",
+   "id": "de809c070f7e3",
+   "blade_count": 3,
+   "searches": [
+    "power"
+   ],
+   "round": 8,
+   "params": {
+    "guide_radius_mm": 122.18331813812256,
+    "total_twist_deg": 93.74201249331236,
+    "twist_distribution": 0.2092276267707348,
+    "chord_scale": 1.153902545198798,
+    "thickness_ratio_multiplier": 1.1993584543466569,
+    "blade_count": 3
+   },
+   "sections": "output/rotor_validation/finalists/sections/N3_power.json",
+   "pc": "pc3",
+   "screen": {
+    "cp_mean": 0.015689334913891764,
+    "ripple_dcq": 0.1303026369061432,
+    "power_w_mean": 0.23442249492283948,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.05626512902564797,
+    "d_power_w": 0.8242778453240741,
+    "ripple_ratio": 1.0495244007549211
+   }
+  },
+  {
+   "name": "N3_balanced_ripple",
+   "id": "da5bf73bf3375",
+   "blade_count": 3,
+   "searches": [
+    "balanced",
+    "ripple"
+   ],
+   "round": 8,
+   "params": {
+    "guide_radius_mm": 124.37632870474313,
+    "total_twist_deg": 112.46573087202627,
+    "twist_distribution": 0.4,
+    "chord_scale": 1.1197972745536242,
+    "thickness_ratio_multiplier": 1.2,
+    "blade_count": 3
+   },
+   "sections": "output/rotor_validation/finalists/sections/N3_balanced_ripple.json",
+   "pc": "main",
+   "screen": {
+    "cp_mean": 0.011679171513416173,
+    "ripple_dcq": 0.07870024484632014,
+    "power_w_mean": 0.17478104952160492,
+    "ripple_settled_24rev": true
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.05225496562517238,
+    "d_power_w": 0.7646363999228395,
+    "ripple_ratio": 0.6338922164030711
+   }
+  },
+  {
+   "name": "N4_power",
+   "id": "dcfe1ce769007",
+   "blade_count": 4,
+   "searches": [
+    "power"
+   ],
+   "round": 18,
+   "params": {
+    "guide_radius_mm": 119.21661345590944,
+    "total_twist_deg": 90.0,
+    "twist_distribution": 0.2883402020497131,
+    "chord_scale": 1.1926497926529023,
+    "thickness_ratio_multiplier": 1.1923209415015323,
+    "blade_count": 4
+   },
+   "sections": "output/rotor_validation/finalists/sections/N4_power.json",
+   "pc": "pc2",
+   "screen": {
+    "cp_mean": -0.013121785136267466,
+    "ripple_dcq": 0.12426646482305537,
+    "power_w_mean": -0.19622129416666667,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.02745400897548874,
+    "d_power_w": 0.39363405623456793,
+    "ripple_ratio": 1.000905968781672
+   }
+  },
+  {
+   "name": "N4_balanced",
+   "id": "d9a2f24aa5915",
+   "blade_count": 4,
+   "searches": [
+    "balanced"
+   ],
+   "round": 17,
+   "params": {
+    "guide_radius_mm": 118.39020116805314,
+    "total_twist_deg": 90.55289861328598,
+    "twist_distribution": 0.28605739364704674,
+    "chord_scale": 1.2,
+    "thickness_ratio_multiplier": 1.2,
+    "blade_count": 4
+   },
+   "sections": "output/rotor_validation/finalists/sections/N4_balanced.json",
+   "pc": "pc3",
+   "screen": {
+    "cp_mean": -0.022735932243597764,
+    "ripple_dcq": 0.09564267102600497,
+    "power_w_mean": -0.3399791198086419,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.017839861868158443,
+    "d_power_w": 0.24987623059259267,
+    "ripple_ratio": 0.7703552236434864
+   }
+  },
+  {
+   "name": "N4_ripple",
+   "id": "de05a9081d18b",
+   "blade_count": 4,
+   "searches": [
+    "ripple"
+   ],
+   "round": 15,
+   "params": {
+    "guide_radius_mm": 116.76817148963393,
+    "total_twist_deg": 90.0,
+    "twist_distribution": 0.2624580343896048,
+    "chord_scale": 1.1896207886381598,
+    "thickness_ratio_multiplier": 1.1842787432813817,
+    "blade_count": 4
+   },
+   "sections": "output/rotor_validation/finalists/sections/N4_ripple.json",
+   "pc": "main",
+   "screen": {
+    "cp_mean": -0.028924223112942665,
+    "ripple_dcq": 0.09266818298766466,
+    "power_w_mean": -0.4275657480092592,
+    "ripple_settled_24rev": false
+   },
+   "vs_baseline_screen": {
+    "d_cp": 0.011651570998813542,
+    "d_power_w": 0.16228960239197537,
+    "ripple_ratio": 0.746397168379874
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Running the Fluent finalists on another PC
 
-The 9 finalists are split across three PCs: **3 on the main PC and 3 on each of the other two.** Each PC runs its designs blades-only at TSR 1.25 and 1.5, with the same set-up as the baseline (plan amendments A15, A16). The finalist list is written after the optimisation finishes: `output/rotor_validation/finalists/finalists.json`.
+The **7 finalists** (power, balanced and ripple per blade count; for 2 and 3 blades the balanced and ripple searches chose the same design) are split across three PCs: **3 on the main PC and 2 on each of the other two.** Each PC runs its designs blades-only at TSR 1.25 and 1.5, with the same set-up as the baseline (plan amendments A15, A16). The finalist list is in `output/rotor_validation/finalists/finalists.json`. Assignment: **main** N2_power, N3_balanced_ripple, N4_ripple; **pc2** N2_balanced_ripple, N4_power; **pc3** N3_power, N4_balanced.
 
 ## 1. One-time set-up
 1. **Install** Ansys Fluent 2026 R1 Student (or the same version as the main PC). It needs an NVIDIA GPU for the GPU solver.
@@ -35,11 +35,11 @@ git pull
 Use the PC label and the design names you were given, for example:
 
 ```powershell
-python -m aero.fluent3d_finalists run --label pc2 --designs N2_power N3_ripple N4_balanced --reference
+python -m aero.fluent3d_finalists run --label pc2 --designs N2_balanced_ripple N4_power --reference
 ```
 
 - `--reference` first reruns the baseline at TSR 1.25, about 2 h. It must agree with the main PC's −0.0081 within **0.005**. If it does not, that PC's finalists are judged against **its own** baseline (A16), so both baseline TSRs are then run on it.
-- Each design takes two runs. Full-simulation videos make each run about 5–7 h (estimate), so allow about 1.5–2 days per PC for 3 designs.
+- Each design takes two runs. Full-simulation videos make each run about 5–7 h (estimate), so allow about 1–1.5 days per PC for 2 designs (plus about 2 h for the reference run).
 - After each run, the small result files are committed and pushed automatically.
 - **Keep the PC awake.** Only one Fluent session can run at a time.
 
