@@ -1,5 +1,5 @@
 {
- "round": 17,
+ "round": 24,
  "searches": {
   "N2_power": {
    "status": "stopped",
@@ -58,21 +58,23 @@
    "stop_reason": "converged: best gain <= 0.005 over 5 rounds and EI 0.0002711 < 0.005"
   },
   "N4_balanced": {
-   "status": "active",
+   "status": "stopped",
    "rounds": 17,
-   "ripple_valid_designs": 7,
-   "best_cp_equiv": 0.25230726810771964,
-   "stalled": false
+   "ripple_valid_designs": 8,
+   "best_cp_equiv": 0.2655756388649475,
+   "stalled": true,
+   "stop_reason": "converged: best gain <= 0.005 over 5 rounds and EI 1.57e-05 < 0.005"
   },
   "N4_ripple": {
-   "status": "active",
-   "rounds": 9,
-   "ripple_valid_designs": 6,
-   "best_cp_equiv": 0.25685365782857766,
+   "status": "stopped",
+   "rounds": 14,
+   "ripple_valid_designs": 10,
+   "best_cp_equiv": 0.26896387842093394,
    "stalled": true,
    "reopened_at": 9,
    "reopen_reason": "A18: best rises 0.258 -> 0.268 (> 0.005) once every valid design counts; user: Yes, reopen it",
-   "previous_stop": "converged: best gain <= 0.005 over 5 rounds and EI 0.002029 < 0.005"
+   "previous_stop": "converged: best gain <= 0.005 over 5 rounds and EI 0.002029 < 0.005",
+   "stop_reason": "converged: best gain <= 0.005 over 5 rounds and EI 4.463e-05 < 0.005"
   }
  }
 }

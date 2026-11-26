@@ -1,0 +1,78 @@
+{
+ "id": "d49117c4a03ac",
+ "input_hash": "7653aa355c77652daa9da7b890f9cbda1e10611c2363cb7da0e02ca39062b2d6",
+ "evaluator": "qblade-screen-v3",
+ "feasible": true,
+ "gate_reason": "ok",
+ "valid": false,
+ "objective": NaN,
+ "details": {
+  "points": {
+   "1.0": {
+    "cp": -0.07791462472998034,
+    "change": -0.0127119787896455,
+    "periodic": false,
+    "ripple_dcq": 0.12978452301074425,
+    "ripple_rel": 1.6657273709592184,
+    "ripple_dcq_prev": 0.174828512966779,
+    "ripple_change_rel": -0.257646702998578,
+    "ripple_converged": false,
+    "gamma_ceiling_steps": 3,
+    "gamma_steps": 216,
+    "power_w": -1.075166939814815,
+    "torque_nm": -0.022793334998630864,
+    "rpm": 450.44255208145563
+   },
+   "1.25": {
+    "cp": -0.18172335227901862,
+    "change": 0.0010637355216917554,
+    "periodic": true,
+    "ripple_dcq": 0.1677200969990024,
+    "ripple_rel": 1.1536773816876076,
+    "ripple_dcq_prev": 0.15200329478217786,
+    "ripple_change_rel": 0.10339777331370913,
+    "ripple_converged": false,
+    "gamma_ceiling_steps": 10,
+    "gamma_steps": 216,
+    "power_w": -2.5076542592592594,
+    "torque_nm": -0.04252943536517936,
+    "rpm": 563.0531901018195
+   },
+   "1.5": {
+    "cp": -0.12274676443368035,
+    "change": 0.005257024904416208,
+    "periodic": true,
+    "ripple_dcq": 0.10314265591051618,
+    "ripple_rel": 1.2604322776211807,
+    "ripple_dcq_prev": 0.10544834525609838,
+    "ripple_change_rel": -0.021865581104970985,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 12,
+    "gamma_steps": 216,
+    "power_w": -1.6938188888888892,
+    "torque_nm": -0.023939092576701255,
+    "rpm": 675.6638281221834
+   }
+  },
+  "setup": {
+   "dynstall": "oye",
+   "two_point": false,
+   "dphi_deg": 5.0,
+   "revolutions": 24,
+   "panels": 20,
+   "polar": "Sheldahl NACA 0015",
+   "id": "qblade-screen-v3",
+   "objective": "mean Cp (with arms) and mean ripple dCq, TSR 1.0-1.5; power in W at 6 m/s",
+   "struts": "2 per blade, chord 30 mm, NACA 0021 tables with Cd(0) = 0.08 chord basis (assumed)",
+   "struts_modelled": true
+  }
+ },
+ "env_label": "main-pc-dev1",
+ "env_digest": "03c8154959f904310416e4e37d5cc18bef748a423b9f2a3ca6d03db04e2b82f6",
+ "git_commit": "3b4dbd42f3bacc951dfc9643945c28fbee8efb0e",
+ "ripple_dcq": NaN,
+ "ripple_valid": false,
+ "power_w_mean": null,
+ "power_w_best": null,
+ "wall_s": 767.5112071037292
+}

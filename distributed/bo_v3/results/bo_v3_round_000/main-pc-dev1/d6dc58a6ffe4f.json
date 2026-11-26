@@ -1,0 +1,80 @@
+{
+ "id": "d6dc58a6ffe4f",
+ "input_hash": "a2d0b96aaecdd506cb189726ea2a932e82cb1fcac17cb4d03c145844f0c00f80",
+ "evaluator": "qblade-screen-v3",
+ "feasible": true,
+ "gate_reason": "ok",
+ "valid": true,
+ "objective": -0.07052286706931951,
+ "details": {
+  "points": {
+   "1.0": {
+    "cp": -0.04171633350850141,
+    "change": -0.00046061896130817487,
+    "periodic": true,
+    "ripple_dcq": 0.12106254529744527,
+    "ripple_rel": 2.9020418410638564,
+    "ripple_dcq_prev": 0.12025728813593987,
+    "ripple_change_rel": 0.006696119411865719,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 0,
+    "gamma_steps": 216,
+    "power_w": -0.5547132518518518,
+    "torque_nm": -0.01133198535046707,
+    "rpm": 467.44865952635297
+   },
+   "1.25": {
+    "cp": -0.05752821361533472,
+    "change": -0.0023139488917389636,
+    "periodic": true,
+    "ripple_dcq": 0.25910506016602725,
+    "ripple_rel": 5.629956239788405,
+    "ripple_dcq_prev": 0.26104671219221526,
+    "ripple_change_rel": -0.007437948595032773,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 10,
+    "gamma_steps": 216,
+    "power_w": -0.7649680536111112,
+    "torque_nm": -0.012501748242944892,
+    "rpm": 584.3108244079413
+   },
+   "1.5": {
+    "cp": -0.11232405408412241,
+    "change": 0.004707402434945676,
+    "periodic": true,
+    "ripple_dcq": 0.2390759328470309,
+    "ripple_rel": 3.1926723282438783,
+    "ripple_dcq_prev": 0.24105560437985993,
+    "ripple_change_rel": -0.008212509880954337,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 12,
+    "gamma_steps": 216,
+    "power_w": -1.4936030101851854,
+    "torque_nm": -0.020341425501467742,
+    "rpm": 701.1729892895295
+   }
+  },
+  "setup": {
+   "dynstall": "oye",
+   "two_point": false,
+   "dphi_deg": 5.0,
+   "revolutions": 24,
+   "panels": 20,
+   "polar": "Sheldahl NACA 0015",
+   "id": "qblade-screen-v3",
+   "objective": "mean Cp (with arms) and mean ripple dCq, TSR 1.0-1.5; power in W at 6 m/s",
+   "struts": "2 per blade, chord 30 mm, NACA 0021 tables with Cd(0) = 0.08 chord basis (assumed)",
+   "struts_modelled": true
+  },
+  "r_ref_m": 0.12257127781933921,
+  "label": "QBlade screen v3 (with arms), unvalidated; power is aerodynamic shaft power at 6 m/s, no generator losses; ripple unvalidated"
+ },
+ "env_label": "main-pc-dev1",
+ "env_digest": "a86d6ed85d515fb27cb82dca913d4bc96301e64138918f85a1e90d446287760a",
+ "git_commit": "9ee0e4f8fac469a388eda4347e6fa95f7483a672",
+ "ripple_dcq": 0.20641451277016779,
+ "ripple_valid": true,
+ "power_w_mean": -0.9377614385493828,
+ "power_w_best": -0.5547132518518518,
+ "wall_s": 234.90791702270508
+}
