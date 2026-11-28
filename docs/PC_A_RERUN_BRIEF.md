@@ -5,7 +5,7 @@
 ## Rules
 1. **Use only the repository's code**, on branch `experiment/rotor-evaluator-validation`. Do not create new scripts, and do not edit files under `aero/`, `tools/` or `output/`. Do not change mesh sizes, solver settings, time steps or revolution counts.
 2. **Run one Fluent session at a time.** Don't start parallel runs or extra "GPU" folders.
-3. **If a command fails,** stop and report the error text (section 6). Don't work around it by changing settings or writing replacement code. The only allowed recovery is the restart procedure in section 5.
+3. **If a command fails,** stop and report the error text (section 6). Don't work around it by changing settings or writing replacement code. The only allowed recovery is the restart procedure in section 6.
 4. **Fluent may report "flow scheme coupled → simple"** when the GPU solver starts. That is expected; the main PC's runs did the same. Don't change it.
 
 ## 1. One-time set-up (PowerShell)
@@ -43,45 +43,62 @@
 
    The output must show `"ok": true`, `"pyfluent": "0.44.0"`, an NVIDIA GPU, and `finalist_list` pointing to `finalists.json`. **Don't continue until it does.**
 
-## 2. Run (one command, runs everything automatically)
+## 2. Phase 1: baseline only, then STOP and report
 
-From the repository folder:
+Run this **first and alone**, from the repository folder:
+
+```powershell
+python -m aero.fluent3d_finalists run --label pcA --reference --no-video
+```
+
+**What it does, with no input needed:**
+- Builds the baseline geometry and meshes it in Fluent Meshing:
+  - watertight workflow;
+  - 6 mm blade faces;
+  - 6 boundary layers, first height 1.5 mm;
+  - poly-hexcore fill.
+- Prepares the case and runs **TSR 1.25**:
+  - 2° time steps, 15 iterations per step;
+  - 6–8 revolutions, stopping when the mean Cp of the last 3 revolutions is within 0.01 of the previous 3.
+- Writes `output/rotor_validation/finalists/reference_pcA/reference_check.json`, comparing the result with the main PC's **Cp −0.0081** (tolerance ±0.005).
+- Then it stops. **Time:** about 2–4 h (estimate).
+
+**Then stop and send the phase 1 report** (section 7) to the project owner, including:
+- `reference_check.json`;
+- the run's `status.json`;
+- the mesh log `output/rotor_validation/finalists/doe1105base/mesh_doe1105base/mesh_B6.log` (or whichever `mesh_B*.log` exists);
+- the output of the environment check.
+
+**Don't start phase 2 until the owner confirms.**
+
+## 3. Phase 2: the 4 designs (only after the owner confirms phase 1)
 
 ```powershell
 python -m aero.fluent3d_finalists run --label pcA --designs N2_power N2_ripple N3_balanced N4_ripple --reference
 ```
 
-**What it does, in order, with no input needed:**
-1. **Baseline reference.**
-   - Builds the baseline geometry, meshes it in Fluent Meshing (watertight workflow, 6 mm blade faces, 6 boundary layers, first height 1.5 mm, poly-hexcore), prepares the case, and runs TSR 1.25.
-   - Compares the result with the main PC's **Cp −0.0081** (tolerance ±0.005).
-   - If the result is outside the tolerance, it also runs the baseline at TSR 1.5 automatically.
-2. **Each of the 4 designs.** Geometry from `output/rotor_validation/finalists/<name>/`, then mesh, case, and runs at **TSR 1.25 and 1.5**.
-3. **Each run:**
-   - 2° time steps, 15 iterations per step;
-   - at least 6 and at most 8 revolutions, stopping when the mean Cp of the last 3 revolutions is within 0.01 of the previous 3;
-   - then pictures and full-run videos.
-4. **After each run,** it commits `status.json`, `torque.out` and `queue_status.json` and tries to push. **If you don't have push access, that's fine:** it prints a warning, keeps the commit local, and carries on.
-
-**Time:** about 10 runs at roughly 5–8 h each with videos (estimate), so about 2.5–3.5 days. To save time, add `--no-video` to the command. That saves about 3–4 h per run, and the Cp and ripple results are unaffected.
+- The finished baseline reference is reused, not rerun. If its check was outside the tolerance, this command first runs the baseline at TSR 1.5 as well, so this PC's designs are compared with this PC's own baseline.
+- Then each design, with geometry from `output/rotor_validation/finalists/<name>/`, is meshed, prepared and run at **TSR 1.25 and 1.5**, with the same settings as phase 1, followed by pictures and full-run videos.
+- After each run, it commits `status.json`, `torque.out` and `queue_status.json` and tries to push. **If you don't have push access, that's fine:** it prints a warning, keeps the commit local, and carries on.
+- **Time:** 8–9 runs at about 5–8 h each with videos (estimate), so about 2–3 days. Adding `--no-video` saves about 3–4 h per run, and the Cp and ripple results are unaffected.
 
 **Keep the PC awake and plugged in** (disable sleep), and don't close the PowerShell window.
 
-## 3. How to check it's working
+## 4. How to check it's working
 - **Mesh log:** `output/rotor_validation/finalists/<name>/mesh_<name>/mesh_B6.log` should show the cell count. The baseline gave **about 531,000 cells** on the main PC; a run with only about 200,000 cells means the wrong mesh.
 - **Progress:** `output/rotor_validation/finalists/<name>/queue_status.json`.
 - **Each finished run:** `output/rotor_validation/finalists/<name>/runs/<name>_tsr<TSR>_gpu/status.json` should contain `"finished": true` and `"settled": true`, and a `cp_per_rev` list of 6–8 values.
 
-## 4. Expected reference result
+## 5. Expected reference result
 `output/rotor_validation/finalists/reference_pcA/reference_check.json`: `cp` should be close to **−0.0081**, and `within_tolerance` should be `true`. If it's `false` with the same pipeline, report it. Don't change anything to make it pass.
 
-## 5. If the PC restarts or a run crashes
+## 6. If the PC restarts or a run crashes
 1. Find the run that didn't finish: its `status.json` doesn't have `"finished": true`.
 2. **Delete that run's folder** `output/rotor_validation/finalists/<name>/runs/<name>_tsr<TSR>_gpu` **and** its `.log` file. Don't try to resume it: a resumed run loses its earlier torque history.
 3. Close any leftover Fluent processes (`fluent.exe`, `cx2610.exe`) in Task Manager.
-4. Run the **same command** from section 2 again. Finished runs and meshes are skipped automatically.
+4. Run the **same command** again (phase 1 or phase 2, whichever was running). Finished runs and meshes are skipped automatically.
 
-## 6. What to send back
+## 7. What to send back
 - **If push worked:** nothing extra; the results are in git.
 - **If not:** zip and send only these:
   - `output/rotor_validation/finalists/reference_pcA/reference_check.json`;

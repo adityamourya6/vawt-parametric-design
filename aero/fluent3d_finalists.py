@@ -100,7 +100,7 @@ def run(label, designs, reference, video=True):
         ref = json.loads(BASE_REF.read_text())['cp_last3']
         r.update(main_pc_cp=ref, difference=(r['cp']-ref) if r['complete'] else None,
                  within_tolerance=bool(r['complete'] and abs(r['cp']-ref) <= REF_TOL), tolerance=REF_TOL)
-        if r['complete'] and not r['within_tolerance']:   # A16: this PC's finalists are judged against its own baseline
+        if r['complete'] and not r['within_tolerance'] and designs:   # A16: own baseline (not in a reference-only run)
             fq.run('doe1105base', case, 1.5)
             r['own_baseline_1.5'] = result(folder, 'doe1105base', 1.5)
         out['reference'] = r
