@@ -5,7 +5,7 @@
 ## Rules
 1. **Use only the repository's code**, on branch `experiment/rotor-evaluator-validation`. Do not create new scripts, and do not edit files under `aero/`, `tools/` or `output/`. Do not change mesh sizes, solver settings, time steps or revolution counts.
 2. **Run one Fluent session at a time.** Don't start parallel runs or extra "GPU" folders.
-3. **If a command fails,** stop and report the error text (section 6). Don't work around it by changing settings or writing replacement code. The only allowed recovery is the restart procedure in section 6.
+3. **If a command fails,** stop and report the error text (section 7). Don't work around it by changing settings or writing replacement code. The only allowed recovery is the restart procedure in section 6.
 4. **Fluent may report "flow scheme coupled → simple"** when the GPU solver starts. That is expected; the main PC's runs did the same. Don't change it.
 
 ## 1. One-time set-up (PowerShell)
@@ -66,7 +66,7 @@ python -m aero.fluent3d_finalists run --label pcA --reference --no-video
 **Then stop and send the phase 1 report** (section 7) to the project owner, including:
 - `reference_check.json`;
 - the run's `status.json`;
-- the mesh log `output/rotor_validation/finalists/doe1105base/mesh_doe1105base/mesh_B6.log` (or whichever `mesh_B*.log` exists);
+- the mesh log `output/rotor_validation/finalists/reference_pcA/mesh_doe1105base/mesh_B6.log` (or whichever `mesh_B*.log` exists);
 - the output of the environment check.
 
 **Don't start phase 2 until the owner confirms.**
