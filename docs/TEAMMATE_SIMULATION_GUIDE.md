@@ -130,7 +130,7 @@ Use these settings if you set up Fluent by hand. Every value matches the automat
   - velocity inlet **6.0 m/s** along +x, **turbulence intensity 1%** (default viscosity ratio);
   - pressure outlet at gauge 0 Pa;
   - symmetry on the 4 side faces.
-- **Solution methods:** **Coupled** pressure–velocity.
+- **Solution methods:** **Coupled** pressure–velocity is set in the case. The GPU solver switches it to SIMPLE automatically for transient runs; the main PC's runs did the same, so leave it.
 - **Report definition:**
   - a **moment** report on **all blade walls**, about axis **(0, 1, 0)** through **(0, 0, 0)**;
   - write it to a report file every time step.

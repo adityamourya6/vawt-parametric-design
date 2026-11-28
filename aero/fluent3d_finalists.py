@@ -89,8 +89,8 @@ def result(folder, name, tsr):
             'ripple': float(np.mean(s['ripple_dcq_per_rev'][-3:]))}
 
 
-def run(label, designs, reference):
-    fq.VIDEO_ARGS = ('videofull',)                  # A16b: frames of all five views through the whole run
+def run(label, designs, reference, video=True):
+    fq.VIDEO_ARGS = ('videofull',) if video else ()  # A16b: frames of all five views through the whole run
     out = {}
     if reference:
         folder = D/f'reference_{label}'
@@ -100,6 +100,9 @@ def run(label, designs, reference):
         ref = json.loads(BASE_REF.read_text())['cp_last3']
         r.update(main_pc_cp=ref, difference=(r['cp']-ref) if r['complete'] else None,
                  within_tolerance=bool(r['complete'] and abs(r['cp']-ref) <= REF_TOL), tolerance=REF_TOL)
+        if r['complete'] and not r['within_tolerance']:   # A16: this PC's finalists are judged against its own baseline
+            fq.run('doe1105base', case, 1.5)
+            r['own_baseline_1.5'] = result(folder, 'doe1105base', 1.5)
         out['reference'] = r
         (folder/'reference_check.json').write_text(json.dumps(r, indent=1)+'\n')
         git_push([folder/'reference_check.json', folder/'runs'], f'finalists: {label} cross-PC reference check')
@@ -122,13 +125,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=('check', 'run'))
     ap.add_argument('--label'); ap.add_argument('--designs', nargs='*', default=[]); ap.add_argument('--reference', action='store_true')
+    ap.add_argument('--no-video', action='store_true', help='skip the full-run videos (saves about 3-4 h per run)')
     a = ap.parse_args()
     if a.cmd == 'check':
         check()
     else:
         if not a.label:
             ap.error('--label required')
-        run(a.label, a.designs, a.reference)
+        run(a.label, a.designs, a.reference, video=not a.no_video)
 
 
 if __name__ == '__main__':
