@@ -11,6 +11,8 @@ Progress: output/rotor_validation/20261121/fluent3d/queue_status.json. Resumable
 Usage: python -m aero.fluent3d_queue
 """
 import json
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -33,10 +35,23 @@ def log(**kw):
     print(json.dumps(kw), flush=True)
 
 
+_SYS32 = Path(os.environ.get('SystemRoot', r'C:\Windows'))/'System32'
+
+
+def _exe(name, *fallback):
+    """Full path of a Windows system tool: on PATH if found, else its standard System32 location (some shells
+    started by automation tools have no System32 on PATH)."""
+    return shutil.which(name) or str(_SYS32.joinpath(*fallback))
+
+
+POWERSHELL = _exe('powershell', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
+TASKKILL = _exe('taskkill', 'taskkill.exe')
+
+
 def _procs(name):
     """[(pid, command line)] of running processes with this image name."""
     ps = f"Get-CimInstance Win32_Process -Filter \"Name='{name}'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json"
-    out = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True).stdout.strip()
+    out = subprocess.run([POWERSHELL, '-NoProfile', '-Command', ps], capture_output=True, text=True).stdout.strip()
     if not out:
         return []
     rows = json.loads(out)
@@ -50,11 +65,11 @@ def kill_fluent(folder):
     si = str((Path(folder)/'server_info.txt').resolve()).lower()
     for pid, cmd in _procs('cx2610.exe'):
         if si in cmd.lower():
-            subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True)
+            subprocess.run([TASKKILL, '/F', '/T', '/PID', str(pid)], capture_output=True)
     time.sleep(5)
     if not _procs('cx2610.exe'):
         for exe in ('fluent.exe', 'fl_mpi2610.exe', 'hydra_pmi_proxy.exe'):
-            subprocess.run(['taskkill', '/F', '/IM', exe], capture_output=True)
+            subprocess.run([TASKKILL, '/F', '/IM', exe], capture_output=True)
         time.sleep(3)
 
 
@@ -99,7 +114,7 @@ def wait_cheng(revs=3):
     kill_fluent(D/'solve_cheng_B')
     for pid, cmd in _procs('python.exe'):          # only the Cheng campaign driver
         if 'fluent3d_campaign' in cmd and 'chengB6_tsr1.46_d2' in cmd:
-            subprocess.run(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
+            subprocess.run([TASKKILL, '/F', '/PID', str(pid)], capture_output=True)
     log(cheng='stopped after revolution 3', cheng_cp=json.loads(status.read_text())['cp_per_rev'])
 
 
