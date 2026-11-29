@@ -130,7 +130,7 @@ def _wire(occ, P, sharp):
     return occ.addWire([occ.addSpline(pts[:le+1]), occ.addSpline(pts[le:]+[pts[0]])])
 
 
-def build_domain(blades, out, R, H, chord, sharp=False):
+def build_domain(blades, out, R, H, chord, sharp=False, ruled=False):
     """Two fluid bodies for a sliding-mesh CFD (preregistered domain, fluent3d/PREREGISTRATION.md):
     rotor = cylinder (radius 1.5 R, y from -chord to H + chord) minus the blades;
     stator = box (x from -10 R to +20 R, z within +/-10 R, y from -3 H to +4 H) minus the cylinder.
@@ -146,7 +146,7 @@ def build_domain(blades, out, R, H, chord, sharp=False):
         bl = []
         for sections in blades:
             wires = [_wire(occ, P, sharp) for P in sections]
-            bl += [t for d, t in occ.addThruSections(wires, makeSolid=True, makeRuled=False) if d == 3]
+            bl += [t for d, t in occ.addThruSections(wires, makeSolid=True, makeRuled=ruled) if d == 3]
         rc, y0, hc = 1.5*R, -chord, H+2*chord
         cyl = occ.addCylinder(0, y0, 0, 0, hc, 0, rc)
         rotor, _ = occ.cut([(3, cyl)], [(3, b) for b in bl], removeTool=True)
@@ -164,9 +164,10 @@ def build_domain(blades, out, R, H, chord, sharp=False):
         occ.synchronize()
         info = {'rotor_volumes': [t for d, t in rotor if d == 3], 'stator_volumes': [t for d, t in stator if d == 3],
                 'rotor_cylinder': {'radius_m': rc, 'y0_m': y0, 'height_m': hc},
-                'box_m': [-10*R, 20*R, -3*H, 4*H, -10*R, 10*R]}
+                'box_m': [-10*R, 20*R, -3*H, 4*H, -10*R, 10*R], 'blades': len(blades), 'loft': 'ruled' if ruled else 'smooth'}
         Path(out).parent.mkdir(parents=True, exist_ok=True)
         gmsh.write(str(out))
+        Path(out).with_suffix('.json').write_text(json.dumps(info, indent=1)+chr(10))   # read by the mesh region check
         return info
     finally:
         gmsh.finalize()

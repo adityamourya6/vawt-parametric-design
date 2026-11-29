@@ -75,7 +75,24 @@ def prepare_design(name, sections_src, folder):
         step.parent.mkdir(parents=True, exist_ok=True)
         R, H, chord = fq.dims(name)
         rg.build_domain(rg.design_blades(name, sharp=True), str(step), R, H, chord, sharp=True)
-    msh, size = fq.mesh(name)
+    case = folder/f'solve_{name}'/f'{name}.cas.h5'
+    if case.exists() and fq.mesh_ok(case):           # already prepared: never remake the mesh of a finished case
+        return case
+    try:
+        msh, size = fq.mesh(name)
+    except RuntimeError as e:
+        # A20 (2026-11-29): the smooth loft through 17 sections can overshoot near a blade end so the two blade sides
+        # cross just ahead of the sharp trailing edge (N2_ripple). Fluent then fails at every size. Rebuild that design
+        # with a ruled loft between the same sections (no overshoot) and mesh again. Recorded in queue_status.json.
+        meta = step.with_suffix('.json')
+        if meta.exists() and json.loads(meta.read_text()).get('loft') == 'ruled':
+            raise
+        fq.log(**{f'loft_{name}': f'smooth loft failed to mesh ({e}); rebuilding with a ruled loft (A20)'})
+        step.rename(step.with_name(step.stem+'.smooth.step'))
+        R, H, chord = fq.dims(name)
+        rg.build_domain(rg.design_blades(name, sharp=True), str(step), R, H, chord, sharp=True, ruled=True)
+        msh, size = fq.mesh(name)
+        fq.log(**{f'loft_{name}': 'ruled (A20)'})
     fq.log(**{f'mesh_used_{name}': f'{size} mm'})
     return fq.prepare(name, msh)
 

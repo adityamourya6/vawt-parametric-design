@@ -1302,3 +1302,9 @@ All 459 extracted files matched the archive by length and CRC-32. Windows valida
 - Preregistered (561f066; low-spin amendment c489b6e before reading). 12 QBlade configurations (dynamic stall x curvature correction x 3 polars) on both measured rotors, reformulated DMS (12 configurations), and a curved-blade consistency check.
 - No fast evaluator passes on both rotors, in full or low-spin range, directly or with a linear correction. Configurations that fit one rotor miss the other by 0.06-0.3 in Cp. Reformulated DMS and curved-blade check also fail.
 - Per the preregistration, the best fast model may only rank designs (labelled unvalidated) with validated CFD confirming winners. See output/rotor_validation/20261121/evaluator_day/REPORT.md.
+
+## Finalist meshing fix (A20) - 2026-11-29
+
+- PC A's N2_ripple failed twice ("bad object header version number"). Root cause: the smooth blade loft crosses itself near the blade ends, Fluent Meshing merged the blade voids into the rotor air and crashed while writing the mesh.
+- The runner now rebuilds such a design with a ruled loft (A20), checks the mesh regions before writing, and reuses only meshes marked complete. Verified on the main PC: ruled N2_ripple meshes at 6 mm (502,587 cells) and the solver case prepares. No Fluent solve was run here.
+

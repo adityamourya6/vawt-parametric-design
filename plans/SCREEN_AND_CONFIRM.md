@@ -346,3 +346,12 @@ Agreed with the user after the one-day qualification found no fast evaluator qua
   - one Fluent validation case;
   - our curved, helical design verified only by 2D CFD at mid-height;
   - no 3D or physical test unless one is added.
+
+### Amendment A20 (2026-11-29): ruled-loft fallback for a finalist CFD domain that cannot be meshed
+- **Observed (PC A, N2_ripple):** Fluent Meshing joined the two sides of each blade, merged the blade voids into the rotor air (rotor-air region 683,796 mm3 instead of about 8.5e7) and crashed while writing the 7 mm mesh (exit c0000374). The partial file then failed to read ("bad object header version number"). Reproduced on the main PC at 4, 5, 6 and 7 mm, and with a 0.1 mm share-topology gap.
+- **Cause:** the smooth loft (gmsh `addThruSections`, 17 QBlade sections, `makeRuled=False`) overshoots between the first sections near the blade ends, so the upper and lower blade surfaces cross just ahead of the sharp trailing edge (visible in the y = 10 mm cross-section). The STEP passes the OpenCASCADE validity check; the sections themselves do not cross.
+- **Change:** if no mesh size works for a design's smooth-loft domain, the runner rebuilds that domain with a ruled loft through the same 17 sections and meshes again; `queue_status.json` records `loft_<name>`. Designs that mesh with the smooth loft are unchanged.
+- **Size of the change (N2_ripple):** rotor-air volume 85,930,524 mm3 (smooth) vs 85,924,078 mm3 (ruled), i.e. 6,446 mm3, about 1% of the two blades' volume. Ruled mesh at 6 mm: 502,587 cells, minimum orthogonal quality 0.106, solver case prepared without error (main PC check).
+- **Scope:** a CFD-domain representation change for one finalist, not a change to the design parameters or the QBlade geometry. Its Fluent result carries this as a declared deviation.
+- **Guards added:** the mesh script refuses a mesh whose rotor-air region is too small or whose blade-void count differs from the blade count; it writes `<mesh>.ok` only after Fluent survives the write; the runner reuses only meshes with a matching `.ok`.
+

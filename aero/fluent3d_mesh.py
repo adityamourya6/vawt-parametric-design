@@ -45,7 +45,7 @@ def setargs(task, values):
         getattr(task, k).set_state(v)
 
 
-def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None, first_height=None, growth=1.2):
+def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=None, interface_size=None, te_size=.5, sharp=False, min_size=None, first_height=None, growth=1.2, share_gap=None, share_rel=.02):
     folder, step, out_mesh = Path(folder).resolve(), Path(step).resolve(), Path(out_mesh).resolve()
     m = pf.connect_to_fluent(server_info_file_name=str(folder/'server_info.txt'))
     wt = m.watertight()
@@ -102,6 +102,13 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
     counts = {k: sum(1 for z in zones.values() if z['type'] == k) for k in
               ('velocity-inlet', 'pressure-outlet', 'symmetry', 'interface', 'wall')}
     print('ZONES after surface mesh', json.dumps(counts), flush=True)
+    st = getattr(wt, 'apply_share_topology', None)  # runs inside update_boundaries: configure it before that
+    if st is not None:
+        print('ST defaults', str(st.arguments())[:2500], flush=True)
+        if share_gap is not None:                     # 2026-11-29: the defaults (0.75 mm gap, 0.1 x local size join
+            st.gap_distance.set_state(share_gap)      # tolerance) join the two halves of a sharp blade near its tip
+            st.share_topology_preferences.relative_share_topology_tolerance.set_state(share_rel)
+            print('ST set', str(st.arguments())[:2500], flush=True)
     ub = wt.update_boundaries
     print('UB defaults', str(ub.arguments())[:1500], flush=True)
     setargs(ub, {'selection_type': 'zone', 'boundary_zone_list': list(zones),
@@ -119,6 +126,22 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
     keep = sorted(names, key=vol.get)[-2:]            # stator box and rotor air; the rest are blade interiors
     types = ['fluid' if n in keep else 'dead' for n in names]
     print('REGION VOLUMES mm3', {n: round(vol[n]) for n in names}, flush=True)
+    # Guard (2026-11-29, PC A N2_ripple 7 mm): a wrong face join can merge the blade voids into the rotor air.
+    # Fluent then meshes the blade interiors as fluid and can crash while writing. Refuse such a mesh here.
+    rotor_air = sorted(vol.values())[-2] if len(vol) >= 2 else 0.
+    voids = sorted(vol.values())[:-2]
+    big_voids = [v for v in voids if v > 1e4]         # ignore slivers from the join; count real blade voids
+    # blade count from the domain metadata written next to the STEP (face counting fails for ruled lofts)
+    meta = step.with_suffix('.json')
+    n_blades_expected = json.loads(meta.read_text()).get('blades') if meta.exists() else None
+    if n_blades_expected is None:                     # no metadata: identical blades must give near-equal voids
+        n_blades_expected = len(big_voids) if big_voids and max(big_voids) < 1.05*min(big_voids) else -1
+    cyl_guess = 3.14159*(1.5*R*1e3)**2*(H*1e3)        # lower bound on rotor-air volume (mm3): the rotor cylinder is larger
+    print('REGION CHECK rotor_air', round(rotor_air), 'blade voids', [round(v) for v in big_voids],
+          'expected blades', n_blades_expected, flush=True)
+    if rotor_air < .5*cyl_guess or len(big_voids) != n_blades_expected:
+        raise RuntimeError(f'region check failed: rotor air {rotor_air:.0f} mm3, blade voids {len(big_voids)} '
+                           f'(expected {n_blades_expected}); the surface mesh joined faces it should not have')
     print('REGIONS', dict(zip(names, types)), flush=True)
     if names:
         setargs(ur, {'region_name_list': names, 'region_type_list': types})
@@ -149,7 +172,9 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
         time.sleep(5)
     print('MESH BYTES', out_mesh.stat().st_size, flush=True)
     (out_mesh.parent/(out_mesh.name+'.zones.json')).write_text(json.dumps(zones, indent=1)+'\n')
+    mu.get_all_objects()                              # raises if Fluent crashed while writing (seen on PC A: c0000374)
     print('WROTE', out_mesh, flush=True)
+    (out_mesh.parent/(out_mesh.name+'.ok')).write_text(json.dumps({'bytes': out_mesh.stat().st_size})+chr(10))
     try:                                              # close Fluent cleanly so the HDF5 file is closed, not killed mid-write
         m.exit()
     except Exception as e:
@@ -163,4 +188,6 @@ if __name__ == '__main__':
          interface_size=float(kw['interface']) if 'interface' in kw else None,
          max_size=float(kw['max']) if 'max' in kw else None, n_layers=int(kw.get('layers', 5)),
          min_size=float(kw['min']) if 'min' in kw else None,
-         first_height=float(kw['fh']) if 'fh' in kw else None, growth=float(kw.get('growth', 1.2)))
+         first_height=float(kw['fh']) if 'fh' in kw else None, growth=float(kw.get('growth', 1.2)),
+         share_gap=float(kw['gap']) if 'gap' in kw else None,
+         share_rel=float(kw.get('rel', .02)))

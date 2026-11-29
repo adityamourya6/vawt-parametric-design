@@ -146,6 +146,13 @@ def mesh_ok(path):
         return False
     if head[:8] != HDF5_SIGNATURE or size < 1_000_000:
         return False
+    if path.name.endswith('.msh.h5'):    # the mesh script writes <mesh>.ok only after Fluent survived the write
+        okf = path.with_name(path.name+'.ok')
+        try:
+            if json.loads(okf.read_text()).get('bytes') != size:
+                return False
+        except (OSError, ValueError):
+            return False
     ver = head[8]
     if ver in (0, 1):                    # superblock v0/v1: offset size at byte 13, EOF address after base and free-space
         so = head[13]
@@ -162,6 +169,10 @@ def mesh_ok(path):
 def set_aside(path):
     bad = path.with_name(path.name+f'.bad{int(time.time())}')
     path.rename(bad)
+    for extra in ('.ok', '.zones.json'):
+        e = path.with_name(path.name+extra)
+        if e.exists():
+            e.rename(bad.with_name(bad.name+extra))
     log(**{f'set_aside_{path.name}': bad.name})
     return bad
 
