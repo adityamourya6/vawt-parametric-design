@@ -118,22 +118,82 @@ def wait_cheng(revs=3):
     log(cheng='stopped after revolution 3', cheng_cp=json.loads(status.read_text())['cp_per_rev'])
 
 
+HDF5_SIGNATURE = bytes([0x89]) + b'HDF' + bytes([13, 10, 26, 10])
+
+
+def wait_stable(path, checks=3, every=5, timeout=900):
+    """Wait until a file's size has stopped changing (Fluent can still be writing after a script returns)."""
+    last, same, t0 = -1, 0, time.time()
+    while time.time()-t0 < timeout:
+        n = path.stat().st_size if path.exists() else -1
+        same = same+1 if n == last and n > 0 else 0
+        if same >= checks:
+            return n
+        last = n
+        time.sleep(every)
+    return path.stat().st_size if path.exists() else -1
+
+
+def mesh_ok(path):
+    """Integrity check of a .msh.h5 / .cas.h5 without h5py: HDF5 signature at offset 0, and the end-of-file address
+    stored in the HDF5 superblock is not beyond the real file size. A file cut off mid-write fails the second test
+    (Fluent then reports 'bad object header version number' when it reads it)."""
+    try:
+        size = path.stat().st_size
+        with open(path, 'rb') as f:
+            head = f.read(64)
+    except OSError:
+        return False
+    if head[:8] != HDF5_SIGNATURE or size < 1_000_000:
+        return False
+    ver = head[8]
+    if ver in (0, 1):                    # superblock v0/v1: offset size at byte 13, EOF address after base and free-space
+        so = head[13]
+        at = 24 + (4 if ver == 1 else 0) + 2*so
+    elif ver in (2, 3):                  # superblock v2/v3: offset size at byte 9, EOF address after base and extension
+        so = head[9]
+        at = 12 + 2*so
+    else:
+        return False
+    eof = int.from_bytes(head[at:at+so], 'little')
+    return 0 < eof <= size
+
+
+def set_aside(path):
+    bad = path.with_name(path.name+f'.bad{int(time.time())}')
+    path.rename(bad)
+    log(**{f'set_aside_{path.name}': bad.name})
+    return bad
+
+
 def mesh(name):
     R, H, chord = dims(name)
     folder = D/f'mesh_{name}'
     for size in (6, 7, 8):              # restart: reuse any mesh already made, never retry a size that failed
-        if (folder/f'{name}_B{size}.msh.h5').exists():
-            return folder/f'{name}_B{size}.msh.h5', size
+        f = folder/f'{name}_B{size}.msh.h5'
+        if f.exists():
+            if mesh_ok(f):
+                return f, size
+            set_aside(f)                # damaged file: remake it instead of handing it to the solver
     for size in (6, 7, 8):
         out = folder/f'{name}_B{size}.msh.h5'
         start_fluent(folder, meshing=True)
         rc = py('aero.fluent3d_mesh', str(folder), str(D/f'geometry/{name}_domain_sharp.step'), str(R), str(H), str(chord),
                 str(size), str(out), 'sharp', 'interface=30', 'max=1600', 'min=1.5', 'layers=6', 'fh=1.5', 'growth=1.3',
                 logfile=folder/f'mesh_B{size}.log')
-        kill_fluent(folder)
-        log(**{f'mesh_{name}_{size}mm': 'ok' if out.exists() else f'failed rc={rc}'})
         if out.exists():
+            wait_stable(out)            # never kill Fluent while it is still writing the mesh
+        for _ in range(60):             # the script closes Fluent itself; give it time before forcing it
+            if not _procs('cx2610.exe'):
+                break
+            time.sleep(5)
+        kill_fluent(folder)
+        good = out.exists() and mesh_ok(out)
+        log(**{f'mesh_{name}_{size}mm': 'ok' if good else (f'damaged file, set aside' if out.exists() else f'failed rc={rc}')})
+        if good:
             return out, size
+        if out.exists():
+            set_aside(out)
     raise RuntimeError(f'no mesh under the cap for {name}')
 
 
@@ -145,8 +205,13 @@ def prepare(name, msh):
         return case
     start_fluent(folder)
     rc = py('aero.fluent3d_prepare', str(folder), str(msh), str(case), str(U), str(R), str(TSRS[0]), logfile=folder/'prepare.log')
+    if case.exists():
+        wait_stable(case)
     kill_fluent(folder)
     if not case.exists():
+        logtxt = (folder/'prepare.log').read_text(errors='ignore') if (folder/'prepare.log').exists() else ''
+        if 'bad object header' in logtxt.lower() and Path(msh).exists():
+            set_aside(Path(msh))        # the next start remakes the mesh instead of reading the damaged one again
         raise RuntimeError(f'prepare failed for {name} rc={rc}')
     log(**{f'prepared_{name}': str(case.relative_to(ROOT))})
     return case

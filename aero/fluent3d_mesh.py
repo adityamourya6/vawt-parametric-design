@@ -6,6 +6,7 @@ watertight workflow in one session crashes Fluent 2026 R1). Lengths in the workf
 Usage: python -m aero.fluent3d_mesh <folder with server_info.txt> <domain.step> <R_m> <H_m> <chord_m> <blade_size_mm> <out.msh.h5>
 """
 import json
+import time
 import sys
 from pathlib import Path
 
@@ -138,8 +139,21 @@ def main(folder, step, R, H, chord, blade_size, out_mesh, n_layers=5, max_size=N
     m.tui.file.write_mesh(f'"{out_mesh}"')        # quoted: the project path contains spaces
     if not out_mesh.exists():
         raise RuntimeError('mesh file was not written')
+    last, same = -1, 0                               # HDF5 is written in pieces: wait until the size stops changing
+    for _ in range(120):
+        n = out_mesh.stat().st_size
+        same = same+1 if n == last and n > 0 else 0
+        if same >= 3:
+            break
+        last = n
+        time.sleep(5)
+    print('MESH BYTES', out_mesh.stat().st_size, flush=True)
     (out_mesh.parent/(out_mesh.name+'.zones.json')).write_text(json.dumps(zones, indent=1)+'\n')
     print('WROTE', out_mesh, flush=True)
+    try:                                              # close Fluent cleanly so the HDF5 file is closed, not killed mid-write
+        m.exit()
+    except Exception as e:
+        print('EXIT', type(e).__name__, e, flush=True)
 
 
 if __name__ == '__main__':

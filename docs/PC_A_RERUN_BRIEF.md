@@ -98,6 +98,14 @@ python -m aero.fluent3d_finalists run --label pcA --designs N2_power N2_ripple N
 3. Close any leftover Fluent processes (`fluent.exe`, `cx2610.exe`) in Task Manager.
 4. Run the **same command** again (phase 1 or phase 2, whichever was running). Finished runs and meshes are skipped automatically.
 
+## 6b. If Fluent reports "bad object header version number"
+This means the mesh file was cut off while it was being written (the runner used to force-close Fluent as soon as the meshing script returned). Fixed on 2026-11-29: the meshing script now waits until the file stops growing and closes Fluent itself, and the runner checks every `.msh.h5` (HDF5 signature plus the end-of-file address in its header against the real size) before using it. A damaged mesh is renamed to `*.msh.h5.bad<time>` and made again automatically.
+1. `git pull` (you need commit "Stop cutting off mesh files" or later).
+2. Close any leftover Fluent processes in Task Manager.
+3. Delete `output/rotor_validation/finalists/<name>/solve_<name>/` if it exists but has no `<name>.cas.h5`.
+4. Run the **same command** again. You don't need to delete the damaged mesh: it is set aside automatically.
+5. If it happens again, send `mesh_<name>/mesh_B7.log`, `solve_<name>/prepare.log`, the size of the `.msh.h5` file in bytes, and the free disk space.
+
 ## 7. What to send back
 - **If push worked:** nothing extra; the results are in git.
 - **If not:** zip and send only these:
