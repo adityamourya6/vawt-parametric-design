@@ -1,0 +1,351 @@
+
+Importing one geom object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by mshah on MEET_SHAH winx64 on Mon Nov 30 09:33:59 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160/out1796011438.3552724160.tgf'
+    converting file 'N3_ripple_domain_sharp.step' (1 of 1) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\geometry\\N3_ripple_domain_sharp.step' ...
+    setting enclosure and symmetry processing to False
+    setting stitch type to PROGRAMTOLERANCE
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    attaching to assembly ...
+    attaching to assembly done in 3.453 [s]
+    processing assembly 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\geometry\\N3_ripple_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 4.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 4.2' with ID 5
+    processing data ...
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 6
+                    Face     : 24
+                    Loop     : 24
+                    Edge     : 36
+                    Vertex   : 24
+                    Surface  : 24
+                    Curve    : 36
+                Tessellation summary:
+                    Face facets  : 6444
+                    Edge segments: 1669
+                Bounding box:
+                    (-1369.649225517, -1230, -1369.649225517) x (2739.298451034, 1640, 1369.649225517)
+                Assembly component hierarchy:
+                    'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\geometry\\N3_ripple_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 4.1'
+                      'Open CASCADE STEP translator 7.8 4.2'
+    
+    
+    exporting FLTG data to file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\out1796011438.3552724160.tgf' ...
+    writing face-based mesh file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\out1796011438.3552724160.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 24
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 3.680 [s]
+
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160/out1796011438.3552724160.tgf"...
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160/out1796011438.3552724160.tgf"...
+nodes: 3234
+faces: 6444
+cells: 0
+analyzing boundary connectivity...done.
+
+---------------- Import of N3_ripple_domain_sharp, consisting of 2 parts/objects, complete. 
+ 
+Old associated edges are replaced by new ones
+Extracted 15 exterior edges and 3 interior edges.
+Old associated edges are replaced by new ones
+Extracted 9 exterior edges and 0 interior edges.
+
+---------------- Import complete in  0.15 minutes.
+
+
+ZONES {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 12}
+TE strips (facets): {} main surfaces: [881, 881, 881, 1011, 1011, 1011]
+SIZING list attribute: boi_face_zone_list
+Meshing> 
+---------------- A local size of 6 was added to blades
+SIZING list attribute: boi_face_zone_list
+
+---------------- A local size of 30 was added to interface
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\TaskObject3.msh.h5" ...
+writing 25 node zones
+writing 27 edge zones 
+writing 24 face zones 
+writing node curvature data
+done.
+---------------- The Global Max size was adjusted to 1600 
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\N3_ripple_domain_sharp.sf"...
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\N3_ripple_domain_sharp.sf"...
+Done.
+
+
+---------------- The Global Growth Rate was adjusted to 1.3 
+
+Importing one mesh object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by mshah on MEET_SHAH winx64 on Mon Nov 30 09:34:17 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160/out1796011456.7129144160.tgf'
+    converting file 'N3_ripple_domain_sharp.step.pmdb' (1 of 1) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\\\N3_ripple_domain_sharp.step.pmdb' ...
+    setting enclosure and symmetry processing to False
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    initializing part manager from file ...
+    processing assembly 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\geometry\\N3_ripple_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 4.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 4.2' with ID 5
+    processing data ...
+    loading size function background grid from file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\\\N3_ripple_domain_sharp.sf' ...
+    reading size function background grid file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\\\N3_ripple_domain_sharp.sf' ...
+     Read 87263 vertices
+    initializing size function background grid done in 0.051 [s]
+    tessellating 24 faces done in 41.616 [s]
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 6
+                    Face     : 24
+                    Loop     : 24
+                    Edge     : 36
+                    Vertex   : 24
+                    Surface  : 24
+                    Curve    : 36
+                Tessellation summary:
+                    Face facets  : 94016
+                    Edge segments: 3312
+                Bounding box:
+                    (-1369.649169921875, -1230, -1369.649169921875) x (2739.29833984375, 1640, 1369.649169921875)
+                Assembly component hierarchy:
+                    'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\geometry\\N3_ripple_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 4.1'
+                      'Open CASCADE STEP translator 7.8 4.2'
+    
+    
+    exporting FLTG data to file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\out1796011456.7129144160.tgf' ...
+    writing face-based mesh file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\FM_MEET_SHAH_4160\\out1796011456.7129144160.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 24
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 42.254 [s]
+
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160/out1796011456.7129144160.tgf"...
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160/out1796011456.7129144160.tgf"...
+nodes: 47020
+faces: 94016
+cells: 0
+appending mesh...
+done.
+
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\\N3_ripple_domain_sharp.sf"...
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\\N3_ripple_domain_sharp.sf"...
+ Read 87263 vertices
+0 faces marked.
+0 faces marked.
+46027 faces marked.
+
+---------------- Surface Meshing of N3_ripple_domain_sharp complete in  0.77 minutes.
+
+---------------- After surface meshing, 2 objects/parts have been detected. Either the Share Topology task should be added, or the Non-Conformal option should be invoked.
+
+---------------- Describe Geometry task complete in  0.00 minutes.
+MESH OBJECTS ['open-cascade-step-translator-7.8-4.1-solid', 'open-cascade-step-translator-7.8-4.2-solid'] 24 zones
+ZONES after surface mesh {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 12}
+ST defaults {'share_topology_preferences': {'rename_internals_by_body_names': True, 'share_topology_angle': 40.0, 'join_tolerance_increment': 0.05, 'relative_share_topology_tolerance': 0.1, 'show_in_gui': False, 'operation': 'Join-Intersect', 'execute_join_intersect': 'Join Only', 'number_of_join_tries': 3}, 'gap_distance': 0.75, 'surface_mesh_preferences': {'parallel_region_compute': 'no', 'remove_steps': False, 'quality_improve_skewness_limit': 0.8, 'quality_improve_collapase_skewness_limit': 0.95, 'quality_improve_max_angle': 80.0, 'auto_surface_remesh': 'auto', 'improve_quality': True, 'auto_assign_zone_types': True, 'fold_face_limit': 10.0, 'self_intersect_check': True, 'thin_volume_meshing_auto_control_creation': True}, 'improve_surface_mesh_preferences': {}}
+UB defaults {'boundary_zone_type_list': None, 'old_boundary_zone_list': None, 'selection_type': 'zone', 'boundary_zone_list': None, 'old_boundary_zone_type_list': None}
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\TaskObject5.msh.h5" ...
+writing 50 node zones
+writing 52 edge zones 
+writing 48 face zones 
+writing node curvature data
+done.Gaps removed between open-cascade-step-translator-7.8-4.1-solid and open-cascade-step-translator-7.8-4.2-solid 
+3 pair(s) found.
+Joining...
+ open-cascade-step-translator-7.8-4.1-solid.2 and open-cascade-step-translator-7.8-4.2-solid.7 
+ open-cascade-step-translator-7.8-4.1-solid.3 and open-cascade-step-translator-7.8-4.2-solid.8 
+ open-cascade-step-translator-7.8-4.1-solid.1 and open-cascade-step-translator-7.8-4.2-solid.6 
+ Warning: Remeshing may alter the final dihedral angle.
+Done.
+0 pair(s) found.
+
+    computing regions...done
+
+---------------- 4 disconnected regions have been detected 
+0 faces marked.
+Deleting import_curvature_0
+Deleting import_proximity_0
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\n3_ripple_domain_sharp.sf"...
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\n3_ripple_domain_sharp.sf"...
+Done.
+
+
+remeshing...
+
+
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+                                        name skewed-cells (> 0.80)    averaged-skewness maximum-skewness face count
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+
+  open-cascade-step-translator-7.8-4.2-solid                     0          0.023760946       0.35744327       6000
+  open-cascade-step-translator-7.8-4.1-solid                     0          0.022917889       0.53483798      53508
+open-cascade-step-translator-7.8-4.1-solid:1                     0          0.023139201       0.53483798      16154
+open-cascade-step-translator-7.8-4.1-solid:2                     0          0.022911782       0.51040806      16162
+open-cascade-step-translator-7.8-4.1-solid:3                     0           0.02299576       0.50763552      16180
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+                                        name skewed-cells (> 0.80)    averaged-skewness maximum-skewness face count
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+
+                      n3_ripple_domain_sharp                     0          0.023008577       0.53483798      54496
+
+---------------- Surface Quality improvement complete in :  0.01 minutes. The final maximum surface skewness is  0.53. 
+
+
+---------------- After Surface mesh, the model consists of 5 fluid/solid regions and 0 voids.
+
+---------------- Share Topology of n3_ripple_domain_sharp complete in  0.18 minutes with a maximum skewness of  0.53. 
+
+
+---------------- Boundary Conditions Updated
+UR defaults {'region_type_list': None, 'region_name_list': None, 'old_region_type_list': None, 'old_region_name_list': None}
+OBJECTS ['origin-open-cascade-step-translator-7.8-4.1-solid', 'origin-open-cascade-step-translator-7.8-4.2-solid', 'n3_ripple_domain_sharp']
+REGION OBJECT n3_ripple_domain_sharp
+REGION VOLUMES mm3 {'open-cascade-step-translator-7.8-4.2-solid': 32219034901, 'open-cascade-step-translator-7.8-4.1-solid': 82682120, 'open-cascade-step-translator-7.8-4.1-solid:1': 649989, 'open-cascade-step-translator-7.8-4.1-solid:2': 650042, 'open-cascade-step-translator-7.8-4.1-solid:3': 649922}
+REGION CHECK rotor_air 82682120 blade voids [649922, 649989, 650042] expected blades 3
+REGIONS {'open-cascade-step-translator-7.8-4.2-solid': 'fluid', 'open-cascade-step-translator-7.8-4.1-solid': 'fluid', 'open-cascade-step-translator-7.8-4.1-solid:1': 'dead', 'open-cascade-step-translator-7.8-4.1-solid:2': 'dead', 'open-cascade-step-translator-7.8-4.1-solid:3': 'dead'}
+
+---------------- Regions Updated
+
+Created Scoped Prism: blade-layers
+
+---------------- Inflation control added to n3_ripple_domain_sharp
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\FM_MEET_SHAH_4160\TaskObject11.msh.h5" ...
+writing 90 node zones
+writing 90 edge zones 
+writing 45 face zones 
+writing node curvature data
+done.Found 30 faces with invalid dihedral angle
+
+    updating regions...
+    done.
+checking object "n3_ripple_domain_sharp"...
+    skipping validating regions of mesh object "n3_ripple_domain_sharp"...done.
+auto meshing object n3_ripple_domain_sharp...
+
+processing scoped prisms...
+    starting orientation...
+done.
+    setting prism growth...done.
+done.
+Identifying Topology...
+
+The octree hexcore cells will be refined using local surface mesh sizes and body of influence (boi) size controls, if there are any defined.
+Generating Prisms...
+
+Generating initial mesh...
+
+Refining mesh...
+
+Create polyhedra ...
+
+delete virtual and dead zones.
+
+Merging zones...
+
+Cleaning up dead entities...
+
+
+Merging Domains...
+done.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:1_3.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:1_2.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:1.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:2_3.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:2_1.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:2.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:3_3.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:3_1.
+merge zones into open-cascade-step-translator-7.8-4.1-solid-open-cascade-step-translator-7.8-4.1-solid:3.
+
+                     name       id cells (quality < 0.05)  minimum quality cell count
+------------------------- -------- ---------------------- ---------------- ----------
+open-cascade-step-translator-7.8-4.1-solid:3     1781                      0       0.12020096      62372
+open-cascade-step-translator-7.8-4.1-solid:1     1775                      0       0.12300257      61914
+open-cascade-step-translator-7.8-4.1-solid:2     1772                      0       0.12585121      61903
+open-cascade-step-translator-7.8-4.1-solid     1201                      0       0.20008455     326046
+open-cascade-step-translator-7.8-4.2-solid     1196                      0       0.20101776      38658
+
+                     name       id cells (quality < 0.05)  minimum quality cell count
+------------------------- -------- ---------------------- ---------------- ----------
+          Overall Summary     none                      0       0.12020096     550893
+
+Total Number of Cell Zones : 5
+
+[Quality Measure : Orthogonal Quality]
+
+---------------- Volume mesh creation completed in :  0.66 minutes
+
+---------------- 550893 cells were created in :  0.72 minutes
+
+---------------- The mesh has a minimum Orthogonal Quality of:  0.12 
+
+---------------- The volume meshing of n3_ripple_domain_sharp is complete.
+
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\N3_ripple_B6.msh.h5" ...
+writing 66 node zones
+writing 63 edge zones 
+writing 21 face zones 
+writing 5 cell zones 
+writing boundary layer flags
+writing node curvature data
+done.Copying the required intermediate mesh files into C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N3_ripple\\mesh_N3_ripple\\N3_ripple_B6_workflow_files
+Done.
+MESH BYTES 66663231
+WROTE C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N3_ripple\mesh_N3_ripple\N3_ripple_B6.msh.h5

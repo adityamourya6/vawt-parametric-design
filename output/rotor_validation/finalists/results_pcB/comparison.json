@@ -1,0 +1,134 @@
+{
+ "source": "PC B (RTX 3050 Laptop), repo commit 93b8301, unchanged pipeline; reports received 2026-11-30",
+ "reference": {
+  "complete": true,
+  "settled": true,
+  "cp": -0.008131664103457071,
+  "ripple": 0.031178530685158006,
+  "main_pc_cp": -0.008130903530681098,
+  "difference": -7.605727759731756e-07,
+  "within_tolerance": true,
+  "tolerance": 0.005
+ },
+ "baseline_main_pc": {
+  "1.25": {
+   "cp": -0.008130903530681098,
+   "ripple": 0.031179966145472793
+  },
+  "1.5": {
+   "cp": -0.048643964458549904,
+   "ripple": 0.020935241156863075
+  }
+ },
+ "decision_margin_cp": 0.01,
+ "designs": {
+  "N2_balanced 1.25": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": 0.04644,
+   "cp_gain": 0.05457,
+   "ripple": 0.17696,
+   "ripple_ratio": 5.675
+  },
+  "N2_balanced 1.5": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": 0.02091,
+   "cp_gain": 0.06955,
+   "ripple": 0.1402,
+   "ripple_ratio": 6.697
+  },
+  "N3_power 1.25": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": 0.00302,
+   "cp_gain": 0.01116,
+   "ripple": 0.07969,
+   "ripple_ratio": 2.556
+  },
+  "N3_power 1.5": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.03987,
+   "cp_gain": 0.00878,
+   "ripple": 0.07406,
+   "ripple_ratio": 3.537
+  },
+  "N3_ripple 1.25": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.00427,
+   "cp_gain": 0.00387,
+   "ripple": 0.04609,
+   "ripple_ratio": 1.478
+  },
+  "N3_ripple 1.5": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.04768,
+   "cp_gain": 0.00096,
+   "ripple": 0.0429,
+   "ripple_ratio": 2.049
+  },
+  "N4_power 1.25": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.03141,
+   "cp_gain": -0.02328,
+   "ripple": 0.02048,
+   "ripple_ratio": 0.657
+  },
+  "N4_power 1.5": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.09225,
+   "cp_gain": -0.04361,
+   "ripple": 0.01679,
+   "ripple_ratio": 0.802
+  },
+  "N4_balanced 1.25": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.03168,
+   "cp_gain": -0.02355,
+   "ripple": 0.0197,
+   "ripple_ratio": 0.632
+  },
+  "N4_balanced 1.5": {
+   "pc": "pcB",
+   "settled": true,
+   "revs": 7,
+   "cp": -0.09526,
+   "cp_gain": -0.04662,
+   "ripple": 0.01678,
+   "ripple_ratio": 0.802
+  },
+  "N2_ripple 1.25": {
+   "pc": "main",
+   "settled": true,
+   "revs": 7,
+   "cp": 0.05489,
+   "cp_gain": 0.06302,
+   "ripple": 0.17993,
+   "ripple_ratio": 5.771
+  },
+  "N2_ripple 1.5": {
+   "pc": "main",
+   "settled": true,
+   "revs": 7,
+   "cp": 0.03268,
+   "cp_gain": 0.08133,
+   "ripple": 0.14533,
+   "ripple_ratio": 6.942
+  }
+ }
+}

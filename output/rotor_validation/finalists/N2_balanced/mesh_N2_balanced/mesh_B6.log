@@ -1,0 +1,342 @@
+
+Importing one geom object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by mshah on MEET_SHAH winx64 on Mon Nov 30 04:39:33 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164/out1795993772.89520641164.tgf'
+    converting file 'N2_balanced_domain_sharp.step' (1 of 1) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\geometry\\N2_balanced_domain_sharp.step' ...
+    setting enclosure and symmetry processing to False
+    setting stitch type to PROGRAMTOLERANCE
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    attaching to assembly ...
+    attaching to assembly done in 3.36 [s]
+    processing assembly 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\geometry\\N2_balanced_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 1.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 1.2' with ID 5
+    processing data ...
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 5
+                    Face     : 20
+                    Loop     : 20
+                    Edge     : 30
+                    Vertex   : 20
+                    Surface  : 20
+                    Curve    : 30
+                Tessellation summary:
+                    Face facets  : 5196
+                    Edge segments: 1320
+                Bounding box:
+                    (-1374.037475585938, -1230, -1374.037475585938) x (2748.074951171875, 1640, 1374.037475585938)
+                Assembly component hierarchy:
+                    'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\geometry\\N2_balanced_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 1.1'
+                      'Open CASCADE STEP translator 7.8 1.2'
+    
+    
+    exporting FLTG data to file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\out1795993772.89520641164.tgf' ...
+    writing face-based mesh file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\out1795993772.89520641164.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 20
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 3.527 [s]
+
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164/out1795993772.89520641164.tgf"...
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164/out1795993772.89520641164.tgf"...
+nodes: 2608
+faces: 5196
+cells: 0
+analyzing boundary connectivity...done.
+
+---------------- Import of N2_balanced_domain_sharp, consisting of 2 parts/objects, complete. 
+ 
+Old associated edges are replaced by new ones
+Extracted 11 exterior edges and 2 interior edges.
+Old associated edges are replaced by new ones
+Extracted 9 exterior edges and 0 interior edges.
+
+---------------- Import complete in  0.12 minutes.
+
+
+ZONES {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 8}
+TE strips (facets): {} main surfaces: [1035, 1035, 1207, 1207]
+SIZING list attribute: boi_face_zone_list
+Meshing> 
+---------------- A local size of 6 was added to blades
+SIZING list attribute: boi_face_zone_list
+
+---------------- A local size of 30 was added to interface
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\TaskObject3.msh.h5" ...
+writing 21 node zones
+writing 22 edge zones 
+writing 20 face zones 
+writing node curvature data
+done.
+---------------- The Global Max size was adjusted to 1600 
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\N2_balanced_domain_sharp.sf"...
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\N2_balanced_domain_sharp.sf"...
+Done.
+
+
+---------------- The Global Growth Rate was adjusted to 1.3 
+
+Importing one mesh object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by mshah on MEET_SHAH winx64 on Mon Nov 30 04:39:48 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164/out1795993787.51039641164.tgf'
+    converting file 'N2_balanced_domain_sharp.step.pmdb' (1 of 1) from Workbench to FLTG using output path 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\\\N2_balanced_domain_sharp.step.pmdb' ...
+    setting enclosure and symmetry processing to False
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    initializing part manager from file ...
+    processing assembly 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\geometry\\N2_balanced_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 1.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 1.2' with ID 5
+    processing data ...
+    loading size function background grid from file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\\\N2_balanced_domain_sharp.sf' ...
+    reading size function background grid file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\\\N2_balanced_domain_sharp.sf' ...
+     Read 70295 vertices
+    initializing size function background grid done in 0.042 [s]
+    tessellating 20 faces done in 20.249 [s]
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 5
+                    Face     : 20
+                    Loop     : 20
+                    Edge     : 30
+                    Vertex   : 20
+                    Surface  : 20
+                    Curve    : 30
+                Tessellation summary:
+                    Face facets  : 78848
+                    Edge segments: 2883
+                Bounding box:
+                    (-1374.037475585938, -1230, -1374.037475585938) x (2748.074951171875, 1640, 1374.037475585938)
+                Assembly component hierarchy:
+                    'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\geometry\\N2_balanced_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 1.1'
+                      'Open CASCADE STEP translator 7.8 1.2'
+    
+    
+    exporting FLTG data to file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\out1795993787.51039641164.tgf' ...
+    writing face-based mesh file 'C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\FM_MEET_SHAH_41164\\out1795993787.51039641164.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 20
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 20.631 [s]
+
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164/out1795993787.51039641164.tgf"...
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164/out1795993787.51039641164.tgf"...
+nodes: 39434
+faces: 78848
+cells: 0
+appending mesh...
+done.
+
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\\N2_balanced_domain_sharp.sf"...
+Reading "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\\N2_balanced_domain_sharp.sf"...
+ Read 70295 vertices
+0 faces marked.
+0 faces marked.
+43110 faces marked.
+
+---------------- Surface Meshing of N2_balanced_domain_sharp complete in  0.39 minutes.
+
+---------------- After surface meshing, 2 objects/parts have been detected. Either the Share Topology task should be added, or the Non-Conformal option should be invoked.
+
+---------------- Describe Geometry task complete in  0.00 minutes.
+MESH OBJECTS ['open-cascade-step-translator-7.8-1.1-solid', 'open-cascade-step-translator-7.8-1.2-solid'] 20 zones
+ZONES after surface mesh {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 8}
+ST defaults {'share_topology_preferences': {'share_topology_angle': 40.0, 'rename_internals_by_body_names': True, 'join_tolerance_increment': 0.05, 'relative_share_topology_tolerance': 0.1, 'show_in_gui': False, 'execute_join_intersect': 'Join Only', 'operation': 'Join-Intersect', 'number_of_join_tries': 3}, 'gap_distance': 0.75, 'surface_mesh_preferences': {'parallel_region_compute': 'no', 'remove_steps': False, 'quality_improve_skewness_limit': 0.8, 'quality_improve_collapase_skewness_limit': 0.95, 'quality_improve_max_angle': 80.0, 'auto_surface_remesh': 'auto', 'improve_quality': True, 'auto_assign_zone_types': True, 'fold_face_limit': 10.0, 'self_intersect_check': True, 'thin_volume_meshing_auto_control_creation': True}, 'improve_surface_mesh_preferences': {}}
+UB defaults {'boundary_zone_type_list': None, 'old_boundary_zone_list': None, 'selection_type': 'zone', 'boundary_zone_list': None, 'old_boundary_zone_type_list': None}
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\TaskObject5.msh.h5" ...
+writing 42 node zones
+writing 44 edge zones 
+writing 40 face zones 
+writing node curvature data
+done.Gaps removed between open-cascade-step-translator-7.8-1.1-solid and open-cascade-step-translator-7.8-1.2-solid 
+3 pair(s) found.
+Joining...
+ open-cascade-step-translator-7.8-1.1-solid.1 and open-cascade-step-translator-7.8-1.2-solid.7 
+ open-cascade-step-translator-7.8-1.2-solid.8 and open-cascade-step-translator-7.8-1.1-solid.2 
+ open-cascade-step-translator-7.8-1.1-solid and open-cascade-step-translator-7.8-1.2-solid.6 
+ Warning: Remeshing may alter the final dihedral angle.
+Done.
+0 pair(s) found.
+
+    computing regions...done
+
+---------------- 3 disconnected regions have been detected 
+0 faces marked.
+Deleting import_curvature_0
+Deleting import_proximity_0
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\n2_balanced_domain_sharp.sf"...
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\n2_balanced_domain_sharp.sf"...
+Done.
+
+
+remeshing...
+
+
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+                                        name skewed-cells (> 0.80)    averaged-skewness maximum-skewness face count
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+
+  open-cascade-step-translator-7.8-1.2-solid                     0          0.022057443        0.3524451       5336
+  open-cascade-step-translator-7.8-1.1-solid                     0          0.023431321       0.54774967      39262
+open-cascade-step-translator-7.8-1.1-solid:1                     0          0.023725019       0.50831828      17492
+open-cascade-step-translator-7.8-1.1-solid:2                     0          0.023976007       0.54774967      17402
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+                                        name skewed-cells (> 0.80)    averaged-skewness maximum-skewness face count
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+
+                    n2_balanced_domain_sharp                     0          0.023522965       0.54774967      40230
+
+---------------- Surface Quality improvement complete in :  0.00 minutes. The final maximum surface skewness is  0.55. 
+
+
+---------------- After Surface mesh, the model consists of 4 fluid/solid regions and 0 voids.
+
+---------------- Share Topology of n2_balanced_domain_sharp complete in  0.10 minutes with a maximum skewness of  0.55. 
+
+
+---------------- Boundary Conditions Updated
+UR defaults {'region_type_list': None, 'region_name_list': None, 'old_region_type_list': None, 'old_region_name_list': None}
+OBJECTS ['origin-open-cascade-step-translator-7.8-1.1-solid', 'origin-open-cascade-step-translator-7.8-1.2-solid', 'n2_balanced_domain_sharp']
+REGION OBJECT n2_balanced_domain_sharp
+REGION VOLUMES mm3 {'open-cascade-step-translator-7.8-1.2-solid': 32423975250, 'open-cascade-step-translator-7.8-1.1-solid': 85556436, 'open-cascade-step-translator-7.8-1.1-solid:1': 733259, 'open-cascade-step-translator-7.8-1.1-solid:2': 733164}
+REGION CHECK rotor_air 85556436 blade voids [733164, 733259] expected blades 2
+REGIONS {'open-cascade-step-translator-7.8-1.2-solid': 'fluid', 'open-cascade-step-translator-7.8-1.1-solid': 'fluid', 'open-cascade-step-translator-7.8-1.1-solid:1': 'dead', 'open-cascade-step-translator-7.8-1.1-solid:2': 'dead'}
+
+---------------- Regions Updated
+
+Created Scoped Prism: blade-layers
+
+---------------- Inflation control added to n2_balanced_domain_sharp
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\FM_MEET_SHAH_41164\TaskObject11.msh.h5" ...
+writing 74 node zones
+writing 76 edge zones 
+writing 37 face zones 
+writing node curvature data
+done.Found 2 faces with invalid dihedral angle
+
+    updating regions...
+    done.
+checking object "n2_balanced_domain_sharp"...
+    skipping validating regions of mesh object "n2_balanced_domain_sharp"...done.
+auto meshing object n2_balanced_domain_sharp...
+
+processing scoped prisms...
+    starting orientation...
+done.
+    setting prism growth...done.
+done.
+Identifying Topology...
+
+The octree hexcore cells will be refined using local surface mesh sizes and body of influence (boi) size controls, if there are any defined.
+Generating Prisms...
+
+Generating initial mesh...
+
+Refining mesh...
+
+Create polyhedra ...
+
+delete virtual and dead zones.
+
+Merging zones...
+
+Cleaning up dead entities...
+
+
+Merging Domains...
+done.
+merge zones into open-cascade-step-translator-7.8-1.1-solid-open-cascade-step-translator-7.8-1.1-solid:1_3.
+merge zones into open-cascade-step-translator-7.8-1.1-solid-open-cascade-step-translator-7.8-1.1-solid:1_1.
+
+                     name       id cells (quality < 0.05)  minimum quality cell count
+------------------------- -------- ---------------------- ---------------- ----------
+open-cascade-step-translator-7.8-1.1-solid:2     1382                      0       0.11423487      67510
+open-cascade-step-translator-7.8-1.1-solid:1     1376                      0       0.10221291      67229
+open-cascade-step-translator-7.8-1.1-solid      975                      0       0.14818648     239740
+open-cascade-step-translator-7.8-1.2-solid      970                      0        0.3836957      33691
+
+                     name       id cells (quality < 0.05)  minimum quality cell count
+------------------------- -------- ---------------------- ---------------- ----------
+          Overall Summary     none                      0       0.10221291     408170
+
+Total Number of Cell Zones : 4
+
+[Quality Measure : Orthogonal Quality]
+
+---------------- Volume mesh creation completed in :  0.31 minutes
+
+---------------- 408170 cells were created in :  0.33 minutes
+
+---------------- The mesh has a minimum Orthogonal Quality of:  0.10 
+
+---------------- The volume meshing of n2_balanced_domain_sharp is complete.
+
+Writing "C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\N2_balanced_B6.msh.h5" ...
+writing 53 node zones
+writing 54 edge zones 
+writing 16 face zones 
+writing 4 cell zones 
+writing boundary layer flags
+writing node curvature data
+done.Copying the required intermediate mesh files into C:\\Users\\mshah\\vawt-parametric-design\\output\\rotor_validation\\finalists\\N2_balanced\\mesh_N2_balanced\\N2_balanced_B6_workflow_files
+Done.
+MESH BYTES 49056725
+WROTE C:\Users\mshah\vawt-parametric-design\output\rotor_validation\finalists\N2_balanced\mesh_N2_balanced\N2_balanced_B6.msh.h5

@@ -1,0 +1,77 @@
+{
+ "mesh_N4_power_6mm": "ok",
+ "updated": "2026-11-30 15:31:09",
+ "mesh_used_N4_power": "6 mm",
+ "prepared_N4_power": "output\\rotor_validation\\finalists\\N4_power\\solve_N4_power\\N4_power.cas.h5",
+ "running": "N4_power TSR 1.5 (GPU)",
+ "result_N4_power_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.016445617868715696,
+   -0.029174881558187815,
+   -0.03152095697942339,
+   -0.03220125629157058,
+   -0.03180497274823521,
+   -0.03130768745344323,
+   -0.03110787926556454
+  ],
+  "cp_last3": -0.03140684648908099,
+  "ripple_dcq_per_rev": [
+   3.2086888698298224,
+   0.03828357895756998,
+   0.02593007561439498,
+   0.023041496915981077,
+   0.021069898329557225,
+   0.020237891683766433,
+   0.020129339755590836
+  ]
+ },
+ "video_N4_power_tsr1.25_gpu": "failed rc=1",
+ "pictures_N4_power_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_N4_power_1.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   -0.032488127090510376,
+   -0.09200977857677843,
+   -0.0948421216179716,
+   -0.09124291181338662,
+   -0.09171300158159729,
+   -0.09276796733651906,
+   -0.0922741542408071
+  ],
+  "cp_last3": -0.09225170771964114,
+  "ripple_dcq_per_rev": [
+   4.5815594019475085,
+   0.043189079291198536,
+   0.02340003572561614,
+   0.016518138182637667,
+   0.017225213965117184,
+   0.016379833352228312,
+   0.016774521538574862
+  ]
+ },
+ "video_N4_power_tsr1.5_gpu": "failed rc=1",
+ "pictures_N4_power_1.5": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ }
+}
