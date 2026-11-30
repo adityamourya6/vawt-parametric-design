@@ -1,0 +1,68 @@
+{
+ "id": "dc62f6770f107",
+ "input_hash": "58aaff225c5d80a3cc5e047472251c397ec6ba9f6de2412e254e5add7e5c6f94",
+ "evaluator": "qblade-screen-v2",
+ "feasible": true,
+ "gate_reason": "ok",
+ "valid": true,
+ "objective": -0.01463693012186156,
+ "details": {
+  "objective_definition": "objective = mean Cp; ripple_dcq = mean (Qmax-Qmin)/(0.5 rho U^2 2RH R), TSR 1.0-1.5 (amendment A2)",
+  "points": {
+   "1.0": {
+    "cp": -0.024347306045119737,
+    "change": 0.002240246535319689,
+    "periodic": true,
+    "ripple_dcq": 0.15935861500920315,
+    "ripple_rel": 6.545225772160759,
+    "ripple_dcq_prev": 0.14843937278407812,
+    "ripple_change_rel": 0.07356028269540252,
+    "ripple_converged": false,
+    "gamma_ceiling_steps": 0,
+    "gamma_steps": 216
+   },
+   "1.25": {
+    "cp": 0.018196951255016452,
+    "change": -0.000370975321955503,
+    "periodic": true,
+    "ripple_dcq": 0.17227292583471102,
+    "ripple_rel": null,
+    "ripple_dcq_prev": 0.17010849540170345,
+    "ripple_change_rel": 0.012723823274648133,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 18,
+    "gamma_steps": 216
+   },
+   "1.5": {
+    "cp": -0.037760435575481394,
+    "change": 0.0016295407600907252,
+    "periodic": true,
+    "ripple_dcq": 0.12135845404719618,
+    "ripple_rel": 4.820857553586987,
+    "ripple_dcq_prev": 0.12593574290758905,
+    "ripple_change_rel": -0.03634622510427128,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 6,
+    "gamma_steps": 216
+   }
+  },
+  "setup": {
+   "dynstall": "oye",
+   "two_point": false,
+   "dphi_deg": 5.0,
+   "revolutions": 24,
+   "panels": 20,
+   "polar": "Sheldahl NACA 0015",
+   "id": "qblade-screen-v2",
+   "objective": "mean Cp and mean ripple dCq, TSR 1.0-1.5 (A2)"
+  },
+  "r_ref_m": 0.13370787667829484,
+  "label": "QBlade screen, unvalidated (RMS 0.06-0.3 on measured rotors); rank only; ripple unvalidated"
+ },
+ "env_label": "main-pc-rtx",
+ "env_digest": "a5921c6a957575c0686ebab175fdc7244dc9e6faf811b1bce201912c1d99d2e5",
+ "git_commit": "145652051549369b4fd93dae6f7095914d0bf674",
+ "ripple_dcq": 0.15099666496370345,
+ "ripple_valid": false,
+ "wall_s": 321.3757872581482
+}

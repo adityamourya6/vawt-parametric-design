@@ -1,0 +1,85 @@
+{"case": "base_tsr2.300", "cp": 0.29713926415275804, "measured": 0.0396, "periodic": false, "wall_min": 3.1}
+{"case": "gamma_iter_500_tsr1.801", "cp": 0.29101136283253953, "measured": 0.1198, "periodic": true, "wall_min": 3.2}
+{"case": "gamma_iter_500_tsr2.300", "cp": 0.29713926415275804, "measured": 0.0396, "periodic": false, "wall_min": 3.3}
+{"case": "gamma_iter_500_relax_0.2_tsr1.801", "cp": 0.29101136283253953, "measured": 0.1198, "periodic": true, "wall_min": 3.4}
+{"case": "gamma_iter_500_relax_0.2_tsr2.300", "cp": 0.29713926415275804, "measured": 0.0396, "periodic": false, "wall_min": 3.3}
+{"case": "panels_40_tsr1.801", "cp": 0.28408623976565445, "measured": 0.1198, "periodic": true, "wall_min": 10.0}
+{"case": "panels_40_tsr2.300", "cp": 0.2569776512762309, "measured": 0.0396, "periodic": false, "wall_min": 10.7}
+{"case": "vortex_strain_on_tsr1.801", "cp": 0.2891037668200257, "measured": 0.1198, "periodic": true, "wall_min": 4.2}
+{"case": "vortex_strain_on_tsr2.300", "cp": 0.277665901372239, "measured": 0.0396, "periodic": true, "wall_min": 3.9}
+{"case": "near_wake_2_tsr1.801", "cp": 0.2856130625953321, "measured": 0.1198, "periodic": true, "wall_min": 6.9}
+{"case": "near_wake_2_tsr2.300", "cp": 0.2681294370740102, "measured": 0.0396, "periodic": false, "wall_min": 6.5}
+{"case": "first_wake_row_0.5_tsr1.801", "cp": 0.2881551531671645, "measured": 0.1198, "periodic": true, "wall_min": 3.7}
+{"case": "first_wake_row_0.5_tsr2.300", "cp": 0.24798247740771326, "measured": 0.0396, "periodic": false, "wall_min": 3.7}
+{"case": "wake_relaxation_0.5_tsr1.801", "cp": 0.2907035088982701, "measured": 0.1198, "periodic": true, "wall_min": 2.9}
+{"case": "wake_relaxation_0.5_tsr2.300", "cp": 0.22694456024924334, "measured": 0.0396, "periodic": false, "wall_min": 2.9}
+{
+ "stage1": {
+  "base": {
+   "errors": {
+    "1.801": 0.17120628831713947,
+    "2.3": 0.257539264152758
+   },
+   "periodic": false,
+   "pass": false
+  },
+  "gamma_iter_500": {
+   "errors": {
+    "1.801": 0.17121136283253952,
+    "2.3": 0.257539264152758
+   },
+   "periodic": false,
+   "pass": false
+  },
+  "gamma_iter_500_relax_0.2": {
+   "errors": {
+    "1.801": 0.17121136283253952,
+    "2.3": 0.257539264152758
+   },
+   "periodic": false,
+   "pass": false
+  },
+  "panels_40": {
+   "errors": {
+    "1.801": 0.16428623976565443,
+    "2.3": 0.2173776512762309
+   },
+   "periodic": false,
+   "pass": false
+  },
+  "vortex_strain_on": {
+   "errors": {
+    "1.801": 0.16930376682002568,
+    "2.3": 0.238065901372239
+   },
+   "periodic": true,
+   "pass": false
+  },
+  "near_wake_2": {
+   "errors": {
+    "1.801": 0.16581306259533207,
+    "2.3": 0.22852943707401022
+   },
+   "periodic": false,
+   "pass": false
+  },
+  "first_wake_row_0.5": {
+   "errors": {
+    "1.801": 0.16835515316716448,
+    "2.3": 0.20838247740771326
+   },
+   "periodic": false,
+   "pass": false
+  },
+  "wake_relaxation_0.5": {
+   "errors": {
+    "1.801": 0.1709035088982701,
+    "2.3": 0.18734456024924334
+   },
+   "periodic": false,
+   "pass": false
+  }
+ },
+ "stage2": {},
+ "verdict": "no variant passes"
+}

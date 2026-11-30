@@ -1,0 +1,255 @@
+{
+ "name": "bo_v3_round_004",
+ "schema": 1,
+ "round": 4,
+ "evaluator": "qblade-screen-v3",
+ "settings": {},
+ "workers": 2,
+ "bounds_file": "designs\\approved_parameter_bounds.json",
+ "designs": [
+  {
+   "id": "dc9069b230deb",
+   "index": 104000,
+   "worker": 0,
+   "params": {
+    "guide_radius_mm": 122.4481206218444,
+    "total_twist_deg": 150.0,
+    "twist_distribution": 0.4,
+    "chord_scale": 1.1530641164789817,
+    "thickness_ratio_multiplier": 1.1949450462474875,
+    "blade_count": 2
+   },
+   "u": [
+    0.6224060310922198,
+    1.0,
+    1.0,
+    0.8826602911974543,
+    0.987362615618719
+   ],
+   "input_hash": "79c252aafd6d6085a4648986430355054aac53d4b4a6cb0063cfe9085291bfec",
+   "search": "N2_power",
+   "weight": 1.0,
+   "predicted_cp": 0.03849670646303102,
+   "predicted_ripple": 0.1294253121474633,
+   "ei_cp_equiv": 0.0004450846036801524,
+   "gate_rejected": 0
+  },
+  {
+   "id": "da179847a58db",
+   "index": 104001,
+   "worker": 1,
+   "params": {
+    "guide_radius_mm": 120.83841708607326,
+    "total_twist_deg": 150.0,
+    "twist_distribution": 0.29356629241878784,
+    "chord_scale": 1.1643451495759585,
+    "thickness_ratio_multiplier": 1.1861158572793857,
+    "blade_count": 2
+   },
+   "u": [
+    0.5419208543036632,
+    1.0,
+    0.8669578655234847,
+    0.9108628739398963,
+    0.9652896431984644
+   ],
+   "input_hash": "2039c0ad134b6305c249f1c50a5b4f48939aa75575360dc7298eb9a4997a9ec0",
+   "search": "N2_balanced",
+   "weight": 0.5,
+   "predicted_cp": 0.03599628674110675,
+   "predicted_ripple": 0.1260150841709919,
+   "ei_cp_equiv": 0.0011941336920495843,
+   "gate_rejected": 0
+  },
+  {
+   "id": "d2cab3174e1f3",
+   "index": 104002,
+   "worker": 0,
+   "params": {
+    "guide_radius_mm": 117.87773075006466,
+    "total_twist_deg": 150.0,
+    "twist_distribution": 0.24448538095580463,
+    "chord_scale": 1.1931703265043525,
+    "thickness_ratio_multiplier": 1.1746553923218679,
+    "blade_count": 2
+   },
+   "u": [
+    0.3938865375032329,
+    1.0,
+    0.8056067261947558,
+    0.9829258162608814,
+    0.9366384808046698
+   ],
+   "input_hash": "0f432b6d59ec1757a002c0fc9cd587fbd5a51d13f3e53b7f3d6fc894f5182dd9",
+   "search": "N2_ripple",
+   "weight": 0.2,
+   "predicted_cp": 0.03041250663242365,
+   "predicted_ripple": 0.1229937459125499,
+   "ei_cp_equiv": 0.0011230329413839646,
+   "gate_rejected": 0
+  },
+  {
+   "id": "dd667ace17206",
+   "index": 104003,
+   "worker": 1,
+   "params": {
+    "guide_radius_mm": 123.63253433732208,
+    "total_twist_deg": 109.51867257249756,
+    "twist_distribution": 0.39837256427520285,
+    "chord_scale": 1.1335499377281106,
+    "thickness_ratio_multiplier": 1.1963659821107462,
+    "blade_count": 3
+   },
+   "u": [
+    0.6816267168661042,
+    0.32531120954162607,
+    0.9979657053440035,
+    0.8338748443202767,
+    0.9909149552768656
+   ],
+   "input_hash": "6838c00483a94f7aad81f3d8f0beb5fa9e2e4a20d798c2776458c4f46153d8f7",
+   "search": "N3_power",
+   "weight": 1.0,
+   "predicted_cp": 0.013435148390654364,
+   "predicted_ripple": 0.08717928389599088,
+   "ei_cp_equiv": 0.0015150953324097748,
+   "gate_rejected": 0
+  },
+  {
+   "id": "d1128d1477d16",
+   "index": 104004,
+   "worker": 0,
+   "params": {
+    "guide_radius_mm": 122.1469383302285,
+    "total_twist_deg": 113.25858597034619,
+    "twist_distribution": 0.4,
+    "chord_scale": 1.1385935064223776,
+    "thickness_ratio_multiplier": 1.2,
+    "blade_count": 3
+   },
+   "u": [
+    0.6073469165114247,
+    0.3876430995057698,
+    1.0,
+    0.846483766055944,
+    1.0
+   ],
+   "input_hash": "b2a083d1f7bd03e09b26d4e7a0a50454bf600d75b82d59ffd1aff87023d855d8",
+   "search": "N3_balanced",
+   "weight": 0.5,
+   "predicted_cp": 0.010861624808929597,
+   "predicted_ripple": 0.08226132337879973,
+   "ei_cp_equiv": 0.0007821170858778112,
+   "gate_rejected": 0
+  },
+  {
+   "id": "d45e59a428535",
+   "index": 104005,
+   "worker": 1,
+   "params": {
+    "guide_radius_mm": 122.6032038752611,
+    "total_twist_deg": 112.53646302574677,
+    "twist_distribution": 0.39874383458633955,
+    "chord_scale": 1.1146669869688768,
+    "thickness_ratio_multiplier": 1.1644392765498146,
+    "blade_count": 3
+   },
+   "u": [
+    0.6301601937630551,
+    0.3756077170957795,
+    0.9984297932329245,
+    0.7866674674221921,
+    0.9110981913745366
+   ],
+   "input_hash": "f6d8f8e59d9109764f1524a905fc34b87d45c118a7db14818aa740546ae2b556",
+   "search": "N3_ripple",
+   "weight": 0.2,
+   "predicted_cp": 0.005282924200766231,
+   "predicted_ripple": 0.07798955663887859,
+   "ei_cp_equiv": 0.001619182501875043,
+   "gate_rejected": 0
+  },
+  {
+   "id": "d166936033ac8",
+   "index": 104006,
+   "worker": 0,
+   "params": {
+    "guide_radius_mm": 123.05144379156002,
+    "total_twist_deg": 90.0,
+    "twist_distribution": -0.10010723522085357,
+    "chord_scale": 1.1325716034772642,
+    "thickness_ratio_multiplier": 1.2,
+    "blade_count": 4
+   },
+   "u": [
+    0.6525721895780009,
+    0.0,
+    0.374865955973933,
+    0.8314290086931605,
+    1.0
+   ],
+   "input_hash": "c50b9ed2006b355a1a26f14f01e45de64eacbc3ad6936a50ec8f3da1ab27ba65",
+   "search": "N4_power",
+   "weight": 1.0,
+   "predicted_cp": -0.01873871931322134,
+   "predicted_ripple": 0.13904463020728025,
+   "ei_cp_equiv": 0.0014514376932278136,
+   "gate_rejected": 0
+  },
+  {
+   "id": "dd20ad2298ddb",
+   "index": 104007,
+   "worker": 1,
+   "params": {
+    "guide_radius_mm": 123.4973492158283,
+    "total_twist_deg": 90.0,
+    "twist_distribution": 0.23634157273966228,
+    "chord_scale": 1.1327671341550332,
+    "thickness_ratio_multiplier": 1.190479242575734,
+    "blade_count": 4
+   },
+   "u": [
+    0.6748674607914147,
+    0.0,
+    0.7954269659245778,
+    0.831917835387583,
+    0.9761981064393351
+   ],
+   "input_hash": "c0bf25cf05b36c445b6b9c56b8d0a4a00f465de8874cac4c7a7eaf1bafa0c018",
+   "search": "N4_balanced",
+   "weight": 0.5,
+   "predicted_cp": -0.019787091536924928,
+   "predicted_ripple": 0.12532756660238717,
+   "ei_cp_equiv": 0.0050898106225530345,
+   "gate_rejected": 0
+  },
+  {
+   "id": "d76e138f6e5a2",
+   "index": 104008,
+   "worker": 0,
+   "params": {
+    "guide_radius_mm": 112.94727319851518,
+    "total_twist_deg": 100.97454003989697,
+    "twist_distribution": 0.12874017208814625,
+    "chord_scale": 1.1892230238765478,
+    "thickness_ratio_multiplier": 0.8938523042947054,
+    "blade_count": 4
+   },
+   "u": [
+    0.14736365992575884,
+    0.18290900066494942,
+    0.6609252151101828,
+    0.9730575596913695,
+    0.23463076073676348
+   ],
+   "input_hash": "3d091d7d8e2812beb6e8be5555ef1d3aa1e2f2a54296e5b33cd44ad0a51155f5",
+   "search": "N4_ripple",
+   "weight": 0.2,
+   "predicted_cp": -0.0870483431968623,
+   "predicted_ripple": 0.09437331572001238,
+   "ei_cp_equiv": 0.002333774561831933,
+   "gate_rejected": 0
+  }
+ ],
+ "note": "BO proposals"
+}

@@ -1,0 +1,198 @@
+{
+ "rows": [
+  {
+   "id": "df19fba7db464",
+   "index": 1012,
+   "worker": 0,
+   "u": [
+    0.9038587575778365,
+    0.8879055064171553,
+    0.24498345237225294,
+    0.7816651314496994,
+    0.0029190927743910637,
+    0.16666666666666666
+   ],
+   "params": {
+    "guide_radius_mm": 128.07717515155673,
+    "total_twist_deg": 143.27433038502932,
+    "twist_distribution": -0.20401323810219765,
+    "chord_scale": 1.1126660525798797,
+    "thickness_ratio_multiplier": 0.8011676371097565,
+    "blade_count": 2
+   },
+   "input_hash": "50e8380dd15d90f4bac175c68dd26ed58e02ed2d3e445ae557967a21a8f4d287",
+   "proposal": {
+    "u": [
+     0.9038587575778365,
+     0.8879055064171553,
+     0.24498345237225294,
+     0.7816651314496994,
+     0.0029190927743910637,
+     0.16666666666666666
+    ],
+    "acquisition": 1.0623910029883753e-08,
+    "predicted_mean": 0.03662691295825407,
+    "predicted_sd": 0.0036395809203832548
+   },
+   "feasible": true,
+   "valid": true,
+   "objective": 0.038119415249294825,
+   "details": {
+    "objective_definition": "objective = mean Cp; ripple_dcq = mean (Qmax-Qmin)/(0.5 rho U^2 2RH R), TSR 1.0-1.5 (amendment A2)",
+    "points": {
+     "1.0": {
+      "cp": -0.002004135568576097,
+      "change": -0.0012732379494971577,
+      "periodic": true,
+      "ripple_dcq": 0.12342512902478713,
+      "ripple_rel": null,
+      "ripple_dcq_prev": 0.12060487234850586,
+      "ripple_change_rel": 0.023384268159015214,
+      "ripple_converged": true,
+      "gamma_ceiling_steps": 0,
+      "gamma_steps": 216
+     },
+     "1.25": {
+      "cp": 0.029704105025763077,
+      "change": -0.000497064373539316,
+      "periodic": true,
+      "ripple_dcq": 0.17391160733224698,
+      "ripple_rel": 7.31850055663221,
+      "ripple_dcq_prev": 0.1678136584817506,
+      "ripple_change_rel": 0.03633761939085267,
+      "ripple_converged": true,
+      "gamma_ceiling_steps": 0,
+      "gamma_steps": 216
+     },
+     "1.5": {
+      "cp": 0.0866582762906975,
+      "change": 0.001049191824265494,
+      "periodic": true,
+      "ripple_dcq": 0.15975080507563358,
+      "ripple_rel": 2.765185483376312,
+      "ripple_dcq_prev": 0.15702288268442988,
+      "ripple_change_rel": 0.017372769780860723,
+      "ripple_converged": true,
+      "gamma_ceiling_steps": 6,
+      "gamma_steps": 216
+     }
+    },
+    "setup": {
+     "dynstall": "oye",
+     "two_point": false,
+     "dphi_deg": 5.0,
+     "revolutions": 24,
+     "panels": 20,
+     "polar": "Sheldahl NACA 0015",
+     "id": "qblade-screen-v2",
+     "objective": "mean Cp and mean ripple dCq, TSR 1.0-1.5 (A2)"
+    },
+    "r_ref_m": 0.13757754226549881,
+    "label": "QBlade screen, unvalidated (RMS 0.06-0.3 on measured rotors); rank only; ripple unvalidated"
+   },
+   "env_label": "main-pc-dev1",
+   "gate_reason": "ok",
+   "ripple_dcq": 0.15236251381088925,
+   "ripple_valid": true
+  },
+  {
+   "id": "d4cb487357509",
+   "index": 1013,
+   "worker": 1,
+   "u": [
+    0.6284298459067941,
+    0.6263929884880781,
+    0.9782567266374826,
+    0.8492588261142372,
+    0.9737667869776486,
+    0.16666666666666666
+   ],
+   "params": {
+    "guide_radius_mm": 122.56859691813588,
+    "total_twist_deg": 127.58357930928469,
+    "twist_distribution": 0.3826053813099861,
+    "chord_scale": 1.1397035304456948,
+    "thickness_ratio_multiplier": 1.1895067147910594,
+    "blade_count": 2
+   },
+   "input_hash": "06d8443512a35bc5a9d303112339aa7cc99f90997561bab4eeab593ecc5daf2f",
+   "proposal": {
+    "u": [
+     0.6284298459067941,
+     0.6263929884880781,
+     0.9782567266374826,
+     0.8492588261142372,
+     0.9737667869776486,
+     0.16666666666666666
+    ],
+    "acquisition": 7.090949120834149e-09,
+    "predicted_mean": 0.04031463094701054,
+    "predicted_sd": 0.0027397859784963085
+   },
+   "feasible": true,
+   "valid": true,
+   "objective": 0.04086444372153242,
+   "details": {
+    "objective_definition": "objective = mean Cp; ripple_dcq = mean (Qmax-Qmin)/(0.5 rho U^2 2RH R), TSR 1.0-1.5 (amendment A2)",
+    "points": {
+     "1.0": {
+      "cp": -0.0027180015183127615,
+      "change": 0.00023063334491036681,
+      "periodic": true,
+      "ripple_dcq": 0.13141985822419666,
+      "ripple_rel": null,
+      "ripple_dcq_prev": 0.13104426272410322,
+      "ripple_change_rel": 0.002866172789908499,
+      "ripple_converged": true,
+      "gamma_ceiling_steps": 0,
+      "gamma_steps": 216
+     },
+     "1.25": {
+      "cp": 0.04227422539479032,
+      "change": -0.0012982023946824933,
+      "periodic": true,
+      "ripple_dcq": 0.16143818029448212,
+      "ripple_rel": 4.773540460731216,
+      "ripple_dcq_prev": 0.164488606680223,
+      "ripple_change_rel": -0.0185449098713026,
+      "ripple_converged": true,
+      "gamma_ceiling_steps": 1,
+      "gamma_steps": 216
+     },
+     "1.5": {
+      "cp": 0.0830371072881197,
+      "change": 0.0005610094299117879,
+      "periodic": true,
+      "ripple_dcq": 0.17549607969424819,
+      "ripple_rel": 3.1701985791481833,
+      "ripple_dcq_prev": 0.16444285774561088,
+      "ripple_change_rel": 0.06721618743537269,
+      "ripple_converged": false,
+      "gamma_ceiling_steps": 3,
+      "gamma_steps": 216
+     }
+    },
+    "setup": {
+     "dynstall": "oye",
+     "two_point": false,
+     "dphi_deg": 5.0,
+     "revolutions": 24,
+     "panels": 20,
+     "polar": "Sheldahl NACA 0015",
+     "id": "qblade-screen-v2",
+     "objective": "mean Cp and mean ripple dCq, TSR 1.0-1.5 (A2)"
+    },
+    "r_ref_m": 0.13727031324969877,
+    "label": "QBlade screen, unvalidated (RMS 0.06-0.3 on measured rotors); rank only; ripple unvalidated"
+   },
+   "env_label": "main-pc-dev2",
+   "gate_reason": "ok",
+   "ripple_dcq": 0.156118039404309,
+   "ripple_valid": false
+  }
+ ],
+ "missing": [],
+ "rejected": [],
+ "conflicts": [],
+ "complete": true
+}

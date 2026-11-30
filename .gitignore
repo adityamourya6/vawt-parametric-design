@@ -28,3 +28,35 @@ Thumbs.db
 .codex/
 
 # CAD reference data, reports and successful output artifacts are intentionally tracked.
+output/su2_rotor2d/**/restart_flow*.dat
+output/su2_rotor2d/**/mesh.su2
+output/su2_rotor2d/**/vol_solution*
+output/su2_rotor2d/**/surface_flow*
+
+# multi-PC toolkit: raw reference-case run folders
+distributed/refcase_*/
+
+# regenerable 3D rotor STEP files (python -m aero.rotor3d_geometry)
+output/rotor_validation/20261121/fluent3d/geometry/*.step
+output/rotor_validation/20261121/fluent3d/**/*.trn
+output/rotor_validation/20261121/fluent3d/**/server_info.txt
+output/rotor_validation/20261121/fluent3d/**/cleanup-fluent-*.bat
+output/rotor_validation/20261121/fluent3d/**/FM_*/
+output/rotor_validation/20261121/fluent3d/**/cortexerror.log
+output/rotor_validation/20261121/fluent3d/**/*.msh.h5
+output/rotor_validation/20261121/fluent3d/**/*_workflow_files/
+output/rotor_validation/20261121/fluent3d/**/*.cas.h5
+output/rotor_validation/20261121/fluent3d/**/*.dat.h5
+/fluent-*.trn
+/cleanup-fluent-*.bat
+
+# finalist Fluent runs (teammate PCs): keep geometry and small results, never meshes, cases, frames or videos
+output/rotor_validation/finalists/**/*.msh.h5
+output/rotor_validation/finalists/**/*.cas.h5
+output/rotor_validation/finalists/**/*.dat.h5
+output/rotor_validation/finalists/**/frames/
+output/rotor_validation/finalists/**/*.mp4
+output/rotor_validation/finalists/**/*.trn
+
+# Fluent case/data files from the Cheng checks (too large for git)
+output/rotor_validation/2026112*/**/*.h5

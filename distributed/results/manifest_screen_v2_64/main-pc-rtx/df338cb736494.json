@@ -1,0 +1,65 @@
+{
+ "id": "df338cb736494",
+ "input_hash": "b2a3a437393e87c1c3d258e525d5e7bf9833475e216a9edfb836d760217b678a",
+ "evaluator": "qblade-screen-v2",
+ "feasible": true,
+ "gate_reason": "ok",
+ "valid": false,
+ "objective": NaN,
+ "details": {
+  "points": {
+   "1.0": {
+    "cp": -0.001978905448252161,
+    "change": -0.013372501252742938,
+    "periodic": false,
+    "ripple_dcq": 0.17379052681975518,
+    "ripple_rel": null,
+    "ripple_dcq_prev": 0.17935885582019026,
+    "ripple_change_rel": -0.031045743322634742,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 23,
+    "gamma_steps": 216
+   },
+   "1.25": {
+    "cp": -0.029074311061558084,
+    "change": -0.0029498517513962923,
+    "periodic": true,
+    "ripple_dcq": 0.12342152192406262,
+    "ripple_rel": 5.306296065913061,
+    "ripple_dcq_prev": 0.11820182587918197,
+    "ripple_change_rel": 0.0441591828726561,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 13,
+    "gamma_steps": 216
+   },
+   "1.5": {
+    "cp": -0.10165415230696885,
+    "change": 0.015995349072129503,
+    "periodic": false,
+    "ripple_dcq": 0.18558555864272144,
+    "ripple_rel": 2.7384846722586667,
+    "ripple_dcq_prev": 0.167901081875841,
+    "ripple_change_rel": 0.1053267588826957,
+    "ripple_converged": false,
+    "gamma_ceiling_steps": 11,
+    "gamma_steps": 216
+   }
+  },
+  "setup": {
+   "dynstall": "oye",
+   "two_point": false,
+   "dphi_deg": 5.0,
+   "revolutions": 24,
+   "panels": 20,
+   "polar": "Sheldahl NACA 0015",
+   "id": "qblade-screen-v2",
+   "objective": "mean Cp and mean ripple dCq, TSR 1.0-1.5 (A2)"
+  }
+ },
+ "env_label": "main-pc-rtx",
+ "env_digest": "a5921c6a957575c0686ebab175fdc7244dc9e6faf811b1bce201912c1d99d2e5",
+ "git_commit": "145652051549369b4fd93dae6f7095914d0bf674",
+ "ripple_dcq": NaN,
+ "ripple_valid": false,
+ "wall_s": 314.11806893348694
+}

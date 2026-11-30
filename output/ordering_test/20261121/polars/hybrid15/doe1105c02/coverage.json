@@ -1,0 +1,46 @@
+{
+ "source": "output\\aero_foundation\\20261109\\accepted_sections\\doe1105c02.json",
+ "station": 8,
+ "method": "hybrid_xfoil_attached_sheldahl_stall_v1",
+ "stall_source": "NACA_0015",
+ "placement": {
+  "chord_m": 0.08556980122306788,
+  "twist_le_out_deg": -4.123819153199161,
+  "r0_m": 0.1200024319399579,
+  "qc_radius_m": 0.11654177335791079,
+  "qc_lead_deg": -27.770858872213548,
+  "height_m": 0.205,
+  "horizontal_chord_m": 0.08276191752093756
+ },
+ "shape": {
+  "t_over_c": 0.14934731106579419,
+  "x_t": 0.3,
+  "camber": -0.03231849995864199,
+  "x_camber": 0.435,
+  "te_wedge_deg_from_95pct": 20.7253793208014,
+  "points": 201
+ },
+ "tables": {
+  "30000": {
+   "stall_angle_deg": 6.0,
+   "xfoil_points": 99,
+   "used": true
+  },
+  "60000": {
+   "stall_angle_deg": 7.0,
+   "xfoil_points": 95,
+   "used": true
+  },
+  "100000": {
+   "stall_angle_deg": 8.0,
+   "xfoil_points": 56,
+   "used": false
+  },
+  "200000": {
+   "stall_angle_deg": 10.0,
+   "xfoil_points": 91,
+   "used": false
+  }
+ },
+ "polar_file": "doe1105c02_s8_hybrid_naca_0015.plr"
+}

@@ -1,0 +1,5429 @@
+{
+ "study": "rvat_dms_rotor_check_v1",
+ "identity": {
+  "rvat_commit": "bd4d31b80b1e18671aeda37a9a1297efee487e66",
+  "polar_sha256": "ff2452b5550122f7b3d7eabe48fa259fb3576684f9802e7149b54a282cf9c11e"
+ },
+ "rotor": {
+  "radius_m": 0.5,
+  "height_m": 1.0,
+  "chord_m": 0.14,
+  "blade_count": 3
+ },
+ "fluid": {
+  "rho_kg_m3": 1000.0,
+  "mu_Pa_s": 0.001
+ },
+ "polar_reynolds_interpolation": "log",
+ "streamtubes": 36,
+ "min_tsr": 0.65,
+ "cases": [
+  {
+   "nominal_tow_speed_m_s": 0.4,
+   "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 0,
+    "measured_peak": {
+     "tsr": 1.8998238367063052,
+     "cp": 0.1971700802970102,
+     "dms_cp": null
+    }
+   },
+   "points": [
+    {
+     "tsr": 0.7004556984546799,
+     "measured_cp": 0.008492630336048647,
+     "cp_expanded_uncertainty": 0.00928843556409405,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 39228.12917652098,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7994838165557473,
+     "measured_cp": 0.012263515239806021,
+     "cp_expanded_uncertainty": 0.013095433850950655,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 44773.93146574055,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9014305057894355,
+     "measured_cp": 0.01787653997036069,
+     "cp_expanded_uncertainty": 0.014654368911506389,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 50483.72058998332,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.000405097055446,
+     "measured_cp": 0.021663166545989106,
+     "cp_expanded_uncertainty": 0.015504867964032963,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 56026.51968734007,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.101423029258631,
+     "measured_cp": 0.05145181793279743,
+     "cp_expanded_uncertainty": 0.01658019339409963,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 61684.09799850419,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1981754558131759,
+     "measured_cp": 0.08142236103274397,
+     "cp_expanded_uncertainty": 0.01757999489058669,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 67102.84963331022,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3013779714571696,
+     "measured_cp": 0.11349363066687244,
+     "cp_expanded_uncertainty": 0.019109878347710257,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 72881.73262581049,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3998965159773669,
+     "measured_cp": 0.1237629876435765,
+     "cp_expanded_uncertainty": 0.02026522324255219,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 78399.76640904494,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4997672241099869,
+     "measured_cp": 0.13305961405930034,
+     "cp_expanded_uncertainty": 0.021970485631011633,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 83992.00157802021,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.599930753850989,
+     "measured_cp": 0.1469883433746678,
+     "cp_expanded_uncertainty": 0.02322890305622733,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 89602.92926049119,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7003991044968971,
+     "measured_cp": 0.16918482718144962,
+     "cp_expanded_uncertainty": 0.024584967509774593,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 95228.53633505471,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.799701600777563,
+     "measured_cp": 0.18709789100839816,
+     "cp_expanded_uncertainty": 0.025986955310531627,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100791.27762391063,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.8998238367063052,
+     "measured_cp": 0.1971700802970102,
+     "cp_expanded_uncertainty": 0.027508296272481515,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 106397.9909481144,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.9998903753306179,
+     "measured_cp": 0.19478255012444104,
+     "cp_expanded_uncertainty": 0.029054322971171276,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 111993.86101851462,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.1002073635102647,
+     "measured_cp": 0.19068640124899197,
+     "cp_expanded_uncertainty": 0.030440080646228107,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 117611.61235657483,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.1997629371994636,
+     "measured_cp": 0.17851296414846943,
+     "cp_expanded_uncertainty": 0.03220103871495522,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 123186.72448316996,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.2996101980848835,
+     "measured_cp": 0.166782528916489,
+     "cp_expanded_uncertainty": 0.03336881622400247,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 128778.17109275349,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.399723270598336,
+     "measured_cp": 0.14976072021518178,
+     "cp_expanded_uncertainty": 0.03494647308952835,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 134384.50315350684,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 102.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.4998014242337008,
+     "measured_cp": 0.125797371012995,
+     "cp_expanded_uncertainty": 0.036597502048443906,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 139988.87975708727,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 112.5,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.5996296587970456,
+     "measured_cp": 0.10007431938151602,
+     "cp_expanded_uncertainty": 0.0383240998733833,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 145579.26089263457,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6995837831423826,
+     "measured_cp": 0.07187037365736668,
+     "cp_expanded_uncertainty": 0.039147365236090206,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 151176.69185597345,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.7999150208193315,
+     "measured_cp": 0.025746796266160575,
+     "cp_expanded_uncertainty": 0.04062614403770269,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 156795.2411658826,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.8993472778271547,
+     "measured_cp": -0.0034461293443258456,
+     "cp_expanded_uncertainty": 0.041961701021360584,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 162363.4475583207,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.999841873565089,
+     "measured_cp": -0.05616613877264533,
+     "cp_expanded_uncertainty": 0.04349229418091337,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 167991.144919645,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.099747226838815,
+     "measured_cp": -0.1081055231869108,
+     "cp_expanded_uncertainty": 0.044790564789660495,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 173585.84470297367,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.4,
+   "closure": "steiros_hultmark_eq4_eq6_uncorrected_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 0,
+    "measured_peak": {
+     "tsr": 1.8998238367063052,
+     "cp": 0.1971700802970102,
+     "dms_cp": null
+    }
+   },
+   "points": [
+    {
+     "tsr": 0.7004556984546799,
+     "measured_cp": 0.008492630336048647,
+     "cp_expanded_uncertainty": 0.00928843556409405,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 39228.12917652098,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7994838165557473,
+     "measured_cp": 0.012263515239806021,
+     "cp_expanded_uncertainty": 0.013095433850950655,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 44773.93146574055,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9014305057894355,
+     "measured_cp": 0.01787653997036069,
+     "cp_expanded_uncertainty": 0.014654368911506389,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 50483.72058998332,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.000405097055446,
+     "measured_cp": 0.021663166545989106,
+     "cp_expanded_uncertainty": 0.015504867964032963,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 56026.51968734007,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.101423029258631,
+     "measured_cp": 0.05145181793279743,
+     "cp_expanded_uncertainty": 0.01658019339409963,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 61684.09799850419,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1981754558131759,
+     "measured_cp": 0.08142236103274397,
+     "cp_expanded_uncertainty": 0.01757999489058669,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 67102.84963331022,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3013779714571696,
+     "measured_cp": 0.11349363066687244,
+     "cp_expanded_uncertainty": 0.019109878347710257,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 72881.73262581049,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3998965159773669,
+     "measured_cp": 0.1237629876435765,
+     "cp_expanded_uncertainty": 0.02026522324255219,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 78399.76640904494,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4997672241099869,
+     "measured_cp": 0.13305961405930034,
+     "cp_expanded_uncertainty": 0.021970485631011633,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 83992.00157802021,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.599930753850989,
+     "measured_cp": 0.1469883433746678,
+     "cp_expanded_uncertainty": 0.02322890305622733,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 89602.92926049119,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7003991044968971,
+     "measured_cp": 0.16918482718144962,
+     "cp_expanded_uncertainty": 0.024584967509774593,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 95228.53633505471,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.799701600777563,
+     "measured_cp": 0.18709789100839816,
+     "cp_expanded_uncertainty": 0.025986955310531627,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100791.27762391063,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.8998238367063052,
+     "measured_cp": 0.1971700802970102,
+     "cp_expanded_uncertainty": 0.027508296272481515,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 106397.9909481144,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.9998903753306179,
+     "measured_cp": 0.19478255012444104,
+     "cp_expanded_uncertainty": 0.029054322971171276,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 111993.86101851462,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.1002073635102647,
+     "measured_cp": 0.19068640124899197,
+     "cp_expanded_uncertainty": 0.030440080646228107,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 117611.61235657483,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.1997629371994636,
+     "measured_cp": 0.17851296414846943,
+     "cp_expanded_uncertainty": 0.03220103871495522,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 123186.72448316996,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.2996101980848835,
+     "measured_cp": 0.166782528916489,
+     "cp_expanded_uncertainty": 0.03336881622400247,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 128778.17109275349,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.399723270598336,
+     "measured_cp": 0.14976072021518178,
+     "cp_expanded_uncertainty": 0.03494647308952835,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 134384.50315350684,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 102.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.4998014242337008,
+     "measured_cp": 0.125797371012995,
+     "cp_expanded_uncertainty": 0.036597502048443906,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 139988.87975708727,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 112.5,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.5996296587970456,
+     "measured_cp": 0.10007431938151602,
+     "cp_expanded_uncertainty": 0.0383240998733833,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 145579.26089263457,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6995837831423826,
+     "measured_cp": 0.07187037365736668,
+     "cp_expanded_uncertainty": 0.039147365236090206,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 151176.69185597345,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 132.5,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.7999150208193315,
+     "measured_cp": 0.025746796266160575,
+     "cp_expanded_uncertainty": 0.04062614403770269,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 156795.2411658826,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.8993472778271547,
+     "measured_cp": -0.0034461293443258456,
+     "cp_expanded_uncertainty": 0.041961701021360584,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 162363.4475583207,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.999841873565089,
+     "measured_cp": -0.05616613877264533,
+     "cp_expanded_uncertainty": 0.04349229418091337,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 167991.144919645,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 117.50000000000001,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 3.099747226838815,
+     "measured_cp": -0.1081055231869108,
+     "cp_expanded_uncertainty": 0.044790564789660495,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 173585.84470297367,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.4,
+   "closure": "classical_buhl_F1_reference_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 0,
+    "measured_peak": {
+     "tsr": 1.8998238367063052,
+     "cp": 0.1971700802970102,
+     "dms_cp": null
+    }
+   },
+   "points": [
+    {
+     "tsr": 0.7004556984546799,
+     "measured_cp": 0.008492630336048647,
+     "cp_expanded_uncertainty": 0.00928843556409405,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 39228.12917652098,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7994838165557473,
+     "measured_cp": 0.012263515239806021,
+     "cp_expanded_uncertainty": 0.013095433850950655,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 44773.93146574055,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9014305057894355,
+     "measured_cp": 0.01787653997036069,
+     "cp_expanded_uncertainty": 0.014654368911506389,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 50483.72058998332,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.000405097055446,
+     "measured_cp": 0.021663166545989106,
+     "cp_expanded_uncertainty": 0.015504867964032963,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 56026.51968734007,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.101423029258631,
+     "measured_cp": 0.05145181793279743,
+     "cp_expanded_uncertainty": 0.01658019339409963,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 61684.09799850419,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1981754558131759,
+     "measured_cp": 0.08142236103274397,
+     "cp_expanded_uncertainty": 0.01757999489058669,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 67102.84963331022,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3013779714571696,
+     "measured_cp": 0.11349363066687244,
+     "cp_expanded_uncertainty": 0.019109878347710257,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 72881.73262581049,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3998965159773669,
+     "measured_cp": 0.1237629876435765,
+     "cp_expanded_uncertainty": 0.02026522324255219,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 78399.76640904494,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4997672241099869,
+     "measured_cp": 0.13305961405930034,
+     "cp_expanded_uncertainty": 0.021970485631011633,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 83992.00157802021,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.599930753850989,
+     "measured_cp": 0.1469883433746678,
+     "cp_expanded_uncertainty": 0.02322890305622733,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 89602.92926049119,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7003991044968971,
+     "measured_cp": 0.16918482718144962,
+     "cp_expanded_uncertainty": 0.024584967509774593,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 95228.53633505471,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.799701600777563,
+     "measured_cp": 0.18709789100839816,
+     "cp_expanded_uncertainty": 0.025986955310531627,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100791.27762391063,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.8998238367063052,
+     "measured_cp": 0.1971700802970102,
+     "cp_expanded_uncertainty": 0.027508296272481515,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 106397.9909481144,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.9998903753306179,
+     "measured_cp": 0.19478255012444104,
+     "cp_expanded_uncertainty": 0.029054322971171276,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 111993.86101851462,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.1002073635102647,
+     "measured_cp": 0.19068640124899197,
+     "cp_expanded_uncertainty": 0.030440080646228107,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 117611.61235657483,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.1997629371994636,
+     "measured_cp": 0.17851296414846943,
+     "cp_expanded_uncertainty": 0.03220103871495522,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 123186.72448316996,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 157.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.2996101980848835,
+     "measured_cp": 0.166782528916489,
+     "cp_expanded_uncertainty": 0.03336881622400247,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 128778.17109275349,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 102.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.399723270598336,
+     "measured_cp": 0.14976072021518178,
+     "cp_expanded_uncertainty": 0.03494647308952835,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 134384.50315350684,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 107.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.4998014242337008,
+     "measured_cp": 0.125797371012995,
+     "cp_expanded_uncertainty": 0.036597502048443906,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 139988.87975708727,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 117.50000000000001,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.5996296587970456,
+     "measured_cp": 0.10007431938151602,
+     "cp_expanded_uncertainty": 0.0383240998733833,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 145579.26089263457,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 122.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.6995837831423826,
+     "measured_cp": 0.07187037365736668,
+     "cp_expanded_uncertainty": 0.039147365236090206,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 151176.69185597345,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.7999150208193315,
+     "measured_cp": 0.025746796266160575,
+     "cp_expanded_uncertainty": 0.04062614403770269,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 156795.2411658826,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.8993472778271547,
+     "measured_cp": -0.0034461293443258456,
+     "cp_expanded_uncertainty": 0.041961701021360584,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 162363.4475583207,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.999841873565089,
+     "measured_cp": -0.05616613877264533,
+     "cp_expanded_uncertainty": 0.04349229418091337,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 167991.144919645,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.099747226838815,
+     "measured_cp": -0.1081055231869108,
+     "cp_expanded_uncertainty": 0.044790564789660495,
+     "tow_speed_source": "nominal_missing_upstream",
+     "blade_reynolds_omega_r": 173585.84470297367,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.6,
+   "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 1,
+    "measured_peak": {
+     "tsr": 1.9990606246890434,
+     "cp": 0.23706193526117095,
+     "dms_cp": null
+    },
+    "mean_error_cp": -0.22860272064544807,
+    "max_abs_error_cp": 0.22860272064544807,
+    "rms_error_cp": 0.22860272064544807,
+    "converged_tsr_range": [
+     2.0998364723704492,
+     2.0998364723704492
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.6995282063933943,
+     "measured_cp": 0.021903191377385445,
+     "cp_expanded_uncertainty": 0.004607323481097788,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 58767.19702965305,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7999264250970248,
+     "measured_cp": 0.029139211445714793,
+     "cp_expanded_uncertainty": 0.005291574895059521,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 67201.52804459537,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.8998984233898059,
+     "measured_cp": 0.036403242856133264,
+     "cp_expanded_uncertainty": 0.005853770810298164,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 75599.98798245462,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.999886390410957,
+     "measured_cp": 0.050583363218739144,
+     "cp_expanded_uncertainty": 0.006521408262661221,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 84000.01483289845,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.100061977251817,
+     "measured_cp": 0.08146031952622342,
+     "cp_expanded_uncertainty": 0.007408506901161675,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 92415.27265041569,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.2000235553623582,
+     "measured_cp": 0.13136082619410017,
+     "cp_expanded_uncertainty": 0.008124001017461543,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100813.63421903203,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2999999706674177,
+     "measured_cp": 0.15087688978556074,
+     "cp_expanded_uncertainty": 0.008942014463787248,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 109214.09387266554,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3997832093614249,
+     "measured_cp": 0.16814967943765466,
+     "cp_expanded_uncertainty": 0.009547292940528657,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 117595.62458767481,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.500012361970531,
+     "measured_cp": 0.18369126953708098,
+     "cp_expanded_uncertainty": 0.009980949912066186,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 126015.8236276598,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6000793263985036,
+     "measured_cp": 0.20152851808881736,
+     "cp_expanded_uncertainty": 0.010266487947537187,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134422.40909179611,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6995323823384545,
+     "measured_cp": 0.21665347144424965,
+     "cp_expanded_uncertainty": 0.01103782914721292,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 142778.33103792046,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7995997248130224,
+     "measured_cp": 0.22888551779916952,
+     "cp_expanded_uncertainty": 0.011631859353516953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 151186.12496708267,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.899826890947827,
+     "measured_cp": 0.23238318312962472,
+     "cp_expanded_uncertainty": 0.012614568181362588,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 159604.66968996334,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.9990606246890434,
+     "measured_cp": 0.23706193526117095,
+     "cp_expanded_uncertainty": 0.013524322447267917,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167938.3409153375,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.0998364723704492,
+     "measured_cp": 0.2227961375726204,
+     "cp_expanded_uncertainty": 0.014138515313555755,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 176406.3544731239,
+     "dms_cp": -0.0058065830728276525,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.199943380565718,
+     "measured_cp": 0.20631307119638373,
+     "cp_expanded_uncertainty": 0.01583017450238002,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 184816.6149099779,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.300118170775497,
+     "measured_cp": 0.18922881373967865,
+     "cp_expanded_uncertainty": 0.015517539267898528,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 193236.16976508664,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.3992774750553387,
+     "measured_cp": 0.17376965020655352,
+     "cp_expanded_uncertainty": 0.016397920472377592,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201565.6582387457,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 62.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5000186261690707,
+     "measured_cp": 0.14311387234459821,
+     "cp_expanded_uncertainty": 0.01773460406402953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 210026.63641823517,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5998037107265235,
+     "measured_cp": 0.11671992857840385,
+     "cp_expanded_uncertainty": 0.0175763583668395,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 218406.59896313897,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.699643985982706,
+     "measured_cp": 0.08483817982755833,
+     "cp_expanded_uncertainty": 0.017650595406836497,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 226796.00579887454,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.7996258222890833,
+     "measured_cp": 0.057993974542954775,
+     "cp_expanded_uncertainty": 0.018748924791767697,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235199.69848575824,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 107.49999999999999,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.89982703694072,
+     "measured_cp": 0.02182046299991338,
+     "cp_expanded_uncertainty": 0.01943636825116366,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 243614.4958209409,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9995511628883404,
+     "measured_cp": -0.019190858847290247,
+     "cp_expanded_uncertainty": 0.019673465990862365,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 251988.62966715402,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.099423348518074,
+     "measured_cp": -0.06192909099368821,
+     "cp_expanded_uncertainty": 0.02009908908075898,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 260379.87463919155,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.6,
+   "closure": "steiros_hultmark_eq4_eq6_uncorrected_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 1,
+    "measured_peak": {
+     "tsr": 1.9990606246890434,
+     "cp": 0.23706193526117095,
+     "dms_cp": null
+    },
+    "mean_error_cp": -0.22860272064544807,
+    "max_abs_error_cp": 0.22860272064544807,
+    "rms_error_cp": 0.22860272064544807,
+    "converged_tsr_range": [
+     2.0998364723704492,
+     2.0998364723704492
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.6995282063933943,
+     "measured_cp": 0.021903191377385445,
+     "cp_expanded_uncertainty": 0.004607323481097788,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 58767.19702965305,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7999264250970248,
+     "measured_cp": 0.029139211445714793,
+     "cp_expanded_uncertainty": 0.005291574895059521,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 67201.52804459537,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.8998984233898059,
+     "measured_cp": 0.036403242856133264,
+     "cp_expanded_uncertainty": 0.005853770810298164,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 75599.98798245462,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.999886390410957,
+     "measured_cp": 0.050583363218739144,
+     "cp_expanded_uncertainty": 0.006521408262661221,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 84000.01483289845,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.100061977251817,
+     "measured_cp": 0.08146031952622342,
+     "cp_expanded_uncertainty": 0.007408506901161675,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 92415.27265041569,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.2000235553623582,
+     "measured_cp": 0.13136082619410017,
+     "cp_expanded_uncertainty": 0.008124001017461543,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100813.63421903203,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2999999706674177,
+     "measured_cp": 0.15087688978556074,
+     "cp_expanded_uncertainty": 0.008942014463787248,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 109214.09387266554,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3997832093614249,
+     "measured_cp": 0.16814967943765466,
+     "cp_expanded_uncertainty": 0.009547292940528657,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 117595.62458767481,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.500012361970531,
+     "measured_cp": 0.18369126953708098,
+     "cp_expanded_uncertainty": 0.009980949912066186,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 126015.8236276598,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6000793263985036,
+     "measured_cp": 0.20152851808881736,
+     "cp_expanded_uncertainty": 0.010266487947537187,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134422.40909179611,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6995323823384545,
+     "measured_cp": 0.21665347144424965,
+     "cp_expanded_uncertainty": 0.01103782914721292,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 142778.33103792046,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7995997248130224,
+     "measured_cp": 0.22888551779916952,
+     "cp_expanded_uncertainty": 0.011631859353516953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 151186.12496708267,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.899826890947827,
+     "measured_cp": 0.23238318312962472,
+     "cp_expanded_uncertainty": 0.012614568181362588,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 159604.66968996334,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.9990606246890434,
+     "measured_cp": 0.23706193526117095,
+     "cp_expanded_uncertainty": 0.013524322447267917,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167938.3409153375,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.0998364723704492,
+     "measured_cp": 0.2227961375726204,
+     "cp_expanded_uncertainty": 0.014138515313555755,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 176406.3544731239,
+     "dms_cp": -0.0058065830728276525,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.199943380565718,
+     "measured_cp": 0.20631307119638373,
+     "cp_expanded_uncertainty": 0.01583017450238002,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 184816.6149099779,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.300118170775497,
+     "measured_cp": 0.18922881373967865,
+     "cp_expanded_uncertainty": 0.015517539267898528,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 193236.16976508664,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.3992774750553387,
+     "measured_cp": 0.17376965020655352,
+     "cp_expanded_uncertainty": 0.016397920472377592,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201565.6582387457,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5000186261690707,
+     "measured_cp": 0.14311387234459821,
+     "cp_expanded_uncertainty": 0.01773460406402953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 210026.63641823517,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5998037107265235,
+     "measured_cp": 0.11671992857840385,
+     "cp_expanded_uncertainty": 0.0175763583668395,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 218406.59896313897,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.699643985982706,
+     "measured_cp": 0.08483817982755833,
+     "cp_expanded_uncertainty": 0.017650595406836497,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 226796.00579887454,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.7996258222890833,
+     "measured_cp": 0.057993974542954775,
+     "cp_expanded_uncertainty": 0.018748924791767697,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235199.69848575824,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.89982703694072,
+     "measured_cp": 0.02182046299991338,
+     "cp_expanded_uncertainty": 0.01943636825116366,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 243614.4958209409,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9995511628883404,
+     "measured_cp": -0.019190858847290247,
+     "cp_expanded_uncertainty": 0.019673465990862365,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 251988.62966715402,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.099423348518074,
+     "measured_cp": -0.06192909099368821,
+     "cp_expanded_uncertainty": 0.02009908908075898,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 260379.87463919155,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.6,
+   "closure": "classical_buhl_F1_reference_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 1,
+    "measured_peak": {
+     "tsr": 1.9990606246890434,
+     "cp": 0.23706193526117095,
+     "dms_cp": null
+    },
+    "mean_error_cp": -0.23271232084223523,
+    "max_abs_error_cp": 0.23271232084223523,
+    "rms_error_cp": 0.23271232084223523,
+    "converged_tsr_range": [
+     2.0998364723704492,
+     2.0998364723704492
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.6995282063933943,
+     "measured_cp": 0.021903191377385445,
+     "cp_expanded_uncertainty": 0.004607323481097788,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 58767.19702965305,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7999264250970248,
+     "measured_cp": 0.029139211445714793,
+     "cp_expanded_uncertainty": 0.005291574895059521,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 67201.52804459537,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.8998984233898059,
+     "measured_cp": 0.036403242856133264,
+     "cp_expanded_uncertainty": 0.005853770810298164,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 75599.98798245462,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 172.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.999886390410957,
+     "measured_cp": 0.050583363218739144,
+     "cp_expanded_uncertainty": 0.006521408262661221,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 84000.01483289845,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.100061977251817,
+     "measured_cp": 0.08146031952622342,
+     "cp_expanded_uncertainty": 0.007408506901161675,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 92415.27265041569,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.2000235553623582,
+     "measured_cp": 0.13136082619410017,
+     "cp_expanded_uncertainty": 0.008124001017461543,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100813.63421903203,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2999999706674177,
+     "measured_cp": 0.15087688978556074,
+     "cp_expanded_uncertainty": 0.008942014463787248,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 109214.09387266554,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3997832093614249,
+     "measured_cp": 0.16814967943765466,
+     "cp_expanded_uncertainty": 0.009547292940528657,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 117595.62458767481,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.500012361970531,
+     "measured_cp": 0.18369126953708098,
+     "cp_expanded_uncertainty": 0.009980949912066186,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 126015.8236276598,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6000793263985036,
+     "measured_cp": 0.20152851808881736,
+     "cp_expanded_uncertainty": 0.010266487947537187,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134422.40909179611,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6995323823384545,
+     "measured_cp": 0.21665347144424965,
+     "cp_expanded_uncertainty": 0.01103782914721292,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 142778.33103792046,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7995997248130224,
+     "measured_cp": 0.22888551779916952,
+     "cp_expanded_uncertainty": 0.011631859353516953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 151186.12496708267,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.899826890947827,
+     "measured_cp": 0.23238318312962472,
+     "cp_expanded_uncertainty": 0.012614568181362588,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 159604.66968996334,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.9990606246890434,
+     "measured_cp": 0.23706193526117095,
+     "cp_expanded_uncertainty": 0.013524322447267917,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167938.3409153375,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 162.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.0998364723704492,
+     "measured_cp": 0.2227961375726204,
+     "cp_expanded_uncertainty": 0.014138515313555755,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 176406.3544731239,
+     "dms_cp": -0.00991618326961482,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.199943380565718,
+     "measured_cp": 0.20631307119638373,
+     "cp_expanded_uncertainty": 0.01583017450238002,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 184816.6149099779,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 107.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.300118170775497,
+     "measured_cp": 0.18922881373967865,
+     "cp_expanded_uncertainty": 0.015517539267898528,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 193236.16976508664,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.3992774750553387,
+     "measured_cp": 0.17376965020655352,
+     "cp_expanded_uncertainty": 0.016397920472377592,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201565.6582387457,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 122.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.5000186261690707,
+     "measured_cp": 0.14311387234459821,
+     "cp_expanded_uncertainty": 0.01773460406402953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 210026.63641823517,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 132.5,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.5998037107265235,
+     "measured_cp": 0.11671992857840385,
+     "cp_expanded_uncertainty": 0.0175763583668395,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 218406.59896313897,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.699643985982706,
+     "measured_cp": 0.08483817982755833,
+     "cp_expanded_uncertainty": 0.017650595406836497,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 226796.00579887454,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.7996258222890833,
+     "measured_cp": 0.057993974542954775,
+     "cp_expanded_uncertainty": 0.018748924791767697,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235199.69848575824,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.89982703694072,
+     "measured_cp": 0.02182046299991338,
+     "cp_expanded_uncertainty": 0.01943636825116366,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 243614.4958209409,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9995511628883404,
+     "measured_cp": -0.019190858847290247,
+     "cp_expanded_uncertainty": 0.019673465990862365,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 251988.62966715402,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.099423348518074,
+     "measured_cp": -0.06192909099368821,
+     "cp_expanded_uncertainty": 0.02009908908075898,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 260379.87463919155,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.8,
+   "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 4,
+    "measured_peak": {
+     "tsr": 1.7998399443127742,
+     "cp": 0.25424555838185764,
+     "dms_cp": null
+    },
+    "mean_error_cp": -0.17875844374408079,
+    "max_abs_error_cp": 0.22392062790161274,
+    "rms_error_cp": 0.18365017277859508,
+    "converged_tsr_range": [
+     1.8997657081251575,
+     2.19940089911926
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.6996035292924714,
+     "measured_cp": 0.03584077933161049,
+     "cp_expanded_uncertainty": 0.0029214071650504915,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 78365.78419245093,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.799552040183269,
+     "measured_cp": 0.04406767193668282,
+     "cp_expanded_uncertainty": 0.002895189600226142,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 89561.04730753961,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9000030911342858,
+     "measured_cp": 0.05404127117532444,
+     "cp_expanded_uncertainty": 0.008061997710150079,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100812.16613506622,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9998449070327882,
+     "measured_cp": 0.0781532283984003,
+     "cp_expanded_uncertainty": 0.004862689585049509,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 111995.99479648686,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1006999480880866,
+     "measured_cp": 0.10314531202996127,
+     "cp_expanded_uncertainty": 0.009040729706666003,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 123294.67670839874,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2003527707132196,
+     "measured_cp": 0.14265979596125697,
+     "cp_expanded_uncertainty": 0.0045572548023155605,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134453.82645384324,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.299692636475148,
+     "measured_cp": 0.16524992959211676,
+     "cp_expanded_uncertainty": 0.005725613888077595,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 145580.8940134932,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3995034826271562,
+     "measured_cp": 0.18677960256073234,
+     "cp_expanded_uncertainty": 0.005966562755866953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 156764.73786666896,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.500119674951992,
+     "measured_cp": 0.2089486150325069,
+     "cp_expanded_uncertainty": 0.00588726593881082,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 168038.73602957992,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.5991926964478154,
+     "measured_cp": 0.22588419101383994,
+     "cp_expanded_uncertainty": 0.007345972407441691,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 179131.9167078693,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6997351043125455,
+     "measured_cp": 0.24436213467993223,
+     "cp_expanded_uncertainty": 0.006780700784077796,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 190398.95603944824,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7998399443127742,
+     "measured_cp": 0.25424555838185764,
+     "cp_expanded_uncertainty": 0.008274261640324729,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201610.44092790308,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.8997657081251575,
+     "measured_cp": 0.2492524214215691,
+     "cp_expanded_uncertainty": 0.007951241646461273,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 212807.0052099098,
+     "dms_cp": 0.025331793519956354,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.999582541298852,
+     "measured_cp": 0.2517868939530739,
+     "cp_expanded_uncertainty": 0.011115113373535428,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 223987.23434462489,
+     "dms_cp": 0.04379657698521582,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1001878897219344,
+     "measured_cp": 0.2390532074918437,
+     "cp_expanded_uncertainty": 0.008382408209589893,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235254.8953615528,
+     "dms_cp": 0.07075365646812282,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.19940089911926,
+     "measured_cp": 0.21837905848854355,
+     "cp_expanded_uncertainty": 0.00855085836743264,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 246361.2142559182,
+     "dms_cp": 0.10355577940541208,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.298542471812303,
+     "measured_cp": 0.20751587561912574,
+     "cp_expanded_uncertainty": 0.010440317143450449,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 257479.65623980126,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.398655571707009,
+     "measured_cp": 0.1832267019570377,
+     "cp_expanded_uncertainty": 0.009168708287400401,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 268688.9859278379,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 77.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.500117412447147,
+     "measured_cp": 0.15897824328033178,
+     "cp_expanded_uncertainty": 0.015103893148210978,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 280048.15183785476,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5994771548698754,
+     "measured_cp": 0.1364370360820264,
+     "cp_expanded_uncertainty": 0.011400151445283009,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 291171.5742980958,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.699734201719072,
+     "measured_cp": 0.1113868078796556,
+     "cp_expanded_uncertainty": 0.01057483752158459,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 302402.977524736,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.798369568726574,
+     "measured_cp": 0.07993416212367611,
+     "cp_expanded_uncertainty": 0.0115235205071422,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 313453.6737028225,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 122.49999999999999,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.8998459995799304,
+     "measured_cp": 0.0452103038449398,
+     "cp_expanded_uncertainty": 0.013402140747511634,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 324828.1675790659,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9995892223263882,
+     "measured_cp": 0.006234487861050389,
+     "cp_expanded_uncertainty": 0.011344705161955147,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336005.61695758847,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.0993776162356172,
+     "measured_cp": -0.03683544545889586,
+     "cp_expanded_uncertainty": 0.01310388181962069,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 347180.7124711603,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.8,
+   "closure": "steiros_hultmark_eq4_eq6_uncorrected_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 4,
+    "measured_peak": {
+     "tsr": 1.7998399443127742,
+     "cp": 0.25424555838185764,
+     "dms_cp": null
+    },
+    "mean_error_cp": -0.17875844374408079,
+    "max_abs_error_cp": 0.22392062790161274,
+    "rms_error_cp": 0.18365017277859508,
+    "converged_tsr_range": [
+     1.8997657081251575,
+     2.19940089911926
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.6996035292924714,
+     "measured_cp": 0.03584077933161049,
+     "cp_expanded_uncertainty": 0.0029214071650504915,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 78365.78419245093,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.799552040183269,
+     "measured_cp": 0.04406767193668282,
+     "cp_expanded_uncertainty": 0.002895189600226142,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 89561.04730753961,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9000030911342858,
+     "measured_cp": 0.05404127117532444,
+     "cp_expanded_uncertainty": 0.008061997710150079,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100812.16613506622,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9998449070327882,
+     "measured_cp": 0.0781532283984003,
+     "cp_expanded_uncertainty": 0.004862689585049509,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 111995.99479648686,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1006999480880866,
+     "measured_cp": 0.10314531202996127,
+     "cp_expanded_uncertainty": 0.009040729706666003,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 123294.67670839874,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2003527707132196,
+     "measured_cp": 0.14265979596125697,
+     "cp_expanded_uncertainty": 0.0045572548023155605,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134453.82645384324,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.299692636475148,
+     "measured_cp": 0.16524992959211676,
+     "cp_expanded_uncertainty": 0.005725613888077595,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 145580.8940134932,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3995034826271562,
+     "measured_cp": 0.18677960256073234,
+     "cp_expanded_uncertainty": 0.005966562755866953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 156764.73786666896,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.500119674951992,
+     "measured_cp": 0.2089486150325069,
+     "cp_expanded_uncertainty": 0.00588726593881082,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 168038.73602957992,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.5991926964478154,
+     "measured_cp": 0.22588419101383994,
+     "cp_expanded_uncertainty": 0.007345972407441691,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 179131.9167078693,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6997351043125455,
+     "measured_cp": 0.24436213467993223,
+     "cp_expanded_uncertainty": 0.006780700784077796,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 190398.95603944824,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7998399443127742,
+     "measured_cp": 0.25424555838185764,
+     "cp_expanded_uncertainty": 0.008274261640324729,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201610.44092790308,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.8997657081251575,
+     "measured_cp": 0.2492524214215691,
+     "cp_expanded_uncertainty": 0.007951241646461273,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 212807.0052099098,
+     "dms_cp": 0.025331793519956354,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.999582541298852,
+     "measured_cp": 0.2517868939530739,
+     "cp_expanded_uncertainty": 0.011115113373535428,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 223987.23434462489,
+     "dms_cp": 0.04379657698521582,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1001878897219344,
+     "measured_cp": 0.2390532074918437,
+     "cp_expanded_uncertainty": 0.008382408209589893,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235254.8953615528,
+     "dms_cp": 0.07075365646812282,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.19940089911926,
+     "measured_cp": 0.21837905848854355,
+     "cp_expanded_uncertainty": 0.00855085836743264,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 246361.2142559182,
+     "dms_cp": 0.10355577940541208,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.298542471812303,
+     "measured_cp": 0.20751587561912574,
+     "cp_expanded_uncertainty": 0.010440317143450449,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 257479.65623980126,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.398655571707009,
+     "measured_cp": 0.1832267019570377,
+     "cp_expanded_uncertainty": 0.009168708287400401,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 268688.9859278379,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.500117412447147,
+     "measured_cp": 0.15897824328033178,
+     "cp_expanded_uncertainty": 0.015103893148210978,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 280048.15183785476,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5994771548698754,
+     "measured_cp": 0.1364370360820264,
+     "cp_expanded_uncertainty": 0.011400151445283009,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 291171.5742980958,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.699734201719072,
+     "measured_cp": 0.1113868078796556,
+     "cp_expanded_uncertainty": 0.01057483752158459,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 302402.977524736,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.798369568726574,
+     "measured_cp": 0.07993416212367611,
+     "cp_expanded_uncertainty": 0.0115235205071422,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 313453.6737028225,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.8998459995799304,
+     "measured_cp": 0.0452103038449398,
+     "cp_expanded_uncertainty": 0.013402140747511634,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 324828.1675790659,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9995892223263882,
+     "measured_cp": 0.006234487861050389,
+     "cp_expanded_uncertainty": 0.011344705161955147,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336005.61695758847,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.0993776162356172,
+     "measured_cp": -0.03683544545889586,
+     "cp_expanded_uncertainty": 0.01310388181962069,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 347180.7124711603,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 0.8,
+   "closure": "classical_buhl_F1_reference_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 3,
+    "measured_peak": {
+     "tsr": 1.7998399443127742,
+     "cp": 0.25424555838185764,
+     "dms_cp": null
+    },
+    "mean_error_cp": -0.19248278694472143,
+    "max_abs_error_cp": 0.2288049687647971,
+    "rms_error_cp": 0.19704744065792404,
+    "converged_tsr_range": [
+     1.8997657081251575,
+     2.19940089911926
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.6996035292924714,
+     "measured_cp": 0.03584077933161049,
+     "cp_expanded_uncertainty": 0.0029214071650504915,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 78365.78419245093,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.799552040183269,
+     "measured_cp": 0.04406767193668282,
+     "cp_expanded_uncertainty": 0.002895189600226142,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 89561.04730753961,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9000030911342858,
+     "measured_cp": 0.05404127117532444,
+     "cp_expanded_uncertainty": 0.008061997710150079,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 100812.16613506622,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9998449070327882,
+     "measured_cp": 0.0781532283984003,
+     "cp_expanded_uncertainty": 0.004862689585049509,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 111995.99479648686,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1006999480880866,
+     "measured_cp": 0.10314531202996127,
+     "cp_expanded_uncertainty": 0.009040729706666003,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 123294.67670839874,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2003527707132196,
+     "measured_cp": 0.14265979596125697,
+     "cp_expanded_uncertainty": 0.0045572548023155605,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134453.82645384324,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.299692636475148,
+     "measured_cp": 0.16524992959211676,
+     "cp_expanded_uncertainty": 0.005725613888077595,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 145580.8940134932,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3995034826271562,
+     "measured_cp": 0.18677960256073234,
+     "cp_expanded_uncertainty": 0.005966562755866953,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 156764.73786666896,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.500119674951992,
+     "measured_cp": 0.2089486150325069,
+     "cp_expanded_uncertainty": 0.00588726593881082,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 168038.73602957992,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.5991926964478154,
+     "measured_cp": 0.22588419101383994,
+     "cp_expanded_uncertainty": 0.007345972407441691,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 179131.9167078693,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6997351043125455,
+     "measured_cp": 0.24436213467993223,
+     "cp_expanded_uncertainty": 0.006780700784077796,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 190398.95603944824,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.7998399443127742,
+     "measured_cp": 0.25424555838185764,
+     "cp_expanded_uncertainty": 0.008274261640324729,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201610.44092790308,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.8997657081251575,
+     "measured_cp": 0.2492524214215691,
+     "cp_expanded_uncertainty": 0.007951241646461273,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 212807.0052099098,
+     "dms_cp": 0.020447452656771975,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.999582541298852,
+     "measured_cp": 0.2517868939530739,
+     "cp_expanded_uncertainty": 0.011115113373535428,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 223987.23434462489,
+     "dms_cp": 0.036506313282469983,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1001878897219344,
+     "measured_cp": 0.2390532074918437,
+     "cp_expanded_uncertainty": 0.008382408209589893,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235254.8953615528,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 107.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.19940089911926,
+     "measured_cp": 0.21837905848854355,
+     "cp_expanded_uncertainty": 0.00855085836743264,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 246361.2142559182,
+     "dms_cp": 0.08501624708978035,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.298542471812303,
+     "measured_cp": 0.20751587561912574,
+     "cp_expanded_uncertainty": 0.010440317143450449,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 257479.65623980126,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.398655571707009,
+     "measured_cp": 0.1832267019570377,
+     "cp_expanded_uncertainty": 0.009168708287400401,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 268688.9859278379,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.500117412447147,
+     "measured_cp": 0.15897824328033178,
+     "cp_expanded_uncertainty": 0.015103893148210978,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 280048.15183785476,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.5994771548698754,
+     "measured_cp": 0.1364370360820264,
+     "cp_expanded_uncertainty": 0.011400151445283009,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 291171.5742980958,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.699734201719072,
+     "measured_cp": 0.1113868078796556,
+     "cp_expanded_uncertainty": 0.01057483752158459,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 302402.977524736,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.798369568726574,
+     "measured_cp": 0.07993416212367611,
+     "cp_expanded_uncertainty": 0.0115235205071422,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 313453.6737028225,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.8998459995799304,
+     "measured_cp": 0.0452103038449398,
+     "cp_expanded_uncertainty": 0.013402140747511634,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 324828.1675790659,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9995892223263882,
+     "measured_cp": 0.006234487861050389,
+     "cp_expanded_uncertainty": 0.011344705161955147,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336005.61695758847,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.0993776162356172,
+     "measured_cp": -0.03683544545889586,
+     "cp_expanded_uncertainty": 0.01310388181962069,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 347180.7124711603,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 1.0,
+   "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 5,
+    "measured_peak": {
+     "tsr": 1.8999305770178312,
+     "cp": 0.2615895759315606,
+     "dms_cp": 0.06964181930815141
+    },
+    "mean_error_cp": -0.1481913945891524,
+    "max_abs_error_cp": 0.2119360982297455,
+    "rms_error_cp": 0.15815157010924621,
+    "converged_tsr_range": [
+     1.800462168018453,
+     2.2006507370367254
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.7002768118193696,
+     "measured_cp": 0.04350241288536543,
+     "cp_expanded_uncertainty": 0.002202580650238772,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 98050.65578251907,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7983057326748698,
+     "measured_cp": 0.05879647800829968,
+     "cp_expanded_uncertainty": 0.003757637787873262,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 111776.25945145612,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9004377622352411,
+     "measured_cp": 0.07077844356043676,
+     "cp_expanded_uncertainty": 0.0035184367006863737,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 126074.55929464415,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.000385845922027,
+     "measured_cp": 0.0913666214924671,
+     "cp_expanded_uncertainty": 0.004160046660913059,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 140075.37308189375,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1003262035635482,
+     "measured_cp": 0.11363781021555139,
+     "cp_expanded_uncertainty": 0.0028129624603570845,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 154073.44479098145,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.1986454205819144,
+     "measured_cp": 0.15084891617537383,
+     "cp_expanded_uncertainty": 0.0053498875226132185,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167834.49927737113,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.300896476577557,
+     "measured_cp": 0.17412896079561235,
+     "cp_expanded_uncertainty": 0.0039059146822935996,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 182152.07454624318,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4021284445421696,
+     "measured_cp": 0.19772616516115632,
+     "cp_expanded_uncertainty": 0.004165823090721939,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 196323.47270563312,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4994095009330382,
+     "measured_cp": 0.22149878607260878,
+     "cp_expanded_uncertainty": 0.0044175898831752885,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 209946.3083159495,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.5996070243806004,
+     "measured_cp": 0.24469617689157172,
+     "cp_expanded_uncertainty": 0.004855606571829521,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 223976.3808423346,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6992196076850965,
+     "measured_cp": 0.25238217916677574,
+     "cp_expanded_uncertainty": 0.0061486175888849325,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 237931.20501234353,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.800462168018453,
+     "measured_cp": 0.26129106263635105,
+     "cp_expanded_uncertainty": 0.008297447620070382,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 252109.63453305303,
+     "dms_cp": 0.04935496440660556,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.8999305770178312,
+     "measured_cp": 0.2615895759315606,
+     "cp_expanded_uncertainty": 0.005156415984359526,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 266033.3454496776,
+     "dms_cp": 0.06964181930815141,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.9983803162219387,
+     "measured_cp": 0.25345440241636336,
+     "cp_expanded_uncertainty": 0.006278381980097572,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 279823.04371784057,
+     "dms_cp": 0.09246829052033516,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1000802550368705,
+     "measured_cp": 0.24637810470519086,
+     "cp_expanded_uncertainty": 0.007794160879417335,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 294060.05730333173,
+     "dms_cp": 0.12768415678587414,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.2006507370367254,
+     "measured_cp": 0.2275899698585802,
+     "cp_expanded_uncertainty": 0.0063840034732699,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 308124.9409876609,
+     "dms_cp": 0.1701969115813178,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.299204647162707,
+     "measured_cp": 0.21554382302301323,
+     "cp_expanded_uncertainty": 0.008181650876728407,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 321922.8388448385,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 62.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4000708634943857,
+     "measured_cp": 0.18746734372529925,
+     "cp_expanded_uncertainty": 0.007920842776655392,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336048.41022522945,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4991969429439957,
+     "measured_cp": 0.17766592036695658,
+     "cp_expanded_uncertainty": 0.012972209776912338,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 349944.19604112254,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.59925753252666,
+     "measured_cp": 0.15082988178163573,
+     "cp_expanded_uncertainty": 0.008943241016030994,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 363968.1926726007,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 107.49999999999999,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6990629976790776,
+     "measured_cp": 0.12324061286189347,
+     "cp_expanded_uncertainty": 0.01159179640289829,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 377947.7773388836,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.800085714784517,
+     "measured_cp": 0.0911492620641792,
+     "cp_expanded_uncertainty": 0.009448486384039724,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 392096.37698428595,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.89959874924874,
+     "measured_cp": 0.04950560033177915,
+     "cp_expanded_uncertainty": 0.008045846685959677,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 406006.15647199075,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9998124096689693,
+     "measured_cp": 0.016536753779623683,
+     "cp_expanded_uncertainty": 0.010137137564854837,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 420002.63561474415,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.1006129856689024,
+     "measured_cp": -0.02583539389999912,
+     "cp_expanded_uncertainty": 0.010041897430922072,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 434108.3475149874,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 1.0,
+   "closure": "steiros_hultmark_eq4_eq6_uncorrected_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 5,
+    "measured_peak": {
+     "tsr": 1.8999305770178312,
+     "cp": 0.2615895759315606,
+     "dms_cp": 0.06964181930815141
+    },
+    "mean_error_cp": -0.1481913945891524,
+    "max_abs_error_cp": 0.2119360982297455,
+    "rms_error_cp": 0.15815157010924621,
+    "converged_tsr_range": [
+     1.800462168018453,
+     2.2006507370367254
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.7002768118193696,
+     "measured_cp": 0.04350241288536543,
+     "cp_expanded_uncertainty": 0.002202580650238772,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 98050.65578251907,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7983057326748698,
+     "measured_cp": 0.05879647800829968,
+     "cp_expanded_uncertainty": 0.003757637787873262,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 111776.25945145612,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9004377622352411,
+     "measured_cp": 0.07077844356043676,
+     "cp_expanded_uncertainty": 0.0035184367006863737,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 126074.55929464415,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.000385845922027,
+     "measured_cp": 0.0913666214924671,
+     "cp_expanded_uncertainty": 0.004160046660913059,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 140075.37308189375,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1003262035635482,
+     "measured_cp": 0.11363781021555139,
+     "cp_expanded_uncertainty": 0.0028129624603570845,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 154073.44479098145,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.1986454205819144,
+     "measured_cp": 0.15084891617537383,
+     "cp_expanded_uncertainty": 0.0053498875226132185,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167834.49927737113,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.300896476577557,
+     "measured_cp": 0.17412896079561235,
+     "cp_expanded_uncertainty": 0.0039059146822935996,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 182152.07454624318,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4021284445421696,
+     "measured_cp": 0.19772616516115632,
+     "cp_expanded_uncertainty": 0.004165823090721939,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 196323.47270563312,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4994095009330382,
+     "measured_cp": 0.22149878607260878,
+     "cp_expanded_uncertainty": 0.0044175898831752885,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 209946.3083159495,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.5996070243806004,
+     "measured_cp": 0.24469617689157172,
+     "cp_expanded_uncertainty": 0.004855606571829521,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 223976.3808423346,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6992196076850965,
+     "measured_cp": 0.25238217916677574,
+     "cp_expanded_uncertainty": 0.0061486175888849325,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 237931.20501234353,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.800462168018453,
+     "measured_cp": 0.26129106263635105,
+     "cp_expanded_uncertainty": 0.008297447620070382,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 252109.63453305303,
+     "dms_cp": 0.04935496440660556,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.8999305770178312,
+     "measured_cp": 0.2615895759315606,
+     "cp_expanded_uncertainty": 0.005156415984359526,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 266033.3454496776,
+     "dms_cp": 0.06964181930815141,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.9983803162219387,
+     "measured_cp": 0.25345440241636336,
+     "cp_expanded_uncertainty": 0.006278381980097572,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 279823.04371784057,
+     "dms_cp": 0.09246829052033516,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1000802550368705,
+     "measured_cp": 0.24637810470519086,
+     "cp_expanded_uncertainty": 0.007794160879417335,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 294060.05730333173,
+     "dms_cp": 0.12768415678587414,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.2006507370367254,
+     "measured_cp": 0.2275899698585802,
+     "cp_expanded_uncertainty": 0.0063840034732699,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 308124.9409876609,
+     "dms_cp": 0.1701969115813178,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.299204647162707,
+     "measured_cp": 0.21554382302301323,
+     "cp_expanded_uncertainty": 0.008181650876728407,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 321922.8388448385,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4000708634943857,
+     "measured_cp": 0.18746734372529925,
+     "cp_expanded_uncertainty": 0.007920842776655392,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336048.41022522945,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4991969429439957,
+     "measured_cp": 0.17766592036695658,
+     "cp_expanded_uncertainty": 0.012972209776912338,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 349944.19604112254,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.59925753252666,
+     "measured_cp": 0.15082988178163573,
+     "cp_expanded_uncertainty": 0.008943241016030994,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 363968.1926726007,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6990629976790776,
+     "measured_cp": 0.12324061286189347,
+     "cp_expanded_uncertainty": 0.01159179640289829,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 377947.7773388836,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.800085714784517,
+     "measured_cp": 0.0911492620641792,
+     "cp_expanded_uncertainty": 0.009448486384039724,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 392096.37698428595,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.89959874924874,
+     "measured_cp": 0.04950560033177915,
+     "cp_expanded_uncertainty": 0.008045846685959677,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 406006.15647199075,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9998124096689693,
+     "measured_cp": 0.016536753779623683,
+     "cp_expanded_uncertainty": 0.010137137564854837,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 420002.63561474415,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.1006129856689024,
+     "measured_cp": -0.02583539389999912,
+     "cp_expanded_uncertainty": 0.010041897430922072,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 434108.3475149874,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 1.0,
+   "closure": "classical_buhl_F1_reference_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 4,
+    "measured_peak": {
+     "tsr": 1.8999305770178312,
+     "cp": 0.2615895759315606,
+     "dms_cp": 0.0606182861734675
+    },
+    "mean_error_cp": -0.18223116328932598,
+    "max_abs_error_cp": 0.21689317115851606,
+    "rms_error_cp": 0.18474830617293966,
+    "converged_tsr_range": [
+     1.800462168018453,
+     2.1000802550368705
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.7002768118193696,
+     "measured_cp": 0.04350241288536543,
+     "cp_expanded_uncertainty": 0.002202580650238772,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 98050.65578251907,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7983057326748698,
+     "measured_cp": 0.05879647800829968,
+     "cp_expanded_uncertainty": 0.003757637787873262,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 111776.25945145612,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9004377622352411,
+     "measured_cp": 0.07077844356043676,
+     "cp_expanded_uncertainty": 0.0035184367006863737,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 126074.55929464415,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.000385845922027,
+     "measured_cp": 0.0913666214924671,
+     "cp_expanded_uncertainty": 0.004160046660913059,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 140075.37308189375,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.1003262035635482,
+     "measured_cp": 0.11363781021555139,
+     "cp_expanded_uncertainty": 0.0028129624603570845,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 154073.44479098145,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.1986454205819144,
+     "measured_cp": 0.15084891617537383,
+     "cp_expanded_uncertainty": 0.0053498875226132185,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167834.49927737113,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.300896476577557,
+     "measured_cp": 0.17412896079561235,
+     "cp_expanded_uncertainty": 0.0039059146822935996,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 182152.07454624318,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4021284445421696,
+     "measured_cp": 0.19772616516115632,
+     "cp_expanded_uncertainty": 0.004165823090721939,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 196323.47270563312,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.4994095009330382,
+     "measured_cp": 0.22149878607260878,
+     "cp_expanded_uncertainty": 0.0044175898831752885,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 209946.3083159495,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.5996070243806004,
+     "measured_cp": 0.24469617689157172,
+     "cp_expanded_uncertainty": 0.004855606571829521,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 223976.3808423346,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6992196076850965,
+     "measured_cp": 0.25238217916677574,
+     "cp_expanded_uncertainty": 0.0061486175888849325,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 237931.20501234353,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.800462168018453,
+     "measured_cp": 0.26129106263635105,
+     "cp_expanded_uncertainty": 0.008297447620070382,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 252109.63453305303,
+     "dms_cp": 0.04439789147783499,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.8999305770178312,
+     "measured_cp": 0.2615895759315606,
+     "cp_expanded_uncertainty": 0.005156415984359526,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 266033.3454496776,
+     "dms_cp": 0.0606182861734675,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.9983803162219387,
+     "measured_cp": 0.25345440241636336,
+     "cp_expanded_uncertainty": 0.006278381980097572,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 279823.04371784057,
+     "dms_cp": 0.07899789704276214,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1000802550368705,
+     "measured_cp": 0.24637810470519086,
+     "cp_expanded_uncertainty": 0.007794160879417335,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 294060.05730333173,
+     "dms_cp": 0.10977441783809745,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.2006507370367254,
+     "measured_cp": 0.2275899698585802,
+     "cp_expanded_uncertainty": 0.0063840034732699,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 308124.9409876609,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 122.49999999999999,
+      "status": "ambiguous_roots"
+     }
+    },
+    {
+     "tsr": 2.299204647162707,
+     "measured_cp": 0.21554382302301323,
+     "cp_expanded_uncertainty": 0.008181650876728407,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 321922.8388448385,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4000708634943857,
+     "measured_cp": 0.18746734372529925,
+     "cp_expanded_uncertainty": 0.007920842776655392,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336048.41022522945,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4991969429439957,
+     "measured_cp": 0.17766592036695658,
+     "cp_expanded_uncertainty": 0.012972209776912338,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 349944.19604112254,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.59925753252666,
+     "measured_cp": 0.15082988178163573,
+     "cp_expanded_uncertainty": 0.008943241016030994,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 363968.1926726007,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6990629976790776,
+     "measured_cp": 0.12324061286189347,
+     "cp_expanded_uncertainty": 0.01159179640289829,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 377947.7773388836,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.800085714784517,
+     "measured_cp": 0.0911492620641792,
+     "cp_expanded_uncertainty": 0.009448486384039724,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 392096.37698428595,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.89959874924874,
+     "measured_cp": 0.04950560033177915,
+     "cp_expanded_uncertainty": 0.008045846685959677,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 406006.15647199075,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.9998124096689693,
+     "measured_cp": 0.016536753779623683,
+     "cp_expanded_uncertainty": 0.010137137564854837,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 420002.63561474415,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.1006129856689024,
+     "measured_cp": -0.02583539389999912,
+     "cp_expanded_uncertainty": 0.010041897430922072,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 434108.3475149874,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 1.2,
+   "closure": "ayati2019_steiros_hultmark_glauert_eq5_eq6_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 6,
+    "measured_peak": {
+     "tsr": 1.8990734244205292,
+     "cp": 0.268970302947726,
+     "dms_cp": 0.10229622871153933
+    },
+    "mean_error_cp": -0.13069652334555712,
+    "max_abs_error_cp": 0.19939745403244424,
+    "rms_error_cp": 0.14462159756334755,
+    "converged_tsr_range": [
+     1.700050910400097,
+     2.1996575270217495
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.7001569041488765,
+     "measured_cp": 0.05621992561256333,
+     "cp_expanded_uncertainty": 0.0014444109102279073,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 117646.83358625899,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7985596841784104,
+     "measured_cp": 0.07003149428541348,
+     "cp_expanded_uncertainty": 0.007588373425321305,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134178.34968801207,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.8993737008931459,
+     "measured_cp": 0.07900865601368162,
+     "cp_expanded_uncertainty": 0.003583832701000261,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 151118.66511832777,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9976280072775072,
+     "measured_cp": 0.0987416651499004,
+     "cp_expanded_uncertainty": 0.006621835390318126,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167624.0700358414,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.103620518618193,
+     "measured_cp": 0.12362266098973963,
+     "cp_expanded_uncertainty": 0.0069065054665534776,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 185438.13393984406,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2007691497626076,
+     "measured_cp": 0.15492521881683313,
+     "cp_expanded_uncertainty": 0.0055168123131499455,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201754.3482375258,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.302067762994009,
+     "measured_cp": 0.17802056815826445,
+     "cp_expanded_uncertainty": 0.003123643661964862,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 218786.51270009746,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3996434044028772,
+     "measured_cp": 0.205568082692839,
+     "cp_expanded_uncertainty": 0.0036015720202115147,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235182.57268964004,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.497647349963366,
+     "measured_cp": 0.2306105452816459,
+     "cp_expanded_uncertainty": 0.003294504704161032,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 251645.571822031,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6003195054237624,
+     "measured_cp": 0.2459939215757144,
+     "cp_expanded_uncertainty": 0.0029325920384922523,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 268902.2958684154,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.700050910400097,
+     "measured_cp": 0.2577752563383115,
+     "cp_expanded_uncertainty": 0.0036824706672417226,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 285659.66047926166,
+     "dms_cp": 0.05837780230586725,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.7989982863221627,
+     "measured_cp": 0.26425507763580663,
+     "cp_expanded_uncertainty": 0.0036739648988511654,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 302289.0052003253,
+     "dms_cp": 0.07806430675759174,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.8990734244205292,
+     "measured_cp": 0.268970302947726,
+     "cp_expanded_uncertainty": 0.0034633689644926724,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 319111.2938848781,
+     "dms_cp": 0.10229622871153933,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.000442660774918,
+     "measured_cp": 0.25848299116725815,
+     "cp_expanded_uncertainty": 0.004720479981601846,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336151.7219438508,
+     "dms_cp": 0.13180575210707499,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.099801144926375,
+     "measured_cp": 0.2505165609359917,
+     "cp_expanded_uncertainty": 0.006521708587324855,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 352852.52442709455,
+     "dms_cp": 0.16873313336867196,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1996575270217495,
+     "measured_cp": 0.23835163116632094,
+     "cp_expanded_uncertainty": 0.006520932936706339,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 369639.2304036775,
+     "dms_cp": 0.21489545686732683,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.300575520448156,
+     "measured_cp": 0.21730392029188828,
+     "cp_expanded_uncertainty": 0.004926634997129527,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 386592.0747577808,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 77.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.3988016453270085,
+     "measured_cp": 0.19904983758883155,
+     "cp_expanded_uncertainty": 0.006534105184935827,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 403088.4713052783,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4978913164950374,
+     "measured_cp": 0.18179021638624726,
+     "cp_expanded_uncertainty": 0.005809758185195946,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 419721.6977540585,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.600549417450552,
+     "measured_cp": 0.15803235918998526,
+     "cp_expanded_uncertainty": 0.007698432851001897,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 436944.5935714496,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 112.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6991726168004653,
+     "measured_cp": 0.12447602028637303,
+     "cp_expanded_uncertainty": 0.006341131216937035,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 453485.2566880677,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 57.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.801716741049277,
+     "measured_cp": 0.10114821807378074,
+     "cp_expanded_uncertainty": 0.006828071791281414,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 470643.1805552303,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.899223401076977,
+     "measured_cp": 0.05667501996195789,
+     "cp_expanded_uncertainty": 0.011064065101964999,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 487285.1935615469,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.996201543358823,
+     "measured_cp": 0.0334209859865296,
+     "cp_expanded_uncertainty": 0.009306669656403272,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 503415.3995875869,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.102084437715615,
+     "measured_cp": -0.01092079476169763,
+     "cp_expanded_uncertainty": 0.005474052080540277,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 521212.1878584239,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 1.2,
+   "closure": "steiros_hultmark_eq4_eq6_uncorrected_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 7,
+    "measured_peak": {
+     "tsr": 1.8990734244205292,
+     "cp": 0.268970302947726,
+     "dms_cp": 0.10229622871153933
+    },
+    "mean_error_cp": -0.10257904169591438,
+    "max_abs_error_cp": 0.19939745403244424,
+    "rms_error_cp": 0.13620628614142352,
+    "converged_tsr_range": [
+     1.700050910400097,
+     2.300575520448156
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.7001569041488765,
+     "measured_cp": 0.05621992561256333,
+     "cp_expanded_uncertainty": 0.0014444109102279073,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 117646.83358625899,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7985596841784104,
+     "measured_cp": 0.07003149428541348,
+     "cp_expanded_uncertainty": 0.007588373425321305,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134178.34968801207,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.8993737008931459,
+     "measured_cp": 0.07900865601368162,
+     "cp_expanded_uncertainty": 0.003583832701000261,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 151118.66511832777,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9976280072775072,
+     "measured_cp": 0.0987416651499004,
+     "cp_expanded_uncertainty": 0.006621835390318126,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167624.0700358414,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.103620518618193,
+     "measured_cp": 0.12362266098973963,
+     "cp_expanded_uncertainty": 0.0069065054665534776,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 185438.13393984406,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2007691497626076,
+     "measured_cp": 0.15492521881683313,
+     "cp_expanded_uncertainty": 0.0055168123131499455,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201754.3482375258,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.302067762994009,
+     "measured_cp": 0.17802056815826445,
+     "cp_expanded_uncertainty": 0.003123643661964862,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 218786.51270009746,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3996434044028772,
+     "measured_cp": 0.205568082692839,
+     "cp_expanded_uncertainty": 0.0036015720202115147,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235182.57268964004,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.497647349963366,
+     "measured_cp": 0.2306105452816459,
+     "cp_expanded_uncertainty": 0.003294504704161032,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 251645.571822031,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6003195054237624,
+     "measured_cp": 0.2459939215757144,
+     "cp_expanded_uncertainty": 0.0029325920384922523,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 268902.2958684154,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.700050910400097,
+     "measured_cp": 0.2577752563383115,
+     "cp_expanded_uncertainty": 0.0036824706672417226,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 285659.66047926166,
+     "dms_cp": 0.05837780230586725,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.7989982863221627,
+     "measured_cp": 0.26425507763580663,
+     "cp_expanded_uncertainty": 0.0036739648988511654,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 302289.0052003253,
+     "dms_cp": 0.07806430675759174,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.8990734244205292,
+     "measured_cp": 0.268970302947726,
+     "cp_expanded_uncertainty": 0.0034633689644926724,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 319111.2938848781,
+     "dms_cp": 0.10229622871153933,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.000442660774918,
+     "measured_cp": 0.25848299116725815,
+     "cp_expanded_uncertainty": 0.004720479981601846,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336151.7219438508,
+     "dms_cp": 0.13180575210707499,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.099801144926375,
+     "measured_cp": 0.2505165609359917,
+     "cp_expanded_uncertainty": 0.006521708587324855,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 352852.52442709455,
+     "dms_cp": 0.16873313336867196,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1996575270217495,
+     "measured_cp": 0.23835163116632094,
+     "cp_expanded_uncertainty": 0.006520932936706339,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 369639.2304036775,
+     "dms_cp": 0.21489545686732683,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.300575520448156,
+     "measured_cp": 0.21730392029188828,
+     "cp_expanded_uncertainty": 0.004926634997129527,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 386592.0747577808,
+     "dms_cp": 0.2834297684938303,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.3988016453270085,
+     "measured_cp": 0.19904983758883155,
+     "cp_expanded_uncertainty": 0.006534105184935827,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 403088.4713052783,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4978913164950374,
+     "measured_cp": 0.18179021638624726,
+     "cp_expanded_uncertainty": 0.005809758185195946,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 419721.6977540585,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.600549417450552,
+     "measured_cp": 0.15803235918998526,
+     "cp_expanded_uncertainty": 0.007698432851001897,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 436944.5935714496,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6991726168004653,
+     "measured_cp": 0.12447602028637303,
+     "cp_expanded_uncertainty": 0.006341131216937035,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 453485.2566880677,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.801716741049277,
+     "measured_cp": 0.10114821807378074,
+     "cp_expanded_uncertainty": 0.006828071791281414,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 470643.1805552303,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.899223401076977,
+     "measured_cp": 0.05667501996195789,
+     "cp_expanded_uncertainty": 0.011064065101964999,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 487285.1935615469,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.996201543358823,
+     "measured_cp": 0.0334209859865296,
+     "cp_expanded_uncertainty": 0.009306669656403272,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 503415.3995875869,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.102084437715615,
+     "measured_cp": -0.01092079476169763,
+     "cp_expanded_uncertainty": 0.005474052080540277,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 521212.1878584239,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    }
+   ]
+  },
+  {
+   "nominal_tow_speed_m_s": 1.2,
+   "closure": "classical_buhl_F1_reference_v1",
+   "summary": {
+    "points": 25,
+    "converged_points": 7,
+    "measured_peak": {
+     "tsr": 1.8990734244205292,
+     "cp": 0.268970302947726,
+     "dms_cp": 0.08947153790119158
+    },
+    "mean_error_cp": -0.11917170671039698,
+    "max_abs_error_cp": 0.20302864438728851,
+    "rms_error_cp": 0.1440638677681054,
+    "converged_tsr_range": [
+     1.700050910400097,
+     2.300575520448156
+    ]
+   },
+   "points": [
+    {
+     "tsr": 0.7001569041488765,
+     "measured_cp": 0.05621992561256333,
+     "cp_expanded_uncertainty": 0.0014444109102279073,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 117646.83358625899,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.7985596841784104,
+     "measured_cp": 0.07003149428541348,
+     "cp_expanded_uncertainty": 0.007588373425321305,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 134178.34968801207,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.8993737008931459,
+     "measured_cp": 0.07900865601368162,
+     "cp_expanded_uncertainty": 0.003583832701000261,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 151118.66511832777,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 0.9976280072775072,
+     "measured_cp": 0.0987416651499004,
+     "cp_expanded_uncertainty": 0.006621835390318126,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 167624.0700358414,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "polar_unavailable"
+     }
+    },
+    {
+     "tsr": 1.103620518618193,
+     "measured_cp": 0.12362266098973963,
+     "cp_expanded_uncertainty": 0.0069065054665534776,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 185438.13393984406,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.2007691497626076,
+     "measured_cp": 0.15492521881683313,
+     "cp_expanded_uncertainty": 0.0055168123131499455,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 201754.3482375258,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.302067762994009,
+     "measured_cp": 0.17802056815826445,
+     "cp_expanded_uncertainty": 0.003123643661964862,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 218786.51270009746,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.3996434044028772,
+     "measured_cp": 0.205568082692839,
+     "cp_expanded_uncertainty": 0.0036015720202115147,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 235182.57268964004,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 172.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.497647349963366,
+     "measured_cp": 0.2306105452816459,
+     "cp_expanded_uncertainty": 0.003294504704161032,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 251645.571822031,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.6003195054237624,
+     "measured_cp": 0.2459939215757144,
+     "cp_expanded_uncertainty": 0.0029325920384922523,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 268902.2958684154,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 167.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 1.700050910400097,
+     "measured_cp": 0.2577752563383115,
+     "cp_expanded_uncertainty": 0.0036824706672417226,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 285659.66047926166,
+     "dms_cp": 0.05474661195102297,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.7989982863221627,
+     "measured_cp": 0.26425507763580663,
+     "cp_expanded_uncertainty": 0.0036739648988511654,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 302289.0052003253,
+     "dms_cp": 0.07127616861173412,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 1.8990734244205292,
+     "measured_cp": 0.268970302947726,
+     "cp_expanded_uncertainty": 0.0034633689644926724,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 319111.2938848781,
+     "dms_cp": 0.08947153790119158,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.000442660774918,
+     "measured_cp": 0.25848299116725815,
+     "cp_expanded_uncertainty": 0.004720479981601846,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 336151.7219438508,
+     "dms_cp": 0.11485192631990024,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.099801144926375,
+     "measured_cp": 0.2505165609359917,
+     "cp_expanded_uncertainty": 0.006521708587324855,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 352852.52442709455,
+     "dms_cp": 0.1485413356737574,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.1996575270217495,
+     "measured_cp": 0.23835163116632094,
+     "cp_expanded_uncertainty": 0.006520932936706339,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 369639.2304036775,
+     "dms_cp": 0.1900637301491801,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.300575520448156,
+     "measured_cp": 0.21730392029188828,
+     "cp_expanded_uncertainty": 0.004926634997129527,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 386592.0747577808,
+     "dms_cp": 0.2525024829037379,
+     "dms_status": "converged",
+     "first_failed_cell": null
+    },
+    {
+     "tsr": 2.3988016453270085,
+     "measured_cp": 0.19904983758883155,
+     "cp_expanded_uncertainty": 0.006534105184935827,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 403088.4713052783,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "upstream",
+      "theta_deg": 177.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.4978913164950374,
+     "measured_cp": 0.18179021638624726,
+     "cp_expanded_uncertainty": 0.005809758185195946,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 419721.6977540585,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 62.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.600549417450552,
+     "measured_cp": 0.15803235918998526,
+     "cp_expanded_uncertainty": 0.007698432851001897,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 436944.5935714496,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 52.50000000000001,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.6991726168004653,
+     "measured_cp": 0.12447602028637303,
+     "cp_expanded_uncertainty": 0.006341131216937035,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 453485.2566880677,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 47.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.801716741049277,
+     "measured_cp": 0.10114821807378074,
+     "cp_expanded_uncertainty": 0.006828071791281414,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 470643.1805552303,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.899223401076977,
+     "measured_cp": 0.05667501996195789,
+     "cp_expanded_uncertainty": 0.011064065101964999,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 487285.1935615469,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 42.5,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 2.996201543358823,
+     "measured_cp": 0.0334209859865296,
+     "cp_expanded_uncertainty": 0.009306669656403272,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 503415.3995875869,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    },
+    {
+     "tsr": 3.102084437715615,
+     "measured_cp": -0.01092079476169763,
+     "cp_expanded_uncertainty": 0.005474052080540277,
+     "tow_speed_source": "measured_mean",
+     "blade_reynolds_omega_r": 521212.1878584239,
+     "dms_cp": null,
+     "dms_status": "incomplete",
+     "first_failed_cell": {
+      "side": "downstream",
+      "theta_deg": 37.49999999999999,
+      "status": "no_root"
+     }
+    }
+   ]
+  }
+ ],
+ "streamtube_refinement_at_peak": [
+  {
+   "streamtubes": 18,
+   "tsr": 1.8999305770178312,
+   "status": "converged",
+   "cp": 0.06671165875095356,
+   "first_failed_cell": null
+  },
+  {
+   "streamtubes": 36,
+   "tsr": 1.8999305770178312,
+   "status": "converged",
+   "cp": 0.06964181930815141,
+   "first_failed_cell": null
+  },
+  {
+   "streamtubes": 54,
+   "tsr": 1.8999305770178312,
+   "status": "incomplete",
+   "cp": null,
+   "first_failed_cell": {
+    "side": "upstream",
+    "theta_deg": 178.33333333333331,
+    "status": "no_root"
+   }
+  },
+  {
+   "streamtubes": 72,
+   "tsr": 1.8999305770178312,
+   "status": "incomplete",
+   "cp": null,
+   "first_failed_cell": {
+    "side": "upstream",
+    "theta_deg": 178.75,
+    "status": "no_root"
+   }
+  }
+ ],
+ "runtime_s": 296.99056577682495,
+ "scope": "Blade-only straight DMS vs measured whole-rotor Cp; not a fit; no claim about the helical CAD rotor."
+}

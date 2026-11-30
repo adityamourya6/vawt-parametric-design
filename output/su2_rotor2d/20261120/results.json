@@ -1,0 +1,194 @@
+{
+ "study": "su2_vs_qblade_2d_v1",
+ "preregistration": "PREREGISTRATION.md",
+ "reynolds_omegaRc": 360000.0,
+ "cases": {
+  "target_tsr1.0": {
+   "c_over_r": 0.8,
+   "pitch_deg": 12.8,
+   "tsr": 1.0,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.3404469268007704,
+   "cfd_change": -0.004630922894992562,
+   "cfd_complete": true,
+   "qblade_cp": 0.3941968872999283,
+   "qblade_change": 0.006273672893266413,
+   "D": 0.05374996049915792
+  },
+  "target_tsr1.5": {
+   "c_over_r": 0.8,
+   "pitch_deg": 12.8,
+   "tsr": 1.5,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.3000334238437635,
+   "cfd_change": -0.0005589141346550863,
+   "cfd_complete": true,
+   "qblade_cp": 0.15192351235617702,
+   "qblade_change": -0.0020454926557557374,
+   "D": -0.1481099114875865
+  },
+  "target_tsr2.0": {
+   "c_over_r": 0.8,
+   "pitch_deg": 12.8,
+   "tsr": 2.0,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.11038973562522902,
+   "cfd_change": 0.0005745648234737749,
+   "cfd_complete": true,
+   "qblade_cp": -0.22368839696702938,
+   "qblade_change": -0.0022858421465948853,
+   "D": -0.3340781325922584
+  },
+  "control_tsr1.5": {
+   "c_over_r": 0.28,
+   "pitch_deg": 0.0,
+   "tsr": 1.5,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.241656904815729,
+   "cfd_change": -0.002012587503725821,
+   "cfd_complete": true,
+   "qblade_cp": 0.2545824676599549,
+   "qblade_change": 0.00011499988977070608,
+   "D": 0.012925562844225913
+  },
+  "control_tsr2.0": {
+   "c_over_r": 0.28,
+   "pitch_deg": 0.0,
+   "tsr": 2.0,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.4007469156948611,
+   "cfd_change": -0.019087731214477377,
+   "cfd_complete": true,
+   "qblade_cp": 0.18382683149345702,
+   "qblade_change": 0.0019522292188327572,
+   "D": -0.21692008420140407
+  },
+  "target_tsr1.5_dphi1": {
+   "c_over_r": 0.8,
+   "pitch_deg": 12.8,
+   "tsr": 1.5,
+   "dphi": 1.0,
+   "mesh": "base",
+   "cfd_cp": 0.2935956999991215,
+   "cfd_change": 0.010610350866681495,
+   "cfd_complete": true,
+   "qblade_cp": null,
+   "qblade_change": null
+  },
+  "target_tsr1.5_fine": {
+   "c_over_r": 0.8,
+   "pitch_deg": 12.8,
+   "tsr": 1.5,
+   "dphi": 2.0,
+   "mesh": "fine",
+   "cfd_cp": 0.2928399210271685,
+   "cfd_change": 0.0026025452666779136,
+   "cfd_complete": true,
+   "qblade_cp": null,
+   "qblade_change": null
+  },
+  "design_s8_tsr1.0": {
+   "section": 8,
+   "tsr": 1.0,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.16495969917683612,
+   "cfd_change": -0.0024300328323406672,
+   "cfd_complete": true,
+   "qblade_cp": null,
+   "qblade_change": null
+  },
+  "design_s8_tsr1.5": {
+   "section": 8,
+   "tsr": 1.5,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": 0.20537247899542677,
+   "cfd_change": -0.014167126703171523,
+   "cfd_complete": true,
+   "qblade_cp": null,
+   "qblade_change": null
+  },
+  "design_s8_tsr2.0": {
+   "section": 8,
+   "tsr": 2.0,
+   "dphi": 2.0,
+   "mesh": "base",
+   "cfd_cp": -0.010830841888422017,
+   "cfd_change": 0.002615951755516899,
+   "cfd_complete": true,
+   "qblade_cp": null,
+   "qblade_change": null
+  },
+  "target_tsr1.5_inner40": {
+   "c_over_r": 0.8,
+   "pitch_deg": 12.8,
+   "tsr": 1.5,
+   "dphi": 2.0,
+   "mesh": "base",
+   "inner": 40,
+   "cfd_cp": 0.26733647513223907,
+   "cfd_change": -0.00013877732033407142,
+   "cfd_complete": true,
+   "qblade_cp": null,
+   "qblade_change": null
+  },
+  "control_tsr2.0_long": {
+   "c_over_r": 0.28,
+   "pitch_deg": 0.0,
+   "tsr": 2.0,
+   "dphi": 2.0,
+   "mesh": "base",
+   "revs": 20,
+   "cfd_cp": null,
+   "cfd_change": null,
+   "cfd_complete": false,
+   "qblade_cp": null,
+   "qblade_change": null
+  }
+ },
+ "gates": {
+  "all_runs_complete": true,
+  "N1_cfd_periodic": false,
+  "N2_dphi1": true,
+  "N2_fine_mesh": true,
+  "N3_qblade_periodic": true,
+  "N4_inner_mean": false,
+  "N4_inner_azimuthal_rms": true,
+  "N4_values": {
+   "mean_change": -0.032696948711524454,
+   "azimuthal_rms": 0.04010509135864046,
+   "base_peak_to_peak": 0.5585433353735999
+  },
+  "numerics_pass": false,
+  "A1_tolerance": 0.3253801263021061,
+  "A1_target_within_tolerance": false,
+  "A2_same_best_tsr": true,
+  "best_tsr": {
+   "cfd": 1.0,
+   "qblade": 1.0
+  },
+  "verdict": "inconclusive_numerics",
+  "qblade_usable_at_cR0p8": false,
+  "AN1_design_periodic": false,
+  "design_vs_target_cp": {
+   "1.0": {
+    "design": 0.16495969917683612,
+    "target": 0.3404469268007704
+   },
+   "1.5": {
+    "design": 0.20537247899542677,
+    "target": 0.3000334238437635
+   },
+   "2.0": {
+    "design": -0.010830841888422017,
+    "target": 0.11038973562522902
+   }
+  }
+ }
+}

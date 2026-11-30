@@ -1,0 +1,77 @@
+{
+ "mesh_N3_ripple_6mm": "ok",
+ "updated": "2026-11-30 12:23:16",
+ "mesh_used_N3_ripple": "6 mm",
+ "prepared_N3_ripple": "output\\rotor_validation\\finalists\\N3_ripple\\solve_N3_ripple\\N3_ripple.cas.h5",
+ "running": "N3_ripple TSR 1.5 (GPU)",
+ "result_N3_ripple_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.07136816555276185,
+   -0.0018302315815518445,
+   -0.0034276416835606963,
+   -0.0030964230681243435,
+   -0.0041978414738060915,
+   -0.004255810740290349,
+   -0.004343256112045821
+  ],
+  "cp_last3": -0.004265636108714087,
+  "ripple_dcq_per_rev": [
+   2.0885263074343214,
+   0.06808108836035358,
+   0.05446217873767848,
+   0.04698587967335722,
+   0.046241991754534736,
+   0.04638037234100342,
+   0.045649535571159715
+  ]
+ },
+ "video_N3_ripple_tsr1.25_gpu": "failed rc=1",
+ "pictures_N3_ripple_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_N3_ripple_1.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.05415834701757145,
+   -0.034079237856615964,
+   -0.04887514297776732,
+   -0.04764091896192179,
+   -0.04750774070347262,
+   -0.04773491989247784,
+   -0.047798776477653813
+  ],
+  "cp_last3": -0.04768047902453476,
+  "ripple_dcq_per_rev": [
+   2.9766763943271757,
+   0.06871402592356717,
+   0.045483285113225386,
+   0.045281278613477804,
+   0.0438703551946232,
+   0.042747762480518196,
+   0.04207055892010639
+  ]
+ },
+ "video_N3_ripple_tsr1.5_gpu": "failed rc=1",
+ "pictures_N3_ripple_1.5": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ }
+}

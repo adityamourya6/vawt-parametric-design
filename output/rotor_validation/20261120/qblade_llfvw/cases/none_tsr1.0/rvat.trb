@@ -1,0 +1,77 @@
+----------------------------------------QBlade Turbine Definition File----------------------------------------------
+
+----------------------------------------Object Name-----------------------------------------------------------------
+RVAT                                     OBJECTNAME         - 
+----------------------------------------Rotor Definition------------------------------------------------------------
+./rvat.bld                               BLADEFILE          - 
+1                                        TURBTYPE           - 
+3                                        NUMBLADES          - 
+0                                        ROTORCONFIG        - 
+0                                        ROTATIONALDIR      - 
+1                                        DISCTYPE           - 
+20                                       NUMPANELS          - 
+10                                       NUMSTRUTPANELS     - 
+0                                        ISSTRUTLIFT        - 
+----------------------------------------Turbine Geometry Parameters-------------------------------------------------
+0                                        OVERHANG           - 
+0                                        SHAFTTILT          - 
+0                                        ROTORCONE          - 
+5.0000                                   CLEARANCE          - 
+0                                        XTILT              - 
+0                                        YTILT              - 
+5.0000                                   TOWERHEIGHT        - 
+0.001                                    TOWERTOPRAD        - 
+0.001                                    TOWERBOTRAD        - 
+----------------------------------------Aerodynamic Models----------------------------------------------------------
+0                                        DYNSTALLTYPE       - 
+8                                        TF_OYE             - 
+6                                        AM_GB              - 
+3                                        TF_ATE             - 
+2                                        TP_ATE             - 
+1                                        2PLIFTDRAG         - 
+0                                        HIMMELSKAMP        - 
+0                                        TOWERSHADOW        - 
+0                                        TOWERDRAG          - 
+----------------------------------------Wake Type------------------------------------------------------------------
+0                                        WAKETYPE           - 
+----------------------------------------Vortex Wake Parameters------------------------------------------------------
+0                                        WAKEINTTYPE        - 
+1                                        WAKEROLLUP         - 
+1                                        TRAILINGVORT       - 
+1                                        SHEDVORT           - 
+0                                        CONVECTIONTYPE     - 
+1.00                                     WAKERELAXATION     - 
+1.00                                     FIRSTWAKEROW       - 
+200000                                   MAXWAKESIZE        - 
+100                                      MAXWAKEDIST        - 
+0.001                                    WAKEREDUCTION      - 
+0                                        WAKELENGTHTYPE     - 
+1000000                                  CONVERSIONLENGTH   - 
+0.5                                      NEARWAKELENGTH     - 
+2                                        ZONE1LENGTH        - 
+4                                        ZONE2LENGTH        - 
+6                                        ZONE3LENGTH        - 
+2                                        ZONE1FACTOR        - 
+2                                        ZONE2FACTOR        - 
+2                                        ZONE3FACTOR        - 
+----------------------------------------Vortex Core Parameters------------------------------------------------------
+1.0                                      BOUNDCORERADIUS    - 
+0.05                                     WAKECORERADIUS     - 
+800                                      VORTEXVISCOSITY    - 
+0                                        VORTEXSTRAIN       - 
+20                                       MAXSTRAIN          - 
+----------------------------------------Gamma Iteration Parameters--------------------------------------------------
+0.4                                      GAMMARELAXATION    - 
+0.001                                    GAMMAEPSILON       - 
+100                                      GAMMAITERATIONS    - 
+----------------------------------------Unsteady BEM Parameters------------------------------------------------------
+12                                       POLARDISC          - 
+0                                        BEMTIPLOSS         - 
+0                                        BEMSPEEDUP         - 
+----------------------------------------Structural Model-------------------------------------------------------------
+                                         STRUCTURALFILE     - 
+0                                        GEOMSTIFFNESS      - 
+----------------------------------------Turbine Controller-----------------------------------------------------------
+0                                        CONTROLLERTYPE     - 
+                                         CONTROLLERFILE     - 
+                                         PARAMETERFILE      - 

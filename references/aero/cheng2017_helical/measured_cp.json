@@ -1,0 +1,27 @@
+{
+  "citation": "Cheng Q., Liu X., Ji H.S., Kim K.C., Yang B. Aerodynamic Analysis of a Helical Vertical Axis Wind Turbine. Energies 2017, 10, 575.",
+  "doi": "10.3390/en10040575 (inferred from the MDPI volume/article pattern; not printed in the extracted text)",
+  "license": "CC BY 4.0 (stated in the article)",
+  "original_experiment": "Heo Y.-G., Choi K.-H., Kim K.-C. CFD and experiment validation on aerodynamic power output of small VAWT with low tip speed ratio. J. Korean Soc. Mar. Eng. 2016, 40, 330-335.",
+  "source_pdf": {"url": "https://pdfs.semanticscholar.org/c72a/ab06cd2a63e20b8e07b20848e433013d8c39.pdf",
+                 "sha256": "c6b6c1528fe1f5b939a5f74698272bd812dd8cdccd90f228d287ef6a5724b115", "bytes": 10320963,
+                 "retrieved": "2026-11-21", "archived_here": false},
+  "extraction": "Figure 6 'Experimental results' markers read from the PDF vector paths (extract_fig6.py, PyMuPDF), axes calibrated by linear fit to the tick-label positions. Precision limited by marker centring, about +/-0.05 percentage points; this is far below the experimental uncertainty, which the paper does not state.",
+  "rotor_cfd_geometry_table1": {"blades": 4, "airfoil": "NACA 0018", "chord_m": 0.1, "radius_m": 0.21, "height_m": 0.54,
+                                "helical_phase_change_deg": 70, "solidity_stated": 0.29, "aspect_ratio_stated": 0.77,
+                                "solidity_note": "0.29 matches N*c/(pi*D); in this project's convention N*c/(2R) it is 0.95"},
+  "experiment": {"model_scale": "2.6:1 scale model of the CFD unit, same aspect ratio and solidity (text, section 3); exact model dimensions not given in this paper",
+                 "chord_reynolds": 60800, "facility": "Chonbuk National University closed-circuit tunnel, test section 5 m x 2.5 m x 20 m, turbulence intensity <= 1.5%",
+                 "power_measurement": "electrical power divided by an assumed conversion efficiency of 0.9; rotation speed from generator voltage frequency; variable load controller",
+                 "blockage_correction": "not stated", "struts_shaft": "shaft and supports present (Figure 1/rig); not described quantitatively",
+                 "uncertainty": "not stated"},
+  "cp_definition": "Cp = T*omega / (0.5*rho*D*H*V^3), TSR = R*omega/V",
+  "measured": [
+    {"tsr": 0.900, "cp": 0.0095},
+    {"tsr": 1.140, "cp": 0.0645},
+    {"tsr": 1.251, "cp": 0.0897},
+    {"tsr": 1.460, "cp": 0.1046},
+    {"tsr": 1.801, "cp": 0.1198},
+    {"tsr": 2.300, "cp": 0.0396}
+  ]
+}

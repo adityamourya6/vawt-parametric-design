@@ -1,0 +1,253 @@
+<title>VAWT Optimisation Workflow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column, three wide diagrams that scroll sideways on phones. Default diagram-design skin, theme-aware. */
+:root {
+  --paper: #f5f5f5; --paper-2: #ececec; --ink: #2d3142; --muted: #4f5d75; --soft: #5a6580;
+  --rule: rgba(45,49,66,.14); --rule-solid: #bfc0c0; --accent: #bf4520; --accent-tint: rgba(191,69,32,.08); --link: #2e5aa8;
+  --done: #3c7a52;
+  --serif: 'Instrument Serif', Georgia, serif; --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #2d3142; --paper-2: #393e53; --ink: #f5f5f5; --muted: #bfc0c0; --soft: #a9b1c2;
+  --rule: rgba(245,245,245,.16); --rule-solid: rgba(191,192,192,.35); --accent: #f08a59; --accent-tint: rgba(240,138,89,.12); --link: #8fb4ec;
+  --done: #7cc59a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #2d3142; --paper-2: #393e53; --ink: #f5f5f5; --muted: #bfc0c0; --soft: #a9b1c2;
+  --rule: rgba(245,245,245,.16); --rule-solid: rgba(191,192,192,.35); --accent: #f08a59; --accent-tint: rgba(240,138,89,.12); --link: #8fb4ec;
+  --done: #7cc59a; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 1040px; margin: 0 auto; padding-block: 44px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 500 .68rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
+h1 { font: 400 clamp(1.9rem, 3.6vw, 2.6rem)/1.12 var(--serif); margin: 0 0 .8rem; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font: 400 1.6rem/1.2 var(--serif); margin: 2.6rem 0 .4rem; }
+h2 .n { font: 500 .78rem var(--mono); color: var(--accent); margin-right: .55rem; vertical-align: .3em; }
+p { margin: .5rem 0; max-width: 72ch; }
+.lede { color: var(--ink); }
+.wrap { width: 100%; overflow-x: auto; margin: .8rem 0 .4rem; }
+svg { display: block; width: 100%; min-width: 1000px; height: auto; }
+figcaption { font-size: .88rem; color: var(--soft); max-width: 72ch; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 1rem 0 0; font: 500 .74rem var(--mono); color: var(--muted); }
+.status span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid var(--sw); background: var(--bg, transparent); }
+svg text { fill: var(--ink); font-family: var(--sans); }
+svg .name { font-size: 15px; font-weight: 600; }
+svg .sub { font: 11.5px var(--mono); fill: var(--soft); }
+svg .tag { font: 500 9.5px var(--mono); letter-spacing: .08em; }
+svg .lab { font: 500 10px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+svg .note { font: italic 16px var(--serif); fill: var(--muted); }
+</style>
+
+<main>
+<p class="eyebrow">Helical VAWT · parametric design study · state on 2026-11-23, 18:10</p>
+<h1>How a design goes from six numbers to a checked result</h1>
+<p class="lede">Each candidate rotor is defined by six inputs, built as CAD, screened in QBlade with its support arms, and searched by Bayesian optimisation separately for 2, 3 and 4 blades. Nine final designs go to 3D CFD in Fluent and are compared with the parametric baseline under the same set-up. Rules for every step were written into <code>plans/SCREEN_AND_CONFIRM.md</code> before the step ran.</p>
+<div class="status"><span style="--sw: var(--done)">done</span><span style="--sw: var(--accent); --bg: var(--accent-tint)">running now</span><span style="--sw: var(--muted)">next</span></div>
+
+<!-- ============================== 1. end to end ============================== -->
+<h2><span class="n">01</span>End to end</h2>
+<figure>
+<div class="wrap">
+<svg viewBox="0 0 1000 340" role="img" aria-labelledby="e2e-title e2e-desc">
+<title id="e2e-title">End-to-end design workflow</title>
+<desc id="e2e-desc">Eight stages from the six design inputs through CAD, QBlade screening, the initial dataset, Bayesian optimisation, final picks and Fluent checks to the report, with the status of each stage.</desc>
+<defs><marker id="a1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" style="fill: var(--muted)"/></marker></defs>
+<g style="stroke: var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#a1)">
+  <line x1="232" y1="96" x2="268" y2="96"/><line x1="480" y1="96" x2="516" y2="96"/><line x1="728" y1="96" x2="764" y2="96"/>
+  <path d="M872,144 L872,176 Q872,184 864,184 L136,184 Q128,184 128,192 L128,220"/>
+  <line x1="232" y1="272" x2="268" y2="272"/><line x1="480" y1="272" x2="516" y2="272"/><line x1="728" y1="272" x2="764" y2="272"/>
+</g>
+<g>
+  <rect x="24" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--done)" stroke-width="1.5"/>
+  <text x="40" y="68" class="tag" style="fill: var(--done)">INPUT · DONE</text>
+  <text x="40" y="94" class="name">Six design inputs</text>
+  <text x="40" y="114" class="sub">R · Φ · a · λ · kₜ · N</text>
+  <text x="40" y="130" class="sub">approved ranges</text>
+
+  <rect x="272" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--done)" stroke-width="1.5"/>
+  <text x="288" y="68" class="tag" style="fill: var(--done)">GEOMETRY · DONE</text>
+  <text x="288" y="94" class="name">Parametric CAD</text>
+  <text x="288" y="114" class="sub">direct-G1 blade law</text>
+  <text x="288" y="130" class="sub">radius gate ≤ 137.97 mm</text>
+
+  <rect x="520" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--done)" stroke-width="1.5"/>
+  <text x="536" y="68" class="tag" style="fill: var(--done)">EVALUATOR · DONE</text>
+  <text x="536" y="94" class="name">QBlade screen v3</text>
+  <text x="536" y="114" class="sub">vortex wake · with arms</text>
+  <text x="536" y="130" class="sub">Cp · ripple · watts</text>
+
+  <rect x="768" y="48" width="208" height="96" rx="6" style="fill: var(--accent-tint); stroke: var(--accent)" stroke-width="1.8"/>
+  <text x="784" y="68" class="tag" style="fill: var(--accent)">DATASET · RUNNING</text>
+  <text x="784" y="94" class="name">Initial dataset</text>
+  <text x="784" y="114" class="sub">150 Sobol designs</text>
+  <text x="784" y="130" class="sub">50 per blade count · 2 GPUs</text>
+
+  <rect x="24" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--muted)" stroke-width="1.2"/>
+  <text x="40" y="244" class="tag" style="fill: var(--muted)">SEARCH · NEXT</text>
+  <text x="40" y="270" class="name">Bayesian optimisation</text>
+  <text x="40" y="290" class="sub">3 blade counts</text>
+  <text x="40" y="306" class="sub">× 3 weightings = 9 searches</text>
+
+  <rect x="272" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--muted)" stroke-width="1.2"/>
+  <text x="288" y="244" class="tag" style="fill: var(--muted)">SELECTION · NEXT</text>
+  <text x="288" y="270" class="name">Final picks</text>
+  <text x="288" y="290" class="sub">power · ripple · balanced</text>
+  <text x="288" y="306" class="sub">per blade count = 9</text>
+
+  <rect x="520" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--muted)" stroke-width="1.2"/>
+  <text x="536" y="244" class="tag" style="fill: var(--muted)">CFD · NEXT</text>
+  <text x="536" y="270" class="name">Fluent 3D check</text>
+  <text x="536" y="290" class="sub">TSR 1.25 and 1.5</text>
+  <text x="536" y="306" class="sub">same set-up as baseline</text>
+
+  <rect x="768" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--muted)" stroke-width="1.2"/>
+  <text x="784" y="244" class="tag" style="fill: var(--muted)">OUTPUT · NEXT</text>
+  <text x="784" y="270" class="name">Report</text>
+  <text x="784" y="290" class="sub">gains vs parametric</text>
+  <text x="784" y="306" class="sub">baseline, scope stated</text>
+</g>
+</svg>
+</div>
+<figcaption>Stages 1–3 are built and tested. The 150-design dataset started at 18:01 and runs on both GPUs (first designs about 3.7 min each). The optimisation rounds start automatically when it finishes.</figcaption>
+</figure>
+
+<!-- ============================== 2. one BO round ============================== -->
+<h2><span class="n">02</span>One optimisation round</h2>
+<figure>
+<div class="wrap">
+<svg viewBox="0 0 1000 340" role="img" aria-labelledby="bo-title bo-desc">
+<title id="bo-title">One Bayesian optimisation round</title>
+<desc id="bo-desc">Each round fits surrogates to the data of one blade count, scores candidates, filters them through the geometry gate, picks three designs, runs QBlade and checks whether each search should stop or continue.</desc>
+<defs><marker id="a2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" style="fill: var(--muted)"/></marker>
+<marker id="a2a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" style="fill: var(--accent)"/></marker></defs>
+<g style="stroke: var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#a2)">
+  <line x1="232" y1="96" x2="268" y2="96"/><line x1="480" y1="96" x2="516" y2="96"/><line x1="728" y1="96" x2="764" y2="96"/>
+  <line x1="872" y1="144" x2="872" y2="220"/>
+  <line x1="768" y1="272" x2="732" y2="272"/><line x1="520" y1="272" x2="484" y2="272"/>
+  <path d="M320,224 L320,192 Q320,184 312,184 L136,184 Q128,184 128,176 L128,148"/>
+</g>
+<line x1="272" y1="272" x2="236" y2="272" style="stroke: var(--accent)" stroke-width="1.6" marker-end="url(#a2a)"/>
+<!-- arrow labels (masked) -->
+<rect x="176" y="176" width="72" height="16" style="fill: var(--paper)"/>
+<text x="212" y="188" text-anchor="middle" class="lab">CONTINUE</text>
+<rect x="236" y="242" width="32" height="16" style="fill: var(--paper)"/>
+<text x="252" y="254" text-anchor="middle" class="lab">STOP</text>
+<g>
+  <rect x="24" y="48" width="208" height="96" rx="6" style="fill: var(--paper-2); stroke: var(--rule-solid)" stroke-width="1.2"/>
+  <text x="40" y="68" class="tag" style="fill: var(--muted)">1 · DATA</text>
+  <text x="40" y="94" class="name">Results so far</text>
+  <text x="40" y="114" class="sub">one blade count only</text>
+  <text x="40" y="130" class="sub">Cp · ripple · validity</text>
+
+  <rect x="272" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="288" y="68" class="tag" style="fill: var(--muted)">2 · SURROGATES</text>
+  <text x="288" y="94" class="name">Fit two models</text>
+  <text x="288" y="114" class="sub">GP on Cp · GP on ripple</text>
+  <text x="288" y="130" class="sub">Matérn 1.5 kernel</text>
+
+  <rect x="520" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="536" y="68" class="tag" style="fill: var(--muted)">3 · ACQUISITION</text>
+  <text x="536" y="94" class="name">Score candidates</text>
+  <text x="536" y="114" class="sub">EI × P(periodic) × P(fits)</text>
+  <text x="536" y="130" class="sub">4,096 Sobol + local</text>
+
+  <rect x="768" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="784" y="68" class="tag" style="fill: var(--muted)">4 · FEASIBILITY</text>
+  <text x="784" y="94" class="name">Filter and gate</text>
+  <text x="784" y="114" class="sub">drop radius over limit</text>
+  <text x="784" y="130" class="sub">exact gate · 0.05 spacing</text>
+
+  <rect x="768" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="784" y="244" class="tag" style="fill: var(--muted)">5 · PROPOSE</text>
+  <text x="784" y="270" class="name">Pick 3 designs</text>
+  <text x="784" y="290" class="sub">power · balanced · ripple</text>
+  <text x="784" y="306" class="sub">kriging believer spread</text>
+
+  <rect x="520" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="536" y="244" class="tag" style="fill: var(--muted)">6 · EVALUATE</text>
+  <text x="536" y="270" class="name">Run QBlade</text>
+  <text x="536" y="290" class="sub">AMD + RTX in parallel</text>
+  <text x="536" y="306" class="sub">3 TSRs · with arms</text>
+
+  <rect x="272" y="224" width="208" height="96" rx="6" style="fill: var(--accent-tint); stroke: var(--accent)" stroke-width="1.8"/>
+  <text x="288" y="244" class="tag" style="fill: var(--accent)">7 · STOP RULE</text>
+  <text x="288" y="270" class="name">Converged?</text>
+  <text x="288" y="290" class="sub">gain &lt; 0.005 for 5 rounds</text>
+  <text x="288" y="306" class="sub">and EI &lt; 0.005 · cap 30</text>
+
+  <rect x="24" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--done)" stroke-width="1.5"/>
+  <text x="40" y="244" class="tag" style="fill: var(--done)">EXIT</text>
+  <text x="40" y="270" class="name">Search finished</text>
+  <text x="40" y="290" class="sub">its slots go to the</text>
+  <text x="40" y="306" class="sub">searches still running</text>
+</g>
+</svg>
+</div>
+<figcaption>Every blade count (2, 3, 4) runs this loop with its own data, so a round makes 9 designs. The three weightings are power (Cp only), balanced (50/50) and ripple (80% ripple, 20% Cp). Each design is fully simulated, and both its Cp and ripple feed all three weightings next round.</figcaption>
+</figure>
+
+<!-- ============================== 3. Fluent validation ============================== -->
+<h2><span class="n">03</span>Fluent checks and the strut decision</h2>
+<figure>
+<div class="wrap">
+<svg viewBox="0 0 1000 340" role="img" aria-labelledby="cfd-title cfd-desc">
+<title id="cfd-title">Fluent validation path</title>
+<desc id="cfd-desc">The three-design proof test runs first, then the strut pilot decides whether the final designs are simulated in Fluent with support arms or blades-only with a QBlade strut correction, before comparison with the baseline.</desc>
+<defs><marker id="a3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" style="fill: var(--muted)"/></marker></defs>
+<g style="stroke: var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#a3)">
+  <line x1="232" y1="96" x2="268" y2="96"/>
+  <line x1="480" y1="96" x2="540" y2="96"/>
+  <line x1="704" y1="96" x2="764" y2="96"/>
+  <line x1="624" y1="144" x2="624" y2="220"/>
+  <line x1="872" y1="144" x2="872" y2="220"/>
+  <line x1="728" y1="272" x2="764" y2="272"/>
+</g>
+<rect x="718" y="72" width="32" height="16" style="fill: var(--paper)"/>
+<text x="734" y="84" text-anchor="middle" class="lab">YES</text>
+<rect x="636" y="174" width="26" height="16" style="fill: var(--paper)"/>
+<text x="649" y="186" text-anchor="middle" class="lab">NO</text>
+<g>
+  <rect x="24" y="48" width="208" height="96" rx="6" style="fill: var(--accent-tint); stroke: var(--accent)" stroke-width="1.8"/>
+  <text x="40" y="68" class="tag" style="fill: var(--accent)">PROOF TEST · RUNNING</text>
+  <text x="40" y="94" class="name">3 designs vs baseline</text>
+  <text x="40" y="114" class="sub">#1004 · #62 · #1019</text>
+  <text x="40" y="130" class="sub">#1004: +0.068 Cp at 1.25</text>
+
+  <rect x="272" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--muted)" stroke-width="1.2"/>
+  <text x="288" y="68" class="tag" style="fill: var(--muted)">STRUT PILOT · QUEUED</text>
+  <text x="288" y="94" class="name">Baseline with arms</text>
+  <text x="288" y="114" class="sub">blades + arms + shaft</text>
+  <text x="288" y="130" class="sub">TSR 1.25 · real loss</text>
+
+  <polygon points="544,96 624,48 704,96 624,144" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="624" y="92" text-anchor="middle" class="name" style="font-size: 13px">Meshes and</text>
+  <text x="624" y="110" text-anchor="middle" class="name" style="font-size: 13px">finishes?</text>
+
+  <rect x="768" y="48" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="784" y="68" class="tag" style="fill: var(--muted)">FINAL CFD · OPTION A</text>
+  <text x="784" y="94" class="name">Finalists with struts</text>
+  <text x="784" y="114" class="sub">9 designs + baseline</text>
+  <text x="784" y="130" class="sub">QBlade v3 vs Fluent direct</text>
+
+  <rect x="520" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="536" y="244" class="tag" style="fill: var(--muted)">FINAL CFD · OPTION B</text>
+  <text x="536" y="270" class="name">Blades only</text>
+  <text x="536" y="290" class="sub">plus QBlade strut loss</text>
+  <text x="536" y="306" class="sub">(0.004–0.009 Cp)</text>
+
+  <rect x="768" y="224" width="208" height="96" rx="6" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.2"/>
+  <text x="784" y="244" class="tag" style="fill: var(--muted)">VERDICT</text>
+  <text x="784" y="270" class="name">Compare vs baseline</text>
+  <text x="784" y="290" class="sub">better if Cp ≥ base + 0.01</text>
+  <text x="784" y="306" class="sub">ripple ≤ 0.9 × base</text>
+
+  <text x="40" y="262" class="note">Fluent misses the measured Cheng rotor</text>
+  <text x="40" y="284" class="note">by 0.22 in Cp, so these are gains against</text>
+  <text x="40" y="306" class="note">the baseline in our CFD, not absolute watts.</text>
+</g>
+</svg>
+</div>
+<figcaption>The proof test (A7) and the strut pilot (A12) share one Fluent licence, so they run one after the other. The strut pilot's result picks option A or B for the nine final designs; the rule was fixed before it runs.</figcaption>
+</figure>
+</main>

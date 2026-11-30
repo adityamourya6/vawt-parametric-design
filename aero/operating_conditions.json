@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "conditions_id": "design_6ms_range_4_10_current_size_v1",
+  "approved_on": "2026-11-20",
+  "approval_basis": "User approved in chat: design wind speed 6 m/s and keeping the current CAD size",
+  "design_wind_speed_m_s": 6.0,
+  "evaluation_wind_range_m_s": [4.0, 10.0],
+  "rotor_size": "Current accepted CAD scale: active blade height 0.410 m, outer swept radius about 0.134 m; not a scale model",
+  "fluid": {"name": "air", "density_kg_m3": 1.225, "kinematic_viscosity_m2_s": 1.5e-05},
+  "implied_blade_chord_reynolds_range": "about 3e4 to 2e5 over the evaluation range and TSR 1 to 3 (chord about 0.1 m)",
+  "related_policy": "aero/operating_policy.json (rotation direction, unchanged)",
+  "scope": "Operating-condition choice only. No turbulence, transition, site or aerodynamic-accuracy approval."
+}

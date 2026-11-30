@@ -1,0 +1,43 @@
+{
+ "solver": "compressible_RANS_SA",
+ "mach": 0.05,
+ "radius": 1.25,
+ "tsr": 1.5,
+ "reynolds_omegaRc": 360000.0,
+ "reynolds_freestream": 240000.0,
+ "omega": 20.417821725345725,
+ "dt": 0.0017096135674725377,
+ "dphi_deg": 2.0,
+ "steps": 1800,
+ "steps_per_rev": 180,
+ "inner_iter": 20,
+ "cfl": 100.0,
+ "chord": 1.0,
+ "U": 17.014851437788106,
+ "name": "target_tsr1.5_fine",
+ "spec": {
+  "c_over_r": 0.8,
+  "pitch_deg": 12.8,
+  "tsr": 1.5,
+  "dphi": 2.0,
+  "mesh": "fine"
+ },
+ "mesh_report": {
+  "gmsh_version": "4.15.2",
+  "cells": 52146,
+  "nodes": 34662,
+  "min_scaled_jacobian": 0.3738354371744209,
+  "radius": 1.25,
+  "pitch_le_out_deg": 12.8,
+  "chord": 1.0,
+  "chord_over_radius": 0.8,
+  "blades": 3,
+  "farfield_radius": 50.0,
+  "first_layer": 5e-05,
+  "growth": 1.18,
+  "layers": 28,
+  "surface_nodes_per_side": 120,
+  "rotor_size": 0.08,
+  "mesh_sha256": "1e4efff4ce16cc0501685b992c7262b3f0edc0803dc8e707c24905a4c09f62f4"
+ }
+}

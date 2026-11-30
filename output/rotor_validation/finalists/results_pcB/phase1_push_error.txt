@@ -1,0 +1,48 @@
+﻿{"pictures_doe1105base_1.25": {"velocity_midheight_top": "ok", "velocity_streamwise_side": "ok", "pressure_blades_iso": "ok", "vortices_q_iso": "ok", "wind_top_rotor_zoom": "ok", "wind_side_rotor_zoom": "ok", "rotor_and_wind_iso": "ok", "wind_streamlines_iso": "ok"}}
+python.exe : Traceback (most recent call last):
+At line:1 char:498
++ ... 4-sdk\lib'; & 'C:\Users\mshah\AppData\Local\Programs\Python\Python314 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\mshah\vawt-parametric-design\aero\fluent3d_finalists.py", line 156, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\mshah\vawt-parametric-design\aero\fluent3d_finalists.py", line 152, in main
+    run(a.label, a.designs, a.reference, video=not a.no_video)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mshah\vawt-parametric-design\aero\fluent3d_finalists.py", line 125, in run
+    git_push([folder/'reference_check.json', folder/'runs'], f'finalists: {label} cross-PC reference check')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mshah\vawt-parametric-design\aero\fluent3d_finalists.py", line 54, in git_push
+    subprocess.run(['git', 'add', *map(str, paths)], cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mshah\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mshah\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mshah\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 1553, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+[exited with code 1]

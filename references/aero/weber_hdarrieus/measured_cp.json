@@ -1,0 +1,21 @@
+{
+  "citation_of_figure": "Venkatraman K., Moreau S., Christophe J., Schram C. Numerical investigation of h-Darrieus wind turbine aerodynamics at different tip speed ratios. Int. J. Numer. Methods Heat Fluid Flow 2023, 33(4), 1489-1512. DOI 10.1108/HFF-09-2022-0562. CC BY 4.0. Figure 27.",
+  "original_experiment": "Weber et al. 2015, Int. J. Aeroacoustics 14(5/6), per the figure caption and text; the figure legend reads 'Expt. Becker & Weber (2005)'. The attribution is inconsistent in the source and is recorded as such.",
+  "source_pdf": {"url": "https://www.emerald.com/insight/content/doi/10.1108/HFF-09-2022-0562/full/pdf",
+                 "sha256": "ee5cc5783d2e1e5f8d4a8627940d6890e27182d01ee4208541c227a0d53a2308", "bytes": 5045613,
+                 "retrieved": "2026-11-21", "archived_here": false},
+  "extraction": "Red experimental curve read from the embedded 600x565 raster (extract_fig27.py). Calibrated on the left frame (TSR 0), three vertical grid lines (TSR 1, 2, 3), the bottom frame (Cp 0) and four evenly spaced horizontal grid lines; a spurious line at the legend box was rejected by the spacing rule. Fit residuals 0.005 TSR and 0.0004 Cp. Curve centre taken as the mean red-pixel row per column, so precision is about +/-0.003 in Cp. The curve is a continuous line, probably a fit to the measurements; individual measured points are not shown.",
+  "rotor": {"blades": 3, "airfoil": "NACA 0018", "radius_m": 0.1, "height_m": 0.2, "chord_m": 0.05, "end_plates": "yes (1 mm, per the CFD model of the same rotor)",
+            "mast": "present in the CFD model; experimental struts and mast not described", "solidity_stated": 0.75,
+            "solidity_note": "0.75 = blade area / swept area = N*c/(2R); same convention as this project"},
+  "test": {"facility": "anechoic facility at IPAT, Erlangen", "turbulence_intensity": 0.001, "freestream_m_s": 21.28,
+           "freestream_note": "the value in the paper's Table 1 (simulation set-up stated to match the experiment)",
+           "reynolds": "omega*R*c/nu = 28,000 (800 rpm) to 211,000 (6,000 rpm); at TSR 1.5 about 1.07e5",
+           "power_measurement": "torque sensor (1 N m range), speed set by servomotor", "blockage_correction": "not stated",
+           "uncertainty": "not known (stated by the authors); setup losses not accounted for"},
+  "measured_curve_samples": [
+    {"tsr": 0.50, "cp": 0.0461}, {"tsr": 0.75, "cp": 0.1051}, {"tsr": 1.00, "cp": 0.1635},
+    {"tsr": 1.25, "cp": 0.2071}, {"tsr": 1.50, "cp": 0.2217}],
+  "measured_peak": {"tsr": 1.46, "cp": 0.222},
+  "curve_range_tsr": [0.41, 1.66]
+}

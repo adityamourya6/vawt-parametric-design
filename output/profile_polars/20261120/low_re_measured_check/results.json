@@ -1,0 +1,201 @@
+{
+ "routes": {
+  "X": {
+   "50000": {
+    "cl_max": 0.9158,
+    "alpha_deg": 7.5,
+    "stall_in_range": true,
+    "coverage_deg": [
+     -24.5,
+     24.5
+    ],
+    "max_gap_deg": 1.0
+   },
+   "80000": {
+    "cl_max": 1.1104,
+    "alpha_deg": 12.5,
+    "stall_in_range": true,
+    "coverage_deg": [
+     -25.0,
+     25.0
+    ],
+    "max_gap_deg": 2.0
+   },
+   "100000": {
+    "cl_max": 1.1172,
+    "alpha_deg": 11.5,
+    "stall_in_range": true,
+    "coverage_deg": [
+     -25.0,
+     25.0
+    ],
+    "max_gap_deg": 1.0
+   },
+   "160000": {
+    "cl_max": 1.0172,
+    "alpha_deg": 9.5,
+    "stall_in_range": true,
+    "coverage_deg": [
+     -25.0,
+     25.0
+    ],
+    "max_gap_deg": 1.0
+   },
+   "gates": {
+    "L1": {
+     "50000": false,
+     "80000": false,
+     "100000": false,
+     "160000": true
+    },
+    "L2": {
+     "50000": false,
+     "100000": true,
+     "160000": false
+    },
+    "points_failing": 4,
+    "consistent": false,
+    "closeness_score": 11.344
+   }
+  },
+  "H": {
+   "50000": {
+    "cl_max": 0.8826,
+    "alpha_deg": 7.0,
+    "evaluable": true,
+    "stall_angle_deg": 7.0
+   },
+   "80000": {
+    "cl_max": 1.0295,
+    "alpha_deg": 9.0,
+    "evaluable": true,
+    "stall_angle_deg": 9.0
+   },
+   "100000": {
+    "cl_max": 1.0318,
+    "alpha_deg": 9.0,
+    "evaluable": true,
+    "stall_angle_deg": 9.0
+   },
+   "160000": {
+    "cl_max": 1.0172,
+    "alpha_deg": 9.5,
+    "evaluable": true,
+    "stall_angle_deg": 10.0
+   },
+   "gates": {
+    "L1": {
+     "50000": false,
+     "80000": false,
+     "100000": true,
+     "160000": true
+    },
+    "L2": {
+     "50000": false,
+     "100000": false,
+     "160000": false
+    },
+    "points_failing": 4,
+    "consistent": false,
+    "closeness_score": 11.014000000000001
+   }
+  },
+  "H15": {
+   "50000": {
+    "cl_max": 0.8826,
+    "alpha_deg": 7.0,
+    "evaluable": true,
+    "stall_angle_deg": 7.0
+   },
+   "80000": {
+    "cl_max": 0.9951,
+    "alpha_deg": 8.0,
+    "evaluable": true,
+    "stall_angle_deg": 8.0
+   },
+   "100000": {
+    "cl_max": 0.9974,
+    "alpha_deg": 8.0,
+    "evaluable": true,
+    "stall_angle_deg": 8.0
+   },
+   "160000": {
+    "cl_max": 1.0172,
+    "alpha_deg": 9.5,
+    "evaluable": true,
+    "stall_angle_deg": 10.0
+   },
+   "gates": {
+    "L1": {
+     "50000": false,
+     "80000": false,
+     "100000": true,
+     "160000": true
+    },
+    "L2": {
+     "50000": false,
+     "100000": false,
+     "160000": false
+    },
+    "points_failing": 4,
+    "consistent": false,
+    "closeness_score": 11.055333333333332
+   }
+  }
+ },
+ "shared": {
+  "50000": {
+   "cd_at_0": 0.04424,
+   "cd_at_route_X_alpha": 0.04057
+  },
+  "80000": {
+   "cd_at_0": 0.02767,
+   "cd_at_route_X_alpha": 0.04868
+  },
+  "100000": {
+   "cd_at_0": 0.0212,
+   "cd_at_route_X_alpha": 0.0371
+  },
+  "160000": {
+   "cd_at_0": 0.0138,
+   "cd_at_route_X_alpha": 0.02453
+  }
+ },
+ "measured": {
+  "50000": {
+   "cl_max": 0.435,
+   "alpha_cl_max_deg": 3.0
+  },
+  "80000": {
+   "cl_max": 0.803,
+   "cl_max_note": "stated as the base of a 14% increase to Re 100k"
+  },
+  "100000": {
+   "cl_max": 0.926,
+   "alpha_cl_max_deg": 12.04,
+   "cl_drop_after_stall": 0.6,
+   "cd_at_alpha_cl_max": 0.0294,
+   "cd_increase_over_next_2deg": 4.53,
+   "cl_max_fig3_series": 0.948,
+   "reattachment_on_decreasing_alpha_deg": [
+    10.04,
+    8.02
+   ]
+  },
+  "160000": {
+   "cl_max": 1.012,
+   "alpha_cl_max_deg": 14.02,
+   "cl_after_stall_same_alpha": 0.421,
+   "cd0": 0.0084,
+   "reattachment_on_decreasing_alpha_deg": [
+    12.01,
+    10.02
+   ]
+  },
+  "30000": {
+   "cd0_relative_to_160k": 6.86,
+   "cd0_note": "stated as 586% higher than at 160k, i.e. about 0.058",
+   "lift": "practically negligible"
+  }
+ }
+}

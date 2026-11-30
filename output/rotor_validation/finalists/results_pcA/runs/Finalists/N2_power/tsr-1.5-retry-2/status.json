@@ -1,0 +1,227 @@
+{
+  "state": "completed",
+  "design": "N2_power",
+  "tsr": 1.5,
+  "radius_m": 0.1379405458184915,
+  "height_m": 0.41,
+  "area_m2": 0.11311124757116302,
+  "omega_rad_s": 65.2455008539883,
+  "step_s": 0.0005350037103401718,
+  "blade_face_mm": 6,
+  "cell_count": 176908,
+  "steps_per_revolution": 180,
+  "iterations_per_step": 15,
+  "mode": "gpu-simple",
+  "pressure_velocity_scheme": "SIMPLE",
+  "cpu_processes": 1,
+  "pyfluent_version": "0.42.1",
+  "mesh_file": "C:\\Users\\91735\\Documents\\Codex\\2026-11-26\\th\\outputs\\PC-A-Fluent\\Continuation\\N2_power\\mesh-6mm\\domain.cas.h5",
+  "zones": {
+    "rotor": "rotor-cylinder-1",
+    "stator": "stator-zmin-16",
+    "blade_walls": [
+      "rotor-blade-11",
+      "rotor-blade-10",
+      "rotor-blade-9",
+      "rotor-blade-8:1",
+      "rotor-blade-7",
+      "rotor-blade-6",
+      "rotor-blade-5",
+      "rotor-blade-4:1"
+    ],
+    "interfaces": [
+      [
+        "rotor-cap-lower-3",
+        "stator-cap-lower-20"
+      ],
+      [
+        "rotor-cap-upper-2",
+        "stator-cap-upper-19"
+      ],
+      [
+        "rotor-cylinder-1:1",
+        "stator-cylinder-18:1"
+      ]
+    ],
+    "symmetry": [
+      "stator-zmin-16:1",
+      "stator-ymax-15",
+      "stator-zmax-14",
+      "stator-ymin-13"
+    ],
+    "outlet": "stator-outlet-17",
+    "inlet": "stator-inlet-12"
+  },
+  "revolutions": [
+    {
+      "cp": 0.06458562061401217,
+      "ripple_dcq": 1.940515786709374,
+      "mean_torque_Nm": 0.014813268832290932
+    },
+    {
+      "cp": 0.024912930676292994,
+      "ripple_dcq": 0.11083618817483462,
+      "mean_torque_Nm": 0.00571399540640305
+    },
+    {
+      "cp": 0.019374204214073536,
+      "ripple_dcq": 0.1178048145732431,
+      "mean_torque_Nm": 0.004443640747062979
+    },
+    {
+      "cp": 0.016163922341271418,
+      "ripple_dcq": 0.11307894907906471,
+      "mean_torque_Nm": 0.0037073349260900216
+    },
+    {
+      "cp": 0.014988898880285472,
+      "ripple_dcq": 0.11007121978356153,
+      "mean_torque_Nm": 0.0034378331663119724
+    },
+    {
+      "cp": 0.014675863616765917,
+      "ripple_dcq": 0.10927501995167493,
+      "mean_torque_Nm": 0.003366035830180218
+    },
+    {
+      "cp": 0.01451620015521568,
+      "ripple_dcq": 0.10908803018122831,
+      "mean_torque_Nm": 0.0033294156389340464
+    }
+  ],
+  "settled": true,
+  "mesh_surface_source": "Gmsh 4.15.2 STEP triangulation",
+  "mesh_surface_min_mm": 1.5,
+  "warnings": [
+    "SIMPLE replaces Coupled for native GPU transient compatibility."
+  ],
+  "pressure_velocity_options": [
+    "SIMPLE",
+    "SIMPLEC",
+    "PISO (Unavailable)"
+  ],
+  "interface_readback": {
+    "sliding-1:01:stator-cap-lower-20::rotor-cap-lower-3": {
+      "name": "sliding-1:01:stator-cap-lower-20::rotor-cap-lower-3",
+      "zone1": [
+        "stator-cap-lower-20"
+      ],
+      "zone2": [
+        "rotor-cap-lower-3"
+      ],
+      "zone1_list": [
+        "stator-cap-lower-20"
+      ],
+      "zone2_list": [
+        "rotor-cap-lower-3"
+      ],
+      "matching": false,
+      "area": [
+        0.133359320360229
+      ],
+      "area_percentage1": 99.9999999999999,
+      "area_percentage2": 99.99999999999996
+    },
+    "sliding-2:01:stator-cap-upper-19::rotor-cap-upper-2": {
+      "name": "sliding-2:01:stator-cap-upper-19::rotor-cap-upper-2",
+      "zone1": [
+        "stator-cap-upper-19"
+      ],
+      "zone2": [
+        "rotor-cap-upper-2"
+      ],
+      "zone1_list": [
+        "stator-cap-upper-19"
+      ],
+      "zone2_list": [
+        "rotor-cap-upper-2"
+      ],
+      "matching": false,
+      "area": [
+        0.1333593203602291
+      ],
+      "area_percentage1": 100.0,
+      "area_percentage2": 99.99999999999996
+    },
+    "sliding-3:01:stator-cylinder-18:1::rotor-cylinder-1:1": {
+      "name": "sliding-3:01:stator-cylinder-18:1::rotor-cylinder-1:1",
+      "zone1": [
+        "stator-cylinder-18:1"
+      ],
+      "zone2": [
+        "rotor-cylinder-1:1"
+      ],
+      "zone1_list": [
+        "stator-cylinder-18:1"
+      ],
+      "zone2_list": [
+        "rotor-cylinder-1:1"
+      ],
+      "matching": false,
+      "area": [
+        0.838410502898249
+      ],
+      "area_percentage1": 99.99191165445941,
+      "area_percentage2": 99.99191161790908
+    }
+  },
+  "air_density_kg_m3": 1.225,
+  "inlet_viscosity_ratio": 10,
+  "residual_checks_disabled": [
+    "continuity",
+    "x-velocity",
+    "y-velocity",
+    "z-velocity",
+    "k",
+    "omega"
+  ],
+  "moment_report": {
+    "name": "blade-torque",
+    "mom_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mom_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "reference_frame": "global",
+    "zones": [
+      "rotor-blade-11",
+      "rotor-blade-10",
+      "rotor-blade-9",
+      "rotor-blade-8:1",
+      "rotor-blade-7",
+      "rotor-blade-6",
+      "rotor-blade-5",
+      "rotor-blade-4:1"
+    ],
+    "per_selection": false,
+    "average_over": 1,
+    "retain_instantaneous_values": false,
+    "report_output_type": "Moment",
+    "output_parameter": false,
+    "create_report_file": true,
+    "create_report_plot": false
+  },
+  "report_file_settings": {
+    "name": "torque-history",
+    "file_name": "C:\\\\Users\\\\91735\\\\Documents\\\\Codex\\\\2026-11-26\\\\th\\\\outputs\\\\PC-A-Fluent\\\\Finalists\\\\N2_power\\\\tsr-1.5-retry-2\\\\torque.out",
+    "frequency_of": "time-step",
+    "frequency": 1,
+    "itr_index": "1",
+    "run_index": "0",
+    "report_defs": [
+      "blade-torque"
+    ],
+    "print": false,
+    "active": true,
+    "write_instantaneous_values": false
+  },
+  "settle_delta_cp": 0.005423364859790293,
+  "completed_revolutions": 7,
+  "cp_mean": 0.01472698755075569,
+  "ripple_dcq": 0.10947808997215493
+}

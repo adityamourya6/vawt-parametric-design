@@ -1,0 +1,365 @@
+
+Importing one geom object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by adity on ADITYA_MOURYA winx64 on Sun Nov 22 08:42:33 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448/out1795354951.07974231448.tgf'
+    converting file 'cheng_domain_sharp.step' (1 of 1) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\geometry\\cheng_domain_sharp.step' ...
+    setting enclosure and symmetry processing to False
+    setting stitch type to PROGRAMTOLERANCE
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    attaching to assembly ...
+    attaching to assembly done in 11.301 [s]
+    processing assembly 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\geometry\\cheng_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 1.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 1.2' with ID 5
+    processing data ...
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 7
+                    Face     : 28
+                    Loop     : 28
+                    Edge     : 42
+                    Vertex   : 28
+                    Surface  : 28
+                    Curve    : 42
+                Tessellation summary:
+                    Face facets  : 3356
+                    Edge segments: 1662
+                Bounding box:
+                    (-2100, -1620, -2100) x (4200, 2160, 2100)
+                Assembly component hierarchy:
+                    'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\geometry\\cheng_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 1.1'
+                      'Open CASCADE STEP translator 7.8 1.2'
+    
+    
+    exporting FLTG data to file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\out1795354951.07974231448.tgf' ...
+    writing face-based mesh file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\out1795354951.07974231448.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 28
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 11.711 [s]
+
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448/out1795354951.07974231448.tgf"...
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448/out1795354951.07974231448.tgf"...
+nodes: 1692
+faces: 3356
+cells: 0
+analyzing boundary connectivity...done.
+
+---------------- Import of cheng_domain_sharp, consisting of 2 parts/objects, complete. 
+ 
+Old associated edges are replaced by new ones
+Extracted 19 exterior edges and 0 interior edges.
+Old associated edges are replaced by new ones
+Extracted 9 exterior edges and 0 interior edges.
+
+---------------- Import complete in  0.28 minutes.
+
+
+ZONES {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 16}
+TE strips (facets): {} main surfaces: [288, 288, 288, 288, 340, 340, 340, 340]
+SIZING list attribute: boi_face_zone_list
+Meshing> 
+---------------- A local size of 4 was added to blades
+SIZING list attribute: boi_face_zone_list
+
+---------------- A local size of 30 was added to interface
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\TaskObject3.msh.h5" ...
+writing 29 node zones
+writing 28 edge zones 
+writing 28 face zones 
+writing node curvature data
+done.
+---------------- The Global Max size was adjusted to 1600 
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\cheng_domain_sharp.sf"...
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\cheng_domain_sharp.sf"...
+Done.
+
+
+Importing one mesh object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by adity on ADITYA_MOURYA winx64 on Sun Nov 22 08:42:57 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448/out1795354977.01736531448.tgf'
+    converting file 'cheng_domain_sharp.step.pmdb' (1 of 1) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\\\cheng_domain_sharp.step.pmdb' ...
+    setting enclosure and symmetry processing to False
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    initializing part manager from file ...
+    processing assembly 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\geometry\\cheng_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 1.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 1.2' with ID 5
+    processing data ...
+    loading size function background grid from file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\\\cheng_domain_sharp.sf' ...
+    reading size function background grid file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\\\cheng_domain_sharp.sf' ...
+     Read 171624 vertices
+    initializing size function background grid done in 0.077 [s]
+    tessellating 28 faces done in 65.58499999999999 [s]
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 7
+                    Face     : 28
+                    Loop     : 28
+                    Edge     : 42
+                    Vertex   : 28
+                    Surface  : 28
+                    Curve    : 42
+                Tessellation summary:
+                    Face facets  : 168260
+                    Edge segments: 5685
+                Bounding box:
+                    (-2100, -1620, -2100) x (4200, 2160, 2100)
+                Assembly component hierarchy:
+                    'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\geometry\\cheng_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 1.1'
+                      'Open CASCADE STEP translator 7.8 1.2'
+    
+    
+    exporting FLTG data to file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\out1795354977.01736531448.tgf' ...
+    writing face-based mesh file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\20261121\\fluent3d\\mesh_cheng_B\\FM_ADITYA_MOURYA_31448\\out1795354977.01736531448.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 28
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 66.225 [s]
+
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448/out1795354977.01736531448.tgf"...
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448/out1795354977.01736531448.tgf"...
+nodes: 84144
+faces: 168260
+cells: 0
+appending mesh...
+done.
+
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\\cheng_domain_sharp.sf"...
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\\cheng_domain_sharp.sf"...
+ Read 171624 vertices
+0 faces marked.
+0 faces marked.
+62166 faces marked.
+
+---------------- Surface Meshing of cheng_domain_sharp complete in  1.17 minutes.
+
+---------------- After surface meshing, 2 objects/parts have been detected. Either the Share Topology task should be added, or the Non-Conformal option should be invoked.
+
+---------------- Describe Geometry task complete in  0.00 minutes.
+MESH OBJECTS ['open-cascade-step-translator-7.8-1.1-solid', 'open-cascade-step-translator-7.8-1.2-solid'] 28 zones
+ZONES after surface mesh {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 16}
+UB defaults {'boundary_zone_type_list': None, 'old_boundary_zone_list': None, 'selection_type': 'zone', 'boundary_zone_list': None, 'old_boundary_zone_type_list': None}
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\TaskObject5.msh.h5" ...
+writing 58 node zones
+writing 58 edge zones 
+writing 56 face zones 
+writing node curvature data
+done.Gaps removed between open-cascade-step-translator-7.8-1.1-solid and open-cascade-step-translator-7.8-1.2-solid 
+3 pair(s) found.
+Joining...
+ open-cascade-step-translator-7.8-1.2-solid.7 and open-cascade-step-translator-7.8-1.1-solid.12 
+ open-cascade-step-translator-7.8-1.2-solid.8 and open-cascade-step-translator-7.8-1.1-solid.13 
+ open-cascade-step-translator-7.8-1.1-solid.11 and open-cascade-step-translator-7.8-1.2-solid.6 
+ Warning: Remeshing may alter the final dihedral angle.
+Done.
+0 pair(s) found.
+
+    computing regions...done
+
+---------------- 5 disconnected regions have been detected 
+0 faces marked.
+Deleting import_curvature_0
+Deleting import_proximity_0
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\cheng_domain_sharp.sf"...
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\cheng_domain_sharp.sf"...
+Done.
+
+
+remeshing...
+
+
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+                                        name skewed-cells (> 0.80)    averaged-skewness maximum-skewness face count
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+
+  open-cascade-step-translator-7.8-1.2-solid                     0          0.018574449       0.38732552       8202
+  open-cascade-step-translator-7.8-1.1-solid                     0           0.02309716       0.74473169     122332
+open-cascade-step-translator-7.8-1.1-solid:1                     0          0.023696679       0.47209033      28826
+open-cascade-step-translator-7.8-1.1-solid:2                     0          0.023764324       0.45922564      28992
+open-cascade-step-translator-7.8-1.1-solid:3                     0          0.023026866       0.74473169      28732
+open-cascade-step-translator-7.8-1.1-solid:4                     0          0.023431779       0.45118833      28574
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+                                        name skewed-cells (> 0.80)    averaged-skewness maximum-skewness face count
+-------------------------------------------- --------------------- -------------------- ---------------- ----------
+
+                          cheng_domain_sharp                     0          0.023125942       0.74473169     123326
+
+---------------- Surface Quality improvement complete in :  0.01 minutes. The final maximum surface skewness is  0.74. 
+
+
+---------------- After Surface mesh, the model consists of 6 fluid/solid regions and 0 voids.
+
+---------------- Share Topology of cheng_domain_sharp complete in  0.20 minutes with a maximum skewness of  0.74. 
+
+
+---------------- Boundary Conditions Updated
+UR defaults {'region_type_list': None, 'region_name_list': None, 'old_region_type_list': None, 'old_region_name_list': None}
+OBJECTS ['origin-open-cascade-step-translator-7.8-1.1-solid', 'origin-open-cascade-step-translator-7.8-1.2-solid', 'cheng_domain_sharp']
+REGION OBJECT cheng_domain_sharp
+REGION VOLUMES mm3 {'open-cascade-step-translator-7.8-1.2-solid': 99788508934, 'open-cascade-step-translator-7.8-1.1-solid': 227635543, 'open-cascade-step-translator-7.8-1.1-solid:1': 663871, 'open-cascade-step-translator-7.8-1.1-solid:2': 663892, 'open-cascade-step-translator-7.8-1.1-solid:3': 663886, 'open-cascade-step-translator-7.8-1.1-solid:4': 663874}
+REGIONS {'open-cascade-step-translator-7.8-1.2-solid': 'fluid', 'open-cascade-step-translator-7.8-1.1-solid': 'fluid', 'open-cascade-step-translator-7.8-1.1-solid:1': 'dead', 'open-cascade-step-translator-7.8-1.1-solid:2': 'dead', 'open-cascade-step-translator-7.8-1.1-solid:3': 'dead', 'open-cascade-step-translator-7.8-1.1-solid:4': 'dead'}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\fluent3d_mesh.py", line 148, in <module>
+    main(a[0], a[1], float(a[2]), float(a[3]), float(a[4]), float(a[5]), a[6], sharp='sharp' in a[7:],
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         interface_size=float(kw['interface']) if 'interface' in kw else None,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         max_size=float(kw['max']) if 'max' in kw else None, n_layers=int(kw.get('layers', 5)),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         min_size=float(kw['min']) if 'min' in kw else None,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         first_height=float(kw['fh']) if 'fh' in kw else None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\fluent3d_mesh.py", line 140, in main
+    raise RuntimeError('mesh file was not written')
+RuntimeError: mesh file was not written
+
+---------------- Regions Updated
+
+Created Scoped Prism: blade-layers
+
+---------------- Inflation control added to cheng_domain_sharp
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\20261121\fluent3d\mesh_cheng_B\FM_ADITYA_MOURYA_31448\TaskObject11.msh.h5" ...
+writing 106 node zones
+writing 104 edge zones 
+writing 53 face zones 
+writing node curvature data
+done.
+    updating regions...
+    done.
+checking object "cheng_domain_sharp"...
+    skipping validating regions of mesh object "cheng_domain_sharp"...done.
+auto meshing object cheng_domain_sharp...
+
+processing scoped prisms...
+    starting orientation...
+done.
+    setting prism growth...done.
+done.
+Identifying Topology...
+
+The octree hexcore cells will be refined using local surface mesh sizes and body of influence (boi) size controls, if there are any defined.
+Generating Prisms...
+
+Generating initial mesh...
+
+Refining mesh...
+
+Create polyhedra ...
+
+delete virtual and dead zones.
+
+Merging zones...
+
+Cleaning up dead entities...
+
+
+Merging Domains...
+done.
+
+                     name       id cells (quality < 0.05)  minimum quality cell count
+------------------------- -------- ---------------------- ---------------- ----------
+open-cascade-step-translator-7.8-1.1-solid:3     2512                      0       0.10314926     108320
+open-cascade-step-translator-7.8-1.1-solid:4     2506                      0      0.092514725     107758
+open-cascade-step-translator-7.8-1.1-solid:1     2500                      0      0.086317322     108726
+open-cascade-step-translator-7.8-1.1-solid:2     2497                      0       0.14346904     109223
+open-cascade-step-translator-7.8-1.2-solid     2306                      0        0.2398194      57961
+open-cascade-step-translator-7.8-1.1-solid     2301                      0      0.060797647    1049038
+
+                     name       id cells (quality < 0.05)  minimum quality cell count
+------------------------- -------- ---------------------- ---------------- ----------
+          Overall Summary     none                      0      0.060797647    1541026
+
+Total Number of Cell Zones : 6
+
+[Quality Measure : Orthogonal Quality]
+
+---------------- Volume mesh creation completed in :  1.35 minutes
+
+---------------- 1541026 cells were created in :  1.41 minutes
+
+---------------- The mesh has a minimum Orthogonal Quality of:  0.06 
+
+---------------- The volume meshing of cheng_domain_sharp is complete.
+
+  This is a student license, and can only be used 
+  with meshes containing less than 1048576 cells or 1048576
+  unmeshed faces. 
+  Please exit this session and start another session to continue.  This is a student license, and can only be used 
+  with meshes containing less than 1048576 cells or 1048576
+  unmeshed faces. 
+  Please exit this session and start another session to continue.  This is a student license, and can only be used 
+  with meshes containing less than 1048576 cells or 1048576
+  unmeshed faces. 
+  Please exit this session and start another session to continue.  This is a student license, and can only be used 
+  with meshes containing less than 1048576 cells or 1048576
+  unmeshed faces. 
+  Please exit this session and start another session to continue.
+Error: Exiting due to license issue
+
+Error Object: #f
+
+Error: An error or interrupt occurred in the previous operation.
+       Details have been printed to the text console transcript.
+Error Object: #f

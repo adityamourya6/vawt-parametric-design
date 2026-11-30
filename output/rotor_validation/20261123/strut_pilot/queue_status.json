@@ -1,0 +1,69 @@
+{
+ "geometry": {
+  "imported_solids": 11,
+  "dropped_below_zone": 1,
+  "fluid_volumes": 2,
+  "rotor_air_m3": 0.07645118813451336,
+  "stator_air_m3": 30.842067814548102,
+  "rotor_cylinder_mm": {
+   "radius": 201.0000000000562,
+   "y0": -102.9185290009075,
+   "height": 615.837058001815
+  },
+  "shaft_cut_y_mm": -97.9185290009075,
+  "wall_surfaces": 55
+ },
+ "updated": "2026-11-24 07:54:17",
+ "stage": "run basestrut TSR 1.25",
+ "mesh_basestrut_6mm": "ok",
+ "mesh_used": "6 mm",
+ "prepared_basestrut": "output\\rotor_validation\\20261123\\strut_pilot\\solve_basestrut\\basestrut.cas.h5",
+ "running": "basestrut TSR 1.25 (GPU)",
+ "result_basestrut_1.25_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.08664412869693275,
+   0.003940996512718685,
+   -0.004014108424367613,
+   -0.0053535254572847244,
+   -0.006645075478187176,
+   -0.007549138589972785,
+   -0.007819432999315808
+  ],
+  "cp_last3": -0.007337882355825256,
+  "ripple_dcq_per_rev": [
+   1.44899201970166,
+   0.04816333201706291,
+   0.03547395982889237,
+   0.0321290958606944,
+   0.030853872644234427,
+   0.031735243696480904,
+   0.031027617779334903
+  ]
+ },
+ "video_basestrut_tsr1.25_gpu": "ok",
+ "pictures_basestrut_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result": {
+  "label": "3D CFD on the GPU solver, not validated; same set-up as the blades-only baseline",
+  "complete": true,
+  "with_struts_cp_last3": -0.007337882355825256,
+  "blades_only_cp_last3": -0.008130903530681098,
+  "fluent_strut_loss_cp": -0.0007930211748558421,
+  "qblade_strut_loss_cp": {
+   "naca0021": 0.003906845745479647,
+   "cd008": 0.009343434964302368
+  },
+  "mesh": "6 mm"
+ }
+}

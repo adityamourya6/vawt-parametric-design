@@ -4,6 +4,41 @@ Updated 2026-11-19. This document supersedes the historical NEXT_STEPS_HANDOFF.m
 
 Approved evaluator scope: credible section polars -> qualified DMS mean-power evaluation -> demonstrated 3D unsteady wake/torque-history route -> selected CFD verification. AC is deferred by explicit user decision and may be added later if justified. It is not a current release dependency. Ripple objectives require qualified unsteady labels during optimization or a separate refinement search; DMS quasi-steady load variation is not validated dynamic ripple.
 
+## Corrected 3D model predicts little or no power; polar route is the deciding uncertainty - 2026-11-20
+
+- **Corrected 3D helical QBlade retest:** numerically stable, but fails F4 (circulation cap). Cp is negative at every TSR with the hybrid polars.
+- **Information sweeps:** wind 4–10 m/s, TSR 0.5–2.0 and solidity 0.35–1.1. The hybrid polar gives negative Cp everywhere. The XFOIL-only polar gives at most about +0.05. Lowering solidity does not help, so in this model the limit is low-Reynolds section drag and stall.
+- **Ordering test fast routes:** the design ranking flips with the polar choice. The SU2 reference runs after the main study.
+- **Open:** measured NACA 0018 polars at Re 3e4–1.6e5 are identified (`plans/LOW_RE_POLAR_SOURCES.md`, download pending approval). The design-space change is held until SU2 reports. No CAD or bounds have changed.
+
+## Wrapped-blade finding, unwrapped-polar route and SU2 comparison in progress - 2026-11-20
+
+- **Operating conditions approved:** 6 m/s design, 4–10 m/s evaluation, current CAD size (`aero/operating_conditions.json`). Blade chord Reynolds number is about 3e4 to 2e5.
+- **The recovered sections are conformally wrapped:** the camber line lies 0.125–0.128 m from the axis, so the ~9% camber and the 12.8° chord angle are one geometric feature. The helical QBlade feasibility test used a symmetric stand-in polar with 12.8° twist, which misrepresents this.
+- **Conformal unwrapping** gives a near-symmetric equivalent foil (camber about ±1.5%, residual chord angle −0.4° to −1.3°) on which XFOIL converges far better. A fixed recipe and its QBlade check against SU2 on the real section are preregistered (`output/profile_polars/20261120/PREREGISTRATION.md`).
+- **SU2 2D vs QBlade comparison** (`d5323b8`, amendments A and B): running. Amendment B, prompted by an independent review, makes failed numerics give an inconclusive verdict, tightens completion checks and adds an inner-iteration gate.
+- **Before optimisation:** the chosen evaluator must preserve the ordering of several actual helical designs at the operating Reynolds number.
+
+## QBlade places the helical geometry correctly - 2026-11-20
+
+Preregistered check (6e7e921) using QBlade's kinematic panel outputs. Runs anchored at the QC, LE and TE all put the evaluation point on the CAD quarter-chord line within 0.33 mm and 0.42 degrees over the full 122-degree wrap. This confirms that QBlade twist is LE-outward about the tangent at the pitch axis. A phase-wrap bug in the first evaluation was fixed with unchanged gates. The earlier feasibility failure is therefore not an input-mapping error but lifting-line model behaviour at c/R about 0.8. Next is an independent physics check at this chord/radius or a design-space decision. See output/helical_qblade/20261120/geometry_check/REPORT.md.
+
+## Helical rotor fails the preregistered QBlade feasibility test - 2026-11-20
+
+The accepted doe1105base helical rotor (17 stations, c/R ≈ 0.8, Nc/R ≈ 2.2) was run in QBlade LLFVW + OYE with a NACA0021 surrogate polar and a provisional 6 m/s wind (preregistered e588ce9). It fails two gates: the TSR 3 window drift is -0.154, and the 40-panel change at the peak is 0.021 against a 0.02 limit. Cp peaks at 0.134 at TSR 1.5 and is strongly negative above TSR 2. Flipping the twist sign is catastrophic, so pitch representation at this chord/radius dominates the result. The route cannot yet rank helical designs. Next: verify QBlade's blade geometry against CAD, then an independent CFD or measured check at c/R ≈ 0.8, before polar work. See output/helical_qblade/20261120/REPORT.md.
+
+## QBlade free-vortex route passes the preregistered lower-Re check - 2026-11-20
+
+At 0.6 m/s (Re_c ≈ 1.7e5) and 24 revolutions, every preregistered gate passes (bef3305) with no amendment. The predicted peak is at TSR 1.9 with Cp 0.279, against a measured 0.237 at TSR 2.0. The peak falls by 0.029 from 1.0 m/s, against a measured fall of 0.025. Bias is the same as at 1.0 m/s: about -0.04 below the peak and +0.05 to +0.09 above. The route is provisionally adequate for ranking straight high-solidity rotors across Re_c 1.7e5 to 2.8e5. This is not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw_u0p6/REPORT.md.
+
+## QBlade free-vortex route reproduces the measured UNH-RVAT peak - 2026-11-20
+
+Preregistered test (d9ba7c1): QBlade CE lifting-line free vortex wake with OYE dynamic stall, blade-only, NACA0021 polar, at 1.0 m/s. It places the Cp peak at the measured TSR 1.9 with Cp 0.301 against a measured 0.262, inside the declared strut-loss allowance. It passes the location, level, shape and resolution gates. The preregistered verdict is FAIL because TSR 2.2 had not settled within 12 revolutions (window change -0.0115 > 0.01). A labelled post-hoc 24-revolution rerun passes every gate value. Without dynamic stall the peak collapses to 0.16. This is the first evaluator to pass a rotor-level measured comparison. It is not validation of the helical CAD rotor. Next: a preregistered lower-Re check, then helical-rotor feasibility in QBlade. See output/rotor_validation/20261120/qblade_llfvw/REPORT.md.
+
+## Rotor-level DMS check fails against measured UNH-RVAT data - 2026-11-20
+
+On branch experiment/rotor-evaluator-validation, the unchanged straight DMS with the existing NACA0021 full-angle polar was compared with measured UNH-RVAT Cp-TSR curves (five tow speeds, CC BY 4.0, no fitting). It converges at no more than 7 of 25 points per speed. At the measured peak it predicts Cp 0.07-0.10 against 0.26-0.27. The DMS is not qualified for high-solidity rotors, and the helical design (Nc/R about 2) is more solid. Rotor-level evaluator qualification against measured data is now the critical path, independent of E387 convergence. See output/rotor_validation/20261120/REPORT.md.
+
 ## Extracted Ansys Student media verified - 2026-11-20
 
 All 459 extracted files matched the archive by length and CRC-32. Windows validated the publisher signature on setup.exe. The only mounted local disk has under 7 GB free against the published 50 GB Student requirement. Native Fluent import awaits a working installation. See output/e387_fan_gradation/20261120/fluent_readiness/EXTRACTED_MEDIA.md.

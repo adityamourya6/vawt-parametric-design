@@ -1,0 +1,85 @@
+{
+ "name": "bo_v2_round_07",
+ "schema": 1,
+ "evaluator": "qblade-screen-v2",
+ "settings": {},
+ "seed": 7,
+ "workers": 2,
+ "bounds_file": "designs\\approved_parameter_bounds.json",
+ "designs": [
+  {
+   "id": "d3fe5b7a666f7",
+   "index": 1014,
+   "worker": 0,
+   "u": [
+    0.6354514565318823,
+    0.6933767376467586,
+    0.010761063545942293,
+    0.8778564194217328,
+    0.939720000140369,
+    0.5
+   ],
+   "params": {
+    "guide_radius_mm": 122.70902913063765,
+    "total_twist_deg": 131.6026042588055,
+    "twist_distribution": -0.3913911491632462,
+    "chord_scale": 1.151142567768693,
+    "thickness_ratio_multiplier": 1.1758880000561476,
+    "blade_count": 3
+   },
+   "input_hash": "1ccfee3894c3275b080da73b574004bc68da5ae081900f11e05e9dea96d1ea7c",
+   "proposal": {
+    "u": [
+     0.6354514565318823,
+     0.6933767376467586,
+     0.010761063545942293,
+     0.8778564194217328,
+     0.939720000140369,
+     0.5
+    ],
+    "acquisition": 7.522278206820066e-10,
+    "predicted_mean": 0.017059213454428,
+    "predicted_sd": 0.0072150637984054735
+   }
+  },
+  {
+   "id": "dabc523f54ab6",
+   "index": 1015,
+   "worker": 1,
+   "u": [
+    0.8416351862251759,
+    0.6760035213083029,
+    0.04454971011728051,
+    0.6768826367333531,
+    0.8462645672261717,
+    0.16666666666666666
+   ],
+   "params": {
+    "guide_radius_mm": 126.83270372450352,
+    "total_twist_deg": 130.56021127849817,
+    "twist_distribution": -0.3643602319061756,
+    "chord_scale": 1.0707530546933413,
+    "thickness_ratio_multiplier": 1.1385058268904686,
+    "blade_count": 2
+   },
+   "input_hash": "cbc5ce26c9a0ec40c7219529caa1f83d7b58a5e335b2731b7b5096dba0b76ed6",
+   "proposal": {
+    "u": [
+     0.8416351862251759,
+     0.6760035213083029,
+     0.04454971011728051,
+     0.6768826367333531,
+     0.8462645672261717,
+     0.16666666666666666
+    ],
+    "acquisition": 2.1660089240905496e-10,
+    "predicted_mean": 0.03583165738794429,
+    "predicted_sd": 0.003224361638041256
+   }
+  }
+ ],
+ "model": "Matern 1.5, snapped",
+ "gate_rejected": [],
+ "best_before": 0.041743500979250926,
+ "n_data": 69
+}

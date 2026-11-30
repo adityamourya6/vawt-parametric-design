@@ -1,5 +1,26 @@
 # Project checkpoints
 
+## 2026-11-24 - Fluent proof test: optimisation shown in power and ripple
+- #1004 (power pick) beats the baseline at TSR 1.25 and 1.5 (+0.068, +0.088 Cp); #62 (ripple pick) has 0.42x and 0.35x the baseline ripple; #1019 (balanced) improves power but not ripple (4-6x).
+- Blades-only, relative to the baseline in the same unvalidated Fluent set-up. Report: `output/rotor_validation/20261123/fluent_three/REPORT.md`.
+
+## 2026-11-23 - Bayesian optimisation on the QBlade screen; finalists reselected
+- Pipeline check passed (snapped Matern 1.5 surrogate, LOO RMSE 0.0056; BO beats random on Hartmann-6 in 4 of 5 seeds). Two gate defects fixed and labelled (A6.2, A6.5/A6.5b).
+- 20 BO designs, all valid; best screen mean Cp +0.0417 vs +0.0365 Sobol (gain 0.005, not resolved). BO predicted screen Cp with RMS 0.002.
+- Finalists (section-3 rule on 75 valid designs): 10 BO designs, all 2-blade, Cp 0.035-0.042. Report: `output/screening/bo_v2/REPORT.md`.
+- Contrast designs added at the user's request (A6.6): #62 (3-blade, lowest ripple), #54 (narrow chord), #51 (best 4-blade). Fluent list: 13 designs.
+
+## 2026-11-23 - 64-design QBlade screen v2 complete
+- 64 Sobol designs: 55 valid, 5 geometry-infeasible (outer radius), 4 not periodic (all 4-blade); 16 ripple-valid.
+- Best mean Cp +0.036 (#39, 2 blades); 11 designs within the 0.04 unresolved band. Blade count (-0.67) and chord scale (+0.64) drive the screen Cp.
+- 10 Fluent finalists picked by the section-3 rule (`output/screening/v2_64/FINALISTS.md`): 8 two-blade, 2 three-blade, all within 0.035 on screen Cp.
+- Report: `output/screening/v2_64/REPORT.md`. QBlade ranks only, unvalidated; ripple unvalidated.
+
+## 2026-11-23 - Fluent GPU campaign complete; QBlade calibration fails held-out test
+
+- Fluent GPU: all 6 design runs (3 designs x TSR 1.25/1.5) and Cheng TSR 1.46 settled. Cheng Cp -0.117 vs measured +0.105; preregistered sign check finds no sign or geometry error, so Fluent does not reproduce Cheng (physics/numerics). Fluent and QBlade agree on design ranking (C08 > baseline > C02) at both TSRs; Cp RMS difference 0.05-0.07.
+- QBlade constant calibration (preregistered, 60 cases, 4.1 h): best fit (2-point correction off, TF_OYE 6) fails all four held-out gates. Unchanged baseline is within 0.02 of Cheng at TSR 1.14-1.46 (post-hoc observation). Baseline settings kept.
+- Videos now cover one full revolution; earlier runs re-rendered. Validation scope: no validated CFD; one measured rotor.
 ## 2026-11-12 - Matched CFL-adaptation sensitivity completed
 
 - Ran two 301-iteration, single-thread forks from the exact 5,004-update checkpoint, differing only in CFL_ADAPT. Mesh, binary and initial force identities verified.
@@ -199,7 +220,7 @@
 
 ## 2026-11-07 - Bounds-study failure diagnosis complete
 
-- Classified C03–C06 as current native-loft construction limitations within approved input bounds; C07 remains a correct fixed-envelope rejection. Preserved frozen inputs and original results.
+- Classified C03â€“C06 as current native-loft construction limitations within approved input bounds; C07 remains a correct fixed-envelope rejection. Preserved frozen inputs and original results.
 - Archived serial positive controls, 15 valid profile extrusions, paired-span trials, constructive feasibility analysis and eight one-parameter controls. Unit thickness permits native creation in all four failed cases; zero twist distribution permits two. These altered controls are not recovered original designs.
 - Two joined-span diagnostic solids are valid and within the radius limit but fail stricter finished-boundary fidelity checks. Independent surface projections also expose the distinction between historical input-curve gates and finished-loft accuracy; no automatic fallback is promoted.
 - Added diagnostic cubic profile probes, blocked their production acceptance, and passed the explicit native application handle to guide sampling. Added evidence/approximation regression checks. Native reference and geometric baseline remain preserved; no CFD or physical acceptance is implied.
@@ -361,16 +382,16 @@
 - Generated and ran run08: spline data setters pass, but CreateSplinesByEqnParams2 raises error 438.
 - Preserved diagnostic inputs, macro and log. Python compilation and generation passed; no loft or solid validation is claimed.
 
-## 2026-11-02 â€” Dependent three-profile placement rules
+## 2026-11-02 Ã¢â‚¬â€ Dependent three-profile placement rules
 
 - Corrected the guide diameter transcription from 250 to 255 mm after direct native UI reinspection and independent sharp-corner checks. Updated metadata and regenerated reconstruction inputs/outputs without changing blade surface coefficients.
 - Identified the shared R100/R170 sharp corner as the guide anchor at heights 0/205/410 mm and global angles 198/136.5/75 degrees.
 - Added analytic local profile definitions and placement rules with height, radius, total twist, upper phase and additional profile rotation inputs.
 - Verified source DXF round-trips, anchors and rigid shape preservation; generated curve-only twist examples. This does not yet build a new lofted blade solid.
 - Identified the 98 mm dimension as D2@Sketch4 but have not decoded its exact native attachment references.
-- Recorded a separate DXF-to-finished-loft-section screening discrepancy of approximately 0.23â€“0.41 mm. Its cause remains unresolved; profile-placement validation must not be represented as exact reconstruction of the final CAD contours.
+- Recorded a separate DXF-to-finished-loft-section screening discrepancy of approximately 0.23Ã¢â‚¬â€œ0.41 mm. Its cause remains unresolved; profile-placement validation must not be represented as exact reconstruction of the final CAD contours.
 
-## 2026-11-02 â€” Section-based baseline reconstruction (step 1)
+## 2026-11-02 Ã¢â‚¬â€ Section-based baseline reconstruction (step 1)
 
 - Added a high-dimensional blade input file containing 13 derived profile stations and the original spline basis, without the original surface control-point arrays.
 - Added `build_helical_baseline.py` to recover the control grids by two linear solves and export the isolated baseline blade.
@@ -379,7 +400,7 @@
 - Added independent cubic-polynomial recovery and rejection checks for invalid coordinates, translated baseline geometry and unsupported pitch metadata changes.
 - This does not recreate the native three-sketch loft algorithm or implement optimiser-ready design controls. Native CAD solid validation remains outstanding.
 
-## 2026-11-02 â€” Mathematical blade baseline
+## 2026-11-02 Ã¢â‚¬â€ Mathematical blade baseline
 
 - Preserved the existing project code, reference CAD, presentations, extraction records and reports in commit d9b5ae4, pushed to GitHub by the user and tagged blade-math-baseline-v1. Earlier artifacts are historical work; they were not all revalidated during repository setup.
 - Reproduced one original helical blade using its two extracted bicubic NURBS side surfaces.
@@ -403,7 +424,7 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Confirmed10 native bodies with zero reported faults and12 touching arm interfaces.
 - Verified rounded native spline/arc tangency and withdrew the earlier DXF-based smoothness concern.
 - Recorded missing equation coupling and arm-sketch placement constraints as remaining parameterisation risks.
-`n## 2026-11-02 — Proposal parameter update`nUpdated the 13-slide proposal with six design inputs, maximum-envelope constraints, recovered geometry equations and team names. Updated speaker notes, retained 10 CFD cases, checked text capacity and rendered all slides. Git checkpoint pending: session has read-only .git access.
+`n## 2026-11-02 â€” Proposal parameter update`nUpdated the 13-slide proposal with six design inputs, maximum-envelope constraints, recovered geometry equations and team names. Updated speaker notes, retained 10 CFD cases, checked text capacity and rendered all slides. Git checkpoint pending: session has read-only .git access.
 2026-11-02: Corrected height to fixed 410 mm; clarified five-variable design space and fixed outer envelope; updated Morris allocation to 240 + 240 initial designs. Git checkpoint pending.
 2026-11-02: Added guide-shape coefficient a to six-variable proposal, corrected varying-pitch explanation and restored 252 Morris + 228 space-filling allocation. Render and package checks completed; Git checkpoint pending due to read-only .git.
 2026-11-02: Generated six-panel parameter illustration using native CAD thumbnail as visual reference and added it to slide 2. Text-fit, rendered-slide and package checks completed. Git checkpoint pending due to read-only .git.
@@ -436,7 +457,7 @@ Native sketch audit: verified sampled top/bottom joining splines against fresh I
 - Corrected opposite top joining-spline direction before coefficient interpolation; preserved original section boundary shapes. All eleven unchanged frozen input sets now create rebuilt, zero-fault single-blade solids with nine dependent sections. Failed preliminary representations and the interrupted pilot are retained separately.
 - Added finished-body position/normal checks against the explicit continuous skin and a native 720-direction conservative radius bound. All eleven are rejected by the new fidelity gate; C07 also exceeds the unchanged radial constraint. No experimental blade was promoted or sent through supported-rotor acceptance.
 - A 33-section C03 control builds but only reduces maximum sampled skin deviation from 0.742621 to 0.419538 mm; normal deviation remains 23.738 degrees. Its denser evaluation retains samples between input planes.
-- Analytic checks identify a further mathematical defect: unconstrained homogeneous coefficient blending does not preserve side-join G1 tangency (sampled mismatches 7.174�9.750 degrees). This experiment requires a tangency-preserving section law before acceptance, independently of native solver fidelity.
+- Analytic checks identify a further mathematical defect: unconstrained homogeneous coefficient blending does not preserve side-join G1 tangency (sampled mismatches 7.174–9.750 degrees). This experiment requires a tangency-preserving section law before acceptance, independently of native solver fidelity.
 - Created an illustrated Markdown report mapping all six parameters and dependent equations to intended geometry, with source profiles, twist, blade repetition, intended skin and measured results. The default-input experimental blade changes native volume by about +9.14%; it is explicitly distinguished from verified baseline reproduction.
 - Regression/evidence replay tests pass; original native reference hash remains unchanged. No CFD, physical, structural or full-domain verification claimed.
 
@@ -1172,3 +1193,118 @@ The 2026 R1 journal imports the verified legacy mesh in 2D solver mode, requests
 ## Extracted Ansys Student media verified - 2026-11-20
 
 All 459 extracted files matched the archive by length and CRC-32. Windows validated the publisher signature on setup.exe. The only mounted local disk has under 7 GB free against the published 50 GB Student requirement. Native Fluent import awaits a working installation. See output/e387_fan_gradation/20261120/fluent_readiness/EXTRACTED_MEDIA.md.
+
+## Rotor-level DMS check against measured UNH-RVAT performance - 2026-11-20
+
+- Branch experiment/rotor-evaluator-validation. Archived the UNH-RVAT Reynolds-dependence Cp-TSR data (CC BY 4.0, pinned commit, hashes). Ran the unchanged straight DMS with the existing NACA0021 full-angle polar at five tow speeds and three closures; nothing was fitted.
+- DMS releases Cp at no more than 7 of 25 measured points per speed and none at 0.4 m/s. At the measured peak (TSR 1.9) it gives 0.07-0.10 against a measured 0.26-0.27, despite omitting strut losses. Streamtube refinement beyond 36 fails at an edge cell.
+- Conclusion: the current DMS is not qualified for this solidity (Nc/R=0.84), and the helical design is about Nc/R~2. Do not rank actual designs with it. Next: test a dynamic-stall/vortex evaluator against the same data with a preregistered target. See output/rotor_validation/20261120/REPORT.md. All tests pass; CAD and E387 work unchanged.
+
+## QBlade free-vortex wake reproduces measured UNH-RVAT peak (preregistered gate missed on run length) - 2026-11-20
+
+- Added a scripted QBlade CE SIL route (aero/rvat_qblade.py) that writes self-contained VAWT .sim/.trb/.bld cases and runs each in its own process. The acceptance gates were preregistered and pushed (d9ba7c1) before any run.
+- Primary LLFVW + OYE dynamic stall, blade-only: predicted peak at the measured TSR 1.9, Cp 0.301 vs measured 0.262. It passes the peak location, level, shape and 2.5-degree/16-revolution checks. It fails the preregistered periodicity gate at TSR 2.2 (-0.0115 > 0.01), so the preregistered verdict is FAIL.
+- Labelled post-hoc amendment: 24-revolution reruns settle every point (max change 0.0019) and pass all gate values. With no dynamic stall the peak drops to 0.16; Gormont-Berg is unusable here.
+- Not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw/REPORT.md.
+
+## QBlade free-vortex route passes preregistered lower-Re check at 0.6 m/s - 2026-11-20
+
+- Preregistered (bef3305) before running: 24-revolution LLFVW + OYE, blade-only, NACA0021 polar, UNH-RVAT at 0.6 m/s (Re_c about 1.7e5).
+- All six gate checks pass with no amendment: periodicity (max 0.0037), 2.5-degree step (0.279 to 0.277), peak TSR 1.9 vs measured 2.0, peak Cp 0.279 in [0.22, 0.38], curve shape, and a peak below the 1.0 m/s peak (0.308; measured fall 0.025, predicted 0.029).
+- Same bias as at 1.0 m/s. Provisionally adequate for ranking straight high-solidity rotors over Re_c 1.7e5 to 2.8e5; not validation of the helical CAD rotor. See output/rotor_validation/20261120/qblade_llfvw_u0p6/REPORT.md.
+
+## Helical CAD rotor fails preregistered QBlade feasibility test - 2026-11-20
+
+- Built QBlade cases from the accepted doe1105base strip export (17 stations; quarter-chord radius, horizontal chord, LE-outward pitch 11.7-13.9 deg, 122.3 deg wrap). The QBlade twist sign was inferred from its AoA output on a straight rotor. Preregistered as e588ce9.
+- With the NACA0021 surrogate polar and a provisional 6 m/s wind, two gates fail: TSR 3 window drift -0.154, and the 40-panel change at the peak is 0.021 > 0.02. Cp peaks at 0.134 at TSR 1.5 and is strongly negative above TSR 2; flipping the twist sign gives Cp down to -12.
+- c/R about 0.8 is far outside the validated RVAT range (0.28). The route cannot rank helical designs yet. Next: check QBlade blade geometry against CAD, then an independent check at this chord/radius. See output/helical_qblade/20261120/REPORT.md.
+
+## QBlade helical geometry placement verified - 2026-11-20
+
+- Added a geometry probe (aero/qblade_geometry_probe.py) that recovers each QBlade panel radius and azimuth from induction-free kinematic outputs. It was developed on straight rotors, which also confirmed directly that positive QBlade twist puts the leading edge outward.
+- Preregistered (6e7e921): QC-, LE- and TE-anchored helical inputs all place the quarter chord within 0.33 mm and 0.42 degrees of the CAD over the 122-degree wrap. Twist is about the tangent at the pitch axis. A phase-wrap (360-degree) analysis bug was disclosed and fixed with unchanged gates.
+- The earlier helical feasibility failure is lifting-line model behaviour at c/R about 0.8, not geometry input. See output/helical_qblade/20261120/geometry_check/REPORT.md.
+
+## Review fixes to the SU2 vs QBlade campaign; corrected QBlade summary - 2026-11-20
+
+- Acted on an independent review. The SU2 decision now returns "inconclusive" whenever numerical gates fail; previously agreement alone could set QBlade usable. A case is complete only with exit code 0, done.json and every expected time step in order. Failures write failed.json, and the final restart is kept.
+- Amendment B (preregistered before any target result): matched 40-inner-iteration case with gate N4 on mean Cp (<= 0.01) and torque against azimuth (RMS <= 10% of peak-to-peak). Amendment A: three SU2 cases on the actual wrapped mid-height CAD section.
+- Correction: the QBlade straight-rotor result passes all preregistered gates at 0.6 m/s but failed periodicity at 1.0 m/s, passing only post-hoc, and covers a single rotor. The pushed tag qblade-straight-rotor-validation-v1 overstates this; plans/HANDOFF.md carries the corrected statement.
+
+## Unwrapped-section polars built; preregistered polar gate P1 fails - 2026-11-20
+
+- XFOIL on the conformally unwrapped mid-height section with the fixed recipe: tables at Re 3e4, 6e4 and 2e5 meet the coverage rule (-15 to +15 degrees, gaps <= 2 degrees). 1e5 (4-degree gap) and 3.6e5 (6-degree gap) do not, so P1 (needs 3.6e5) fails. Cl(0) of -0.26 to -0.33 at low Re on a near-symmetric foil suggests XFOIL low-Re artefacts.
+- Information only, not qualifying: QBlade with the unwrapped polar (2-point off) gives 2D design Cp 0.251, 0.277 and 0.175 at TSR 1, 1.5 and 2 (periodic). The old NACA0021 + 12.8 degree representation gives 0.165 at TSR 1.5 and -0.222 at TSR 2. CD_max 1.5 changes Cp by <= 0.018. Comparison with SU2 on the real section is pending.
+
+## XFOIL reliability check on NACA 0021 - 2026-11-20
+
+- XFOIL with the fixed recipe has no symmetric-foil Cl(0) bias, but at Re 6e4 shows sweep-dependent solutions (0.28 lift asymmetry on a symmetric foil). At Re 2.7e5 it matches measured lift to 12.6 degrees, then misses the measured stall (holds Cl 1.1 to 20 degrees against a measured drop to 0.4) and under-predicts post-stall drag 2-4x.
+- The XFOIL+Viterna polars therefore carry delayed stall into the 360-degree polar, likely the main polar error at TSR 1.5-2. Preregistered tests stay as specified; a hybrid XFOIL-attached plus measured-stall polar is the suggested next route. See output/profile_polars/20261120/xfoil_reliability/REPORT.md.
+
+## Corrected 3D QBlade retest of the helical rotor - 2026-11-20
+
+- Preregistered (61640e4): unwrapped placement, hybrid polars at three stations, 2-point off, 6 m/s. Now numerically stable (periodic; step and panel changes <= 0.0007), but F4 fails (circulation iterations reach the 100 cap at TSR 1.0 and 1.5).
+- Cp is negative at every TSR (-0.27 to -3.06). A matched 2D check at the operating Reynolds number gives -0.74 with the hybrid polar and +0.13 with the XFOIL-only polar, so low-Reynolds stall data decide the sign. At 6 m/s the blades run at Re about 4e4-9e4: a potential design-level limitation, not established. See output/helical_qblade/20261121/REPORT.md.
+
+## Wind-speed sensitivity of the corrected 3D helical model - 2026-11-20
+
+- 4/6/8/10 m/s x TSR 1.0/1.5/2.0, both polar routes (information only). Hybrid: Cp -0.20 to -1.68 everywhere. XFOIL-only (optimistic): at most +0.05 at TSR 1.0-1.5. Wind speed shifts Cp by 0.04-0.25; the polar choice by 0.3-1.5.
+- Very high solidity (sigma about 1.1) at low Reynolds number appears to be the dominant limitation; the peak may lie below TSR 1. Next: TSR 0.5/0.75, and a user decision on lower-solidity bounds. See output/helical_qblade/20261121/wind_sweep/REPORT.md.
+
+## Lower-solidity what-if of the corrected 3D helical model - 2026-11-20
+
+- Information study (SCOPE.md written before runs): same sections, radius scaled to c/R 0.50/0.35/0.25 (N=3) and 0.35 (N=2), TSR 1.5-3.0, 6 m/s, both polar routes, 32 runs, all periodic. No CAD, bounds or optimiser change.
+- Lower solidity does not rescue the sections: XFOIL-only best about +0.05 (unchanged from the current design); hybrid negative everywhere (best -0.19). Cp still falls with TSR from 1.5, so drag at Re 5e4-1e5 dominates.
+- Corrects the wind-sweep interpretation: low-Reynolds section aerodynamics, not solidity, is the main limit in this model. See output/helical_qblade/20261121/solidity_whatif/REPORT.md.
+
+## Polar routes vs measured NACA 0018 at low Re - 2026-11-20
+
+- Archived Rogowski et al. 2025 (CC BY 4.0, hashed); used only values stated in its text. Preregistered (da0e0df) before the run.
+- No route is consistent: XFOIL-only, hybrid 0021 and hybrid 0015 all over-predict Clmax below Re 1e5 (about 0.9 vs measured 0.435 at Re 5e4). The hybrids match Clmax at 1e5-1.6e5 but stall 3-5 deg early.
+- The measurement is from a tunnel with turbulence below 0.1%, likely a pessimistic bound for a rotor. Supports low operating Re as the main limit. See output/profile_polars/20261120/low_re_measured_check/REPORT.md.
+
+## SU2 2D vs QBlade at c/R 0.8: inconclusive (numerics) - 2026-11-21
+
+- All 11 preregistered cases completed. Verdict inconclusive: N1 periodicity (control TSR 2.0 -0.019, dphi1 +0.0106), N4 inner-iteration mean (40 vs 20 inner: -0.033) and AN1 (design TSR 1.5 -0.014) fail. Mesh and time step pass. No gate changed.
+- For information: QBlade falls off faster with TSR than SU2; both pick TSR 1.0 on the target. The real wrapped section gives less 2D power than the pitched NACA 0021 (amendment-A prediction not supported), near zero by TSR 2.0 even at Re 3.6e5.
+- Ordering-test R3 therefore fails; the ordering test can only return inconclusive unless amended. Plot fixed to show the inner40 check as a marker. See output/su2_rotor2d/20261120/REPORT.md.
+
+## Size what-if of the corrected 3D helical model - 2026-11-21
+
+- Information study (SCOPE written first): whole rotor scaled x2/x3/x4 at 6 m/s, TSR 1-2, both polar routes, 18 runs, all periodic. QBlade now selectable per OpenCL device; RTX 3060 matches the AMD iGPU to 1e-6.
+- Size helps but not enough: XFOIL-only rises to Cp 0.16 (x4, TSR 1.5); hybrid improves but stays negative everywhere (best -0.18). At TSR 1-2 the blades are deep-stalled, so post-stall data dominate.
+- Next information step: larger size combined with lower solidity (allows TSR 3+). See output/helical_qblade/20261121/size_whatif/REPORT.md.
+
+## Assumption register and revised plan - 2026-11-21
+
+- Graded every assumption by scientific backing (A-D) and impact; sourced or withdrew unsupported chat claims. See plans/ASSUMPTION_REGISTER.md.
+- Key finding: measured small high-solidity rotors produce Cp about 0.16-0.3 at TSR 1.1-1.6 (Energies 11(6):1517; Tullis et al.), contradicting the hybrid-polar QBlade prediction of negative Cp. The what-if conclusions are now provisional.
+- Next: qualify the evaluator against measured rotors closest to ours before any design-space decision or optimisation.
+
+## Combined size and solidity what-if (provisional) - 2026-11-21
+
+- 24 runs (chord and height x2, c/R 0.35/0.25, 2-3 blades, TSR 2-3.5), all periodic. Hybrid negative everywhere; XFOIL-only at most +0.07 at TSR 2; Cp falls with TSR.
+- Confounded by strongly inclined blades (fixed wrap angle on a larger radius). Marked provisional: the running helical benchmark shows QBlade's TSR dependence is wrong for this rotor class. See output/helical_qblade/20261121/combined_whatif/REPORT.md.
+
+## Helical-rotor benchmark: QBlade not qualified - 2026-11-21
+
+- Preregistered (4a8d935). All three polar routes (XFOIL, hybrid, Sheldahl tables) fail against the measured 4-blade helical rotor (Nc/2R 0.95, chord Re 6.1e4; measured peak Cp 0.12 at TSR 1.8).
+- Every route collapses above TSR about 1.5 (to -0.4 to -0.7 at TSR 2.3 vs measured +0.04), so the error is model-level in this regime, not polar choice. Below TSR 1.5 the Sheldahl-table route fits well.
+- The hybrid route is not reliably pessimistic, so its negative Cp for our design is not evidence of no power. See output/rotor_validation/20261121/cheng_helical/REPORT.md.
+
+## H-rotor benchmark and blind low-speed test - 2026-11-21
+
+- Preregistered (b72cf72); amendment L committed blind (98e3ba0) before reading results. Hybrid route passes the straight H-rotor (RMS 0.029) but failed the helical rotor; Sheldahl tables fit the helical rotor below tip speed ratio 1.5 but fail here (RMS 0.098, amendment L fails).
+- No airfoil data set reproduces both measured rotors with the same settings; the fall-off above about 1.5 also occurs with straight blades. QBlade is not qualified in any range. See output/rotor_validation/20261121/weber_hdarrieus/REPORT.md.
+
+## One-day evaluator qualification: not qualified - 2026-11-21
+
+- Preregistered (561f066; low-spin amendment c489b6e before reading). 12 QBlade configurations (dynamic stall x curvature correction x 3 polars) on both measured rotors, reformulated DMS (12 configurations), and a curved-blade consistency check.
+- No fast evaluator passes on both rotors, in full or low-spin range, directly or with a linear correction. Configurations that fit one rotor miss the other by 0.06-0.3 in Cp. Reformulated DMS and curved-blade check also fail.
+- Per the preregistration, the best fast model may only rank designs (labelled unvalidated) with validated CFD confirming winners. See output/rotor_validation/20261121/evaluator_day/REPORT.md.
+
+## Finalist meshing fix (A20) - 2026-11-29
+
+- PC A's N2_ripple failed twice ("bad object header version number"). Root cause: the smooth blade loft crosses itself near the blade ends, Fluent Meshing merged the blade voids into the rotor air and crashed while writing the mesh.
+- The runner now rebuilds such a design with a ruled loft (A20), checks the mesh regions before writing, and reuses only meshes marked complete. Verified on the main PC: ruled N2_ripple meshes at 6 mm (502,587 cells) and the solver case prepares. No Fluent solve was run here.
+

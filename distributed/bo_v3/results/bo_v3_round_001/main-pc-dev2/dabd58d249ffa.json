@@ -1,0 +1,78 @@
+{
+ "id": "dabd58d249ffa",
+ "input_hash": "5c558a5b30d19a00dccaa9419f0580789eb6666a4b8b238b2713950677b9f217",
+ "evaluator": "qblade-screen-v3",
+ "feasible": true,
+ "gate_reason": "ok",
+ "valid": false,
+ "objective": NaN,
+ "details": {
+  "points": {
+   "1.0": {
+    "cp": -0.0097909919091858,
+    "change": 0.002106206041272424,
+    "periodic": true,
+    "ripple_dcq": 0.07475459982667089,
+    "ripple_rel": null,
+    "ripple_dcq_prev": 0.07510783046497914,
+    "ripple_change_rel": -0.00470298018357689,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 0,
+    "gamma_steps": 216,
+    "power_w": -0.14578036141203704,
+    "torque_nm": -0.003334620429271038,
+    "rpm": 417.46877553054526
+   },
+   "1.25": {
+    "cp": 0.028815344162263636,
+    "change": -0.016100359309405187,
+    "periodic": false,
+    "ripple_dcq": 0.10703775782905744,
+    "ripple_rel": 4.643262163828036,
+    "ripple_dcq_prev": 0.14604701105192905,
+    "ripple_change_rel": -0.2671006612316175,
+    "ripple_converged": false,
+    "gamma_ceiling_steps": 14,
+    "gamma_steps": 216,
+    "power_w": 0.42903837784259263,
+    "torque_nm": 0.007851154302747312,
+    "rpm": 521.8359694131816
+   },
+   "1.5": {
+    "cp": -0.0070434929870988655,
+    "change": 0.004087654221953203,
+    "periodic": true,
+    "ripple_dcq": 0.08717216344478436,
+    "ripple_rel": null,
+    "ripple_dcq_prev": 0.08888957149479026,
+    "ripple_change_rel": -0.01932069219285821,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 8,
+    "gamma_steps": 216,
+    "power_w": -0.10487220935185186,
+    "torque_nm": -0.00159925067354831,
+    "rpm": 626.2031632958178
+   }
+  },
+  "setup": {
+   "dynstall": "oye",
+   "two_point": false,
+   "dphi_deg": 5.0,
+   "revolutions": 24,
+   "panels": 20,
+   "polar": "Sheldahl NACA 0015",
+   "id": "qblade-screen-v3",
+   "objective": "mean Cp (with arms) and mean ripple dCq, TSR 1.0-1.5; power in W at 6 m/s",
+   "struts": "2 per blade, chord 30 mm, NACA 0021 tables with Cd(0) = 0.08 chord basis (assumed)",
+   "struts_modelled": true
+  }
+ },
+ "env_label": "main-pc-dev2",
+ "env_digest": "1e31464cffd163b1703c6a62484b5d39fdfc879545bea0c2afd831bc0a906d10",
+ "git_commit": "f73a8f5c9e489fc2d9ed25bc0bab91af874e9566",
+ "ripple_dcq": NaN,
+ "ripple_valid": false,
+ "power_w_mean": null,
+ "power_w_best": null,
+ "wall_s": 409.5665307044983
+}

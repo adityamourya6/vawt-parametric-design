@@ -1,0 +1,80 @@
+{
+ "id": "d4e6e74a902ea",
+ "input_hash": "f5b37f96886d54bd7c8102006db33291d9f544ad7c577b0499cbcf073854df89",
+ "evaluator": "qblade-screen-v3",
+ "feasible": true,
+ "gate_reason": "ok",
+ "valid": true,
+ "objective": 0.03236935667332274,
+ "details": {
+  "points": {
+   "1.0": {
+    "cp": -0.009374504894035674,
+    "change": -0.0009006742977523859,
+    "periodic": true,
+    "ripple_dcq": 0.110213625207578,
+    "ripple_rel": null,
+    "ripple_dcq_prev": 0.11037465796268527,
+    "ripple_change_rel": -0.0014589649298093479,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 0,
+    "gamma_steps": 216,
+    "power_w": -0.13890073893518518,
+    "torque_nm": -0.0031618104113302,
+    "rpm": 419.50787032833733
+   },
+   "1.25": {
+    "cp": 0.03412374098600669,
+    "change": 0.0007815176888565159,
+    "periodic": true,
+    "ripple_dcq": 0.14119533742695622,
+    "ripple_rel": 5.17218120533945,
+    "ripple_dcq_prev": 0.13143681545875385,
+    "ripple_change_rel": 0.07424496655782634,
+    "ripple_converged": false,
+    "gamma_ceiling_steps": 0,
+    "gamma_steps": 216,
+    "power_w": 0.505606737824074,
+    "torque_nm": 0.009207338477511316,
+    "rpm": 524.3848379104218
+   },
+   "1.5": {
+    "cp": 0.0723588339279972,
+    "change": 0.001383790125960599,
+    "periodic": true,
+    "ripple_dcq": 0.1295571731105394,
+    "ripple_rel": 2.685722656326782,
+    "ripple_dcq_prev": 0.1313054816010726,
+    "ripple_change_rel": -0.013314817243082408,
+    "ripple_converged": true,
+    "gamma_ceiling_steps": 1,
+    "gamma_steps": 216,
+    "power_w": 1.0721308074074072,
+    "torque_nm": 0.016270008713442485,
+    "rpm": 629.261805492506
+   }
+  },
+  "setup": {
+   "dynstall": "oye",
+   "two_point": false,
+   "dphi_deg": 5.0,
+   "revolutions": 24,
+   "panels": 20,
+   "polar": "Sheldahl NACA 0015",
+   "id": "qblade-screen-v3",
+   "objective": "mean Cp (with arms) and mean ripple dCq, TSR 1.0-1.5; power in W at 6 m/s",
+   "struts": "2 per blade, chord 30 mm, NACA 0021 tables with Cd(0) = 0.08 chord basis (assumed)",
+   "struts_modelled": true
+  },
+  "r_ref_m": 0.13657855684146875,
+  "label": "QBlade screen v3 (with arms), unvalidated; power is aerodynamic shaft power at 6 m/s, no generator losses; ripple unvalidated"
+ },
+ "env_label": "main-pc-dev1",
+ "env_digest": "246cef5295da96f5a8119da378fd73d06bb1680ab4375d957a88d6c7a1c9283c",
+ "git_commit": "f73a8f5c9e489fc2d9ed25bc0bab91af874e9566",
+ "ripple_dcq": 0.12698871191502456,
+ "ripple_valid": false,
+ "power_w_mean": 0.479612268765432,
+ "power_w_best": 1.0721308074074072,
+ "wall_s": 217.7745702266693
+}

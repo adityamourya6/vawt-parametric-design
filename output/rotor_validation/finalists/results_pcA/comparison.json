@@ -1,0 +1,164 @@
+{
+ "source": "PC A teammate, own scripted pipeline (Codex), received 2026-11-28 as a zip; small files extracted",
+ "differences_from_guide": [
+  "surface triangulated with Gmsh 4.15.2 from the STEP, then Fluent volume mesh",
+  "SIMPLE pressure-velocity coupling (their log: GPU transient solver offers SIMPLE/SIMPLEC only)",
+  "meshes 177k-291k cells (our baseline mesh: 531k)"
+ ],
+ "reference_check": {
+  "1.25": {
+   "pcA": -0.02142558384879907,
+   "main_pc": -0.008130903530681098,
+   "difference": -0.013294680318117973,
+   "within_0.005": false
+  },
+  "1.5": {
+   "pcA": -0.07435841331950116,
+   "main_pc": -0.048643964458549904,
+   "difference": -0.025714448860951256,
+   "within_0.005": false
+  }
+ },
+ "rule": "A16: reference check failed, so PC A finalists are compared with the PC A baseline",
+ "pcA_baseline": {
+  "1.25": {
+   "cp": -0.02142558384879907,
+   "ripple": 0.03240968928269632,
+   "settled": true,
+   "revs": 7,
+   "cells": 229849,
+   "R": 0.134
+  },
+  "1.5": {
+   "cp": -0.07435841331950116,
+   "ripple": 0.018839502288957376,
+   "settled": true,
+   "revs": 7,
+   "cells": 229849,
+   "R": 0.134
+  }
+ },
+ "finalists": [
+  {
+   "design": "N2_power",
+   "tsr": 1.25,
+   "cp": 0.03963548135207031,
+   "d_cp_vs_pcA_baseline": 0.06106106520086938,
+   "power_w_6ms": 0.5931298398068886,
+   "d_power_w_vs_pcA_baseline": 0.9045962089892781,
+   "ripple": 0.10809315085644218,
+   "ripple_ratio_vs_pcA_baseline": 3.3352109584757295,
+   "settled": true,
+   "revs": 7,
+   "cells": 176908,
+   "qblade_screen_d_cp": 0.07921040281168434,
+   "qblade_ripple_ratio": 1.1900343437634857
+  },
+  {
+   "design": "N2_power",
+   "tsr": 1.5,
+   "cp": 0.01472698755075569,
+   "d_cp_vs_pcA_baseline": 0.08908540087025685,
+   "power_w_6ms": 0.22038374377813635,
+   "d_power_w_vs_pcA_baseline": 1.3013412186469766,
+   "ripple": 0.10947808997215493,
+   "ripple_ratio_vs_pcA_baseline": 5.8110924743656645,
+   "settled": true,
+   "revs": 7,
+   "cells": 176908,
+   "qblade_screen_d_cp": 0.07921040281168434,
+   "qblade_ripple_ratio": 1.1900343437634857
+  },
+  {
+   "design": "N2_ripple",
+   "tsr": 1.25,
+   "cp": 0.04557768153827454,
+   "d_cp_vs_pcA_baseline": 0.0670032653870736,
+   "power_w_6ms": 0.6785148659409517,
+   "d_power_w_vs_pcA_baseline": 0.989981235123341,
+   "ripple": 0.1683912863883256,
+   "ripple_ratio_vs_pcA_baseline": 5.195708138992571,
+   "settled": true,
+   "revs": 7,
+   "cells": 177278,
+   "qblade_screen_d_cp": 0.07377194182946187,
+   "qblade_ripple_ratio": 0.9525267623037728
+  },
+  {
+   "design": "N2_ripple",
+   "tsr": 1.5,
+   "cp": 0.016363925194875856,
+   "d_cp_vs_pcA_baseline": 0.09072233851437701,
+   "power_w_6ms": 0.2436097259696043,
+   "d_power_w_vs_pcA_baseline": 1.3245672008384446,
+   "ripple": 0.1396742206502084,
+   "ripple_ratio_vs_pcA_baseline": 7.4139018381646595,
+   "settled": true,
+   "revs": 7,
+   "cells": 177278,
+   "qblade_screen_d_cp": 0.07377194182946187,
+   "qblade_ripple_ratio": 0.9525267623037728
+  },
+  {
+   "design": "N3_balanced",
+   "tsr": 1.25,
+   "cp": -0.016914753706845035,
+   "d_cp_vs_pcA_baseline": 0.004510830141954036,
+   "power_w_6ms": -0.25313254470882307,
+   "d_power_w_vs_pcA_baseline": 0.05833382447356633,
+   "ripple": 0.047717474704813294,
+   "ripple_ratio_vs_pcA_baseline": 1.4723212644401953,
+   "settled": true,
+   "revs": 7,
+   "cells": 234242,
+   "qblade_screen_d_cp": 0.05225496562517238,
+   "qblade_ripple_ratio": 0.6338922164030711
+  },
+  {
+   "design": "N3_balanced",
+   "tsr": 1.5,
+   "cp": -0.0668161857451072,
+   "d_cp_vs_pcA_baseline": 0.0075422275743939615,
+   "power_w_6ms": -0.9999170794045856,
+   "d_power_w_vs_pcA_baseline": 0.08104039546425457,
+   "ripple": 0.04301308629465714,
+   "ripple_ratio_vs_pcA_baseline": 2.2831328362569807,
+   "settled": true,
+   "revs": 7,
+   "cells": 234242,
+   "qblade_screen_d_cp": 0.05225496562517238,
+   "qblade_ripple_ratio": 0.6338922164030711
+  },
+  {
+   "design": "N4_ripple",
+   "tsr": 1.25,
+   "cp": -0.03705566617496928,
+   "d_cp_vs_pcA_baseline": -0.015630082326170212,
+   "power_w_6ms": -0.5477669551993112,
+   "d_power_w_vs_pcA_baseline": -0.23630058601692178,
+   "ripple": 0.018862125689719924,
+   "ripple_ratio_vs_pcA_baseline": 0.5819903278057805,
+   "settled": true,
+   "revs": 7,
+   "cells": 290513,
+   "qblade_screen_d_cp": 0.011651570998813542,
+   "qblade_ripple_ratio": 0.746397168379874
+  },
+  {
+   "design": "N4_ripple",
+   "tsr": 1.5,
+   "cp": -0.10429197173040368,
+   "d_cp_vs_pcA_baseline": -0.02993355841090252,
+   "power_w_6ms": -1.541672346052303,
+   "d_power_w_vs_pcA_baseline": -0.46071487118346277,
+   "ripple": 0.02045189573321389,
+   "ripple_ratio_vs_pcA_baseline": 1.0855857771360342,
+   "settled": true,
+   "revs": 7,
+   "cells": 290513,
+   "qblade_screen_d_cp": 0.011651570998813542,
+   "qblade_ripple_ratio": 0.746397168379874
+  }
+ ],
+ "scope": "3D CFD, blades only, unvalidated (Fluent under-predicts Cheng by 0.22); comparisons only"
+}
