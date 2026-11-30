@@ -1,0 +1,342 @@
+
+Importing one geom object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by adity on ADITYA_MOURYA winx64 on Sun Nov 29 15:59:47 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168/out1795985986.37729927168.tgf'
+    converting file 'N2_ripple_domain_sharp.step' (1 of 1) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\geometry\\N2_ripple_domain_sharp.step' ...
+    setting enclosure and symmetry processing to False
+    setting stitch type to PROGRAMTOLERANCE
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    attaching to assembly ...
+    attaching to assembly done in 10.582 [s]
+    processing assembly 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\geometry\\N2_ripple_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 2.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 2.2' with ID 5
+    processing data ...
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 5
+                    Face     : 20
+                    Loop     : 20
+                    Edge     : 30
+                    Vertex   : 20
+                    Surface  : 20
+                    Curve    : 30
+                Tessellation summary:
+                    Face facets  : 5480
+                    Edge segments: 1320
+                Bounding box:
+                    (-1372.250637324, -1230, -1372.250637324) x (2744.501274649, 1640, 1372.250637324)
+                Assembly component hierarchy:
+                    'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\geometry\\N2_ripple_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 2.1'
+                      'Open CASCADE STEP translator 7.8 2.2'
+    
+    
+    exporting FLTG data to file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\out1795985986.37729927168.tgf' ...
+    writing face-based mesh file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\out1795985986.37729927168.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 20
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 10.743 [s]
+
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168/out1795985986.37729927168.tgf"...
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168/out1795985986.37729927168.tgf"...
+nodes: 2750
+faces: 5480
+cells: 0
+analyzing boundary connectivity...done.
+
+---------------- Import of N2_ripple_domain_sharp, consisting of 2 parts/objects, complete. 
+ 
+Old associated edges are replaced by new ones
+Extracted 11 exterior edges and 4 interior edges.
+Old associated edges are replaced by new ones
+Extracted 9 exterior edges and 0 interior edges.
+
+---------------- Import complete in  0.27 minutes.
+
+
+ZONES {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 8}
+TE strips (facets): {} main surfaces: [1185, 1185, 1200, 1200]
+SIZING list attribute: boi_face_zone_list
+Meshing> 
+---------------- A local size of 8 was added to blades
+SIZING list attribute: boi_face_zone_list
+
+---------------- A local size of 30 was added to interface
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168\TaskObject3.msh.h5" ...
+writing 21 node zones
+writing 24 edge zones 
+writing 20 face zones 
+writing node curvature data
+done.
+---------------- The Global Max size was adjusted to 1600 
+    processing size functions/scoped sizing to create Size Field...
+
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168\N2_ripple_domain_sharp.sf"...
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168\N2_ripple_domain_sharp.sf"...
+Done.
+
+
+---------------- The Global Growth Rate was adjusted to 1.3 
+
+Importing one mesh object per program-controlled and one zone per face ...
+    C:\\Program Files\\ANSYS Inc\\ANSYS Student\\v261\\commonfiles\\CPython\\3_10\\winx64\\Release\\python\\..\\Ansys\\TGrid\\CADReaders.py started by adity on ADITYA_MOURYA winx64 on Sun Nov 29 16:00:15 2026
+    using Python 3.10.19 (remotes/origin/54ee32c922d15cece27c63aab31ba27b8fb8da4e-dirty:54ee32c9, Dec  2 2) [MSC v.1942 64 bit (AMD64)]
+    
+    using Ansys.Meshing.FieldMesher build Feb  3 2026 15:07:12
+    
+    running ANSYS TGrid CADToTGridConverter ...
+    setting up parameters ...
+    setting up parameters done.
+    running conversion ...
+    converting 1 file(s) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168/out1795986014.64310127168.tgf'
+    converting file 'N2_ripple_domain_sharp.step.pmdb' (1 of 1) from Workbench to FLTG using output path 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168'
+    importing data ...
+    importing meshing model from PartMgr from file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\\\N2_ripple_domain_sharp.step.pmdb' ...
+    setting enclosure and symmetry processing to False
+    setting transfer named selections to True
+    setting named selection prefixes to ''
+    setting mixed import resolution type to 'SolidAndSurface'
+    setting target application to 'FluentMeshing'
+    initializing part manager from file ...
+    processing assembly 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\geometry\\N2_ripple_domain_sharp.step' with ID 1
+    length unit = [mm]
+    processing part 'Open CASCADE STEP translator 7.8 2.1' with ID 3
+    processing part 'Open CASCADE STEP translator 7.8 2.2' with ID 5
+    processing data ...
+    loading size function background grid from file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\\\N2_ripple_domain_sharp.sf' ...
+    reading size function background grid file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\\\N2_ripple_domain_sharp.sf' ...
+     Read 75173 vertices
+    initializing size function background grid done in 0.049 [s]
+    tessellating 20 faces done in 38.522 [s]
+    removing named collections of entities ...
+    removing named collections of entities stopped, no named collections selected.
+        Data information
+            Meshing model
+                Attributes:
+                    'LengthUnit': '[mm]'
+                Entity summary:
+                    Component: 3
+                    Body     : 2
+                    Shell    : 5
+                    Face     : 20
+                    Loop     : 20
+                    Edge     : 30
+                    Vertex   : 20
+                    Surface  : 20
+                    Curve    : 30
+                Tessellation summary:
+                    Face facets  : 77632
+                    Edge segments: 2935
+                Bounding box:
+                    (-1372.250610351562, -1230, -1372.250610351562) x (2744.501220703125, 1640, 1372.250610351562)
+                Assembly component hierarchy:
+                    'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\geometry\\N2_ripple_domain_sharp.step'
+                      'Open CASCADE STEP translator 7.8 2.1'
+                      'Open CASCADE STEP translator 7.8 2.2'
+    
+    
+    exporting FLTG data to file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\out1795986014.64310127168.tgf' ...
+    writing face-based mesh file 'C:\\Projects\\vertical axis windmill cad generator\\.claude\\worktrees\\rotor-eval\\output\\rotor_validation\\finalists\\N2_ripple\\mesh_N2_ripple\\FM_ADITYA_MOURYA_27168\\out1795986014.64310127168.tgf' ...
+    ======== Exported Data ========
+    Entity summary:
+        Object       : 2
+        Object region: 2
+        Zone         : 20
+    
+    running conversion done.
+    running ANSYS TGrid CADToTGridConverter done.
+    ran ANSYS TGrid CADToTGridConverter in 39.108 [s]
+
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168/out1795986014.64310127168.tgf"...
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168/out1795986014.64310127168.tgf"...
+nodes: 38826
+faces: 77632
+cells: 0
+appending mesh...
+done.
+
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168\\N2_ripple_domain_sharp.sf"...
+Reading "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168\\N2_ripple_domain_sharp.sf"...
+ Read 75173 vertices
+119 faces marked.
+0 faces marked.
+43783 faces marked.
+
+---------------- Surface Meshing of N2_ripple_domain_sharp complete in  0.72 minutes.
+
+---------------- After surface meshing, 2 objects/parts have been detected. Either the Share Topology task should be added, or the Non-Conformal option should be invoked.
+
+---------------- Describe Geometry task complete in  0.00 minutes.
+MESH OBJECTS ['open-cascade-step-translator-7.8-2.1-solid', 'open-cascade-step-translator-7.8-2.2-solid'] 20 zones
+ZONES after surface mesh {"velocity-inlet": 1, "pressure-outlet": 1, "symmetry": 4, "interface": 6, "wall": 8}
+ST defaults {'share_topology_preferences': {'rename_internals_by_body_names': True, 'share_topology_angle': 40.0, 'join_tolerance_increment': 0.05, 'relative_share_topology_tolerance': 0.1, 'show_in_gui': False, 'execute_join_intersect': 'Join Only', 'operation': 'Join-Intersect', 'number_of_join_tries': 3}, 'gap_distance': 0.75, 'surface_mesh_preferences': {'parallel_region_compute': 'no', 'remove_steps': False, 'quality_improve_skewness_limit': 0.8, 'quality_improve_collapase_skewness_limit': 0.95, 'quality_improve_max_angle': 80.0, 'auto_surface_remesh': 'auto', 'improve_quality': True, 'fold_face_limit': 10.0, 'auto_assign_zone_types': True, 'thin_volume_meshing_auto_control_creation': True, 'self_intersect_check': True}, 'improve_surface_mesh_preferences': {}}
+UB defaults {'boundary_zone_type_list': None, 'old_boundary_zone_list': None, 'selection_type': 'zone', 'boundary_zone_list': None, 'old_boundary_zone_type_list': None}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\fluent3d_mesh.py", line 187, in <module>
+    main(a[0], a[1], float(a[2]), float(a[3]), float(a[4]), float(a[5]), a[6], sharp='sharp' in a[7:],
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         interface_size=float(kw['interface']) if 'interface' in kw else None,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+         share_gap=float(kw['gap']) if 'gap' in kw else None,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         share_rel=float(kw.get('rel', .02)))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\aero\fluent3d_mesh.py", line 116, in main
+    ub()
+    ~~^^
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\workflow.py", line 869, in __call__
+    return self._task_object.execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\services\object_model.py", line 1354, in __call__
+    return super().__call__(*args, **kwds)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\services\object_model.py", line 1219, in __call__
+    return execute_method(
+        self.rules,
+    ...<2 lines>...
+        kwds,
+    )
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\services\object_model.py", line 226, in execute_command
+    result, state, deleted_paths = self._service.execute_command(
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        rules, path, command, args
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\_grpc_services\object_model_service_v0.py", line 322, in execute_command
+    response = self._stub.executeCommand(request, metadata=self._metadata)
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\grpc\_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+                             ~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\grpc\_interceptor.py", line 328, in _with_call
+    call = self._interceptor.intercept_unary_unary(
+        continuation, client_call_details, request
+    )
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\services\interceptors.py", line 175, in intercept_unary_unary
+    return self._intercept_call(continuation, client_call_details, request)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\AppData\Roaming\Python\Python314\site-packages\ansys\fluent\core\services\interceptors.py", line 165, in _intercept_call
+    raise new_ex from None
+RuntimeError: Exception encountered in S_ExecuteTask: An error occured during task update
+Writing "C:\Projects\vertical axis windmill cad generator\.claude\worktrees\rotor-eval\output\rotor_validation\finalists\N2_ripple\mesh_N2_ripple\FM_ADITYA_MOURYA_27168\TaskObject5.msh.h5" ...
+writing 42 node zones
+writing 46 edge zones 
+writing 40 face zones 
+writing node curvature data
+done.Gaps removed between open-cascade-step-translator-7.8-2.1-solid and open-cascade-step-translator-7.8-2.2-solid 
+5 pair(s) found.
+Joining...
+ open-cascade-step-translator-7.8-2.1-solid.2 and open-cascade-step-translator-7.8-2.2-solid.8 
+ open-cascade-step-translator-7.8-2.2-solid.7 and open-cascade-step-translator-7.8-2.1-solid.1 
+ open-cascade-step-translator-7.8-2.1-solid.9 and open-cascade-step-translator-7.8-2.1-solid.7 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+ open-cascade-step-translator-7.8-2.1-solid.5 and open-cascade-step-translator-7.8-2.1-solid.3 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+ open-cascade-step-translator-7.8-2.2-solid.6 and open-cascade-step-translator-7.8-2.1-solid 
+
+
+Join not done for following zone pairs
+--------------------------------------------------
+    open-cascade-step-translator-7.8-2.1-solid.9          open-cascade-step-translator-7.8-2.1-solid.7
+    open-cascade-step-translator-7.8-2.1-solid.5          open-cascade-step-translator-7.8-2.1-solid.3
+--------------------------------------------------
+ Warning: Remeshing may alter the final dihedral angle.
+Done.
+Joining...
+ open-cascade-step-translator-7.8-2.1-solid.9 and open-cascade-step-translator-7.8-2.1-solid.7 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+ open-cascade-step-translator-7.8-2.1-solid.5 and open-cascade-step-translator-7.8-2.1-solid.3 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+
+
+Join not done for following zone pairs
+--------------------------------------------------
+    open-cascade-step-translator-7.8-2.1-solid.9          open-cascade-step-translator-7.8-2.1-solid.7
+    open-cascade-step-translator-7.8-2.1-solid.5          open-cascade-step-translator-7.8-2.1-solid.3
+--------------------------------------------------
+Done.
+Joining...
+ open-cascade-step-translator-7.8-2.1-solid.9 and open-cascade-step-translator-7.8-2.1-solid.7 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+ open-cascade-step-translator-7.8-2.1-solid.5 and open-cascade-step-translator-7.8-2.1-solid.3 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+
+
+Join not done for following zone pairs
+--------------------------------------------------
+    open-cascade-step-translator-7.8-2.1-solid.9          open-cascade-step-translator-7.8-2.1-solid.7
+    open-cascade-step-translator-7.8-2.1-solid.5          open-cascade-step-translator-7.8-2.1-solid.3
+--------------------------------------------------
+Done.
+2 pair(s) found.
+2 pair(s) found.
+Joining...
+ open-cascade-step-translator-7.8-2.1-solid.9 and open-cascade-step-translator-7.8-2.1-solid.7 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+ open-cascade-step-translator-7.8-2.1-solid.5 and open-cascade-step-translator-7.8-2.1-solid.3 
+Warning: Dihedral limit violations or self-intersections found, undoing join.
+
+
+Join not done for following zone pairs
+--------------------------------------------------
+    open-cascade-step-translator-7.8-2.1-solid.9          open-cascade-step-translator-7.8-2.1-solid.7
+    open-cascade-step-translator-7.8-2.1-solid.5          open-cascade-step-translator-7.8-2.1-solid.3
+--------------------------------------------------
+Done.
+
+couldn't remove node at (35.03 410 114.568) from mesh
+couldn't remove node at (-38.1597 410 -112.961) from mesh
+couldn't remove node at (-35.0207 410 -114.573) from mesh2 pair(s) found.
+Joining...
+ open-cascade-step-translator-7.8-2.1-solid.3 and open-cascade-step-translator-7.8-2.1-solid.5 
+ open-cascade-step-translator-7.8-2.1-solid.7 and open-cascade-step-translator-7.8-2.1-solid.9 
+ Warning: Remeshing may alter the final dihedral angle.
+Done.
+
+    computing regions...
+Found overlapping faces sharing edge bn97722-bn84165 (-88.157042 0.000000 -81.723038).
+Error at Node 0: Fix the overlaps along multi-connections at (-88.157042 0.000000 -81.723038) and try again.
+
+Error: An error occured during task update
+Error Object: #f
+
+Error: An error occured during task update
+Error Object: #f
