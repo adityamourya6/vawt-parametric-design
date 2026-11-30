@@ -1,12 +1,12 @@
 {
  "mesh_N2_ripple_6mm": "ok",
- "updated": "2026-11-29 17:51:30",
+ "updated": "2026-11-29 19:21:44",
  "mesh_N2_ripple_7mm": "failed rc=1",
  "mesh_N2_ripple_8mm": "failed rc=1",
  "loft_N2_ripple": "ruled (A20)",
  "mesh_used_N2_ripple": "6 mm",
  "prepared_N2_ripple": "output\\rotor_validation\\finalists\\N2_ripple\\solve_N2_ripple\\N2_ripple.cas.h5",
- "running": "N2_ripple TSR 1.25 (GPU)",
+ "running": "N2_ripple TSR 1.5 (GPU)",
  "result_N2_ripple_1.25_gpu": {
   "verified_complete": true,
   "check": "complete",
@@ -33,6 +33,41 @@
  },
  "video_N2_ripple_tsr1.25_gpu": "failed rc=1",
  "pictures_N2_ripple_1.25": {
+  "velocity_midheight_top": "ok",
+  "velocity_streamwise_side": "ok",
+  "pressure_blades_iso": "ok",
+  "vortices_q_iso": "ok",
+  "wind_top_rotor_zoom": "ok",
+  "wind_side_rotor_zoom": "ok",
+  "rotor_and_wind_iso": "ok",
+  "wind_streamlines_iso": "ok"
+ },
+ "result_N2_ripple_1.5_gpu": {
+  "verified_complete": true,
+  "check": "complete",
+  "settled": true,
+  "cp_per_rev": [
+   0.09688871012412999,
+   0.04298210262528275,
+   0.03887195580663983,
+   0.034626294376858914,
+   0.03318382197369471,
+   0.03259019382241815,
+   0.032278418724640115
+  ],
+  "cp_last3": 0.03268414484025099,
+  "ripple_dcq_per_rev": [
+   2.0272121915309755,
+   0.17693850548879628,
+   0.17648950772080724,
+   0.15829203741028766,
+   0.1470595199256347,
+   0.14472117030273904,
+   0.14421203410670572
+  ]
+ },
+ "video_N2_ripple_tsr1.5_gpu": "failed rc=1",
+ "pictures_N2_ripple_1.5": {
   "velocity_midheight_top": "ok",
   "velocity_streamwise_side": "ok",
   "pressure_blades_iso": "ok",
